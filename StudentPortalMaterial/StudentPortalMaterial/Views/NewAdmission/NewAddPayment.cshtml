@@ -1,0 +1,666 @@
+﻿
+@{
+    ViewBag.Title = "NewAddPayment";
+}
+@*Not Used*@
+<style>
+    .modal-backdrop {
+           display:none;
+    }
+</style>
+<link href="~/assets/bootstrap-datepicker/bootstrap-datepicker.min.css" rel="stylesheet" />
+<link href="~/assets/bootstrap-daterangepicker/daterangepicker.css" rel="stylesheet" />
+<div ng-controller="paymentCtrl" ng-cloak>
+    <ul class="body-tabs body-tabs-layout tabs-animated body-tabs-animated nav" style="margin-top:-30px">
+        <li class="nav-item">
+            <a role="tab" class="nav-link active" data-toggle="tab" href="#tab-eg2-0" id="tab_0">
+                <span>Make Payment</span>
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a role="tab" class="nav-link" data-toggle="tab" href="#tab-eg2-1" id="tab_1">
+                <span>Book Exam</span>
+            </a>
+        </li>
+
+    </ul>
+    <div class="card mb-2 hide" style="margin-top:-20px">
+        <div class="card-header text-capitalize">
+            <i class="header-icon icon-gradient bg-malibu-beach lnr-user"></i>Book Your Exam Slot
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6 col-xl-4 col-sm-12 mt-1">
+                    <div class="card widget-content bg-night-fade">
+                        <div class="widget-content-wrapper">
+                            <div class="widget-content-left">
+                                <div class="widget-heading text-white">Course</div>
+                                <div class="widget-subheading text-white"><i class="fa fa-book-reader"></i> {{lbasic[0].Course}}</div>
+                                <div class="widget-heading text-white"><i class="fa fa-receipt"></i> Registration No : {{lbasic[17].RegNo}}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-4 col-sm-12 mt-1">
+                    <div class="card widget-content bg-arielle-smile">
+                        <div class="widget-content-wrapper">
+                            <div class="widget-content-left">
+                                <div class="widget-heading text-white">Course Type</div>
+                                <div class="widget-subheading text-white"><i class="fa fa-book"></i> {{lbasic[3].CourseType}}</div>
+                                <div class="widget-heading text-white"><i class="fa fa-seedling"></i> Semester : {{lbasic[2].Semester}}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-4 col-sm-12 mt-1">
+                    <div class="card widget-content bg-happy-green">
+                        <div class="widget-content-wrapper">
+                            <div class="widget-content-left">
+                                <div class="widget-heading text-white">Admission Office</div>
+                                <div class="widget-subheading text-white"><i class="fa fa-location-arrow"></i> {{lbasic[4].AddOffice}}</div>
+                                <div class="widget-heading text-white"><i class="fa fa-calendar"></i> Session : {{lbasic[1].Session}}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+
+        </div>
+    </div>
+    <div class="tab-content">
+        <div class="tab-pane active" id="tab-eg2-0" role="tabpanel">
+            @{
+                if (ViewBag.Open == "Yes")
+                {
+                    <div class="row">
+                        <div class="col-sm-12 col-md-6 col-xl-4">
+                            <div class="card-shadow-primary border mb-3 card card-body border-primary">
+                                <h5 class="card-title">Make Payment</h5>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <label>Payment For</label>
+                                        <div class="input-group input-group-sm">
+                                            <select id="payfor" class="form-control" ng-disabled="true">
+                                                <option selected>Entrance Exam</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <label>Payment Mode</label>
+                                        <div class="input-group input-group-sm">
+                                            <select id="paymode" ng-model="paymode" ng-change="paymodeChange()" class="form-control">
+                                                <option selected>Payment Mode</option>
+                                                <option>Online</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <label>Payment Through</label>
+                                        <div class="input-group input-group-sm">
+                                            <select id="paythrough" ng-model="paythrough" class="form-control">
+                                                <option ng-repeat="x in ptlist" value="{{x}}">{{x}}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <label>Exam Fee (Rs./-)</label>
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" id="examfee" ng-model="examfee" class="form-control" readonly />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12" ng-show="blist[0].DisAmtFlag=='Yes'">
+                                        <label>Coupon Code</label>
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" id="couponcode" ng-model="couponcode" maxlength="6" ng-pattern-restrict="^[0-9a-zA-Z]*$" class="form-control" style="width:40px" />
+                                            <a style="cursor:pointer;" ng-click="ValidateCouponCode()" class="btn btn-primary btn-shadow-danger text-white btn-sm ml-1">Apply</a>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <label>Discount Amt. (Rs./-)</label>
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" id="disAmt" ng-model="disAmt" ng-disabled="true" class="form-control" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <label>Payable Fee (Rs./-)</label>
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" id="payable" ng-model="payable" ng-disabled="true" class="form-control" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <center>
+                                            <input type="button" value="Pay Now" ng-if="payable>0" class="btn btn-shadow-success btn-success btn-sm mt-2" />
+                                        </center>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-12 col-md-6 col-xl-8">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="alert alert-danger fade show" role="alert">
+                                        <div ng-if="blist[0].LabelInstructution!=''"> {{blist[0].LabelInstructution}}<br /></div>
+                                        <div ng-if="blist[0].NoPaymentAllowed!=''">{{blist[0].NoPaymentAllowed}}</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12 mt-1">
+                                    <div class="alert alert-info fade show" role="alert">
+                                        * One Registration No. can be used to give only one exam / one fee payment. If you want to give another exam you have to proceed for it from signup.<br />
+                                        * Once You Pay Fee / Register For Entrance Exam, You Saved Details (Personal / Educational ) Can Not Be Changed.<br />
+                                        * You can have maximum 2 attempt (on different registrations) for the exam of any course.<br />
+                                        * In case of `Offline Payment` mode, you can deposit your fee at any admission office / center.
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="row" ng-show="blist[0].DisAmtFlag=='Yes'">
+                                <div class="col-md-12 mt-1">
+                                    <div class="alert alert-warning fade show" role="alert">
+                                        * Click To Get GLA University App. Link Through SMS and <a style="color:green; text-decoration: underline; cursor:pointer;font-weight:bold" ng-click="GenerateCodeSMS();">Get Coupon Code</a> To Get Immediate 200  Rs/- Discount In Exam Fee . (After Complete Installation & Login Through GLA University App).<br />
+                                        * Note : You can use this Coupon Code only one time and this Coupon Code is not transferrable.
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="card-shadow-primary border mb-3 card card-body border-primary">
+                        <div class="row">
+                            <div class="col-md-12 mt-1" style="font-size:small">
+                                <div ng-if="blist[0].LabelInstructution!=''"> <span class="text-danger" style="font-size:small">{{blist[0].LabelInstructution}}</span><br /></div>
+                                <div ng-if="blist[0].NoPaymentAllowed!=''">  <span class="text-danger" style="font-size:small">{{blist[0].NoPaymentAllowed}}</span><br /></div>
+                                <div class="alert alert-danger" role="alert">
+                                    * Click To Get GLA University App. Link Through SMS and <a style="color:green; text-decoration: underline; cursor:pointer; " onclick="GenerateCodeSMS(); return false;">Get Coupon Code</a> To Get Immediate 200  Rs/- Discount In Exam Fee . (After Complete Installation & Login Through GLA University App).<br />
+                                    * Note : You can use this Coupon Code only one time and this Coupon Code is not transferrable.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            
+        </div>
+        <div class="tab-pane" id="tab-eg2-1" role="tabpanel">
+            <div class="card">
+                <div class="card-header text-capitalize">
+                   <i class="header-icon icon-gradient lnr-sun bg-malibu-beach"></i>Payments History & Booked Exam
+                </div>
+                <div class="card-body">
+                    
+                    <table class="table table-bordered table-responsive-sm table-responsive-md">
+                        <tr class="bg-arielle-smile text-white text-center">
+                            <th style="min-width:10px">#</th>
+                            <th style="min-width:40px">Mode</th>
+                            <th style="min-width:50px">Bank</th>
+                            <th style="min-width:50px">Amt.</th>
+                            <th style="min-width:50px">Pay On</th>
+                            <th style="min-width:50px">Payment</th>
+                            <th style="min-width:80px">Exam City</th>
+                            <th style="min-width:80px">Exam At</th>
+                            <th style="min-width:80px">Exam Stat.</th>
+                            <th></th>
+                        </tr>
+                        <tr ng-repeat="x in lpay" class="text-center">
+                            <td>{{$index+1}}</td>
+                            <td>{{x.Mode}}</td>
+                            <td>{{x.Bank}}</td>
+                            <td>{{x.Amt}}</td>
+                            <td>{{x.PayOn}}</td>
+                            <td><span class="badge badge-{{x.PayClass}}">{{x.PayStatus}}</span></td>
+                            <td>{{x.ExamCity}}</td>
+                            <td>{{x.ExamAt}}</td>
+                            <td>
+                                <div>
+                                    <a href="javascript:void(0);" style="cursor:pointer;text-decoration:underline" class="text-white btn btn-sm btn-shadow-danger btn-{{x.ExamClass}}">{{x.ExamStatus}}</a>
+                                </div>
+                            </td>
+                            <td>
+                                <div ng-bind-html="x.Print|trustAsHtml"></div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+            @*data-toggle="modal" data-target="#exampleModal"*@
+            <div class="modal fade" id="exampleModal" style="margin-top:6%;margin-left:2%" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="exampleModalLabel"> <i class="fa fa-hand-point-right"></i> Book Your Entrance Exam</h5>
+                            <button type="button" class="close" id="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <div style="position: relative; overflow: hidden; width: auto;" class="scrollbar-container">
+                                <div class="bg-arielle-smile text-center text-white text-bold" style="padding-top:5px;padding-bottom:5px;text-align:center !important">
+                                    Exam Location
+                                </div>
+                                <div class="row form-group mt-2">
+                                    <div class="col-md-6">
+                                        <label>Exam District </label>
+                                        <div class="position-relative">
+                                            <div class="input-group input-group-sm">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text bg-arielle-smile" id="basic-addon12"><i class="lnr-tag"></i></span>
+                                                </div>
+                                                <select class="form-control" id="dist" ng-model="dist" ng-change="DistrictChange()" aria-label="type" aria-describedby="basic-addon12">
+                                                    <option ng-repeat="x in dlist" value="{{x.Value}}">{{x.Text}}</option>
+                                                </select>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label>Exam Center</label>
+                                        <div class="position-relative">
+                                            <div class="input-group input-group-sm">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text bg-arielle-smile" id="basic-addon12"><i class="lnr-tag"></i></span>
+                                                </div>
+                                                <input type="text" autocomplete="off" aria-label="rU" aria-describedby="basic-addon13" class="form-control" disabled="disabled" ng-model="examcenter" />
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div ng-show="dchange[0].Text=='Admission Office'">
+                                    <div class="row mt-1 bg-warning">
+                                        <div class="col-md-12 text-white" style="margin :3px">
+                                            <span><b> Exam Address : </b>{{dchange[0].Value.split('$')[0]}}</span><br />
+                                            <span><b class="text-secondary"> Contact Number : </b>{{dchange[0].Value.split('$')[1]}}</span>
+                                            <span><b class="text-secondary"> Contact Timing : </b>{{dchange[0].Value.split('$')[2]}}</span>
+                                            @*<hr />
+                                                <div class="text-center text-white text-bold" style="padding-top:5px;padding-bottom:5px;text-align:center !important">
+                                                    Exam Date
+                                                </div>*@
+                                        </div>
+                                    </div>
+
+                                    <div class="row mt-1">
+                                        <div class="col-md-6">
+                                            <label>Exam Date</label>
+                                            <div class="input-group input-group-sm">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text bg-arielle-smile" id="basic-addon5"><i class="lnr-calendar-full"></i></span>
+                                                </div>
+                                                <input type="text" autocomplete="off" class="form-control" id="examdate2" ng-model="examdate2" onchange="dateChange(); return false;" />
+                                            </div>
+
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label>Exam Start At </label>
+                                            <div class="input-group input-group-sm">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text bg-arielle-smile" id="basic-addon7"><i class="lnr-clock"></i></span>
+                                                </div>
+                                                <select class="form-control" id="dist" ng-model="dist" aria-label="type" aria-describedby="basic-addon7">
+                                                    <option ng-repeat="x in tlist" value="{{x.Value}}">{{x.Text}}</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row mt-1">
+                                        <div class="col-md-6">
+                                            <span><b>Exam Duration :</b> {{blist[0].ExamDuration}}</span>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <b class="text-primary">Negative Marking :</b><p ng-bind-html="blist[0].ExamNegetive|trustAsHtml"></p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <input type="button" class="btn btn-shadow-success btn-success pull-right" ng-click="Bookexam()" value="Book Exam" />
+                            </div>
+                        </div>
+                        <div class="modal-footer hide">
+                            <button type="button" class="btn btn-secondary" id="closeM" data-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+        <script>
+
+            app.controller("paymentCtrl", function ($scope, myService)
+            {
+                $scope.lbasic = [];
+                $scope.lpay = [];
+                $scope.blist = [];
+                $scope.dlist = [];
+                $scope.tlist = [];
+                $scope.dchange = [];
+                $scope.ptlist = [];
+                $scope.paymode = "Payment Mode";
+                $scope.payable = 0;
+                $scope.disAmt = 0;
+                $scope.examfee = 0;
+                var User = "";
+                var Path = "/NewAdmission/GetStudentBasic";
+                var getData = myService.UserLogin(User, Path);
+                getData.then(function (d)
+                {
+                    $scope.lbasic = d.data;
+                });
+
+                var Path2 = "/NewAdmission/GetBasicPayment";
+                var getData2 = myService.UserLogin(User, Path2);
+                getData2.then(function (d)
+                {
+                    $scope.lpay = d.data.lpay;
+                    $scope.tlist = d.data.ltime;
+                    $scope.dlist = d.data.ldist;
+                    $scope.blist = d.data.blist;
+                    $scope.examfee = $scope.blist[0].ExamFee;
+                    $scope.calAmmount();
+                    console.log(d.data.lpay);
+                    console.log(d.data.blist);
+                });
+                $scope.GenerateCodeSMS = function ()
+                {
+                    var User = {
+                        Text: $scope.lbasic[0].AppLink
+                    };
+                    var Path = "/NewAdmission/GenerateCodeSMS";
+                    var getData = myService.UserLogin(User, Path);
+                    getData.then(function success(d)
+                    {
+                        alert(d.data);
+                    }, function error(d)
+                    {
+                        alert("Sorry! Error During SMS Sending. Please Verify Internet Connection");
+                        console.log("Error in NewAddPayment -> GenerateCodeSMS Function");
+                    })
+                }
+                $scope.paymodeChange = function ()
+                {
+                    var User = {
+                        Text: $scope.paymode
+                    };
+                    var Path = "/NewAdmission/PaymodeChange";
+                    var getData = myService.UserLogin(User, Path);
+                    getData.then(function (d)
+                    {
+                        $scope.ptmsg = d.data.msg;
+                        $scope.ptlist = d.data.tlist;
+                        console.log(d.data.msg);
+                        console.log(d.data.tlist);
+                        if ($scope.ptmsg != "")
+                        {
+                            alert($scope.ptmsg);
+                        }
+                        else
+                        {
+                            if ($scope.ptlist.length > 0)
+                            {
+                                $scope.paythrough = "Payment Type";
+                            }
+                        }
+                    });
+                }
+                $scope.ValidateCouponCode = function ()
+                {
+                    if (document.getElementById('couponcode').value.toString().length != 6)
+                    {
+                        alert('Sorry! Please Enter Valid 6 Digit Coupon Code First');
+                        document.getElementById('couponcode').focus();
+                        return false;
+                    }
+                    var User = {
+                        Text: $scope.couponcode
+                    };
+                    var Path = "/NewAdmission/ValidateCouponCode";
+                    var getData = myService.UserLogin(User, Path);
+                    getData.then(function (d)
+                    {
+                        if (d.data.toString() === "Ok")
+                        {
+                            $scope.disAmt = parseInt($scope.blist[0].DisAmt);
+                            $scope.calAmmount();
+                        }
+                        else
+                        {
+                            alert(d.data);
+                        }
+                    });
+                }
+                $scope.calAmmount = function ()
+                {
+                    $scope.payable = parseInt($scope.examfee) - parseInt($scope.disAmt);
+                }
+                $scope.DistrictChange = function ()
+                {
+                    var index = $scope.dlist.findIndex(record => record.Text === $("#dist option:selected").text());
+                    var User = {
+                        Value: $scope.dlist[index].Value,
+                        Text: $("#dist option:selected").text()
+                    };
+                    var Path = "/NewAdmission/ExamDistrictChange";
+                    var getData = myService.UserLogin(User, Path);
+                    getData.then(function (d)
+                    {
+                        $scope.dchange = d.data;
+                        $scope.examcenter = $scope.dchange[0].Text;
+                    });
+                }
+                $scope.Bookexam = function ()
+                {
+
+                }
+            });
+            app.filter('trustAsHtml', ['$sce', function ($sce)
+            {
+                return function (text)
+                {
+                    return $sce.trustAsHtml(text);
+                };
+            }]);
+        </script>
+        <script src="~/Scripts/jqueryLive.min.js"></script>
+        <script src="~/assets/bootstrap-datepicker/bootstrap-datepicker.min.js"></script>
+        <script src="~/assets/bootstrap-daterangepicker/daterangepicker.js"></script>
+
+        <script src="~/Scripts/MyAngularScript/MyService.js"></script>
+        <script>
+            function dateChange()
+            {
+                $.ajax({
+                    type: "POST",
+                    url: "/NewAdmission/ValidateDate",
+                    data: '{dt: "' + $("#examdate2").val() + '" }',
+                    contentType: "application/json; charset=utf-8",
+                    dataType: "json",
+                    success: function (response)
+                    {
+                        if (response.toString() == "0")
+                        {
+
+                        } else
+                        {
+                            alert(response.responseText);
+                            $("#examdate2").val("");
+                        }
+                    },
+                    failure: function (response)
+                    {
+                        alert(response.responseText);
+                        $("#examdate2").val("");
+                    },
+                    error: function (response)
+                    {
+                        alert(response.responseText);
+                        $("#examdate2").val("");
+                    }
+                });
+            }
+            var today = new Date();
+            var start2 = (today.getMonth() + 1) + "/" + today.getDate() + "/" + today.getFullYear();
+            var d_rangefrom_hostel2 = $('#examdate2').datepicker({
+                startDate: start2,
+                toggleActive: true,
+                autoclose: true,
+                todayHighlight: true
+            });
+            function openMyPayPopUp(popUrl, reqType, w, h)
+            {
+
+                var width = 0;
+                var height = 0;
+                var left = 0;
+                var top = 0;
+                if (w == 0)
+                {
+                    width = screen.width;
+                    height = screen.height;
+                    left = 0;
+                    top = 0;
+                }
+                else
+                {
+                    width = w;
+                    height = h;
+                    left = (screen.width - width) / 2;
+                    top = (screen.height - height) / 2;
+                }
+                var params = 'width=' + width + ', height=' + height;
+
+                params += ', top=' + top + ', left=' + left;
+
+                params += ', directories=no';
+
+                params += ', fullscreen=no';
+
+                params += ', addressbar = no';
+
+                params += ', location=no';
+
+                params += ', menubar=no';
+
+                params += ', resizable=no';
+
+                params += ', scrollbars=yes';
+
+                params += ', titlebar = no';
+
+                params += ', status=no';
+
+                params += ', toolbar=no';
+
+                var openWindow = window.open(popUrl, 'Payment', params);
+                if (openWindow == null || typeof (openWindow) == 'undefined')
+                {
+                    alert('Your Browser`s Popup is block. Please Allow/Unblock Your Pop-Up From Browser`s Setting To Open This Link....');
+                }
+                else
+                {
+                    if (reqType != "")
+                        window.location = "RedirectRequest.aspx?Type=" + reqType;
+                    openWindow.focus();
+                }
+
+            }
+            function generateUUID()
+            {
+                var d = new Date().getTime();
+                var uuid = 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c)
+                {
+                    var r = (d + Math.random() * 16) % 16 | 0;
+                    d = Math.floor(d / 16);
+                    return (c == 'x' ? r : (r & 0x7 | 0x8)).toString(16);
+                });
+                return uuid.toUpperCase();
+            }
+
+            function PrintPopUp(popUrl, w, h)
+            {
+
+                var width = 0;
+                var height = 0;
+                var left = 0;
+                var top = 0;
+                if (w == 0)
+                {
+                    width = screen.width;
+                    height = screen.height;
+                    left = 0;
+                    top = 0;
+                }
+                else
+                {
+                    width = w;
+                    height = h;
+                    left = (screen.width - width) / 2;
+                    top = (screen.height - height) / 2;
+                }
+                var params = 'width=' + width + ', height=' + height;
+
+                params += ', top=' + top + ', left=' + left;
+
+                params += ', directories=no';
+
+                params += ', fullscreen=no';
+
+                params += ', addressbar = no';
+
+                params += ', location=no';
+
+                params += ', menubar=no';
+
+                params += ', resizable=no';
+
+                params += ', scrollbars=yes';
+
+                params += ', titlebar = no';
+
+                params += ', status=no';
+
+                params += ', toolbar=no';
+
+                var openWindow = window.open(popUrl, generateUUID(), params);
+                if (openWindow == null || typeof (openWindow) == 'undefined')
+                {
+                    alert('Your Browser`s Popup is block. Please Allow/Unblock Your Pop-Up From Browser`s Setting To Open This Link....');
+                }
+                else
+                {
+
+                    openWindow.focus();
+                }
+                return false;
+            }
+            function MyLoadModalDivNow()
+            {
+
+                var bcgDiv = document.getElementById("divBackground");
+                var mydiv = document.getElementById("mydiv");
+
+                bcgDiv.style.display = "block";
+                mydiv.style.display = "block";
+                return false;
+            }
+
+            function MyHideModalDiv()
+            {
+
+                var bcgDiv = document.getElementById("divBackground");
+                var mydiv = document.getElementById("mydiv");
+
+                bcgDiv.style.display = "none";
+                mydiv.style.display = "none";
+                return false;
+            }
+        </script>

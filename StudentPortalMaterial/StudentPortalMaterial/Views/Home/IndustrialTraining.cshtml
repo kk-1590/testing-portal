@@ -1,0 +1,239 @@
+﻿
+@{
+    ViewBag.Title = "IndustrialTraining";
+}
+<link href="~/Content/mycss.css" rel="stylesheet" />
+<script src="~/Scripts/jqueryLive.min.js"></script>
+<link href="~/assets/clockpicker/dist/jquery-clockpicker.min.css" rel="stylesheet" />
+<link href="~/assets/bootstrap-datepicker/bootstrap-datepicker.min.css" rel="stylesheet" />
+<link href="~/assets/bootstrap-daterangepicker/daterangepicker.css" rel="stylesheet" />
+<div class="card mb-3" ng-controller="traning" ng-cloak>
+    <div class="card-header-tab card-header">
+        <div class="card-header-title">
+            <i class="header-icon lnr-user icon-gradient bg-malibu-beach"> </i>
+            Industrial Training
+            &nbsp;
+            <div class="spinner-border text-info hide" role="status" id="load">
+                <span class="sr-only">Loading...</span>
+            </div>
+        </div>
+        @*<ul class="nav">
+                <li class="nav-item"><a data-toggle="tab" href="#tab-eg5-0" class="active nav-link">Apply</a></li>
+                <li class="nav-item" id="two"><a data-toggle="tab" href="#tab-eg5-1" ng-click="getStatus()" class="nav-link">Status</a></li>
+            </ul>*@
+    </div>
+    <div class="card-body">
+
+
+
+        @if (ViewBag.TraningVisible.ToString() == "YES")
+        {
+            <form name="myForm" ng-submit="myForm.$valid && submitDetails();">
+
+                <div class="row form-group">
+                    <div class="col-md-12">
+                        <label>Project Title</label>
+                        <input name="postFile" id="txt_postFile" value="Hemanta" ng-model="txt_postFile" type="text" class="form-control" style="display:none">
+                        <input name="projectTitle" id="txt_projectTitle" ng-model="txt_projectTitle" type="text" class="form-control" required>
+                    </div>
+                </div>
+                <div class="row form-group">
+                    <div class="col-md-6">
+                        <label>Company Domain</label>
+                        <select name="companyDomain" id="dd_companyDomain" ng-model="dd_companyDomain" class="form-control" required>
+                            <option value="">Domain</option>
+                            <option ng-repeat="option in Domain" value="{{option.Value}}">{{option.Text}}</option>
+                        </select>
+                    </div>
+                    <div class="col-md-5">
+                        <label>Traning Period</label>
+                        @*<input type="text" class="form-control" name="daterange" value="01/01/2018 - 01/15/2018" />*@
+                        <div class="input-daterange input-group" id="date-range">
+                            <input type="text" readonly="readonly" id="myfrom" placeholder="Start Date" class="form-control" name="start" />
+                            <span id="to" class="input-group-addon bg-primary b-0 date-range-mid text-white" style="line-height:35px !important">&nbsp; To &nbsp;</span>
+                            <input type="text" readonly="readonly" id="myto" placeholder="End Date" class="form-control" name="end" />
+                        </div>
+
+                    </div>
+                    <div class="col-md-1">
+                        <label>Days</label>
+                        <div>
+                            <input type="text" id="myDays" readonly="readonly" class="form-control" />
+                        </div>
+                    </div>
+                </div>
+                <div class="row form-group">
+                    <div class="col-md-12">
+                        <label>Company Name</label>
+                        <input id="txt_companyName" type="text" class="form-control" required />
+                    </div>
+                </div>
+                <div class="row form-group">
+                    <div class="col-md-12">
+                        <label>Company Address</label>
+                        <input id="txt_companyAdd" type="text" class="form-control" required />
+                    </div>
+                </div>
+                <div class="row form-group">
+                    <div class="col-md-6">
+                        <label>Contact Person Name</label>
+                        <input id="txt_ContactPerson" type="text" class="form-control" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label>Contact Person EmailId</label>
+                        <input id="txt_contactEmail" type="email" name="emial" ng-model="cmpEmail" ng-pattern="emailFormat" class="form-control" required />
+                        <span class="text-danger" ng-show="myForm.emial.$error.pattern">
+                            Invalid Email!
+                        </span>
+                    </div>
+                </div>
+                <div class="row form-group">
+                    <div class="col-md-6">
+                        <label>Contact Person Mobile Number</label>
+                        <input id="cmpContact" type="text" name="Phone" ng-model="cmpContact" ng-pattern="ph_numbr" class="form-control" required />
+                        <span class="text-danger" ng-show="myForm.Phone.$dirty &&myForm.Phone.$error.pattern"> Invalid Contact Number!</span>
+                    </div>
+                    <div class="col-md-6">
+                        <label>Certificate Copy(<span class="text-bold text-danger">*.pdf</span>)</label>
+                        <input type="file" class="btn btn-primary" name="postedFile" id="postedFile" ng-model="postedFile" onchange="ValidateSize(this);" style="width:100%" accept="application/pdf" />
+                    </div>
+                </div>
+                <div class="row mt-2">
+                    <div class="col-md-12">
+                        <button type="submit" class="btn-wide btn-shadow btn btn-success pull-right">Add <i class="fa fa-plus"></i></button>
+                    </div>
+                </div>
+            </form>
+        }
+        <hr />
+        @if (Enumerable.Count(ViewBag.List) > 0)
+        {
+            <div>
+                @foreach (var item in ViewBag.List)
+                {
+                    <div class="card-shadow-primary mb-2 card card-body">
+                        <div class="widget-content">
+                            <div class="widget-content-left">
+                                <div class="ribbon ribbon-bookmark  ribbon-success">My Industrial Training Details</div><br />
+                                <div class="row">
+                                    <div class="col-md-11">
+                                        <div class="widget-subheading"><i class="fa fa-book icon-gradient bg-plum-plate"></i> <b>Project Title</b> : @item.ProjectTitle</div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 col-xl-6">
+                                        <div class="row">
+
+                                            <div class="col-md-12">
+                                                <div class="widget-subheading"><span class="pull-left"><span class="fa fa-sun icon-gradient bg-plum-plate"></span><b> Doman</b> : @item.CompanyDomain</span></div>
+                                                <div class="widget-subheading"><span class="text-bold"><i class="fa fa-building icon-gradient bg-plum-plate"></i> </span><b>Company Name</b> : @item.CompanyName</div>
+                                                <div class="widget-subheading"><i class="fa fa-user icon-gradient bg-plum-plate"></i><b> Contact Person</b> : @item.ContactPerson</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 col-xl-6">
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="widget-subheading"><span class="pull-left"><span class="fa fa-envelope-open icon-gradient bg-plum-plate"></span><b> Email</b> : @item.ContactEmail</span><a href="@item.SpelizationValue" target="_blank"> <i class="fa fa-file-pdf text-danger"></i></a></div>
+                                                <div class="widget-subheading"><i class="fa fa-phone icon-gradient bg-plum-plate"></i><b> Contact No</b> : @item.ContactNumber</div>
+                                                <div class="widget-subheading"><span class="text-bold"><i class="fa fa-calendar icon-gradient bg-plum-plate"></i> </span><b> Duration</b> : @item.TFrom <span class="text-bold text-primary">To</span> @item.TTo</div>
+                                                @*<div class="widget-subheading"><i class="fa fa-calendar icon-gradient bg-plum-plate"></i><b> Submitted On</b> : @item.SpelizationText </div>*@
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-11">
+                                        <div class="widget-subheading"><i class="fa fa-address-book icon-gradient bg-plum-plate"></i><b> Company Address</b> : @item.CompanyAddress </div>
+                                    </div>
+                                </div>
+                                @if (item.FileFound == "No")
+                                {
+                                    <hr />
+                                    <div class="row">
+                                        <div class="col-md-5">
+                                            <b>Select Industrial Training Certificate Copy(<span class="text-bold text-danger">*.pdf</span>) :</b>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <input type="file" class="btn btn-primary" name="postedFile2" id="postedFile2 _@item.Id" onchange="ValidateSize(this);" style="width:100%" accept="application/pdf" />
+
+                                        </div>
+                                        <div class="col-md-3">
+                                            <input type="button" class="btn btn-sm btn-success btn-hover-shine" ng-click="UploadDoc(@item.Id,'postedFile2 _@item.Id')" value="Upload" />
+                                        </div>
+                                    </div>
+                                }
+
+                            </div>
+                        </div>
+                    </div>
+
+                }
+            </div>
+
+        }
+    </div>
+</div>
+<script src="~/Scripts/MyAngularScript/IndustrialTraining.js"></script>
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>
+<script src="~/Scripts/jqueryLive.min.jss"></script>
+
+<script src="~/assets/bootstrap-datepicker/bootstrap-datepicker.min.js"></script>
+<script src="~/assets/bootstrap-daterangepicker/daterangepicker.js"></script>
+<script>
+    $(function () {
+        $("input#txt_projectTitle").on("keydown", function (e) {
+            return e.which !== 32;
+        });
+    });
+    var today = new Date();
+    var start = today.getDate() + "/" + (today.getMonth() + 1) + "/" + (today.getFullYear() - 3);
+    var end = today.getDate() + "/" + (today.getMonth() + 1) + "/" + (today.getFullYear());
+
+    var d_range = $('#date-range').datepicker({
+        toggleActive: true,
+        autoclose: true,
+        startDate: start,
+        endDate: '0d',
+        todayHighlight: true
+    });
+    $('#date-range').datepicker().on("changeDate", function (e, picker) {
+        CalDays();
+    });
+
+    function CalDays() {
+        if (document.getElementById("myfrom").value.toString().length > 0 && document.getElementById("myto").value.toString().length > 0) {
+            var date1 = new Date(document.getElementById("myfrom").value);
+            var date2 = new Date(document.getElementById("myto").value);
+            var timeDiff = Math.abs(date2.getTime() - date1.getTime());
+            var diffDays = Math.ceil(timeDiff / (1000 * 3600 * 24)) + 1;
+            document.getElementById("myDays").value = diffDays;
+            //showdays.innerHTML = diffDays + " Days";
+            //myDays.className = "btn-success";
+        }
+        else {
+            document.getElementById("myDays").value = "0";
+            //showdays.innerHTML = "0 Days";
+            //myDays.className = "btn-danger";
+        }
+    }
+
+</script>
+<script>
+    function ValidateSize(file) {
+        var fileName = document.getElementById(file.id).value.toLowerCase();
+        if ((fileName.endsWith('.PDF') || fileName.endsWith('.pdf'))) {
+        } else {
+            alert('Please upload .pdf file only.');
+            $(file).val('');
+            return false;
+        }
+        var FileSize = file.files[0].size / 1024 / 1024; // in MB
+        if (FileSize > 5) {
+            alert('Your file should not larger than 5 MB');
+            $(file).val(''); //for clearing with Jquery
+            return false;
+        }
+    }
+</script>

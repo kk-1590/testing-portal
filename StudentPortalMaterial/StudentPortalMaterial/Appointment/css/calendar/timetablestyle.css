@@ -1,0 +1,232 @@
+/*@import url(https://fonts.googleapis.com/css?family=Open+Sans:300,400,600);
+html,
+body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    color: #efefef;
+    overflow: hidden;
+}*/
+
+
+table.timetable
+{
+    line-height:30px;
+    margin:0px;
+}
+
+table.timetable > tbody > tr > th
+{
+    width:12.50%;
+    height: 30px;
+    background-color: #f85b5b;
+    line-height: 30px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    padding:0px;
+    color:White;
+    border:lightgrey solid 1px;
+    text-transform:none;
+    border-collapse:collapse;
+    vertical-align:middle;
+}
+
+table.timetable > tbody  > tr > td
+{
+    width:12.50%;
+    height: 30px;
+    line-height: 30px;
+    padding:0px;
+    color:White;
+    border:lightgrey solid 1px !important;
+    border-collapse:collapse;
+    vertical-align:middle;
+    text-align:center;    
+    
+}
+
+table.timetable > tbody  > tr > td > a
+{    
+    color:White;
+    text-decoration:underline;
+    
+}
+
+.day {
+    width: 13%;
+    margin:1%;
+    /*height: 100vh;*/
+    /*float: left;*/
+    display:inline-block;
+    background-color: #fff;
+    background-image: linear-gradient(rgba(0, 0, 0, .08) 50%, transparent 50%);
+    background-size: 1px 20%;
+    border:lightgrey solid 1px !important;
+    text-align:center;
+}
+
+.day.time {
+    width: 10%;
+}
+
+.day_title {
+    height: 30px;
+    background-color: #f85b5b;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    text-align: center;
+    line-height: 30px;
+    color:White;
+    border:lightgrey solid 1px !important;
+}
+
+.hour {
+    height: 30px;
+    background-color: #f85b5b;
+    font-size: 12px;
+    text-align: center;
+    line-height: 30px;
+    color:White;
+    border:lightgrey solid 1px;
+}
+
+.class {
+    width: 100%;
+    /*height: 15vh;*/
+    /*90min*/
+    /*line-height: 15vh;*/
+    background-color: magenta;
+    font-size: 12px;
+    font-weight: 300;
+    /*padding-left: 10px;*/
+    color:White !important;
+    /*border:lightgrey solid 1px !important;*/
+    height: 30px;
+    line-height: 30px;
+    text-align:center;
+}
+
+.class.short {
+    /*height: 7.5vh;
+    line-height: 7.5vh;*/
+}
+
+
+
+/* after 3x45 min break */
+
+.green {
+    background-color: #2ecc71;
+}
+
+.turquoise {
+    background-color: #1abc9c;
+}
+
+.navy {
+    background-color: #34495e;
+}
+
+.blue {
+    background-color: #3498db;
+}
+
+.purple {
+    background-color: #9b59b6;
+}
+
+.grey {
+    background-color: #bdc3c7;
+    color: #202020;
+}
+
+.gray {
+    background-color: #7f8c8d;
+}
+
+.red {
+    background-color: #e74c3c;
+}
+
+.orange {
+    background-color: #f39c12;
+}
+
+.yellow {
+    background-color: #f1c40f;
+    color: #303030;
+}
+
+.spacing {
+    background-color: transparent;
+}
+
+
+/* Add this attribute to the element that needs a tooltip */
+
+[data-tooltip] {
+    position: relative;
+    z-index: 2;
+    cursor: pointer;
+    width: initial;
+}
+
+
+/* Hide the tooltip content by default */
+
+[data-tooltip]:before,
+[data-tooltip]:after {
+    visibility: hidden;
+    pointer-events: none;
+}
+
+
+/* Position tooltip above the element */
+
+[data-tooltip]:before {
+    position: absolute;
+    bottom: 110%;
+    left: 50%;
+    margin-bottom: 10px;
+    margin-left: -75px;
+    padding: 7px 5px;
+    width: 140px;
+    background-color: black;
+    color: #fff;
+    content: attr(data-tooltip);
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.2;
+}
+
+
+/* Triangle hack to make tooltip look like a speech bubble */
+
+[data-tooltip]:after {
+    position: absolute;
+    bottom: 110%;
+    left: 50%;
+    margin-left: -7px;
+    margin-bottom: 3px;
+    width: 0;
+    border-top: 7px solid black;
+    border-right: 7px solid transparent;
+    border-left: 7px solid transparent;
+    content: " ";
+    font-size: 0;
+    line-height: 0;
+}
+
+
+/* Show tooltip content on hover */
+
+[data-tooltip]:hover:before,
+[data-tooltip]:hover:after {
+    visibility: visible;
+    bottom: 90%;
+}

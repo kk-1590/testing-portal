@@ -1,0 +1,182 @@
+﻿
+<div ng-controller="clubCtrl">
+    <div ng-cloak ng-if="val==true">
+
+
+        <div class="card">
+            <div class="card-header text-primary">
+                <i class="header-icon lnr-rocket icon-gradient bg-tempting-azure"> </i>  Club Registration
+            </div>
+            <div class="card-body">
+                 
+                <div class="widget-content-wrapper">
+                    <span class="text-danger text-bold text-sm-left" ng-if="clist[0].Register=='No'">* Dear, You need to register atmost one `Club` from each group of `Clubs`</span>
+                    <br />
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12 col-lg-12">
+                            <div class="card-title">
+                                Departmental Club
+                            </div>
+                            <table class="table table-bordered table-hover table-responsive-md" cellspacing="3">
+                                <thead>
+                                    <tr class="bg-arielle-smile">
+                                        <th class="text-center text-white">#</th>
+                                        <th class="text-center text-white">Club Name</th>
+                                        <th class="text-center text-white">Club Type</th>
+                                        <th class="text-center text-white">Club Time</th>
+                                        <th class="text-center text-white">Mentor's Name</th>
+                                        <th class="text-center text-white" >Department</th>
+                                        <th class="text-center text-white" ng-if="clist[0].Register=='No'">Reg. Close</th>
+                                        <th class="text-center text-white" ng-if="clist[0].Register=='Yes'">Apply On</th>
+                                        <th class="text-center text-white"></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr ng-repeat="x in clist | filter:{ClubCategory:'Departmental Club'}">
+                                        <td class="text-center" style="width:30px" scope="row">{{$index+1}} </td>
+                                        <td>{{x.ClubName}}</td>
+                                        <td>{{x.CulbType}}</td>
+                                        <td class="text-center">{{x.ClubTiming}}</td>
+                                        <td>{{x.Mentor}}</td>
+                                        <td>{{x.Open}}</td>
+                                        <td class="text-center" ng-if="clist[0].Register=='No'">{{x.Close}}</td>
+                                        <td class="text-center" ng-if="clist[0].Register=='Yes'">{{x.SubOn}}</td>
+                                        <td class="text-center">
+                                           <div class="custom-control custom-radio">
+                                               <input type="radio" id="chk_{{x.Id}}"  ng-value="x.Id+'#'+x.Session" ng-disabled="x.Register=='Yes'" ng-checked="x.Register=='Yes'" class="custom-control-input" name="deptClub">
+                                               <label class="custom-control-label" for="chk_{{x.Id}}"></label> 
+                                         </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="row form-group">
+                        <div class="col-sm-12 col-md-12 col-lg-12">
+                            <div class="card-title">
+                                Other Club
+                            </div>
+                            <table class="table table-bordered table-hover table-responsive-md" cellspacing="3">
+                                <thead>
+                                    <tr class="bg-arielle-smile">
+                                        <th class="text-center text-white">#</th>
+                                        <th class="text-center text-white">Club Name</th>
+                                        <th class="text-center text-white">Club Type</th>
+                                        <th class="text-center text-white">Club Time</th>
+                                        <th class="text-center text-white">Mentor's Name</th>
+                                        <th class="text-center text-white" >Department</th>
+                                        <th class="text-center text-white" ng-if="clist[0].Register=='No'">Reg. Close</th>
+                                        <th class="text-center text-white" ng-if="clist[0].Register=='Yes'">Apply On</th>
+                                        <th class="text-center text-white"></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr ng-repeat="x in clist | filter:{ClubCategory:'Other Club'}">
+                                        <td class="text-center" style="width:30px" scope="row">{{$index+1}} </td>
+                                        <td>{{x.ClubName}}</td>
+                                        <td>{{x.CulbType}}</td>
+                                        <td class="text-center">{{x.ClubTiming}}</td>
+                                        <td>{{x.Mentor}}</td>
+                                        <td>{{x.Open}}</td>
+                                        <td class="text-center" ng-if="clist[0].Register=='No'">{{x.Close}}</td>
+                                        <td class="text-center" ng-if="clist[0].Register=='Yes'">{{x.SubOn}}</td>
+                                        <td class="text-center">
+
+                                            <div class="custom-control custom-radio">
+                                                <input type="radio"  id="chk_{{x.Id}}" ng-value="x.Id+'#'+x.Session" class="custom-control-input" ng-disabled="x.Register=='Yes'" ng-checked="x.Register=='Yes'" name="otherClub">
+                                                <label class="custom-control-label" for="chk_{{x.Id}}"></label>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" ng-if="clist[0].Register=='No'" class="ladda-button btn-wide btn-shadow btn btn-success pull-right" ng-click="ClubReg()" data-style="expand-right">
+                        <span class="ladda-label">
+                            Submit >>
+                        </span>
+                        <span class="ladda-spinner">
+                        </span><div class="ladda-progress" style="width: 0px;"></div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+   
+    <br />
+</div>
+<script>
+    
+    app.controller("clubCtrl", function ($scope, myService, $location) {
+        
+        var ur = $location.$$absUrl.split('?');
+        var qParam = ur[1].split('=')[1];
+        
+        $scope.clist = [];
+        $scope.val = true;
+        $scope.ClubLoad = function () {
+            var Path = "/MyAccount/GetClubDetails";
+            var User = "";
+            var getData = myService.UserLogin(User, Path);
+            getData.then(function success(d) {
+                $scope.clist = d.data;
+                
+            }, function error(d) {
+                console.log("Error in Club Registration -> ClubLoad Function");
+            });
+        }
+        $scope.ClubLoad();
+        $scope.ClubReg = function () {
+            var dept = $("input:radio[name='deptClub']:checked").val();
+            var other = $("input:radio[name='otherClub']:checked").val();
+            
+            if (dept == undefined) {
+                swal("Alert", "Please Select Departmental Club");
+                return false;
+            }
+            if (other == undefined) {
+                swal("Alert", "Please Select Other Club");
+                return false;
+            }
+            var flist = [];
+            //flist.push($scope.clist.filter(r=>r.Id == dept));
+            //flist.push($scope.clist.filter(r=>r.Id == other));
+            flist.push(dept);
+            flist.push(other);
+            swal({
+                title: "Are you sure to register in club ?",
+                text: "",
+                icon: "warning",
+                buttons: true,
+                dangerMode: true,
+            })
+          .then((willDelete) => {
+            if (willDelete) {
+                var Path = "/MyAccount/RegisterInClub";
+                var getData3 = myService.UserLogin(flist, Path);
+                getData3.then(function (d) {
+                    
+                    if (d.data.toString().indexOf("successfully") != -1) {
+                        swal("Success", d.data, "success").then(function () {
+                            if (qParam === 'No') {
+                                window.location = "/Home/Index";
+                            } else {
+                                $scope.ClubLoad();
+                            }
+                        });
+                        
+                    } else {
+                        swal(d.data);
+
+                    }
+                });
+            }
+        });
+       }
+    });
+</script>
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>

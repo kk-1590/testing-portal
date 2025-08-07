@@ -1,0 +1,224 @@
+﻿
+@{
+    ViewBag.Title = "KnowUs";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div ng-controller="know">
+    <div class="card mb-3">
+        <div class="card-header">
+            <div class="card-title">
+                <i class="lnr-question-circle header-icon icon-gradient bg-malibu-beach"></i> How You Come To Know About Us 
+                &nbsp; <div class="spinner spinner-border text-info" id="load"></div>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="card-shadow-primary border mb-2 card card-body border-primary"><h5 class="card-title text-capitalize">Q.No.1 - What has motivated you to choose GLA University ?</h5>
+               <div class="row">
+                   <div class="col-md-3" ng-repeat="x in ql1">
+                       <div class="custom-control custom-checkbox">
+                           <input type="checkbox" id="id1_{{$index}}" class="custom-control-input" ng-model="x.Value" ng-disabled="ans=='Yes'">
+                           <label class="custom-control-label" for="id1_{{$index}}">{{x.Text}}</label>
+                       </div>
+                   </div>
+               </div>
+            </div>
+            
+            <div class="card-shadow-primary border mb-2 card card-body border-primary">
+                <h5 class="card-title text-capitalize"> Q.No.2 - If you would not chosen GLA, which other University / Institution you would have chosen ?</h5>
+                <div class="row">
+                    <div class="col-md-3" ng-repeat="x in ql2">
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" id="id2_{{$index}}" class="custom-control-input" ng-model="x.Value" ng-disabled="ans=='Yes'">
+                            <label class="custom-control-label" for="id2_{{$index}}">{{x.Text}}</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-shadow-primary border mb-2 card card-body border-primary">
+                <h5 class="card-title text-capitalize">Q.No.3 - From where you come to know about GLA University ?</h5>
+                <div class="row">
+                    <div class="col-md-3" ng-repeat="x in ql3">
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" id="id3_{{$index}}" class="custom-control-input" ng-model="x.Value" ng-disabled="ans=='Yes'">
+                            <label class="custom-control-label" for="id3_{{$index}}">{{x.Text}}</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-shadow-primary border mb-2 card card-body border-primary">
+                <h5 class="card-title text-capitalize">Q.No.4 -  Have you seen advertisement / read about GLA University in News Paper ?</h5>
+                <div class="row">
+                    <div class="col-md-3" ng-repeat="x in ql4">
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" id="id4_{{$index}}" class="custom-control-input" ng-model="x.Value" ng-disabled="ans=='Yes'">
+                            <label class="custom-control-label" for="id4_{{$index}}">{{x.Text}}</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-shadow-primary border mb-2 card card-body border-primary">
+                <h5 class="card-title text-capitalize"> Q.No.5 - Have you seen advertisement of GLA University on Television ?</h5>
+                <div class="row">
+                    <div class="col-md-3" ng-repeat="x in ql5">
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" id="id5_{{$index}}" class="custom-control-input" ng-model="x.Value" ng-disabled="ans=='Yes'">
+                            <label class="custom-control-label" for="id5_{{$index}}">{{x.Text}}</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-shadow-primary border mb-2 card card-body border-primary">
+                <h5 class="card-title text-capitalize"> Q.No.6 -  Have you ever heard/visited Education Fair organized by GLA University various collaborations?</h5>
+                <div class="row">
+                    <div class="col-md-3" ng-repeat="x in ql6">
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" id="id6_{{$index}}" class="custom-control-input" ng-model="x.Value" ng-disabled="ans=='Yes'">
+                            <label class="custom-control-label" for="id6_{{$index}}">{{x.Text}}</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <input type="button" ng-show="ans=='No'" class="btn btn-success btn-hover-shine btn-sm pull-right mb-2" value="Save About GLAU" ng-click="Save()" />
+        </div>
+    </div>
+</div>
+
+<script>
+    app.controller("know", function ($scope, myService)
+    {
+        
+        $scope.LoadDoc = function ()
+        {
+            $('#load').show();
+            var Path = "/NewAdmission/GetQuestion";
+            var noP = "";
+            var feeSt = myService.UserLogin(noP, Path);
+            feeSt.then(function success(d)
+            {
+                $scope.ql1 = d.data.QL1;
+                $scope.ql2 = d.data.QL2;
+                $scope.ql3 = d.data.QL3;
+                $scope.ql4 = d.data.QL4;
+                $scope.ql5 = d.data.QL5;
+                $scope.ql6 = d.data.QL6;
+                $scope.ans = d.data.ans;
+
+                $('#load').hide();
+            }, function error(d)
+            {
+                console.log(d.data);
+            });
+        }
+        $scope.LoadDoc();
+        $scope.Save = function ()
+        {
+            var ans1 = "", ans2 = "", ans3 = "", ans4 = "", ans5 = "", ans6 = "";
+            var cnt = $scope.ql1.filter(r=>r.Value == true);
+            if (cnt.length == 0)
+            {
+                swal("Alert", "Give Answer Of Question No. 1");
+                return;
+            } else
+            {
+                angular.forEach($scope.ql1, function (value, key)
+                {
+                    if(value.Value==true){ ans1=ans1+value.Text+',';}
+                })
+            }
+            cnt = $scope.ql2.filter(r=>r.Value == true);
+            if (cnt.length == 0)
+            {
+                swal("Alert", "Give Answer Of Question No. 2");
+                return;
+            } else
+            {
+                angular.forEach($scope.ql2, function (value, key)
+                {
+                    if (value.Value == true) { ans2 = ans2 + value.Text + ',';}
+                })
+            }
+            cnt = $scope.ql3.filter(r=>r.Value == true);
+            if (cnt.length == 0)
+            {
+                swal("Alert", "Give Answer Of Question No. 3");
+                return;
+            } else
+            {
+                angular.forEach($scope.ql3, function (value, key)
+                {
+                    if (value.Value == true) { ans3 = ans3 + value.Text + ',';}
+                })
+            }
+            cnt = $scope.ql4.filter(r=>r.Value == true);
+            if (cnt.length == 0)
+            {
+                swal("Alert", "Give Answer Of Question No. 4");
+                return;
+            } else
+            {
+                angular.forEach($scope.ql4, function (value, key)
+                {
+                    if (value.Value == true) { ans4 = ans4 + value.Text + ','; }
+                })
+            }
+            cnt = $scope.ql5.filter(r=>r.Value == true);
+            if (cnt.length == 0)
+            {
+                swal("Alert", "Give Answer Of Question No. 5");
+                return;
+            } else
+            {
+                angular.forEach($scope.ql5, function (value, key)
+                {
+                    if (value.Value == true) { ans5 = ans5 + value.Text + ','; }
+                })
+            }
+            cnt = $scope.ql6.filter(r=>r.Value == true);
+            if (cnt.length == 0)
+            {
+                swal("Alert", "Give Answer Of Question No. 6");
+                return;
+            } else
+            {
+                angular.forEach($scope.ql6, function (value, key)
+                {
+                    if (value.Value == true) { ans6 = ans6 + value.Text + ','; }
+                })
+            }
+           
+            swal({
+                title: "Are You Sure To Save About GLA ?",
+                text: "",
+                icon: "warning",
+                buttons: true,
+                dangerMode: true,
+            })
+        .then((willDelete) =>
+        {
+            if (willDelete)
+            {
+                var P3 = { P1: ans1, P2: ans2, P3: ans3, P4: ans4, P5: ans5, P6: ans6 };
+                var Path = "/NewAdmission/SaveKnowUs";
+                var getData3 = myService.UserLogin(P3, Path);
+                getData3.then(function success(d)
+                {
+                    if (d.data.toString().indexOf("Successfully") != -1)
+                    {
+                        swal("Success", d.data, "success");
+                        $scope.LoadDoc();
+                    } else
+                    {
+                        swal("Alert", d.data);
+                    }
+                }, function error(d)
+                {
+                    console.log(d.data);
+                });
+            }
+        });
+        }
+    });
+</script>
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>

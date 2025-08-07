@@ -1,0 +1,629 @@
+﻿
+@{
+    ViewBag.Title = "EducationalSignUp";
+}
+@*Not Used*@ 
+<div ng-controller="NewSignup" ng-cloak>
+    <div class="app-page-title hide">
+        <div class="page-title-wrapper">
+            <div class="page-title-heading">
+                <div class="page-title-icon">
+                    <i class="pe-7s-bookmarks icon-gradient bg-ripe-malin">
+                    </i>
+                </div>
+                <div>
+                    Course Registration Panel
+                    <div class="page-title-subheading">
+                        Decide Your Course & Branch
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    
+    <div class="row mb-2 hide">
+
+                <div class="col-md-6 col-xl-3 col-sm-12 mt-1"> 
+                    <div class="card widget-content bg-arielle-smile">
+                        <div class="widget-content-wrapper">
+                            <div class="widget-content-left">
+                                <div class="widget-heading text-white">Name</div>
+                                <div class="widget-subheading text-white"><i class="fa fa-user"></i> {{lbasicCR[0].Name}}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-3 col-sm-12 mt-1">
+                    <div class="card widget-content bg-happy-green">
+                        <div class="widget-content-wrapper">
+                            <div class="widget-content-left">
+                                <div class="widget-heading text-white">Registration No</div>
+                                <div class="widget-subheading text-white"><i class="fa fa-book"></i> {{lbasicCR[0].RegNo}}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-3 col-sm-12 mt-1">
+                    <div class="card widget-content bg-amy-crisp">
+                        <div class="widget-content-wrapper">
+                            <div class="widget-content-left">
+                                <div class="widget-heading text-white">Father's Name</div>
+                                <div class="widget-subheading text-white"><i class="fa fa-user"></i> {{lbasicCR[0].FName}}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-xl-3 col-sm-12 mt-1">
+                    <div class="card widget-content bg-premium-dark">
+                        <div class="widget-content-wrapper">
+                            <div class="widget-content-left">
+                                <div class="widget-heading text-white">Admission Office</div>
+                                <div class="widget-subheading text-white"><i class="fa fa-building"></i> {{lbasicCR[0].Office}}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+    
+    <div class="card mb-2 hide" id="courseRegister">
+        <div class="card-header text-capitalize">
+            <i class="header-icon icon-gradient bg-malibu-beach lnr-book"></i>Course Details
+            
+        </div>
+        <div class="card-body">
+            
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="alert alert-info fade show">
+                        <span class="text-danger">* Choose & register in `Course + Branch` wisely. Your registered course can not be changed once locked.<br /></span>
+                        <span class="text-danger">* You have to do seprate registrations if you want to appear in entrance examination of more than one course / more than one attempt for same course .</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="row form-group">
+                <div class="col-md-6 col-xl-3 col-sm-12">
+                    <label><span class="text-danger">*</span> Study Mode</label>
+                    <div class="input-group input-group-sm">
+                        <select class="form-control" id="studyMode" ng-model="studyMode" ng-change="studyModeChange()">
+                            <option value="" selected></option>
+                            <option value="Full Time">Full Time</option>
+                            <option value="Part Time">Part Time</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-3 col-sm-12">
+                    <label><span class="text-danger">*</span> Course</label>
+                    <div class="input-group input-group-sm">
+                        <select class="form-control" id="course" ng-model="course" ng-change="courseChange()">
+                            <option ng-repeat="x in lcourse" value="{{x}}">{{x}}</option>
+                        </select>
+                        </div>
+                    </div>
+                <div class="col-md-6 col-xl-3 col-sm-12">
+                    <label><span class="text-danger">*</span> Branch</label>
+                    <div class="input-group input-group-sm">
+                        <select class="form-control" id="branch" ng-model="branch" ng-change="branchChange()" ng-disabled="lbranch.length==1">
+                            <option ng-repeat="x in lbranch" value="{{x}}" >{{x}}</option>
+                        </select>
+                        </div>
+                    </div>
+                <div class="col-md-6 col-xl-3 col-sm-12">
+                    <label><span class="text-danger">*</span> Admission Type</label>
+                    <div class="input-group input-group-sm">
+                        <select class="form-control" id="addtype" ng-model="addtype" ng-change="addtypeChange()">
+                            <option ng-repeat="x in lsem" value="{{x.Value}}">{{x.Text}}</option>
+                        </select>
+                        </div>
+                    </div>
+            </div>
+            <div class="row">
+                
+                <div class="col-md-6 col-xl-3 col-sm-12">
+                    <label><span class="text-danger">*</span> Minimum Qualification</label>
+                    <div class="input-group input-group-sm">
+                        <select class="form-control" id="minQua" ng-model="minQua" ng-change="minQualificationCh()" ng-disabled="lmin.length==1">
+                            <option ng-repeat="x in lmin" value="{{x.Value}}" >{{x.Text}}</option>
+                        </select>
+                        </div>
+                    </div>
+                <div class="col-md-6 col-xl-3 col-sm-12">
+                    <label><span class="text-danger">*</span> Discipline</label>
+                    <div class="input-group input-group-sm">
+                        <select class="form-control" id="discipline" ng-model="discipline" ng-change="disciplineChange()">
+                            <option ng-repeat="x in ldis" value="{{x.Value}}">{{x.Text}}</option>
+                        </select>
+                        </div>
+                    </div>
+                <div class="col-md-6 col-xl-3 col-sm-12">
+                    <label><span class="text-danger">*</span>  Category</label>
+                    <div class="input-group input-group-sm">
+                        <div class="input-group input-group-sm">
+                            <select class="form-control" id="category" ng-model="category" ng-change="categoryChange()">
+                                <option value="" selected></option>
+                                <option ng-repeat="x in lcat" value="{{x}}">{{x}}</option>
+                            </select>
+                        </div>
+                        </div>
+                    </div>
+                <div class="col-md-6 col-xl-3 col-sm-12">
+                    <label><span class="text-danger">*</span> DOB (M/D/YYYY)</label>
+                    <div class="input-group input-group-sm">
+                        <input type="text" class="form-control" value="{{lbasicCR[0].DOB}}" ng-disabled="true" />
+                        </div>
+                    </div>
+            </div>
+            <div class="row mt-2" style="font-size:small" ng-if="ElgMsg!=''">
+                <div class="col-md-12">
+                    <div class="mt-1 mb-1 alert alert-warning fade show" ng-bind-html="ElgMsg"></div>
+                </div>
+            </div>
+            <div ng-if="ElgMsg!=''">
+                <div class="row" ng-show="lboard.length>0">
+                    <div class="col-md-12">
+                        <div class="alert alert-danger fade show">
+                            * Educational details must be verified and same as per educational certificates.<br />
+                            * In case of CGPA, convert your CGPA (For 10th/12th) into %Age using formula
+                            <b>
+                                %Age=CGPA*9.5, Max Marks=100 * Total Subject(s), Obt Marks = %Age * Total
+                                Subjects(s)
+                            </b>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" ng-show="lboard.length>0">
+                    <div class="col-md-12 mb-1">
+                        <div class="alert alert-info fade show">
+                            * Choose `Awaited` in `Year` section if you have appeared in the selected exam
+                            (10th/12th/Grad etc.) in current year and result is not declared as on.
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4 col-xl-2">
+                        <label>Examination</label><br />
+                        <span class="text-bold text-success">{{Exam}}</span>
+                    </div>
+                    <div class="col-md-4 col-xl-4">
+                        <label>Board/University</label>
+                        <div class="input-group input-group-sm">
+                            <select class="form-control" id="board" ng-model="board">
+                                <option value="" selected></option>
+                                <option ng-repeat="x in lboard" value="{{x}}">{{x}}</option>
+                            </select>
+                        </div>
+                        
+                    </div>
+                    <div class="col-md-4 col-xl-2">
+                        <label>Passing Year</label>
+                        <div class="input-group input-group-sm">
+                            <select class="form-control" id="pyear" ng-model="pyear">
+                                <option value="" selected></option>
+                                <option ng-repeat="x in lyear" value="{{x}}">{{x}}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-xl-2">
+                        <label>Percentage</label>
+                        <div class="input-group input-group-sm">
+                            <input autocomplete="off" oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);" type="text" number
+                                   maxlength="5" class="form-control" id="Percentage" ng-model="Percentage" />
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-xl-2">
+                        <label title="(Physics+Chemistry+Math)/3">PCM%</label>
+                        <div class="input-group input-group-sm">
+                            <input autocomplete="off" oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);" type="text" number
+                                   maxlength="5" class="form-control" id="PCM" ng-model="PCM" ng-disabled="pcmPer==false" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-2">
+                    <div class="col-md-12" ng-if="lcourse.length>0 && ElgMsg!='' && lboard.length>0">
+                        <input type="button" class="btn-wide btn-shadow btn btn-success pull-right" ng-click="RegisterCourse()" value="Register Course" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-2" ng-if="lpre.length>0">
+
+        <div class="card-shadow-primary card-border mb-3 card">
+            <div class="dropdown-menu-header">
+                <div class="dropdown-menu-header-inner bg-primary">
+                    <div class="menu-header-image opacity-4" style="background-image: url('/assets/images/dropdown-header/abstract2.jpg');"></div>
+                    <div class="menu-header-content">
+                        <h5 class="menu-header-title text-capitalize mb-0 fsize-3">@Session["Student_Name"].ToString()</h5>
+                        <h6 class="menu-header-subtitle mb-3">{{lpre[0].RegNo}}</h6>
+                        
+                    </div>
+                </div>
+            </div>
+            <ul class="list-group list-group-flush">
+                <li class="p-0 list-group-item">
+                    
+                    <div class="widget-content pt-4 pb-4 pr-1 pl-1">
+                        <div class="text-center">
+                            <h5 class="widget-heading opacity-4 mb-0">Course Registration Details</h5>
+                            <br />
+                            <h5 class="mb-0">
+                                <span class="pr-1">
+                                    <b class="text-danger">Course</b> {{lpre[0].Course}},
+                                </span>
+                                <span ng-show="lpre[0].Branch!=''"><b class="text-success">Branch</b> {{lpre[0].Branch}},</span>
+                                <span><b class="text-primary">Semester</b> {{lpre[0].Sem}}</span>
+                            </h5><br />
+                            <h5 class="widget-heading opacity-4 mb-0">Registered On <span><b class="text-info">{{lpre[0].On}}</b> </span></h5>
+                        </div>
+                    </div>
+                </li>
+                <li class="p-0 list-group-item">
+                    <div class="grid-menu grid-menu-2col">
+                        <div class="no-gutters row">
+                            <div class="col-sm-12">
+                                <div class="p-1">
+                                    <a href="/NewAdmission/PersonalDeatilsUpdate" class="btn-transition-text btn-transition btn-transition-alt pt-2 pb-2 btn btn-outline-warning" >
+                                        <span class="text-uppercase font-weight-bold">Manage Your Personal Details</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+
+        @*<div class="card-header text-capitalize">
+            <i class="header-icon icon-gradient bg-malibu-beach lnr-bookmark"></i>Pre-Registration
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered table-hover table-responsive-md" cellspacing="3">
+                <thead>
+                    <tr class="bg-arielle-smile">
+                        <th class="text-center text-white">#</th>
+                        <th class="text-center text-white" style="width:180px">Registration No.</th>
+                        <th class="text-center text-white">Course</th>
+                        <th class="text-center text-white">Branch</th>
+                        <th class="text-center text-white">Sem</th>
+                        <th class="text-center text-white">On.</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="x in lpre">
+                        <td class="text-center" style="width:40px" scope="row">{{$index+1}} </td>
+                        <td class="text-center" style="min-width:100px" >{{x.RegNo}}</td>
+                        <td style="min-width:100px">{{x.Course}}</td>
+                        <td style="min-width:150px">{{x.Branch}}</td>
+                        <td style="min-width:50px" class="text-center">{{x.Sem}}</td>
+                        <td style="min-width:100px" class="text-center">{{x.On}}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>*@
+    </div>
+</div>
+<script>
+    app.directive('number', function ()
+    {
+        return {
+            require: 'ngModel',
+            restrict: 'A',
+            link: function (scope, element, attrs, ctrl)
+            {
+                ctrl.$parsers.push(function (input)
+                {
+                    if (input == undefined) return ''
+                    var inputNumber = input.toString().replace(/[^0-9.]/g, '');
+                    if (inputNumber != input)
+                    {
+                        ctrl.$setViewValue(inputNumber);
+                        ctrl.$render();
+                    }
+                    return inputNumber;
+                });
+            }
+        };
+    });
+    app.controller("NewSignup", function ($scope, myService) {
+    $scope.lcourse = [];
+    $scope.lpre = [];
+    $scope.lbranch = [];
+    $scope.lsem = [];
+    $scope.lmin = [];
+    $scope.ldis = [];
+    $scope.lcat = [];
+    $scope.lyear = [];
+    $scope.lcatm = ["GEN", "OBC", "ST", "SC", "MIN"];
+    $scope.lbasicCR = [];
+    $scope.lboard = [];
+    $scope.ElgMsg = "";
+    $scope.Exam = "";
+    $scope.rlx = "0";
+
+
+    var yr = new Date().getFullYear();
+    $scope.lyear.push("Awaited");
+    for (var i = yr; i >= 1975; i--) {
+        $scope.lyear.push(i);
+    }
+    var User = {
+        Text: $scope.studyMode,
+        Value: ""
+    };
+    var Path = "/NewAdmission/LoadBasic";
+    var getData = myService.UserLogin(User, Path);
+    getData.then(function (d) {
+        $scope.lbasicCR = d.data.lb;
+        $scope.lpre = d.data.lpre;
+        if ($scope.lpre.length == 0) {
+            $("#courseRegister").show();
+        }
+    });
+    $scope.studyModeChange = function () {
+        $scope.ElgMsg = "";
+        $scope.lcat = [];
+        $scope.lcourse = [];
+        $scope.lbranch = [];
+        $scope.lsem = [];
+        $scope.lmin = [];
+        $scope.ldis = [];
+        $scope.lcat = [];
+
+        var User = {
+            Text: $scope.studyMode,
+            Value: ""
+        };
+        var Path = "/NewAdmission/StudyModeChange";
+        var getData = myService.UserLogin(User, Path);
+        getData.then(function (d) {
+            $scope.lcourse = d.data;
+            $scope.course = "";
+        });
+    }
+    $scope.courseChange = function () {
+        $scope.ElgMsg = "";
+        $scope.lcat = [];
+        $scope.lbranch = [];
+        $scope.lsem = [];
+        $scope.lmin = [];
+        $scope.ldis = [];
+        var User = {
+            Text: $scope.studyMode,
+            Value: $scope.course
+        };
+        var Path = "/NewAdmission/CourseChange";
+        var getData = myService.UserLogin(User, Path);
+        getData.then(function (d) {
+            $scope.lbranch = d.data.lbranch;
+            $scope.lsem = d.data.lsem;
+            $scope.branch = $scope.lbranch[0];
+            //if ($scope.lsem.length == 2) {
+            //    $scope.addtype = $scope.lsem[1].Value;
+            //}
+        });
+    }
+    $scope.branchChange = function () {
+        $scope.ElgMsg = "";
+        $scope.lsem = [];
+        $scope.lmin = [];
+        $scope.ldis = [];
+        $scope.lcat = [];
+        var User = {
+            Type: $scope.studyMode,
+            Course: $scope.course,
+            Branch: $scope.branch
+        };
+        var Path = "/NewAdmission/BranchChange";
+        var getData = myService.UserLogin(User, Path);
+        getData.then(function (d) {
+            $scope.lsem = d.data;
+            if ($scope.lsem.length == 2) {
+                $scope.addtype = $scope.lsem[1].Value;
+                $scope.addtypeChange();
+            }
+        });
+    }
+    $scope.addtypeChange = function () {
+        $scope.ElgMsg = "";
+        $scope.lmin = [];
+        $scope.ldis = [];
+        $scope.lcat = [];
+        var User = {
+            Type: $scope.studyMode,
+            Course: $scope.course,
+            Branch: $scope.branch,
+            AddType: $scope.addtype
+        };
+        var Path = "/NewAdmission/AddTypeChange";
+        var getData = myService.UserLogin(User, Path);
+        getData.then(function (d) {
+            $scope.lmin = d.data;
+            if ($scope.lmin.length== 2) {
+                $scope.minQua = $scope.lmin[1].Value;
+                $scope.minQualificationCh();
+            }
+        });
+    }
+    $scope.minQualificationCh = function () {
+        $scope.ElgMsg = "";
+        $scope.lcat = [];
+        $scope.ldis = [];
+        $scope.lcat = [];
+        var User = {
+            Type: $scope.studyMode,
+            Course: $scope.course,
+            Branch: $scope.branch,
+            AddType: $scope.addtype,
+            MinQua: $scope.minQua
+        };
+        var Path = "/NewAdmission/MinQualificationChange";
+        var getData = myService.UserLogin(User, Path);
+        getData.then(function (d) {
+            $scope.ldis = d.data;
+            if ($scope.ldis.length == 2) {
+                $scope.discipline = $scope.ldis[1].Value;
+                $scope.disciplineChange();
+            }
+        });
+    }
+    $scope.category = "";
+    $scope.disciplineChange = function () {
+        $scope.lcat = [];
+        $scope.ElgMsg = "";
+        if ($("#course").val() != "" && $("#branch").val() != "" && $("#addtype").val() != "" && $("#minQua").val() != "" && $("#discipline").val() != "") {
+            $scope.lcat = $scope.lcatm;
+        }
+    }
+    $scope.categoryChange = function () {
+        var User = {
+            Type: $scope.studyMode,
+            Course: $scope.course,
+            Branch: $scope.branch,
+            AddType: $scope.addtype,
+            MinQua: $scope.minQua,
+            Category: $scope.category,
+            Discipline: $scope.discipline,
+            MinQuaText:$("#minQua option:selected").text()
+        };
+        var Path = "/NewAdmission/CategoryChange";
+        var getData = myService.UserLogin(User, Path);
+        getData.then(function (d) {
+            //console.log(d.data.ElgMsg);
+            $scope.lboard = d.data.lboard;
+            $scope.ElgMsg = d.data.ElgMsg;
+            $scope.Exam = d.data.Exam;
+            $scope.pcmPer = d.data.pcmPer;
+            $scope.rlx = d.data.relaxPer;
+        });
+    }
+
+    $scope.RegisterCourse = function () {
+        //console.log($scope.discipline);
+        if (document.getElementById("board").value == "") {
+            alert("Please Select Your " + $scope.Exam + " Board/University");
+            document.getElementById("board").focus();
+            return false;
+        }
+        if (document.getElementById("pyear").value == "") {
+            alert("Please Select Your " + $scope.Exam + " Passing Year");
+            document.getElementById("pyear").focus();
+            return false;
+        }
+        if (document.getElementById("Percentage").value == "") {
+            alert("Please Enter Your " + $scope.Exam + " Percentage");
+            document.getElementById("Percentage").focus();
+            return false;
+        }
+        if (parseFloat(document.getElementById("Percentage").value) >= 100) {
+            alert("Please Enter Your Valid " + $scope.Exam + " Percentage");
+            document.getElementById("Percentage").focus();
+            return false;
+        }
+        if ($scope.pcmPer==true) {
+            if (document.getElementById("PCM").value == "") {
+                alert("Please Enter Your " + $scope.Exam + " PCM Percentage.\nPCM% = ((Physics+Chemistry+Math)/3)");
+            document.getElementById("PCM").focus();
+            return false;
+            }
+            if (parseFloat(document.getElementById("PCM").value) >= 100) {
+                alert("Please Enter Your Valid " + $scope.Exam + " PCM Percentage");
+                document.getElementById("PCM").focus();
+                return false;
+            }
+        }
+        if ($scope.rlx != "0")
+            //Mathematics#2#per#pcm#5#0
+            var minper=$scope.discipline.toString().split('#')[2];
+            var minpcmper = $scope.discipline.toString().split('#')[3];
+        if (document.getElementById("category").value == "ST" || document.getElementById("category").value == "SC") {
+            if ($scope.rlx != "0" && $scope.rlx != "") {
+                minper = (parseInt(minper) - parseInt($scope.rlx));
+                if (parseInt(minpcmper) > 5) {
+                    minpcmper = (parseInt(minpcmper) - parseInt($scope.rlx));
+                }
+            }
+        }
+        if (parseInt(document.getElementById("Percentage").value) != 0) {
+            if (parseFloat(document.getElementById("Percentage").value.trim()) < parseInt(minper)) {
+                alert('Sorry! Your Overall Percentage Can Not Be  < ' + minper);
+                document.getElementById("Percentage").focus();
+                return false;
+            }
+        }
+        if (parseFloat(document.getElementById("PCM").value.trim()) < parseFloat(minpcmper)) {
+            alert('Sorry! Your 12th PCM Percentage Can Not Be  < ' + minpcmper);
+            document.getElementById("PCM").value = "";
+            document.getElementById("PCM").focus();
+            return false;
+        }
+        if ($scope.discipline.toString().split('#')[2] != '' && $scope.discipline.toString().split('#')[2] != '0') {
+            var myages = getAge($scope.lbasicCR[0].DOB);
+            if (parseFloat(myages) < parseFloat($scope.lbasicCR[0].DOB)) {
+                alert('Sorry! Your Age Can Not Be < ' + $scope.discipline.toString().split('#')[2] + " Yrs.");
+
+                return false;
+            }
+        }
+        if (confirm('Are You Sure To Register Yourself In The Selected Course...')) {
+            var User = {
+                Type: $scope.studyMode,
+                Course: $scope.course,
+                Branch: $scope.branch,
+                AddType: $scope.addtype,
+                MinQua: $scope.minQua,
+                MinQuaText: $scope.Exam,
+                Category: $scope.category,
+                Discipline: $scope.discipline,
+                DisciplineText: $("#discipline option:selected").text(),
+                MinQuaText: $("#minQua option:selected").text(),
+                BoardUniversity: $("#board option:selected").text(),
+                PassingYear: $("#pyear option:selected").text(),
+                Percentage:$("#Percentage").val(),
+                PCMPercentage: $("#PCM").val()
+            };
+            var Path = "/NewAdmission/RegisterInCourse";
+            var getData = myService.UserLogin(User, Path);
+            getData.then(function (d) {
+                if (d.data.toString().indexOf("Ok") != -1) {
+                    alert('You Have Registered Yourself In `' + $scope.course + '` Successfully');
+                    window.location = d.data.toString().replace("Ok:","");
+                }
+                else {
+                    alert(d.data);
+                }
+            });
+        }
+    }
+});
+
+function getAge(birth) {
+    var parts = birth.toString().split('/');
+    var mydate = new Date(parts[2], parts[0] - 1, parts[1]);
+    var today = new Date();
+    var nowyear = today.getFullYear();
+    var nowmonth = 12;
+    var nowday = 31;
+
+    var birthyear = mydate.getFullYear();
+    var birthmonth = mydate.getMonth();
+    var birthday = mydate.getDate();
+
+    var age = nowyear - birthyear;
+    var age_month = nowmonth - birthmonth;
+    var age_day = nowday - birthday;
+
+    if (age_month < 0 || (age_month == 0 && age_day < 0)) {
+        age = parseInt(age) - 1;
+    }
+    return (age);
+
+}
+</script>
+@*<script src="~/Scripts/MyAngularScript/EducationalSignup.js"></script>*@
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>

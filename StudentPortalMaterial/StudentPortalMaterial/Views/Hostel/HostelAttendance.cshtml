@@ -1,0 +1,96 @@
+﻿
+@{
+    ViewBag.Title = "HostelAttendance";
+}
+
+<div ng-controller="hattendanceCtrl" ng-cloak>
+    <div>
+        <div class="card">
+            <div class="card-header">
+                <i class="header-icon lnr-calendar-full icon-gradient bg-malibu-beach"></i>
+                Hostel Attendance
+            </div>
+            <div class="card-body">
+                <div class="row" ng-if="list.length>0">
+                    <div class="col-sm-6 col-md-4 col-xl-4">
+                        <div class="card">
+                            
+                            <div class="card-body">
+                                <div class="card-title">
+                                    Hostel Details
+                                </div>
+                                <div class="list-group list-group-flush">
+                                    <div class="widget-content">
+                                        <div class="list-group-item">
+                                            <div class="widget-content-left">
+                                                <div class="widget-heading">Name</div>
+                                                <div class="widget-subheading"><i class="fa fa-user icon-gradient bg-malibu-beach"></i> {{list[0].Name}}</div>
+                                            </div>
+                                        </div>
+                                        <div class="list-group-item">
+                                            <div class="widget-content-left">
+                                                <div class="widget-heading">Hostel</div>
+                                                <div class="widget-subheading"><i class="fa fa-home icon-gradient bg-malibu-beach"></i> {{list[0].Hostel}}</div>
+                                            </div>
+                                        </div>
+                                        <div class="list-group-item">
+                                            <div class="widget-content-left">
+                                                <div class="widget-heading">Room Details</div>
+                                                <div class="widget-subheading"><i class="fa fa-chart-line icon-gradient bg-malibu-beach"></i> {{list[0].Floor}} - {{list[0].RoomNo}}</div>
+                                            </div>
+                                        </div>
+                                        <div class="list-group-item">
+                                            <div class="widget-content-left">
+                                                <div class="widget-heading">Room Type</div>
+                                                <div class="widget-subheading"><i class="fa fa-chair icon-gradient bg-malibu-beach"></i> {{list[0].RoomType}}</div>
+                                            </div>
+                                        </div>
+                                        </div>
+                                    </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-md-8 col-xl-8">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="card-title">
+                                    Hostel Attendance Of <span class="text-success"> @DateTime.Now.ToString("MMMM"), @DateTime.Now.Year</span>
+                                </div>
+                                <table class="table table-bordered">
+                                    <tr class="bg-arielle-smile">
+                                        <th class="text-center text-white" style="width:30px">#</th>
+                                        <th class="text-center text-white">Date</th>
+                                        <th class="text-center text-white" style="width:80px">Status</th>
+                                    </tr>
+                                    <tr ng-repeat="x in list">
+                                        <td class="text-center">{{$index+1}}</td>
+                                        <td class="text-center">{{x.Date}}</td>
+                                        <td class="text-center"><span style="min-width:50px !important" class="badge badge-pill" ng-class="{'badge-success':x.Status=='P','badge-danger':x.Status=='A','badge-primary':x.Status=='L','badge-info':x.Status=='LWD','badge-secondary':x.Status=='NA'}" >{{x.Status}}</span> </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mbg-3 alert alert-info alert-dismissible fade show mt-1" role="alert" ng-if="list.length==0">
+                    Sorry !! No Hostel Attendance Found
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    app.controller("hattendanceCtrl", function ($scope, myService) {
+        $scope.list = [];
+        var User = "";
+        var Path = "/Hostel/RequestDetails";
+        var getData = myService.UserLogin(User, Path);
+        getData.then(function (d) {
+            $scope.list = d.data;
+        });
+    });
+</script>
+
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>

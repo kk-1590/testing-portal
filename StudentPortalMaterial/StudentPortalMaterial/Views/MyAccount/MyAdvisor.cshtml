@@ -1,0 +1,47 @@
+﻿
+@{
+    ViewBag.Title = "MyAdvisor";
+}
+
+<div >
+    <div class="card">
+        <div class="card-header text-capitalize">
+            <i class="header-icon lnr-user icon-gradient bg-malibu-beach"></i> @ViewBag.Title1
+        </div>
+        <div class="card-body">
+            @{
+                if (ViewBag.Code == "No")
+                {
+                    <div class="mbg-3 alert alert-danger alert-dismissible fade show mt-2 ml-1 mr-1" role="alert">
+                        <span class="text-bold"> Sorry !! No `Advisor` details found</span>
+                    </div>
+                }
+                else
+                {
+                    <div class="row">
+                        <div class="col-sm-6 col-md-6 col-xl-3">
+                            <div>
+                                <img src="@ViewBag.Code" class="rounded float-left" height="150px" width="150px" />
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-md-6 col-xl-9">
+                            <div class="row">
+                                <div class="col-md-12 mt-2">
+                                    <i class="lnr-user icon-gradient bg-malibu-beach"></i> @ViewBag.advison
+                                </div>
+                                <div class="col-md-12 mt-2">
+                                    <i class="lnr-envelope icon-gradient bg-malibu-beach"></i> @ViewBag.email
+                                </div>
+                                <div class="col-md-12 mt-2">
+                                    <i class="lnr-phone-handset icon-gradient bg-malibu-beach"></i> @ViewBag.contact
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+
+        </div>
+    </div>
+</div>
+

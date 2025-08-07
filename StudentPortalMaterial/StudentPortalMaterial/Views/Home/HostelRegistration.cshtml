@@ -1,0 +1,405 @@
+﻿
+@{
+    ViewBag.Title = "HostelRegistration";
+}
+
+<div ng-controller="hostelRegistration" ng-cloak>
+
+    @{
+        if (ViewBag.Registration == "Yes")
+        {
+            <center> <div class="spinner-border text-info text-center" id="load"></div></center>
+            <div class="card mb-2" ng-if="succesMsg!=''">
+                <div class="card-header text-capitalize">
+                    <i class="header-icon icon-gradient bg-malibu-beach lnr-home"></i> Hostel Registration
+                </div>
+                <div class="card-body">
+                    <div class="row" >
+                        <div class="col-md-12">
+                            <div >
+                                <div class="">
+                                    <div>
+                                        <span class="text-success text-bold">{{succesMsg}}</span>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                    <div ng-if="succesMsg==''">
+
+                        <div class="row">
+                            <div class="col-md-6 col-xl-6">
+                                <div class="card mb-1">
+                                    <div class="card-header">
+                                        <i class="header-icon icon-gradient bg-malibu-beach lnr-user"></i> Personal Details
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="fixed-table-scroll-inner">
+                                            <table class="table mb--2 widget-content p-0">
+                                                <tr>
+                                                    <td>Session :</td>
+                                                    <td class="pull-right text-black-50 text-bold">{{SD[0].Session}}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Course :</td>
+                                                    <td class="pull-right text-black-50 text-bold">{{SD[0].Course}}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Name :</td>
+                                                    <td class="pull-right text-black-50 text-bold">{{SD[0].Name}}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Gender :</td>
+                                                    <td class="pull-right text-black-50 text-bold">{{SD[0].Gender}}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Contact No :</td>
+                                                    <td class="pull-right text-black-50 text-bold">{{SD[0].Contact}}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td colspan="2" align="center"><div class="text-danger text-bold mb-2">* For Any Updation Contact To Class Advisor</div></td>
+                                                </tr>
+
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-xl-6">
+                                <div class="card mb-1">
+                                    <div class="card-header">
+                                        <i class="header-icon icon-gradient bg-malibu-beach lnr-home"></i> Hostel Details
+                                    </div>
+                                    <div class="card-body">
+                                        <div>
+                                            <table class="table mb--2">
+                                                <tr>
+                                                    <td>Hostel :</td>
+                                                    <td class="pull-right text-black-50 text-bold">{{HostelST[0].hname}}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Booked On :</td>
+                                                    <td class="pull-right text-black-50 text-bold">{{HostelST[0].bdate}}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Hostel Registration :</td>
+                                                    <td class="pull-right"> <span class="badge badge-success">Open</span></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Hostel Registration Status :</td>
+                                                    <td class="pull-right"><span class="badge badge-danger"> Not Done Yet</span></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Biometric Status :</td>
+                                                    <td class="pull-right"><span class="badge" ng-class="{'badge-danger':HostelST[0].bstatus=='Not-Registered','badge-success':HostelST[0].bstatus=='Registered'}">{{HostelST[0].bstatus=='Registered'?'Biometric Found':'Biometric Not-Found'}}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td colspan="2" align="center"><div class="text-danger text-bold mb-2">* In Case Of `Biometric not found` Contact To Your Warden</div></td>
+                                                </tr>
+
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <i class="header-icon icon-gradient bg-malibu-beach lnr-briefcase"></i> Dues Details
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="main-card mb-1 card">
+                                            <div class="card-body">
+                                                <div>
+                                                    Dues Status :<span class="text-bold" ng-class="{'text-success': Dues[0].DuesMessage.indexOf('Error') <=-1 , 'text-danger': Dues[0].DuesMessage.indexOf('Error') >-1 }"> {{Dues[0].DuesMessage.replace("Error","")}}</span>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="main-card mb-2 card">
+                                            <div class="card-body">
+                                                <table class="mb-0 table">
+                                                    <thead>
+                                                        <tr>
+                                                            <th colspan="2" style="text-align:center" class="bg-arielle-smile text-white"> Academic Fee</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td style="white-space:nowrap">Dues Amount(Minimum)</td>
+                                                            <td class="pull-right" ng-class="{'text-danger text-bold':Dues[0].AcaSemWise!='0.00/- Rs','text-success text-bold':Dues[0].AcaSemWise=='0.00/- Rs'}">{{Dues[0].AcaSemWise}}</td>
+                                                        </tr>
+
+                                                        <tr>
+                                                            <td>Dues Status</td>
+                                                            <td class="pull-right">{{Dues[0].AcaDuesSt}}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Permitted Amount</td>
+                                                            <td class="pull-right">{{Dues[0].AcaPermited}}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Permitted By</td>
+                                                            <td class="pull-right">{{Dues[0].AcaPermitedBy}}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Permission Upto</td>
+                                                            <td class="pull-right">{{Dues[0].AcaPermitedUpto}}</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="main-card mb-2 card">
+                                            <div class="card-body">
+                                                <table class="mb-0 table">
+                                                    <thead>
+                                                        <tr>
+                                                            <th colspan="2" style="text-align:center" class="bg-arielle-smile text-white">Hostel Fee</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td style="white-space:nowrap">Dues Amount(Minimum)</td>
+                                                            <td class="pull-right" ng-class="{'text-danger text-bold':Dues[0].HosteSemWise!='0.00/- Rs','text-success text-bold':Dues[0].HosteSemWise=='0.00/- Rs'}">{{Dues[0].HosteSemWise}}</td>
+                                                        </tr>
+
+                                                        <tr>
+                                                            <td>Dues Status</td>
+                                                            <td class="pull-right">{{Dues[0].HosteDuesSt}}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Permitted Amount</td>
+                                                            <td class="pull-right">{{Dues[0].HostePermited}}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Permitted By</td>
+                                                            <td class="pull-right">{{Dues[0].HostePermitedBy}}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Permission Upto</td>
+                                                            <td class="pull-right">{{Dues[0].HostePermitedUpto}}</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mb--2">
+                                    <div class="col-md-6">
+                                        <div class="main-card mb-2 card">
+                                            <div class="card-body">
+                                                <table class="mb-0 table">
+                                                    <thead>
+                                                        <tr>
+                                                            <th colspan="2" style="text-align:center" class="bg-arielle-smile text-white">Mess Fee</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td style="white-space:nowrap">Dues Amount(Minimum)</td>
+                                                            <td class="pull-right" ng-class="{'text-danger text-bold':Dues[0].MessSemWise!='0.00/- Rs','text-success text-bold':Dues[0].MessSemWise=='0.00/- Rs'}">{{Dues[0].MessSemWise}}</td>
+                                                        </tr>
+
+                                                        <tr>
+                                                            <td>Dues Status</td>
+                                                            <td class="pull-right">{{Dues[0].MessDuesSt}}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Permitted Amount</td>
+                                                            <td class="pull-right">{{Dues[0].MessPermited}}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Permitted By</td>
+                                                            <td class="pull-right">{{Dues[0].MessPermitedBy}}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Permission Upto</td>
+                                                            <td class="pull-right">{{Dues[0].MessPermitedUpto}}</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="main-card mb-2 card">
+                                            <div class="card-body">
+                                                <table class="mb-0 table">
+                                                    <thead>
+                                                        <tr>
+                                                            <th colspan="2" style="text-align:center" class="bg-arielle-smile text-white">Transport Fee</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td style="white-space:nowrap">Dues Amount(Minimum)</td>
+                                                            <td class="pull-right" ng-class="{'text-danger text-bold':Dues[0].BusSemWise!='0.00/- Rs','text-success text-bold':Dues[0].BusSemWise=='0.00/- Rs'}">{{Dues[0].BusSemWise}}</td>
+                                                        </tr>
+
+                                                        <tr>
+                                                            <td>Dues Status</td>
+                                                            <td class="pull-right">{{Dues[0].BusDuesSt}}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Permitted Amount</td>
+                                                            <td class="pull-right">{{Dues[0].BusPermited}}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Permitted By</td>
+                                                            <td class="pull-right">{{Dues[0].BusPermitedBy}}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Permission Upto</td>
+                                                            <td class="pull-right">{{Dues[0].BusPermitedUpto}}</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="main-card mb-3 mt-2 card">
+                            <div class="card-body ">
+                                <div class="card-title">
+                                    <center>Agreement & Lock</center>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col-md-12" style="line-height:35px" ng-repeat="x in Rule.split('#')">
+                                        <input id="Checkbox_{{$index}}" name="chk" type="checkbox" /> {{x}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row" ng-show="Dues[0].LockPanel=='YES'">
+                            <div class="col-md-12">
+                                <div class="main-card mb-3 card">
+                                    <div class="card-body">
+                                        <div>
+                                            <span class="text-bold text-danger">
+                                                You can not Register Yourself without
+                                                clearance/approval of Pending Dues
+                                                &amp; Payment&nbsp; Details
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" ng-show="HostelST[0].bstatus!='Registered'">
+
+                            <div class="col-md-12">
+                                <div class="main-card mb-3 card">
+                                    <div class="card-body">
+                                        <div>
+                                            <span class="text-bold text-danger">
+                                                You have not registred in hostel biometric machine,Kindly contact to warden for <span class="text-success text-bold"> `Hostel Registration` </span>.
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <button class="mt-1 btn-wide btn-shadow btn btn-success  pull-right" ng-show="Dues[0].LockButton=='YES' && HostelST[0].bstatus=='Registered'" style="margin-bottom:10px" ng-click="Submit()"> Register Me In Hostel</button>
+                        @*<button ng-show="Dues[0].LockButton=='YES' && HostelST='Registered'" class="mt-1 btn btn-gradient-success  pull-right" style="margin-bottom:10px" ng-click="Submit()"> Register Me</button>*@
+                    </div>
+                    }
+                    else
+                    {
+                    <div class="alert alert-info text-danger text-bold">
+                        Your academic registration is still pending.Please registed youself first ...
+                    </div>
+                    }
+                    }
+
+                </div>
+                <script src="~/Scripts/MyAngularScript/MyService.js"></script>
+                <script>
+                    app.controller('hostelRegistration', function ($scope, myService) {
+                        $scope.Dues = [];
+                        $scope.HostelST = [];
+                        $scope.SD = [];
+                        $scope.LoadDues = function () {
+                            var Path = "/Home/ShowDues";
+                            var noP = "";
+                            var feeD = myService.UserLogin(noP, Path);
+                            feeD.then(function (d) {
+                                $scope.Dues = d.data.Duelist;
+                                $scope.LoadRule();
+                                $("#load").hide();
+                            });
+                        },
+                        $scope.LoadDues();
+                        $scope.LoadRule = function () {
+                            var Path = "/Home/LoadHostelRule";
+                            var noP = "";
+                            var feeD = myService.UserLogin(noP, Path);
+                            feeD.then(function (d) {
+                                $scope.Rule = d.data.rule;
+                                $scope.HostelST = d.data.hst;
+                                $scope.succesMsg = d.data.ar;
+                                $scope.SD = d.data.sd;
+                            });
+                        };
+                        $scope.Submit = function () {
+                            var chk = 0;
+                            var len = $scope.Rule.split('#');
+
+                            var items = document.getElementsByName('chk');
+                            var selectedItems = 0;
+                            for (var i = 0; i < items.length; i++) {
+                                if (items[i].type == 'checkbox' && items[i].checked == true)
+                                    selectedItems = selectedItems + 1;
+                            }
+
+                            if (len.length != selectedItems) {
+                                swal("Alert", "Please Select All Aggreement");
+                                return false;
+                            }
+
+                            swal({
+                                title: "Are you sure to submit ?",
+                                text: "",
+                                icon: "warning",
+                                buttons: true,
+                                dangerMode: true,
+                            })
+                        .then((willDelete) => {
+                            if (willDelete) {
+                                var Path = "/Home/LockHostelRegistration";
+                                var noP = "";
+                                var feeD = myService.UserLogin(noP, Path);
+                                feeD.then(function (d) {
+                                    swal(d.data);
+                                    if (d.data.toString().indexOf("Sorry") == -1) {
+                                        $scope.succesMsg = d.data;
+
+                                    }
+
+                                });
+                            }
+                        });
+                        }
+                    });
+
+                </script>
+

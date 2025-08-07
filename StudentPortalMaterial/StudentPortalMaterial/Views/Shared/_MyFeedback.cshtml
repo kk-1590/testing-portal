@@ -1,0 +1,208 @@
+﻿<style>
+    .rating {
+        color: #a9a9a9;
+        margin: 0;
+        padding: 0;
+    }
+
+    ul.rating {
+        display: inline-block;
+    }
+
+    .rating li {
+        list-style-type: none;
+        display: inline-block;
+        padding: 1px;
+        text-align: center;
+        font-weight: bold;
+        cursor: pointer;
+        font-size: 20px;
+    }
+
+    .rating .filled {
+        color: #3ac47d;
+    }
+
+    .clear {
+        margin-top: 20px;
+    }
+</style>
+
+<div ng-controller="FeedBackCtrl" ng-cloak>
+
+    <div id="MyLoader" style="display:none">
+        <div style="width: 100%; height: 100%; top: 0px; left: 0px; position: fixed; z-index: 1051; text-align: center; background:black;  opacity:.8;"></div>
+        @*<div style="border-radius:50%; position: fixed;top: 50%;left: 50%;width: 90px;height: 90px;padding-top: 23px;margin-left: -45px;margin-top: -45px; text-align:center;z-index: 2;"><i class="fa fa-spin fa-hourglass fa-5x " style='color:#0178bc;'></i></div>*@
+        <div style="border-radius:50%; position: fixed;top: 50%;left: 50%;width: 90px;height: 90px;padding-top: 23px;margin-left: -45px;margin-top: -45px; text-align:center;z-index:1052;">
+            <div class="wait-container">
+                <div class="dot dot-1"></div>
+                <div class="dot dot-2"></div>
+                <div class="dot dot-3"></div>
+            </div>
+            <svg version="1.1">
+                <defs>
+                    <filter id="goo">
+                        <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
+                        <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 21 -7" />
+                    </filter>
+                </defs>
+            </svg>
+        </div>
+    </div>
+
+    <div class="card  mb-2">
+        <div class="card-header text-capitalize">
+            <i class="header-icon lnr-chart-bars icon-gradient bg-malibu-beach"></i> @ViewBag.feedback Panel
+        </div>
+        <div class="card-body">
+
+            <div class="spinner-border text-info" id="load">
+
+            </div>
+            <div class="row form-group">
+                @Html.Hidden("cat", (string)ViewBag.feedback)
+                @if (ViewBag.feedback == "Questionnaire")
+                {
+                    <div class="col-sm-6 col-md-4 col-xl-3" ng-repeat="x in feeHead">
+                        <div class="card mb-2">
+                            <div class="card-body" ng-class="{'blink card-shadow-info border border-info pointMe':x.Done=='0','bg-happy-green text-white':x.Done=='1'}" ng-click="LoadQuestion(x.FeedbackId,x.Done,x.FeedbackName)">
+                                <h5 class="card-title text-capitalize" ng-class="{'text-white':x.Done=='1'}">
+                                    <i class="fa fa-check-circle" ng-class="{'lnr-alarm icon-gradient bg-danger':x.Done=='0'}"></i> {{x.FeedbackName}}
+                                </h5>
+                                {{x.Done=='0'?'Started :':'Submitted : '}}{{x.Done=='1'?x.Doneon:x.Addon}}
+                            </div>
+                        </div>
+                    </div>
+                }
+                @if (ViewBag.feedback == "Subjects")
+                {
+                    <div class="col-sm-6 col-md-4 col-xl-3" ng-repeat="x in feeHead">
+                        <div class="card mb-2">
+                            <div class="card-body" ng-class="{'blink card-shadow-info border border-info pointMe':x.Done=='0','bg-happy-green text-white':x.Done=='1'}" ng-click="LoadSQuestion(x.Category,x.Done,x.SubName,x.BatchId,x.SubCode)">
+                                <h5 class="card-title text-capitalize" ng-class="{'text-white':x.Done=='1'}">
+                                    <i class="fa fa-check-circle" ng-class="{'lnr-alarm icon-gradient bg-danger':x.Done=='0'}"></i> {{x.SubCode}} | {{x.Category}}
+                                    <br />
+                                    <small class="text-capitalize">{{x.SubName}}</small>
+                                </h5>
+                                <span ng-if="x.Done=='0'"><i class="fa fa-user-circle icon-gradient bg-malibu-beach"></i> {{x.EmpName}}</span>
+                                <span ng-if="x.Done=='1'">Submitted : {{x.Doneon}}</span>
+
+                            </div>
+                        </div>
+                    </div>
+                }
+                @if (ViewBag.feedback == "Previous Semester Subjects")
+                {
+                    <div class="col-sm-6 col-md-4 col-xl-3" ng-repeat="x in feeHead">
+                        <div class="card mb-2">
+                            <div class="card-body" ng-class="{'blink card-shadow-info border border-info pointMe':x.Done=='0','bg-happy-green text-white':x.Done=='1'}" ng-click="LoadSQuestionLastSem(x.Category,x.Doneon,x.SubName,x.BatchId,x.SubCode,x.Session1,x.EmpName,x.EmpId)">
+                                <h5 class="card-title text-capitalize" ng-class="{'text-white':x.Done=='1'}">
+                                    <i class="fa fa-check-circle" ng-class="{'lnr-alarm icon-gradient bg-danger':x.Done=='0'}"></i> {{x.SubCode}} | {{x.Category}}
+                                    <br />
+                                    <small class="text-capitalize">{{x.SubName}}</small>
+                                </h5>
+                                <span ng-if="x.Done=='0'"><i class="fa fa-user-circle icon-gradient bg-malibu-beach"></i> {{x.EmpName}}</span>
+                                <span ng-if="x.Done=='1'">Submitted : {{x.Doneon}}</span>
+
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-1" ng-init="val=false" ng-if="feedbackdata.length>0">
+        <div class="card-header-tab card-header">
+            <div class="card-header-title">
+                <i class="header-icon lnr-bookmark icon-gradient bg-love-kiss"> </i>
+                <span class="text-capitalize">{{head}}</span>
+            </div>
+        </div>
+
+        <div class="card-body" ng-cloak>
+            <div>
+                <div id="main">
+                    <div ng-repeat="x in feedbackdata|unique:'GroupName' as Group" ng-init="outerIndex=$index">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="main-card mb-3 card">
+                                    <div class="card-body ">
+
+                                        <div class="row">
+                                            <div class="col-md-9">
+                                                <span style="font-weight:bold" name="Grpname{{$index}}" id="Group_{{$index}}" ng-model="Group[x.GroupName]"><i class="fa fa-book"></i>&nbsp;{{x.GroupName}}</span>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label class="pull-right">
+                                                    <span class="badge badge-pill badge-success ml-0 mr-2" id="quescount_{{$index}}">{{(feedbackdata | filter: {GroupName:x.GroupName}).length}}</span><span ng-if="(feedbackdata | filter: {GroupName:x.GroupName}).length>1">Questions</span><span ng-if="(feedbackdata | filter: {GroupName:x.GroupName}).length<=1">Question</span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <hr class="bg-success " />
+                                        <div ng-repeat="y in feedbackdata|filter:{GroupName:x.GroupName}" ng-init="innerIndex=$index">
+                                            <div class="row">
+
+                                                <span style="display:none" id="control_{{$index}}">{{y.MyList.split(',').length}}</span>
+                                                <div class="col-md-9">
+                                                    <span style="font-weight:bold">{{$index+1}}</span>.&nbsp;{{y.Question}}
+                                                </div>
+                                                <div class="col-md-3" ng-if="y.AnswerType=='Radio'">
+                                                    <div class="custom-radio custom-control" ng-repeat="check in y.MyList.split(',')">
+
+                                                        <div class="position-relative form-check">
+                                                            <label class="form-check-label"><input type="radio" name="G{{outerIndex}}Q{{innerIndex}}" class="form-check-input" value="{{y.MyList.split(',')[$index]}}" id="G{{outerIndex}}Q{{innerIndex}}I{{$index}}" ng-model="radio[$index]" required>{{y.MyList.split(',')[$index]}}</label>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                                <div class="col-md-3" ng-if="y.AnswerType=='Check'">
+                                                    <div class="custom-radio custom-control" ng-repeat="check in y.MyList.split(',')">
+                                                        <div class="position-relative form-check">
+                                                            <label class="form-check-label"><input name="G{{outerIndex}}Q{{innerIndex}}" type="checkbox" id="G{{outerIndex}}Q{{innerIndex}}I{{$index}}" ng-model="Check[$index]" class="form-check-input" value="{{y.MyList.split(',')[$index]}}" required>{{y.MyList.split(',')[$index]}}</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3" ng-if="y.AnswerType=='Text'">
+                                                    <div class="position-relative form-group">
+                                                        <input id="G{{outerIndex}}Q{{innerIndex}}I0" ng-model="Text1" type="text" class="form-control font-size-md input-sm" />
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3" ng-if="y.AnswerType=='List'">
+                                                    <select id="G{{outerIndex}}Q{{innerIndex}}I0" ng-model="List[$index]" class="form-control" required>
+                                                        <option ng-repeat="check in y.MyList.split(',')">{{y.MyList.split(',')[$index]}}</option>
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-3" ng-if="y.AnswerType=='Rank'">
+                                                    <div star-rating rating-value="1" max="y.MaxPoint" on-rating-selected="getSelectedRating(outerIndex, innerIndex, rating)" @*on-rating-selected="getSelectedRating(rating, innerIndex)"*@></div>
+                                                    <input type="text" id="G{{outerIndex}}Q{{innerIndex}}R" style="display:none" />
+                                                </div>
+                                            </div>
+                                            <hr style="background-color:lightgray" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <center>
+                        <button id="btnMe" class="mb-2 mr-2 btn-icon-vertical btn-square btn-shadow btn btn-primary" style="position:fixed; margin-left:-4rem; opacity:.8;
+                                    bottom: 20%; border-radius:50% !important;" ng-click="FeedbackFill(Group.length)">
+                            <i class="fa fa-hand-point-up btn-icon-wrapper"></i>Save
+                        </button>
+                    </center>
+                </div>
+                <div class="alert alert-success" role="alert" id="ald" style="display:none">
+                    <i class="fa fa-arrow-right"></i>&nbsp;&nbsp;
+                    <span class="text-bold">Your Valuable Feedback Submitted Successfully</span>
+                </div>
+            </div>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="~/Scripts/MyAngularScript/_MyFeedback.js?v1"></script>

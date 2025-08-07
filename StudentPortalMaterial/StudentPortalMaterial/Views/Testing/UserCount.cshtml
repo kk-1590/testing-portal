@@ -1,0 +1,46 @@
+﻿
+@{
+    ViewBag.Title = "UserCount";
+}
+@Html.Partial("_AadharAuth")
+
+<div class="card mb-2" ng-controller="count" ng-cloak>
+    <div class="card-header">
+        <i class="header-icon icon-gradient icon-gradient lnr-users bg-arielle-smile"></i> Total Active User
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-12 text-center">
+                <span class="text-bold text-primary">
+                    Total User Active At This Moment
+                </span><br />
+                <br />
+                <span class="text-danger text-bold" style="font-size:xx-large">{{cnt}}</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    app.controller("count", function ($scope, myService) {
+        $scope.fetch = function () {
+            $scope.cnt = 0;
+            var User = "";
+            var Path = "/Testing/GetCount";
+            var getData = myService.UserLogin(User, Path);
+            getData.then(function (d) {
+                $scope.cnt = d.data;
+            });
+        }
+        setInterval(function () { $scope.fetch(); }, 3000);
+    });
+    //function myFunction() {
+    //    setInterval(function () { alert("Hello"); }, 3000);
+    //}
+    //myFunction();
+
+
+</script>
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>
+
+

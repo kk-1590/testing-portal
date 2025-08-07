@@ -1,0 +1,105 @@
+﻿
+@{
+    ViewBag.Title = "JoiningPreference";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<link href="~/Content/mycss.css" rel="stylesheet" />
+<div ng-controller="joinCtrl">
+
+    <div class="card mb-3" ng-cloak>
+        <div class="card-header-tab card-header">
+            <div class="card-header-title">
+                <i class="header-icon fa fa-user-check icon-gradient bg-malibu-beach"> </i>
+                Joining Preference
+            </div>
+
+        </div>
+        <div class="card-body">
+           
+            <table class="table table-bordered table-striped">
+                <tr class="bg-malibu-beach text-white text-center">
+                    <th style="width:15px">SNo</th>
+                    <th>Company Name</th>
+                    <th>Drive Date</th>
+                    <th>Placement Officer</th>
+                    <th>Select Preference</th>
+                </tr>
+                <tr ng-repeat="x in MainList">
+                    <td align="center">{{$index+1}}</td>
+                    <td>{{x.cName}}</td>
+                    <td align="center">{{x.Date}}</td>
+                    <td>{{x.Officer}}</td>
+                    <td align="center">
+                        <input type="checkbox" class="form-check" ng-model="x.IsSel" ng-disabled="IsDisabled" />
+                    </td>
+                </tr>
+                
+            </table>
+            <input type="button" class="btn btn-success btn-sm pull-right mt-4" value="Submit Joining Preference" ng-click="SubmitJoiningPreference()" ng-show="!IsDisabled" />
+            <div class="mt-2 alert alert-success" ng-if="SubMessage!=''">
+                {{SubMessage}}
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+
+    app.controller("joinCtrl", function ($scope, myService, $location)
+    {
+        $scope.SubMessage = "";
+        $scope.MainList = [];
+        $scope.IsDisabled = false;
+        $scope.pageLoad = function ()
+        {
+
+            var Path = "/Home/getSelectedCompany";
+            var User = "";
+            var getData = myService.UserLogin(User, Path);
+            getData.then(function success(d) {
+                $scope.MainList = d.data.list;
+                $scope.SubMessage = d.data.SubMessage;
+                
+                if ($scope.MainList.length > 0) {
+                    var len = angular.copy($scope.MainList.filter(x => x.IsSel == true));
+                    if (len.length > 0) {
+                        $scope.IsDisabled = true;
+                    }
+                }
+            }, function error(d) {
+                console.log(d);
+            });
+        }
+        $scope.pageLoad();
+
+        $scope.SubmitJoiningPreference = function () {
+            var len = angular.copy($scope.MainList.filter(x => x.IsSel == true));
+            if (len == 0) {
+                alert('Please Select Preference Joining Compnay');
+                return false;
+            }
+            if (confirm('Are You Sure To Submit This Request ?')) {
+                var Path = "/Home/SubmitJoiningPreference";
+                var User = { p: $scope.MainList };
+                var getData = myService.UserLogin(User, Path);
+                getData.then(function success(d) {
+                    if (d.data.Status == 'Success') {
+                        alert(d.data.Message);
+                        $scope.pageLoad();
+                    }
+                    else {
+                        alert(d.data.Message);
+                    }
+                    
+                }, function error(d) {
+                    console.log(d);
+                });
+            }
+        }
+    });
+    
+
+</script>
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>
+

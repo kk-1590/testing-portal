@@ -1,0 +1,1199 @@
+﻿
+@{
+    ViewBag.Title = "PersonalDeatilsUpdate";
+    
+}
+@*Not Used*@
+<link href="~/assets/bootstrap-datepicker/bootstrap-datepicker.min.css" rel="stylesheet" />
+<link href="~/assets/bootstrap-daterangepicker/daterangepicker.css" rel="stylesheet" />
+
+<div ng-controller="detailsUpCtrl" ng-cloak>
+    <ul class="body-tabs body-tabs-layout tabs-animated body-tabs-animated nav" style="margin-top:-30px">
+        <li class="nav-item">
+            <a role="tab" class="nav-link active" data-toggle="tab" href="#tab-eg2-0" id="tab_0" ng-click="head='Personal Details'">
+                <span>Personal Details</span>
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a role="tab" class="nav-link" data-toggle="tab" href="#tab-eg2-1" id="tab_1" ng-click="getResidential()">
+                <span>Residential Details</span>
+            </a>
+        </li>
+
+        <li class="nav-item hide">
+            <a role="tab" class="nav-link" id="tab-3" data-toggle="tab" href="#tab-eg2-2" ng-click="GetStudentPayBasic()">
+                <span>Education Details</span>
+            </a>
+        </li>
+        
+        <li class="nav-item">
+            <a role="tab" class="nav-link" data-toggle="tab" href="#tab-eg2-3" id="tab_4" ng-click="head='Pay & Book Exam'">
+                <span>Pay & Book Exam</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a role="tab" class="nav-link" data-toggle="tab" href="#tab-eg2-4" id="tab_5" ng-click="head='Payment Details'">
+                <span>Payment History</span>
+            </a>
+        </li>
+    </ul>
+
+    <div class="card mb-2 hide" style="margin-top:-20px">
+        <div class="card-header text-capitalize">
+            <i class="header-icon icon-gradient bg-malibu-beach lnr-user"></i>Applicant's Details
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6 col-xl-4 col-sm-12 mt-1">
+                    <div class="card widget-content bg-night-fade">
+                        <div class="widget-content-wrapper">
+                            <div class="widget-content-left">
+                                <div class="widget-heading text-white">Course</div>
+                                <div class="widget-subheading text-white"><i class="fa fa-book-reader"></i> {{lbasic[0].Course}}</div>
+                                <div class="widget-heading text-white"><i class="fa fa-receipt"></i> Registration No : {{lbasic[17].RegNo}}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-4 col-sm-12 mt-1">
+                    <div class="card widget-content bg-arielle-smile">
+                        <div class="widget-content-wrapper">
+                            <div class="widget-content-left">
+                                <div class="widget-heading text-white">Course Type</div>
+                                <div class="widget-subheading text-white"><i class="fa fa-book"></i> {{lbasic[3].CourseType}}</div>
+                                <div class="widget-heading text-white"><i class="fa fa-seedling"></i> Semester : {{lbasic[2].Semester}}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-4 col-sm-12 mt-1">
+                    <div class="card widget-content bg-happy-green">
+                        <div class="widget-content-wrapper">
+                            <div class="widget-content-left">
+                                <div class="widget-heading text-white">Admission Office</div>
+                                <div class="widget-subheading text-white"><i class="fa fa-location-arrow"></i> {{lbasic[4].AddOffice}}</div>
+                                <div class="widget-heading text-white"><i class="fa fa-calendar"></i> Session : {{lbasic[1].Session}}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                
+            </div>
+
+        </div>
+    </div>
+
+    <div class="main-card mb-3 card">
+        <div class="card-header">
+            <i class="header-icon lnr-users icon-gradient bg-plum-plate"> </i>{{head}} &nbsp;&nbsp;
+            <div class="spinner-border text-info" role="status" id="load">
+                <span class="sr-only">Loading...</span>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="tab-content">
+                <div class="tab-pane active" id="tab-eg2-0" role="tabpanel">
+                    <div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="alert alert-info alert-dismissible fade show" role="alert">
+                                    <span class="pr-2">
+                                        <i class="fa fa-question-circle"></i>
+                                    </span>
+                                    * Prefixes like Mr./ Dr./ Mrs. etc. should not be added to Father's/ Mother's name (as per Matriculation Certificate).
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row form-group">
+                            <div class="col-md-6 col-xl-3">
+                                <label><span class="text-danger">*</span> First Name</label>
+                                <div class="input-group input-group-sm">
+                                    <input type="text" ng-model="fname" class="form-control" ng-disabled="true" />
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-xl-3">
+                                <label>Middle Name</label>
+                                <div class="input-group input-group-sm">
+                                    <input type="text" ng-model="mname" class="form-control" ng-disabled="true" />
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-xl-3">
+                                <label>Last Name</label>
+                                <div class="input-group input-group-sm">
+                                    <input type="text" ng-model="lname" class="form-control" ng-disabled="true" />
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-xl-3">
+                                <label><span class="text-danger">*</span> DOB(M/D/YYYY)</label>
+                                <div class="input-group input-group-sm">
+                                    <input type="text" ng-model="dob" class="form-control" ng-disabled="true" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row form-group">
+                            
+                            <div class="col-md-6 col-xl-3">
+                                <label><span class="text-danger">*</span> Gender</label>
+                                <div class="input-group input-group-sm">
+                                    <input type="text" ng-model="gender" class="form-control" ng-disabled="true" />
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-xl-3">
+                                <label><span class="text-danger">*</span> Mobile (Student) +91-</label>
+                                <div class="input-group input-group-sm">
+                                    <input type="text" ng-model="smobile" id="smobile" ng-pattern-restrict="^[0-9]*$" class="form-control" maxlength="10" />
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-xl-3">
+                                <label>Email Id</label>
+                                <div class="input-group input-group-sm">
+                                    <input type="text" ng-model="email" id="email" class="form-control" />
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-xl-3">
+                                <label><span class="text-danger">*</span> Category</label>
+                                <input type="text" ng-model="category" class="form-control" ng-disabled="true" />
+                            </div>
+                        </div>
+                        <div class="row">
+                            
+                            <div class="col-md-6 col-xl-3">
+                                <label><span class="text-danger">*</span> Sub Category</label>
+                                <div class="input-group input-group-sm">
+                                    <select ng-model="subcategory" class="form-control">
+                                        <option value="No" selected>No</option>
+                                        <option value="AFD">AFD</option>
+                                        <option value="PH">PH</option>
+                                        <option value="FFD">FFD</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-xl-3">
+                                <label><span class="text-danger">*</span> Father's Name</label>
+                                <div class="input-group input-group-sm">
+                                    <input type="text" ng-model="faname" class="form-control" ng-disabled="true" />
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-xl-3">
+                                <label><span class="text-danger">*</span> Father's Mob No. +91-</label>
+                                <div class="input-group input-group-sm">
+                                    <input type="text" ng-model="fmobile" id="fmobile" ng-pattern-restrict="^[0-9]*$" class="form-control" maxlength="10" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="javascript:void(0);" class="btn-wide btn-shadow-success btn btn-success pull-right mt-2" ng-click="savePeronal()">Save Personal Details</a>
+                </div>
+                <div class="tab-pane" id="tab-eg2-1" role="tabpanel">
+                    <div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="alert alert-info alert-dismissible fade show" role="alert">
+                                    <span class="pr-2">
+                                        <i class="fa fa-question-circle"></i>
+                                    </span>
+                                    * Address must consist Vill + Post Details in case of applicability as per you best knowledge.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row form-group">
+                            <div class="col-md-12 col-xl-12">
+                                <label><span class="text-danger">*</span> Address Line 1</label>
+                                <div class="input-group input-group-sm">
+                                    <input type="text" ng-model="address1" id="address1" class="form-control" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row form-group">
+                            <div class="col-md-6 col-xl-8">
+                                <label> Post + Add. Line 2</label>
+                                <div class="input-group input-group-sm">
+                                    <input type="text" ng-model="address2" id="address2" class="form-control" />
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-xl-4">
+                                <label>Tehsil / Adm. Division</label>
+                                <div class="input-group input-group-sm">
+                                    <input type="text" ng-model="tehsil" id="tehsil" class="form-control" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row form-group">
+                            <div class="col-md-6 col-xl-4">
+                                <label><span class="text-danger">*</span> Country</label>
+                                <div class="input-group input-group-sm">
+                                    <input type="text" ng-model="country" class="form-control" ng-disabled="true" />
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-xl-4">
+                                <label><span class="text-danger">*</span> State</label>
+                                <div class="input-group input-group-sm">
+                                    <input type="text" ng-model="state" class="form-control" ng-disabled="true" />
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-xl-4">
+                                <label><span class="text-danger">*</span> District</label>
+                                <div class="input-group input-group-sm">
+                                    <input type="text" ng-model="district" class="form-control" ng-disabled="true" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 col-xl-4">
+                                <label><span class="text-danger">*</span> Pin</label>
+                                <div class="input-group input-group-sm">
+                                    <input type="text" ng-model="pin" id="pin" maxlength="6" ng-pattern-restrict="^[0-9]*$" class="form-control" />
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-xl-4">
+                                <label>Telephone</label>
+                                <div class="input-group input-group-sm">
+                                    <input type="text" ng-model="telephone" id="telephone" class="form-control" />
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-xl-4">
+                                <label>Block (If Applicable)</label>
+                                <div class="input-group input-group-sm">
+                                    <input type="text" ng-model="block" id="block" class="form-control" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="javascript:void(0);" class="btn-wide btn-shadow-success btn btn-success pull-right mt-2" ng-click="saveResidential()">Save Residential Details</a>
+                </div>
+                <div class="tab-pane" id="tab-eg2-2" role="tabpanel">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="main-card mb-1 card">
+                                <div class="card-header text-capitalize">
+                                    <i class="header-icon lnr-users icon-gradient bg-plum-plate"> </i>Educational Details
+
+                                </div>
+                                <div class="card-body">
+                                    <div class="row form-group">
+                                        <div class="col-md-6 col-xl-4">
+                                            <label>Minimum Qualifaction</label>
+                                            <div class="input-group input-group-sm">
+                                                <input type="text" class="form-control" ng-model="minqua" ng-disabled="true" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 col-xl-4">
+                                            <label>Discipline</label>
+                                            <div class="input-group input-group-sm">
+                                                <input type="text" class="form-control" ng-model="discipline" ng-disabled="true" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 col-xl-4">
+                                            <label>Category</label>
+                                            <div class="input-group input-group-sm">
+                                                <input type="text" class="form-control" ng-model="categoryE" ng-disabled="true" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                @*<div class="d-block text-right card-footer">
+                        <a href="javascript:void(0);" class="btn-wide btn-shadow-success btn btn-success" >Save Educational Details</a>
+                    </div>*@
+                            </div>
+                        </div>
+                    </div>
+                    <table class="table table-bordered table-responsive-sm table-responsive-md bg-white" width="100%">
+                        <tbody>
+                            <tr>
+                                <td colspan="11" style="text-align: left; background-color:firebrick;color:white;font-size:small;padding-top:5px;padding-bottom:5px">
+                                    * Educational details must be verified and same as per educational certificates.<br />
+                                    * In case of CGPA, convert your CGPA (For 10th/12th) into %Age using formula
+                                    %Age=CGPA*9.5, Max Marks=100 * Total Subject(s), Obt Marks = %Age * Total
+                                    Subjects(s)<br /> * If Your Qualifying Exam result is not declared till now,
+                                    then plaese selected 'Awaited' option in the list of `Year`.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="11" style="text-align: left; background-color: #3366CC; color: #FFFFFF;font-size:small;padding-top:5px;padding-bottom:5px">
+                                    * Choose `Awaited` in `Year` section if you have appeared in the selected exam
+                                    (10th/12th/Grad etc.) in current year and result is not declared as on.
+                                </td>
+                            </tr>
+                            <tr class="bg-arielle-smile text-white text-center">
+                                <th>
+                                    Exam.
+                                </th>
+                                <th>
+                                    Stream
+                                </th>
+                                <th>
+                                    School /College
+                                </th>
+                                <th>
+                                    Board / University
+                                </th>
+                                <th>
+                                    District
+                                </th>
+                                <th>
+                                    Roll No
+                                </th>
+                                <th>
+                                    Year
+                                </th>
+                                <th>
+                                    Subjects (, Sep)
+                                </th>
+                                <th style="min-width:50px">
+                                    Max.
+                                </th>
+                                <th style="min-width:50px">
+                                    Obt.
+                                </th>
+                                <th style="min-width:50px">
+                                    %Age
+                                </th>
+                            </tr>
+                            <tr>
+                                <th class="bg-arielle-smile text-white">
+                                    * 10th
+                                </th>
+                                <td align="center">
+                                    <div class="input-group input-group-sm">
+                                        <select name="txt_High_stream" id="txt_High_stream" class="form-control" style="width:100px;">
+                                            <option selected="selected" value="">Stream</option>
+                                            <option value="Arts">Arts</option>
+                                            <option value="Commerce">Commerce</option>
+                                            <option value="Science">Science</option>
+                                        </select>
+                                    </div>
+                                </td>
+                                <td align="center">
+                                    <div class="input-group input-group-sm">
+                                        <input name="High_School" type="text" class="form-control" id="High_School" style="width:100px;">
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="input-group input-group-sm">
+                                        <select name="txt_high_board" id="txt_high_board" class="form-control" style="width:100px;">
+                                            <option selected="selected" value=""></option>
+                                        </select>
+                                    </div>
+                                </td>
+
+                                <td>
+                                    <div class="input-group input-group-sm">
+                                        <select name="txt_high_district" id="txt_high_district" class="form-control" style="width:100px;">
+                                            <option selected="selected" value=""></option>
+                                        </select>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="input-group input-group-sm">
+                                        <input name="txt_high_rno" type="text" class="form-control" maxlength="15" id="txt_high_rno" style="width:95%;">
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="input-group input-group-sm">
+                                        <select name="txt_high_year" id="txt_high_year" class="form-control" style="width:100px;">
+                                            <option selected="selected" value=""></option>
+                                        </select>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="input-group input-group-sm">
+                                        <input name="txt_high_subjects" type="text" id="txt_high_subjects" class="form-control" style="width:85px;">
+                                    </div>
+                                </td>
+                                <td align="center">
+                                    <div class="input-group input-group-sm">
+                                        <input name="txt_high_max" type="text" maxlength="5" class="form-control" id="txt_high_max" onblur="javascript:calc('txt_high_max','txt_high_marks_obt','txt_high_per')">
+                                    </div>
+
+                                </td>
+                                <td align="center">
+                                    <div class="input-group input-group-sm">
+                                        <input name="txt_high_marks_obt" type="text" maxlength="5" class="form-control" id="txt_high_marks_obt" onblur="javascript:calc('txt_high_max','txt_high_marks_obt','txt_high_per')">
+                                    </div>
+
+                                </td>
+                                <td align="center">
+                                    <div class="input-group input-group-sm">
+                                        <input name="txt_high_per" type="text" maxlength="5" id="txt_high_per" class="form-control" onblur="javascript:return validate_per('txt_high_per');">
+                                    </div>
+
+                                </td>
+                            </tr>
+                            <tr id="myinter">
+                                <th class="bg-arielle-smile text-white">
+                                    12th/Dip.
+                                </th>
+                                <td align="center">
+                                    <div class="input-group input-group-sm">
+                                        <select name="txt_Inter_stream" id="txt_Inter_stream" class="form-control" style="width:100px;">
+                                            <option selected="selected" value="">Stream</option>
+                                        </select>
+                                    </div>
+                                </td>
+                                <td align="center">
+                                    <div class="input-group input-group-sm">
+                                        <input name="Inter_School" type="text" class="form-control" id="Inter_School" style="width:100px;">
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="input-group input-group-sm">
+                                        <select name="txt_inter_board" id="txt_inter_board" class="form-control" style="width:100px;">
+                                            <option selected="selected" value=""></option>
+                                        </select>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="input-group input-group-sm">
+                                        <select name="txt_inter_district" id="txt_inter_district" class="form-control" style="width:100px;">
+                                            <option selected="selected" value=""></option>
+                                        </select>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="input-group input-group-sm">
+                                        <input name="txt_inter_rno" type="text" maxlength="15" class="form-control" id="txt_inter_rno" style="width:95%;">
+                                    </div>
+                                </td>
+                                <td align="center">
+                                    <div class="input-group input-group-sm">
+                                        <select name="txt_inter_year" id="txt_inter_year" class="form-control" style="width:100px;">
+                                            <option selected="selected" value=""></option>
+                                        </select>
+                                    </div>
+                                </td>
+                                <td align="center">
+                                    <div class="input-group input-group-sm">
+                                        <input name="txt_inter_subjects" type="text" class="form-control" id="txt_inter_subjects" style="width:85px;">
+                                    </div>
+                                </td>
+                                <td align="center">
+                                    <div class="input-group input-group-sm">
+                                        <input name="txt_inter_max" type="text" maxlength="5" class="form-control" id="txt_inter_max" onblur="javascript:calc('txt_inter_max','txt_inter_marks_obt','txt_inter_per')">
+                                    </div>
+                                </td>
+                                <td align="center">
+                                    <div class="input-group input-group-sm">
+                                        <input name="txt_inter_marks_obt" type="text" maxlength="5" class="form-control" id="txt_inter_marks_obt" onblur="javascript:calc('txt_inter_max','txt_inter_marks_obt','txt_inter_per')">
+                                    </div>
+                                </td>
+                                <td align="center">
+                                    <div class="input-group input-group-sm">
+                                        <input name="txt_inter_per" type="text" class="form-control" maxlength="5" id="inter_per" onblur="javascript:return validate_per('txt_inter_per');">
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr id="mygrad">
+                                <th class="bg-arielle-smile text-white">
+                                    UG
+                                </th>
+                                <td align="center">
+                                    <div class="input-group input-group-sm">
+                                        <select name="txt_grad_stream" id="txt_grad_stream" class="form-control" style="width:100px;">
+                                            <option selected="selected" value="">Stream</option>
+                                        </select>
+                                    </div>
+                                </td>
+                                <td align="center">
+                                    <div class="input-group input-group-sm">
+                                        <input name="grad_school" type="text" class="form-control" id="grad_school" style="width:100px;">
+                                    </div>
+                                </td>
+                                <td align="center">
+                                    <div class="input-group input-group-sm">
+                                        <select name="txt_grad_board" id="txt_grad_board" class="form-control" style="width:100px;">
+                                            <option selected="selected" value=""></option>
+                                        </select>
+                                    </div>
+                                </td>
+                                <td align="center">
+                                    <div class="input-group input-group-sm">
+                                        <select name="txt_grad_district" id="txt_grad_district" class="form-control" style="width:100px;">
+                                            <option selected="selected" value=""></option>
+                                        </select>
+                                    </div>
+                                </td>
+                                <td align="center">
+                                    <div class="input-group input-group-sm">
+                                        <input name="txt_grad_rno" type="text" maxlength="15" class="form-control" id="txt_grad_rno" style="width:95%;">
+                                    </div>
+                                </td>
+                                <td align="center">
+                                    <div class="input-group input-group-sm">
+                                        <select name="txt_grad_year" id="txt_grad_year" class="form-control" style="width:100px;">
+                                            <option selected="selected" value=""></option>
+                                        </select>
+                                    </div>
+                                </td>
+                                <td align="center" style="min-width:130px">
+                                    <div class="input-group input-group-sm">
+                                        <input name="txt_grad_subjects" type="text" class="form-control" id="txt_grad_subjects" style="width:85px;">
+                                    </div>
+                                </td>
+                                <td align="center">
+                                    <div class="input-group input-group-sm">
+                                        <input name="txt_grad_max" type="text" maxlength="5" id="txt_grad_max" class="form-control" onblur="javascript:calc('txt_grad_max','txt_grad_marks_obt','txt_grad_per')">
+                                    </div>
+                                </td>
+                                <td align="center">
+                                    <div class="input-group input-group-sm">
+                                        <input name="txt_grad_marks_obt" type="text" maxlength="5" id="txt_grad_marks_obt" class="form-control" onblur="javascript:calc('txt_grad_max','txt_grad_marks_obt','txt_grad_per')">
+                                    </div>
+                                </td>
+                                <td align="center">
+                                    <div class="input-group input-group-sm">
+                                        <input name="txt_grad_per" type="text" maxlength="5" size="4" id="txt_grad_per" class="form-control" onblur="javascript:return validate_per('txt_grad_per');">
+                                    </div>
+
+                                </td>
+                            </tr>
+                            <tr id="mypg">
+                                <th class="bg-arielle-smile text-white">
+                                    PG
+                                </th>
+                                <td align="center">
+                                    <div class="input-group input-group-sm">
+                                        <select name="txt_PG_stream" id="txt_PG_stream" class="form-control" style="width:100px;">
+                                            <option selected="selected" value="">Stream</option>
+                                        </select>
+                                    </div>
+                                </td>
+                                <td align="center">
+                                    <div class="input-group input-group-sm">
+                                        <input name="txt_PG_school" type="text" class="form-control" id="txt_PG_school" style="width:100px;">
+                                    </div>
+                                </td>
+                                <td align="center">
+                                    <div class="input-group input-group-sm">
+                                        <select name="txt_PG_board" id="txt_PG_board" class="form-control" style="width:100px;">
+                                            <option selected="selected" value=""></option>
+                                        </select>
+                                    </div>
+                                </td>
+                                <td align="center">
+                                    <div class="input-group input-group-sm">
+                                        <select name="txt_PG_district" id="txt_PG_district" class="form-control" style="width:100px;">
+                                            <option selected="selected" value=""></option>
+                                        </select>
+                                    </div>
+                                </td>
+                                <td align="center">
+                                    <div class="input-group input-group-sm">
+                                        <input name="txt_PG_rno" type="text" maxlength="15" class="form-control" id="txt_PG_rno" style="width:95%;">
+                                    </div>
+                                </td>
+                                <td align="center">
+                                    <div class="input-group input-group-sm">
+                                        <select name="txt_PG_year" id="txt_PG_year" class="form-control" style="width:100px;">
+                                            <option selected="selected" value=""></option>
+                                        </select>
+                                    </div>
+                                </td>
+                                <td align="center">
+                                    <div class="input-group input-group-sm">
+                                        <input name="txt_PG_subjects" type="text" id="txt_PG_subjects" class="form-control" style="width:85px;">
+                                    </div>
+                                </td>
+                                <td align="center">
+                                    <div class="input-group input-group-sm">
+                                        <input name="txt_PG_max" type="text" maxlength="5" id="txt_PG_max" class="form-control" onblur="javascript:calc('txt_PG_max','txt_PG_marks_obt','txt_PG_per')">
+                                    </div>
+                                </td>
+                                <td align="center">
+                                    <div class="input-group input-group-sm">
+                                        <input name="txt_PG_marks_obt" type="text" maxlength="5" id="txt_PG_marks_obt" class="form-control" onblur="javascript:calc('txt_PG_max','txt_PG_marks_obt','txt_PG_per')">
+                                    </div>
+
+                                </td>
+                                <td align="center">
+                                    <div class="input-group input-group-sm">
+                                        <input name="txt_PG_per" type="text" maxlength="5" id="txt_PG_per" class="form-control" onblur="javascript:return validate_per('txt_PG_per');">
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-bordered table-responsive-sm table-responsive-md" style="width:100%">
+                        <thead>
+                            <tr class="bg-malibu-beach">
+                                <th class="text-white text-center">For B.Tech Exam (10+2 Subject Wise %Age)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div>
+                                        <table class="table table-bordered table-striped" style="width:100%">
+                                            <tbody>
+                                                <tr class="bg-arielle-smile text-white text-center">
+                                                    <th>
+                                                        Physics
+                                                    </th>
+                                                    <th>
+                                                        Chemistry
+                                                    </th>
+                                                    <th>
+                                                        Maths
+                                                    </th>
+                                                    <th>
+                                                        English
+                                                    </th>
+                                                    <th>
+                                                        Other
+                                                    </th>
+                                                    <th>
+                                                        PCM %Age
+                                                    </th>
+                                                    <th>
+                                                        Overall %Age
+                                                    </th>
+                                                </tr>
+                                                <tr>
+                                                    <td style="min-width:80px">
+                                                        <div class="input-group input-group-sm">
+                                                            <input name="txt_phy" type="text" maxlength="4" ng-pattern-restrict="^[0-9.]*$" id="txt_phy" class="form-control">
+                                                        </div>
+                                                    </td>
+                                                    <td style="min-width:80px">
+                                                        <div class="input-group input-group-sm">
+                                                            <input name="txt_chem" type="text" maxlength="4" ng-pattern-restrict="^[0-9.]*$" id="txt_chem" class="form-control">
+                                                        </div>
+                                                    </td>
+                                                    <td style="min-width:80px">
+                                                        <div class="input-group input-group-sm">
+                                                            <input name="txt_maths" type="text" maxlength="4" ng-pattern-restrict="^[0-9.]*$" id="txt_maths" class="form-control">
+                                                        </div>
+                                                    </td>
+                                                    <td style="min-width:80px">
+                                                        <div class="input-group input-group-sm">
+                                                            <input name="txt_eng" type="text" maxlength="4" ng-pattern-restrict="^[0-9.]*$" id="txt_eng" class="form-control">
+                                                        </div>
+                                                    </td>
+                                                    <td style="min-width:80px">
+                                                        <div class="input-group input-group-sm">
+                                                            <input name="txt_other_sub" type="text" maxlength="4" ng-pattern-restrict="^[0-9.]*$" id="txt_other_sub" class="form-control">
+                                                        </div>
+                                                    </td>
+                                                    <td style="min-width:80px">
+                                                        <div class="input-group input-group-sm">
+                                                            <input name="txt_pcm_per" type="text" value="87" maxlength="4" readonly="readonly" id="txt_pcm_per" class="form-control">
+                                                        </div>
+                                                    </td>
+                                                    <td style="min-width:80px">
+                                                        <div class="input-group input-group-sm">
+                                                            <input name="txt_ovrall_per" type="text" value="74" maxlength="4" readonly="readonly" id="txt_ovrall_per" class="form-control">
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="tab-pane" id="tab-eg2-3" role="tabpanel">
+                    @{
+                        if (ViewBag.Open == "Yes")
+                        {
+                            <div class="row" ng-show="payable>0">
+                                <div class="col-sm-12 col-md-6 col-xl-4">
+                                    <div class="card-shadow-primary border mb-3 card card-body border-primary">
+                                        <h5 class="card-title">Make Payment</h5>
+                                        <div class="row">
+                                         
+                                            <div class="col-md-12">
+                                                <label>Exam Fee (Rs./-)</label>
+                                                <div class="input-group input-group-sm">
+                                                    <input type="text" id="examfee" ng-model="examfee" class="form-control" readonly />
+                                                </div>
+                                            </div>
+                                            <div class="col-md-12" ng-show="blist[0].DisAmtFlag=='Yes'">
+                                                <label>Coupon Code <a style="color:green; text-decoration: underline; cursor:pointer;font-weight:bold" ng-click="GenerateCodeSMS();">Get Coupon Code</a></label>
+                                                <div class="input-group input-group-sm">
+                                                    <input type="text" id="couponcode" ng-model="couponcode" maxlength="6" ng-pattern-restrict="^[0-9a-zA-Z]*$" class="form-control" style="width:40px" />
+                                                    <a style="cursor:pointer;" ng-click="ValidateCouponCode()" class="btn btn-primary btn-shadow-danger text-white btn-sm ml-1">Apply</a>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-12">
+                                                <label>Discount Amt. (Rs./-)</label>
+                                                <div class="input-group input-group-sm">
+                                                    <input type="text" id="disAmt" ng-model="disAmt" ng-disabled="true" class="form-control" />
+                                                </div>
+                                            </div>
+                                            <div class="col-md-12">
+                                                <label>Payable Fee (Rs./-)</label>
+                                                <div class="input-group input-group-sm">
+                                                    <input type="text" id="payable" ng-model="payable" ng-disabled="true" class="form-control" />
+                                                </div>
+                                            </div>
+                                            <div class="col-md-12">
+                                                <center>
+                                                    <input type="button" value="Pay Now" ng-if="payable>0" class="btn btn-shadow-success btn-success btn-sm mt-2" />
+                                                </center>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 col-md-6 col-xl-8">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="alert alert-danger fade show" role="alert">
+                                                <div ng-if="blist[0].LabelInstructution!=''"> {{blist[0].LabelInstructution}}<br /></div>
+                                                <div ng-if="blist[0].NoPaymentAllowed!=''">{{blist[0].NoPaymentAllowed}}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12 mt-1">
+                                            <div class="alert alert-info fade show" role="alert">
+                                                * One Registration No. can be used to give only one exam / one fee payment. If you want to give another exam you have to proceed for it from signup.<br />
+                                                * Once You Pay Fee / Register For Entrance Exam, You Saved Details (Personal / Educational ) Can Not Be Changed.<br />
+                                                * You can have maximum 2 attempt (on different registrations) for the exam of any course.<br />
+                                                * In case of `Offline Payment` mode, you can deposit your fee at any admission office / center.
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <div class="row" ng-show="blist[0].DisAmtFlag=='Yes'">
+                                        <div class="col-md-12 mt-1">
+                                            <div class="alert alert-warning fade show" role="alert">
+                                                * Click To Get GLA University App. Link Through SMS and <a style="color:green; text-decoration: underline; cursor:pointer;font-weight:bold" ng-click="GenerateCodeSMS();">Get Coupon Code</a> To Get Immediate 200  Rs/- Discount In Exam Fee . (After Complete Installation & Login Through GLA University App).<br />
+                                                * Note : You can use this Coupon Code only one time and this Coupon Code is not transferrable.
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            
+                            <div class="row" ng-show="payable==0">
+                                <div class="col-sm-12 col-md-6 col-xl-4">
+                                    <div class="card-shadow-primary border mb-3 card card-body border-success">
+                                        <h5 class="card-title">Payment Details</h5>
+                                        <div class="widget-content">
+                                            <div class="widget-content-outer">
+                                                <div class="widget-content-wrapper">
+                                                    <div class="widget-content-left">
+                                                        <div class="widget-heading">Payment(Rs./-)</div>
+                                                    </div>
+                                                    <div class="widget-content-right">
+                                                        <div class="widget-numbers line-height-1 text-primary"><span>{{paymentSucc[0].Amt}}</span></div>
+                                                    </div>
+                                                </div>
+                                                <div class="widget-progress-wrapper mt-1">
+                                                    <div class="progress-bar-xs progress">
+                                                        <div class="progress-bar bg-success" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" style="width: 100%;"></div>
+                                                    </div>
+                                                    <div class="progress-sub-label">
+                                                        <div class="sub-label-left">Pay Mode</div>
+                                                        <div class="sub-label-right">{{paymentSucc[0].Mode}}</div>
+                                                    </div>
+                                                    <div class="progress-sub-label">
+                                                        <div class="sub-label-left">Bank</div>
+                                                        <div class="sub-label-right">{{paymentSucc[0].Bank}}</div>
+                                                    </div>
+                                                    <div class="progress-sub-label">
+                                                        <div class="sub-label-left">Paid On</div>
+                                                        <div class="sub-label-right">{{paymentSucc[0].PayOn}}</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 col-md-6 col-xl-8">
+                                    <div class="card-shadow-primary border mb-3 card card-body border-success">
+                                        <h5 class="card-title">Book Your Exam</h5>
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <table class="table table-bordered table-striped table-responsive-sm" style="width:100%">
+                                                    <tr class="bg-malibu-beach text-white text-center">
+                                                        <th>SNo</th>
+                                                        <th>Document Type</th>
+                                                        <th>Upload/Download</th>
+                                                        <th>Upl.On</th>
+                                                        <th></th>
+                                                    </tr>
+                                                    <tr ng-repeat="x in docList">
+                                                        <td align="center">{{$index+1}}</td>
+                                                        <td>{{x.Doc}}</td>
+                                                        <td>
+                                                            <input type="file" id="file_{{$index}}" ng-show="x.On==''" accept="image/jpg,image/JPG" onchange="ValidateSize(this);" />
+                                                            @*<input type="file" id="adhar" ng-show="x.Doc=='Aadhar Card' && x.On==''" accept="image/jpg,image/jpeg" onchange="ValidateSize(this);" />*@
+                                                            <a ng-show="x.On!=''" class="text-blue" style="cursor:pointer" ng-click="OpenPic(x.Url)"> <u>Click Here To View It</u> </a>
+                                                        </td>
+                                                        <td align="center">
+                                                            {{x.On==''?'----':x.On}}
+                                                        </td>
+                                                        <td align="center">
+                                                            <input type="button" ng-show="x.On==''" class="btn btn-sm btn-success btn-hover-shine" value="Upload" ng-click="Upload(x.Doc,$index)" />
+                                                        </td>
+                                                    </tr>
+                                                    
+                                                </table>
+                                            </div>
+                                        </div>
+                                        <div ng-show="paymentSucc[0].BookExam=='Yes' && AllDocUploaded=='Yes'">
+                                            <hr />
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <label>Exam District</label>
+                                                    <div class="input-group input-group-sm">
+                                                        <div class="input-group-prepend">
+                                                            <span class="input-group-text bg-arielle-smile text-white" id="basic-addon12"><i class="lnr-tag"></i></span>
+                                                        </div>
+                                                        <select class="form-control" id="dist" ng-model="dist" ng-change="DistrictChange()">
+                                                            <option value="">Exam District</option>
+                                                            <option ng-repeat="x in dlist" value="{{x.Value}}">{{x.Text}}</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label>Exam Center</label>
+                                                    <div class="input-group input-group-sm">
+                                                        <div class="input-group-prepend">
+                                                            <span class="input-group-text bg-arielle-smile text-white" id="basic-addon12"><i class="lnr-tag"></i></span>
+                                                        </div>
+                                                        <input type="text" autocomplete="off" class="form-control" disabled="disabled" id="examcenter" ng-model="examcenter" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div ng-show="dchange[0].Text=='Admission Office'">
+                                                
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <label>Exam Date</label>
+                                                        <div class="input-group input-group-sm">
+                                                            <div class="input-group-prepend">
+                                                                <span class="input-group-text bg-arielle-smile text-white" id="basic-addon5"><i class="lnr-calendar-full"></i></span>
+                                                            </div>
+                                                            <input type="text" autocomplete="off" class="form-control" id="examdate2" ng-model="examdate2" onchange="dateChange(); return false;" />
+                                                        </div>
+
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label>Exam Start At </label>
+                                                        <div class="input-group input-group-sm">
+                                                            <div class="input-group-prepend">
+                                                                <span class="input-group-text bg-arielle-smile text-white" id="basic-addon7"><i class="lnr-clock"></i></span>
+                                                            </div>
+                                                            <select class="form-control" id="examTime" ng-model="examTime" aria-label="type" aria-describedby="basic-addon7">
+                                                                <option ng-repeat="x in tlist" value="{{x.Value}}">{{x.Text}}</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="row mt-1">
+                                                    <div class="col-md-6">
+                                                        <span><b>Duration : </b> {{blist[0].ExamDuration}}</span>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div style="display:flex"> <b class="text-primary">Negative Marking : </b><p ng-bind-html="blist[0].ExamNegetive|trustAsHtml"></p></div>
+                                                    </div>
+                                                </div>
+                                                <div class="row mt-3">
+                                                    <div class="col-md-12">
+                                                        <div class="alert alert-info" role="alert">
+                                                            <span><b class="text-secondary"> Exam Address : </b>{{dchange[0].Value.split('$')[0]}}</span><br />
+                                                            <span><b class="text-secondary"> Contact Number : </b>{{dchange[0].Value.split('$')[1]}}</span><br />
+                                                            <span><b class="text-secondary"> Contact Timing : </b>{{dchange[0].Value.split('$')[2]}}</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <input type="button" class="btn btn-success btn-sm btn-hover-shine mt-2 pull-right" value="Book Slot" ng-click="Bookexam()" />
+                                        </div>
+                                        <div ng-show="paymentSucc[0].BookExam=='No'">
+                                            <div class="pull-right text-white" ng-bind-html="paymentSucc[0].ExamAlertText|trustAsHtml"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="card-shadow-primary border mb-3 card card-body border-primary">
+                                <div class="row">
+                                    <div class="col-md-12 mt-1" style="font-size:small">
+                                        <div ng-if="blist[0].LabelInstructution!=''"> <span class="text-danger" style="font-size:small">{{blist[0].LabelInstructution}}</span><br /></div>
+                                        <div ng-if="blist[0].NoPaymentAllowed!=''">  <span class="text-danger" style="font-size:small">{{blist[0].NoPaymentAllowed}}</span><br /></div>
+                                        <div class="alert alert-danger" role="alert">
+                                            * Click To Get GLA University App. Link Through SMS and <a style="color:green; text-decoration: underline; cursor:pointer; " onclick="GenerateCodeSMS(); return false;">Get Coupon Code</a> To Get Immediate 200  Rs/- Discount In Exam Fee . (After Complete Installation & Login Through GLA University App).<br />
+                                            * Note : You can use this Coupon Code only one time and this Coupon Code is not transferrable.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+                <div class="tab-pane" id="tab-eg2-4" role="tabpanel">
+                    <table class="table table-bordered table-responsive-sm table-responsive-md">
+                        <tr class="bg-arielle-smile text-white text-center">
+                            <th style="min-width:10px">#</th>
+                            <th style="min-width:40px">Pay Mode</th>
+                            <th style="min-width:50px">Bank</th>
+                            <th style="min-width:50px">Amount</th>
+                            <th style="min-width:50px">Paid On</th>
+                            <th style="min-width:50px">Status</th>
+                            @*<th style="min-width:80px">Exam City</th>
+                            <th style="min-width:80px">Exam At</th>
+                            <th style="min-width:80px">Exam Stat.</th>*@
+                            <th></th>
+                        </tr>
+                        <tr ng-repeat="x in lpay" class="text-center">
+                            <td>{{$index+1}}</td>
+                            <td>{{x.Mode}}</td>
+                            <td>{{x.Bank}}</td>
+                            <td>{{x.Amt}}</td>
+                            <td>{{x.PayOn}}</td>
+                            <td><span class="badge badge-{{x.PayClass}}">{{x.PayStatus}}</span></td>
+                            @*<td>{{x.ExamCity}}</td>
+                            <td>{{x.ExamAt}}</td>
+                            <td>
+                                <div>
+                                    <a href="javascript:void(0);" style="cursor:pointer;text-decoration:underline" class="text-white btn btn-sm btn-shadow-danger btn-{{x.ExamClass}}">{{x.ExamStatus}}</a>
+                                </div>
+                            </td>*@
+                            <td>
+                                <div ng-bind-html="x.Print|trustAsHtml"></div>
+                            </td>
+                        </tr>
+                        <tr ng-show="lpay.length==0">
+                            <td colspan="7">
+                                <div class="alert alert-danger">Sorry !! No Payment History Found ...</div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    
+</div>
+@*pay now*@
+<script src="~/Scripts/jqueryLive.min.js"></script>
+<script src="~/assets/bootstrap-datepicker/bootstrap-datepicker.min.js"></script>
+<script src="~/assets/bootstrap-daterangepicker/daterangepicker.js"></script>
+@*pay now end *@
+
+<script src="~/Scripts/MyAngularScript/PersonalDetailsUpdate.js"></script>
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>
+
+<script>
+    function ValidateSize(file)
+    {
+
+        var fileName = document.getElementById(file.id).value.toLowerCase();
+        
+        if ((fileName.endsWith('.JPG') || fileName.endsWith('.jpg')))
+        {
+        } else
+        {
+            alert('Please upload Image(.jpg) file only.');
+            $(file).val('');
+            return false;
+        }
+        var FileSize = file.files[0].size / 1024 / 1024; // in MB
+        if (FileSize > 3)
+        {
+            alert('Your file should not larger than 3 MB');
+            $(file).val(''); //for clearing with Jquery
+            return false;
+        }
+    }
+   
+            function dateChange()
+            {
+                $.ajax({
+                    type: "POST",
+                    url: "/NewAdmission/ValidateDate",
+                    data: '{dt: "' + $("#examdate2").val() + '" }',
+                    contentType: "application/json; charset=utf-8",
+                    dataType: "json",
+                    success: function (response)
+                    {
+                        if (response.toString() == "0")
+                        {
+
+                        } else
+                        {
+                            alert(response.responseText);
+                            $("#examdate2").val("");
+                        }
+                    },
+                    failure: function (response)
+                    {
+                        alert(response.responseText);
+                        $("#examdate2").val("");
+                    },
+                    error: function (response)
+                    {
+                        alert(response.responseText);
+                        $("#examdate2").val("");
+                    }
+                });
+            }
+            var today = new Date();
+            var start2 = (today.getMonth() + 1) + "/" + today.getDate() + "/" + today.getFullYear();
+            var d_rangefrom_hostel2 = $('#examdate2').datepicker({
+                startDate: start2,
+                toggleActive: true,
+                autoclose: true,
+                todayHighlight: true
+            });
+            function openMyPayPopUp(popUrl, reqType, w, h)
+            {
+
+                var width = 0;
+                var height = 0;
+                var left = 0;
+                var top = 0;
+                if (w == 0)
+                {
+                    width = screen.width;
+                    height = screen.height;
+                    left = 0;
+                    top = 0;
+                }
+                else
+                {
+                    width = w;
+                    height = h;
+                    left = (screen.width - width) / 2;
+                    top = (screen.height - height) / 2;
+                }
+                var params = 'width=' + width + ', height=' + height;
+
+                params += ', top=' + top + ', left=' + left;
+
+                params += ', directories=no';
+
+                params += ', fullscreen=no';
+
+                params += ', addressbar = no';
+
+                params += ', location=no';
+
+                params += ', menubar=no';
+
+                params += ', resizable=no';
+
+                params += ', scrollbars=yes';
+
+                params += ', titlebar = no';
+
+                params += ', status=no';
+
+                params += ', toolbar=no';
+
+                var openWindow = window.open(popUrl, 'Payment', params);
+                if (openWindow == null || typeof (openWindow) == 'undefined')
+                {
+                    alert('Your Browser`s Popup is block. Please Allow/Unblock Your Pop-Up From Browser`s Setting To Open This Link....');
+                }
+                else
+                {
+                    if (reqType != "")
+                        window.location = "RedirectRequest.aspx?Type=" + reqType;
+                    openWindow.focus();
+                }
+
+            }
+            function generateUUID()
+            {
+                var d = new Date().getTime();
+                var uuid = 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c)
+                {
+                    var r = (d + Math.random() * 16) % 16 | 0;
+                    d = Math.floor(d / 16);
+                    return (c == 'x' ? r : (r & 0x7 | 0x8)).toString(16);
+                });
+                return uuid.toUpperCase();
+            }
+
+            function PrintPopUp(popUrl, w, h)
+            {
+
+                var width = 0;
+                var height = 0;
+                var left = 0;
+                var top = 0;
+                if (w == 0)
+                {
+                    width = screen.width;
+                    height = screen.height;
+                    left = 0;
+                    top = 0;
+                }
+                else
+                {
+                    width = w;
+                    height = h;
+                    left = (screen.width - width) / 2;
+                    top = (screen.height - height) / 2;
+                }
+                var params = 'width=' + width + ', height=' + height;
+
+                params += ', top=' + top + ', left=' + left;
+
+                params += ', directories=no';
+
+                params += ', fullscreen=no';
+
+                params += ', addressbar = no';
+
+                params += ', location=no';
+
+                params += ', menubar=no';
+
+                params += ', resizable=no';
+
+                params += ', scrollbars=yes';
+
+                params += ', titlebar = no';
+
+                params += ', status=no';
+
+                params += ', toolbar=no';
+
+                var openWindow = window.open(popUrl, generateUUID(), params);
+                if (openWindow == null || typeof (openWindow) == 'undefined')
+                {
+                    alert('Your Browser`s Popup is block. Please Allow/Unblock Your Pop-Up From Browser`s Setting To Open This Link....');
+                }
+                else
+                {
+
+                    openWindow.focus();
+                }
+                return false;
+            }
+            function MyLoadModalDivNow()
+            {
+
+                var bcgDiv = document.getElementById("divBackground");
+                var mydiv = document.getElementById("mydiv");
+
+                bcgDiv.style.display = "block";
+                mydiv.style.display = "block";
+                return false;
+            }
+
+            function MyHideModalDiv()
+            {
+
+                var bcgDiv = document.getElementById("divBackground");
+                var mydiv = document.getElementById("mydiv");
+
+                bcgDiv.style.display = "none";
+                mydiv.style.display = "none";
+                return false;
+            }
+</script>

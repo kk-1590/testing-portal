@@ -1,0 +1,43 @@
+﻿
+@{
+    ViewBag.Title = "HelpDesk";
+}
+
+@{
+    int i = 0;
+    foreach (var item in (ViewBag.myList as List<StudentPortalMaterial.Models.HelpD>))
+    {
+        i++;
+        <div class="card mb-3">
+            <div class="card-body">
+                <div class="media">
+                    <div class="media-body ml-4">
+                        <a class="text-bold" style="display: -webkit-inline-box;"><i class="badge bg-success text-white">@i</i> &nbsp; @Html.Raw(item.Question)</a>
+                        <div class="mt-2">
+                            @Html.Raw(item.Answer)
+                        </div>
+
+                        <div class="small mt-2">
+                            <span href="javascript:void(0)" class="text-muted pull-right">@item.On</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+}
+
+@*<div class="card mb-3">
+    <div class="card-header-tab card-header">
+        <div class="card-header-title">
+            <i class="header-icon lnr-user icon-gradient bg-malibu-beach"> </i>
+            Help Desk
+        </div>
+       
+    </div>
+    <div class="card-body">
+       
+    </div>
+ </div>*@
+
+

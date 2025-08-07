@@ -1,0 +1,59 @@
+﻿
+@{
+    ViewBag.Title = "Syllabus";
+}
+
+
+<div ng-controller="syllabusCtrl">
+    <div ng-cloak>
+        <div class="card mb-3">
+                <div class="card-header">
+                    <i class="header-icon lnr-book icon-gradient bg-malibu-beach"></i> Syllabus
+                </div>
+                <div class="card-body">
+                    <div class="spinner-border text-info" role="status" id="load">
+
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 col-xl-4" ng-repeat="x in syl">
+                            <div class="card mb-3 widget-content">
+                                <div class="widget-content-wrapper">
+                                    <div class="widget-content-left">
+                                        <div class="widget-heading"><i class="fa fa-book-open icon-gradient bg-malibu-beach"></i> {{x.SubCode}} ({{x.SubTitle}})</div>
+                                        <div class="widget-subheading">{{x.SubName}}</div>
+                                        <div class="widget-subheading text-primary">Credit : {{x.Credit}}</div>
+                                    </div>
+                                    <div class="widget-content-right">
+                                        <div class="widget-numbers"><i class="fa fa-file-pdf icon-gradient bg-danger" style="cursor:pointer;" ng-click="openP(x.Url)"></i> </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </div>
+</div>
+
+
+
+
+<script>
+    app.controller("syllabusCtrl", function ($scope, myService) {
+        $scope.syl = [];
+        var Path = "/MyAccount/GetSyllabus";
+        var noP = "";
+        var feeSp = myService.UserLogin(noP, Path);
+        feeSp.then(function (d) {
+            $scope.syl = d.data;
+            $("#load").hide();
+        });
+
+        $scope.openP = function (url) {
+            openMyPayPopUp(url, 0, 0);
+        }
+    });
+   
+</script>
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>
+<script src="~/Scripts/MyAngularScript/MyPopup.js"></script>

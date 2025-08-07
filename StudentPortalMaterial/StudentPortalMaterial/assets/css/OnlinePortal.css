@@ -1,0 +1,79 @@
+﻿.bg-arielle-smile {
+    background-image: linear-gradient(to right, #0b9a8d 0%, #0b9a8d 100%) !important;
+}
+
+.bg-info, .bg-alternate, .bg-primary {
+    background-color: #0b9a8d !important;
+}
+
+.bg-plum-plate, .bg-deep-blue, .bg-malibu-beach {
+    background-image: linear-gradient(to right, #0b9a8d 0%, #0b9a8d 100%) !important;
+}
+
+.sw-theme-arrows > .nav .nav-link.active {
+    color: #ffffff;
+    border-color: #0b9a8d !important;
+    background: #0b9a8d !important;
+    cursor: pointer;
+}
+
+
+
+    .sw-theme-arrows > .nav .nav-link.active::after {
+        border-left-color: #0b9a8d !important;
+    }
+
+.text-info {
+    color: #0b9a8d !important;
+}
+
+.ribbon-info {
+    background: #0b9a8d !important;
+}
+
+.ribbon-bookmark.ribbon-info:before {
+    border-color: #0b9a8d !important;
+    border-right-color: transparent !important;
+}
+
+.ribbon-bookmark.ribbon-right.ribbon-info:before {
+    border-right-color: #0b9a8d !important;
+    border-left-color: transparent !important;
+}
+
+.ribbon-bookmark.ribbon-vertical-l.ribbon-info:before,
+.ribbon-bookmark.ribbon-vertical-r.ribbon-info:before {
+    border-right-color: #0b9a8d !important;
+    border-bottom-color: transparent !important;
+}
+
+.ribbon-info.ribbon-corner:before {
+    border-top-color: #0b9a8d !important;
+    border-left-color: #0b9a8d !important;
+}
+
+.ribbon-info.ribbon-corner.ribbon-right:before {
+    border-right-color: #0b9a8d !important;
+    border-left-color: transparent !important;
+}
+
+.ribbon-info.ribbon-corner.ribbon-bottom:before {
+    border-top-color: transparent !important;
+    border-bottom-color: #0b9a8d !important;
+}
+.alert-info {
+    background-color: #2ac9ba !important;
+    border-color: #2ac9ba !important;
+    color: #ffffff !important;
+}
+.btn-primary,.btn-info {
+    color: #fff;
+    background-color: #2ac9ba !important;
+    border-color: #2ac9ba !important;
+}
+.topSec p {
+    background: #0b9a8d !important;
+}
+.prev, .next {
+    background-image: radial-gradient(circle 248px at center, #0b9a8d 0%, #0b9a8d 7%, #0b9a8d 100%) !important;
+}

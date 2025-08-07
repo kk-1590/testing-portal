@@ -1,0 +1,178 @@
+﻿
+<div id="MyLoader" style="display:none">
+    <div style="width: 100%; height: 100%; top: 0px; left: 0px; position: fixed; z-index: 1051; text-align: center; background:black;  opacity:.8;"></div>
+    @*<div style="border-radius:50%; position: fixed;top: 50%;left: 50%;width: 90px;height: 90px;padding-top: 23px;margin-left: -45px;margin-top: -45px; text-align:center;z-index: 2;"><i class="fa fa-spin fa-hourglass fa-5x " style='color:#0178bc;'></i></div>*@
+    <div style="border-radius:50%; position: fixed;top: 50%;left: 50%;width: 90px;height: 90px;padding-top: 23px;margin-left: -45px;margin-top: -45px; text-align:center;z-index:1052;">
+        <div class="wait-container">
+            <div class="dot dot-1"></div>
+            <div class="dot dot-2"></div>
+            <div class="dot dot-3"></div>
+        </div>
+        <svg version="1.1">
+            <defs>
+                <filter id="goo">
+                    <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
+                    <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 21 -7" />
+                </filter>
+            </defs>
+        </svg>
+    </div>
+</div>
+
+<div ng-controller="clubCtrl">
+    <div ng-cloak ng-if="val==true">
+
+
+        <div class="card">
+            
+            <div class="card-header text-primary">
+                <i class="header-icon lnr-alarm icon-gradient bg-love-kiss"> </i>{{list.length==1?'GLAMS Notification':'GLAMS Notifications'}} &nbsp;&nbsp;<span class="badge bg-danger text-white">{{list.length}} </span>
+                <div class="btn-actions-pane-right actions-icon-btn">
+                    <div role="group" class="btn-group-sm btn-group">
+                        <div class="input-group">
+                            <select class="form-control input-sm" id="type">
+                                <option value="">All</option>
+                                <option value="Update">Update</option>
+                                <option value="New">New</option>
+                                <option value="Notification">Notification</option>
+                            </select>
+                        </div>&nbsp;&nbsp;
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="text" placeholder="Search...">
+                            <div class="input-group-append" style="cursor:pointer" ng-click="Search()"><span class="input-group-text"><i class="fa fa-search"></i></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                @*<input type="checkbox" class="form-control" ng-model="x.Sel" style="margin-top:13px !important" />&nbsp;&nbsp; <a ng-show="x.FileName!=''" target="_blank" href="../assets/office_docs/GlamUpdate/{{x.FileName}}.pdf" style="margin-top:14px">&nbsp;&nbsp;&nbsp<i class="fa fa-clipboard text-bold text-danger"></i></a>*@
+                
+                <div class="card-shadow-primary mb-2 card card-body"  ng-repeat="x in list|startFrom:(currentPage-1)*entryLimit | limitTo:entryLimit">
+                    <div class="">
+                        <div class="widget-content-left">
+                            <div class="row">
+                                <div class="col-md-6 col-xl-10">
+                                    <span class="pull-left badge badge-success">{{entryLimit*currentPage+$index+1-50}}</span> <b ng-class="{'text-success':x.Type=='New','text-info':x.Type=='Update','text-primary':x.Type=='Notification'}">{{x.Type}}</b>
+                                </div>
+                             
+                                <div class="col-md-6 col-xl-2">
+                                    <div class="widget-subheading ng-binding pull-right"><i class="bg-malibu-beach icon-gradient lnr-calendar-full"></i> {{ x.On}}</div>
+                                </div>
+                            </div>
+                            <hr />
+                            <div class="row" style="margin-left: 0px; margin-right: 0px">
+                                <div class="col-sm-12">
+                                    @*<div style="display: flex"><u><b ng-class="{'text-success':x.Type=='New','text-info':x.Type=='Update','text-primary':x.Type=='Renew'}">{{$index+1}} . {{x.Type}}</b></u> </div>*@
+                                    <p style="margin-left: 20px" ng-bind-html="x.Desc| to_trusted"></p>
+                                    <a ng-show="x.SeenOn==''" class="btn btn-sm btn-primary text-white btn-hover-shine pull-right" style="cursor: pointer" ng-click="seen(x.Id)"><i class="fa fa-eye"></i> Mark As Seen</a>
+                                    <span ng-show="x.SeenOn!=''" class="badge bg-success pull-right text-white">Seen On {{x.SeenOn}}</span>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row" ng-show="list.length>0">
+                    <div class="col-md-12 pull-right">
+                        <pagination class="pagination-sm" page="currentPage" max-size="noOfPages" total-items="totalItems" items-per-page="entryLimit" boundary-links="true" rotate="false"></pagination>
+                    </div>
+                </div>
+                <div class="alert alert-danger" ng-show="list.length==0">
+                        Sorry !! No GLAMS Notification Found For This Search
+                </div>
+               @* <div class="widget-content-wrapper">
+                   
+                    <div class="row" style="margin-left: 0px; margin-right: 0px" ng-repeat="x in list">
+                        <div class="col-sm-12">
+                            <div style="display: flex"><u><b ng-class="{'text-success':x.Type=='New','text-info':x.Type=='Update','text-primary':x.Type=='Renew'}">{{$index+1}} . {{x.Type}}</b></u>  <input type="checkbox" class="form-control" ng-model="x.Sel" style="margin-top:13px !important" />&nbsp;&nbsp; <a ng-show="x.FileName!=''" target="_blank" href="../assets/office_docs/GlamUpdate/{{x.FileName}}.pdf" style="margin-top:14px">&nbsp;&nbsp;&nbsp<i class="fa fa-clipboard text-bold text-danger"></i></a> </div>
+                            <p style="margin-left: 20px" ng-bind-html="x.Desc| to_trusted"></p>
+                            <a class="btn btn-sm btn-primary text-white btn-hover-shine pull-right" style="cursor: pointer" ng-click="seen(x.Id)"><i class="fa fa-eye"></i> Mark As Seen</a><br />
+                            <hr />
+                        </div>
+
+                    </div>
+                   
+                </div>*@
+            </div>
+        </div>
+    </div>
+
+    <br />
+</div>
+<script>
+    app.filter('to_trusted', ['$sce', function ($sce)
+    {
+        return function (text)
+        {
+            return $sce.trustAsHtml(text);
+        };
+    }]);
+    app.filter('startFrom', function ()
+    {
+        return function (input, start)
+        {
+            if (input)
+            {
+                start = +start;
+                return input.slice(start);
+            }
+            return {};
+        };
+    });
+    app.controller("clubCtrl", function ($scope, myService, $location) {
+
+        var ur = $location.$$absUrl.split('?');
+        var qParam = ur[1].split('=')[1];
+        $scope.list = [];
+        $scope.val = true;
+        $scope.manualSearch = 'No';
+        $scope.BlockLoad = function () {
+            var Path = "/MyAccount/GetGlamBlockData";
+            var User = { P1: $('#type').val(), P2: $('#text').val() ,P3:qParam};
+            var getData = myService.UserLogin(User, Path);
+            getData.then(function success(d) {
+                $scope.list = d.data.list;
+
+                $scope.currentPage = 1;
+                $scope.totalItems = $scope.list.length;
+                $scope.entryLimit = 50; // items per page
+                $scope.noOfPages = Math.ceil($scope.totalItems / $scope.entryLimit);
+
+                if ($scope.list.length == 0 && $scope.manualSearch == 'No' && qParam=='No')
+                {
+                    $('#MyLoader').show();
+                    //window.location = d.data.path;
+                   
+                    location.reload();
+                }
+                
+            }, function error(d)
+            {
+                $('#MyLoader').hide();
+                console.log(d);
+            });
+        }
+        $scope.BlockLoad();
+        $scope.Search = function () { $scope.manualSearch = 'Yes'; $scope.BlockLoad(); }
+        $scope.seen = function (id)
+        {
+            $scope.manualSearch = 'No';
+            var flist = {Text:id};
+            var Path = "/MyAccount/Seen";
+            var getData3 = myService.UserLogin(flist, Path);
+            getData3.then(function (d)
+            {
+                if (d.data.toString().indexOf("ok") != -1)
+                {
+                    $scope.BlockLoad();
+                } else
+                {
+                    swal(d.data);
+
+                }
+            });
+       }
+    });
+</script>
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>

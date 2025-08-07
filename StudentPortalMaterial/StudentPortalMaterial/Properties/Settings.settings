@@ -1,0 +1,12 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="StudentPortalMaterial.Properties" GeneratedClassName="Settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="StudentPortalMaterial_hostelService_hostelbooking_service" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://hostel.glauniversity.in/hostelbooking_service.asmx</Value>
+    </Setting>
+    <Setting Name="StudentPortalMaterial_AdmissionService_Admission" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://glauniversity.in/Admission.asmx</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>

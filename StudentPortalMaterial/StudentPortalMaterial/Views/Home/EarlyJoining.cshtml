@@ -1,0 +1,603 @@
+﻿
+@{
+    ViewBag.Title = "EarlyJoining";
+}
+<link href="~/assets/bootstrap-datepicker/bootstrap-datepicker.min.css" rel="stylesheet" />
+<link href="~/assets/bootstrap-daterangepicker/daterangepicker.css" rel="stylesheet" />
+<div ng-controller="ctrlEarlyJoining" ng-cloak>
+
+
+    <div class="card mb-2">
+        <div class="card-header">
+            <i class="header-icon icon-gradient bg-malibu-beach lnr-car"></i> Early Joining Request Form
+            &nbsp;&nbsp; <div class="spinner-border text-info" id="load"></div>
+        </div>
+        <div class="card-body">
+            @if (ViewBag.FeeDues == "No")
+            {
+            <div ng-if="dlist.length>0">
+                @*<div class="alert alert-success" ng-bind-html="flag"></div>*@
+                <table class="mt-2 table table-bordered w-100" style="width:100%">
+                    <thead>
+                        <tr class="bg-malibu-beach text-white">
+                            <th style="text-align:center">Placed Company</th>
+                            <th style="text-align:center">Apply Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="x in dlist">
+                            <td style="width:60%">
+                                {{x.CmpName}}<br />
+                                <span><b>Drive Date : </b>{{x.HrEmail=='0'?'External Placement':x.HrEmail}}</span><br />
+                                <i class="fa fa-calendar icon-gradient bg-malibu-beach"></i><span class="text-bold text-primary"> Join Date : {{x.JoinDate}}</span><br />
+                                <a href="#" style="text-decoration: underline" class="text-danger" ng-click="openP(x.EID)">View Joining Letter</a><br />
+                                <span class="text-bold text-secondary">Apply On : {{x.ApplyOn}}</span>
+                            </td>
+                            <td style="width:40%">
+                                <table style="border: none !important;width:100%">
+                                    <tr ng-repeat="y in x.AppPerson">
+                                        <td style="border: none !important">
+                                            <span class="text-bold" ng-class="{'text-primary':y.AppStatus=='Pending','text-success':y.AppStatus=='Approved','text-danger':y.AppStatus=='Rejected'}">{{y.AppName}} - {{y.AppDesg}} ({{y.AppStatus=='Pending'?'Waiting':y.AppOn}}) <span ng-if="y.AppRemark!=''">,Remark : {{y.AppRemark}}</span>
+
+</td>
+                                    </tr>
+
+                                </table>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="hide" id="divm">
+                <form name="frm" ng-submit="submit() && $frm.valid">
+                    <span class="badge mb-2 text-capitalize w-100 " style="font-size:medium !important">* In case of any discrepancy related to placement data contact <span class="text-bold text-success"> Mr. Mastram (Academic Block - I) </span></span>
+                    <hr />
+                    <div class="row">
+                        <div class="col-md-6 col-xl-3 mt-1">
+                            <label>Placement Source</label>
+                            <select class="form-control" id="sourse" ng-model="Data.PlacementSource" ng-change="PlacementSource()" required>
+                                <option></option>
+                                <option>Internal</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 col-xl-3 mt-1">
+                            <label>Placed Company</label>
+                            <select class="form-control" id="company" ng-model="Data.DtPlacedCompany" ng-change="CompanyChange()" required>
+                                <option></option>
+                                <option ng-repeat="x in company" value="{{x.CmpName}}">{{x.CmpName}}</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 col-xl-3 mt-1">
+                            <label>HR Person's Name</label>
+                            <input id="txt_hrName" type="text" ng-model="Data.HrName" class="form-control input-sm" ng-disabled="true" required />
+                            <input type="text" ng-model="Data.CmpId" class="form-control input-sm hide" />
+                            <input type="text" ng-model="Data.RefNo" class="form-control input-sm hide" />
+                            <input type="text" ng-model="Data.RelatedId" class="form-control input-sm hide" />
+                            <input type="text" ng-model="Data.RelatedName" class="form-control input-sm hide" />
+                            <input type="text" ng-model="Data.Date" class="form-control input-sm hide" />
+                        </div>
+                        <div class="col-md-6 col-xl-3 mt-1">
+                            <label>HR Contact No</label>
+                            <input id="txt_hrContact" type="text" ng-model="Data.HrContact" ng-disabled="true" class="form-control input-sm" required />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 col-xl-3 mt-1">
+                            <label>HR Email</label>
+                            <input id="txt_hrEmail" type="text" ng-model="Data.HrEmail" ng-disabled="true" class="form-control input-sm" required />
+                        </div>
+                        <div class="col-md-6 col-xl-3 mt-1">
+                            <label>Type Of Joining</label>
+                            <select class="form-control input-sm" ng-model="Data.TypeOfPlacement" required>
+                                <option></option>
+                                <option>Internship</option>
+                                <option>Full Time</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 col-xl-3 mt-1">
+                            <label>Stipend/CTC (<small class="text-primary">Per Month</small>)</label>
+                            <input id="txt_ctc" type="text" class="form-control input-sm" ng-pattern-restrict="^[0-9]*$" ng-model="Data.Ctc" required />
+                        </div>
+                        <div class="col-md-6 col-xl-3 mt-1">
+                            <label>Offer/Joining Letter (*pdf)</label>
+                            <input id="File1" type="file" class="form-control bg-primary text-white" accept="application/pdf" onchange="ValidateSize(this)" required />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 col-xl-3 mt-1">
+                            <label>Expected Joining Date</label>
+                            <input id="JoinDt" type="text" ng-model="Data.JoinDt" autocomplete="off" class="form-control input-sm" required />
+                        </div>
+                        <div class="col-md-6 col-xl-3 mt-1">
+                            <label>Company Country</label>
+                            <input id="country" type="text" ng-model="Data.CompanyCountry" autocomplete="off" ng-disabled="true" class="form-control input-sm" required />
+                            @*<select class="form-control input-sm" id="country" ng-disabled="true" ng-model="Data.CompanyCountry" ng-change="CountryChange()" required>
+                                    <option></option>
+                                    <option ng-repeat="x in counrty" value="{{x}}">{{x}}</option>
+                                </select>*@
+                        </div>
+                        <div class="col-md-6 col-xl-3 mt-1">
+                            <label>Company State</label>
+                            <input id="state" type="text" ng-model="Data.CompanyState" autocomplete="off" ng-disabled="true" class="form-control input-sm" required />
+                            @*<select class="form-control input-sm" id="state" ng-model="Data.CompanyState" ng-disabled="true" ng-change="StateChange()" required>
+                                    <option></option>
+                                    <option ng-repeat="x in state" value="{{x}}">{{x}}</option>
+
+                                </select>*@
+                        </div>
+                        <div class="col-md-6 col-xl-3 mt-1">
+                            <label>Company District</label>
+                            <input id="distritc" type="text" ng-model="Data.CompanyDistrict" autocomplete="off" ng-disabled="true" class="form-control input-sm" required />
+                            @*<select class="form-control input-sm" ng-model="Data.CompanyDistrict" ng-disabled="true" required>
+                                    <option></option>
+                                    <option ng-repeat="x in district" value="{{x}}">{{x}}</option>
+                                </select>*@
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 mt-1">
+                            <label>Company Address</label>
+                            <input type="text" ng-model="Data.CompanyAddress" ng-disabled="true" class="form-control input-sm" required />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 mt-1">
+                            <label>Any Comment</label>
+                            <input type="text" ng-model="Data.Comment" class="form-control input-sm" required />
+                        </div>
+                    </div>
+                    <div class="main-card mb-3 mt-2 card" style="background-color:#d7f7f6">
+                        <div class="card-body ">
+                            <div class="card-title">
+                                <center class="text-primary">Acceptance</center>
+                            </div>
+                            <div class="row form-group">
+                                <div style="max-width:100%;">
+                                    <div style="line-height:30px;" ng-repeat="x in Rule.split('#')">
+                                        <div class="custom-control custom-checkbox">
+                                            <span style="display:inline-block">
+                                                <input id="Checkbox_{{$index}}" class="custom-control-input" name="chk" type="checkbox" />
+                                                <label class="custom-control-label" for="Checkbox_{{$index}}">{{x}}</label>
+                                            </span><br />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    @{
+                        if (ViewBag.Reg == "Yes" || true)
+                        {
+                                    <button type="submit" class="btn-wide btn-shadow btn btn-success pull-right">Submit</button>
+                        }
+                        else
+                        {
+                                    <span class="badge badge-danger mb-1 text-capitalize w-100" style="font-size:medium !important"> Sorry! You Have To Complete Your Academic Registration First. </span>
+                        }
+                    }
+
+                </form>
+            </div>
+                        }
+                        else
+                        {
+                            <div class="alert alert-danger">
+                                For Early Joining First Clear Your Dues <a href="/FeeSubmit/FeeSubmit" class="pull-right"><span class="pull-right text-white badge bg-info">Pay Now</span></a>
+                            </div>
+                        }
+        </div>
+    </div>
+    <div id="returnFrmCmp" class="hide">
+        <div class="card mb-2 mt-2 border border-info">
+            <div class="card-header">
+                <i class="pe-7s-refresh icon-gradient header-icon bg-malibu-beach"></i> Early Joining Returned
+            </div>
+            <div class="card-body">
+                <div id="applyReturn" class="hide">
+                <div class="row">
+                    <div class="col-md-10">
+                        <label><b>Reason</b></label>
+                        <textarea cols="3" class="form-control w-100" ng-model="ReturnRemark" id="ReturnRemark"></textarea>
+                        <span ng-show="ReturnRemark.length<50"><small class="text-danger"> Minimum 50 character</small></span>
+                    </div>
+                    <div class="col-md-2">
+                        <label><b>Returned On</b></label>
+                        <input id="ReturnedDt" type="text" autocomplete="off" class="form-control input-sm" ng-disabled="true" />
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <input type="button" class="btn btn-shadow-primary btn-primary pull-right mt-2" ng-click="returnFromCmp()" ng-disabled="ReturnRemark.length<50 || ReturnRemark==undefined" value="Submit Reason" />
+                    </div>
+                </div>
+                </div>
+                <div ng-if="rtList.length>0">
+                    @*<div class="alert alert-success" ng-bind-html="flag"></div>*@
+                    <table class="mt-2 table table-bordered w-100" style="width:100%">
+                        <thead>
+                            <tr class="bg-success text-white">
+                                <th style="text-align:center">Placed Company</th>
+                                <th style="text-align:center">Returned Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="x in rtList">
+                                <td style="width:60%">
+                                    {{x.Name}}<br />
+                                    <i class="fa fa-calendar icon-gradient bg-malibu-beach"></i><span class="text-bold text-primary"> Joining Date : {{x.JoinDate}}</span><br />
+                                    <span class="text-bold text-secondary">Returned On : {{x.Sem}}</span><br />
+                                    <a href="#" style="text-decoration: underline" class="text-danger" ng-click="openP(x.EID)">View Joining Letter</a><br />
+                                    <span><b>Apply On : </b> {{x.ApplyOn}}</span><br />
+                                    <div><b> Reason :</b> <p class="text-primary" ng-bind-html="x.MobS"></p></div>
+                                </td>
+                                <td style="width:40%">
+                                    <table style="border: none !important;width:100%">
+                                        <tr ng-repeat="y in x.AppPerson">
+                                            <td style="border: none !important">
+                                                <span class="text-bold" ng-class="{'text-primary':y.AppStatus=='Pending','text-success':y.AppStatus=='Approved','text-danger':y.AppStatus=='Rejected'}">{{y.AppName}} - {{y.AppDesg}} ({{y.AppStatus=='Pending'?'Waiting':y.AppOn}}) <span ng-if="y.AppRemark!=''">,Remark : {{y.AppRemark}}</span></span>
+
+                                            </td>
+                                        </tr>
+
+                                    </table>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="~/Scripts/jqueryLive.min.js"></script>
+<script src="~/assets/bootstrap-datepicker/bootstrap-datepicker.min.js"></script>
+<script src="~/assets/bootstrap-daterangepicker/daterangepicker.js"></script>
+<script>
+    app.controller("ctrlEarlyJoining", function ($scope, myService) {
+        $scope.counrty = [];
+        $scope.state = [];
+        $scope.district = [];
+        $scope.company = [];
+        $scope.flag = "No";
+        $scope.Rule = "";
+        $scope.fst = "Pending";
+        $scope.dlist = [];
+        $scope.rtList = [];
+        $scope.allowReturn = "No";
+        
+        $scope.Check = function () {
+            var Path = "/Home/CheckAlreadySubmitEarlyJoining";
+            var noP = "";
+            var getData2 = myService.UserLogin(noP, Path);
+            getData2.then(function success(d) {
+                $scope.flag = d.data.flag;
+                $scope.Rule = d.data.rule;
+                $scope.dlist = d.data.ldata;
+                $scope.fst = d.data.fst;
+                $scope.rtList = d.data.rlist;
+                
+                $scope.allowReturn = d.data.allowReturn;
+                $("#load").hide();
+                if ($scope.flag === "No") {
+                    $("#divm").show();
+                }
+                if (d.data.allowReturn == "Yes") {
+                    $("#applyReturn").show();
+                }
+                else {
+                    $("#applyReturn").hide();
+                }
+
+                if ($scope.rtList.length > 0 || d.data.allowReturn == "Yes") {
+                    $("#returnFrmCmp").show();
+                }
+                else {
+                    $("#returnFrmCmp").hide();
+                }
+            }, function error(d) {
+                console.log("Error in EarlyJoining -> CheckAlreadySubmitEarlyJoining Function");
+            });
+        }
+        $scope.Check();
+        //if ($scope.flag == "No") {
+        //    var Path = "/Home/GetCountry";
+        //    var noP = "";
+        //    var getData = myService.UserLogin(noP, Path);
+        //    getData.then(function success(d) {
+        //        $scope.counrty = d.data;
+        //    }, function error(d) {
+        //        console.log("Error in EarlyJoining -> GetCountry Function");
+        //    })
+        //}
+        $scope.CountryChange = function () {
+            var Path = "/Home/GetState";
+            var noP = {
+                Text: $scope.Data.CompanyCountry,
+                Value:""
+            };
+            var getData1 = myService.UserLogin(noP, Path);
+            getData1.then(function success(d) {
+                $scope.state = d.data;
+            }, function error(d) {
+                console.log("Error in EarlyJoining -> GetState Function");
+            });
+        }
+        $scope.StateChange = function () {
+            var Path = "/Home/GetDistrict";
+            var noP = {
+                Text: $scope.Data.CompanyCountry,
+                Value: $scope.Data.CompanyState
+            };
+            var getData2 = myService.UserLogin(noP, Path);
+            getData2.then(function success(d) {
+                $scope.district = d.data;
+            }, function error(d) {
+                console.log("Error in EarlyJoining -> GetDistrict Function");
+            });
+        }
+        $scope.PlacementSource = function () {
+            $scope.company = [];
+            var Path = "/Home/GetCompanyList";
+            var noP = {
+                Text: $("#sourse").val(),
+                Value:""
+            };
+            var getData = myService.UserLogin(noP, Path);
+            getData.then(function success(d) {
+                $scope.company = d.data;
+            }, function error(d) {
+                console.log("Error in EarlyJoining -> GetCompanyList Function");
+            })
+            $scope.Data.CompanyAddress = "";
+            $scope.Data.HrEmail = "";
+            $scope.Data.HrContact = "";
+            $scope.Data.HrName = "";
+            $scope.Data.CompanyCountry = "";
+            $scope.Data.CompanyState = "";
+            $scope.Data.CompanyDistrict ="";
+        }
+        $scope.CompanyChange = function () {
+            var index = $scope.company.findIndex(r=>r.CmpName === $("#company").val());
+            $scope.Data.CmpId = $scope.company[index].CmpId;
+            $scope.Data.RefNo = $scope.company[index].RefNo;
+            $scope.Data.Date = $scope.company[index].Date;
+            $scope.Data.RelatedId = $scope.company[index].RelatedId;
+            $scope.Data.RelatedName = $scope.company[index].RelatedName;
+            $scope.Data.CompanyAddress = $scope.company[index].CmpAdd;
+            $scope.Data.HrEmail = $scope.company[index].HrEmail;
+            $scope.Data.HrContact = $scope.company[index].HrContact;
+            $scope.Data.HrName = $scope.company[index].HrName;
+            $scope.Data.CompanyCountry = $scope.company[index].CmpCountry;
+            $scope.Data.Ctc = $scope.company[index].Ctc;
+            
+            //$scope.CountryChange();
+            $scope.Data.CompanyState = $scope.company[index].CmpState;
+            //$scope.StateChange();
+            $scope.Data.CompanyDistrict = $scope.company[index].CmpDistrict;
+        }
+       
+        $scope.submit = function () {
+
+            var len = $scope.Rule.split('#');
+
+            var items = document.getElementsByName('chk');
+            var selectedItems = 0;
+            for (var i = 0; i < items.length; i++) {
+                if (items[i].type == 'checkbox' && items[i].checked == true)
+                    selectedItems = selectedItems + 1;
+            }
+
+            if (len.length != selectedItems) {
+                swal("Alert","Please Agree/Check All Instructions Under Acceptance");
+                return false;
+            }
+            swal({
+                title: "Are you sure to submit ?",
+                text: "",
+                icon: "warning",
+                buttons: true,
+                dangerMode: true,
+            })
+           .then((willDelete) => {
+          if (willDelete) {
+
+              var fileName = document.getElementById('File1').value.toLowerCase();
+              if (!fileName.endsWith('.pdf'))
+              {
+                  alert('Please upload pdf file only.');
+                  document.getElementById('File1').value="";
+                  return false;
+              }
+
+              $scope.Data.JoinDt = $("#JoinDt").val();
+              var Path = "/Home/SubmitEarlyJoining";
+              var User = $scope.Data;
+              var getData = myService.UserLogin(User, Path);
+              getData.then(function success(d) {
+                  if (d.data.indexOf("success") != -1) {
+                      FileUploadToServer();
+                      $scope.Check();
+                      swal("Data submitted successfully !", {
+                          icon: "success",
+                      });
+                      $("#divm").hide();
+                  }
+                  else
+                  {
+                      swal("Alert", "Sorry !! Something is wrong during submitting data.Please try after some time.");
+                      console.log(d.data);
+                  }
+              }, function error(d) {
+                  console.log("Error in Early Joining -> SubmitEarlyJoining Function");
+              });
+
+          } else {
+              //swal("Your imaginary file is safe!");
+          }
+      });
+        }
+        $scope.openP = function (url) {
+            openMyPayPopUp(url, 800, 400);
+        }
+        $scope.returnFromCmp = function () {
+            
+            if ($("#ReturnRemark").val() == "") {
+                swal("Alert", "Please mention feedback why retured from company");
+                return false;
+            }
+            swal({
+                title: "Are you sure to submit ?",
+                text: "",
+                icon: "warning",
+                buttons: true,
+                dangerMode: true,
+            })
+         .then((willDelete) => {
+             if (willDelete) {
+                 
+                 var Path = "/Home/SubmitEarlyJoiningReturn";
+                 var User = { Text: $("#ReturnRemark").val().replace("\n","<br/>"), Value: $("#ReturnedDt").val() };
+                 var getData = myService.UserLogin(User, Path);
+                 getData.then(function success(d) {
+                     if (d.data.indexOf("success") != -1) {
+                         swal("Feedback submitted successfully !", {
+                             icon: "success",
+                         });
+                         $("#ReturnRemark").val("");
+                         $("#applyReturn").hide();
+                         $scope.Check();
+                     }
+                     else {
+                         swal("Alert", d.data);
+                     }
+                 }, function error(d) {
+                     console.log("Error in Early Joining -> SubmitEarlyJoining Function");
+                 });
+             } else {
+                 //swal("Your imaginary file is safe!");
+             }
+         });
+
+        }
+
+    })
+
+</script>
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>
+<script>
+    var today = new Date();
+    var start2 = (today.getMonth() + 1) + "/" + today.getDate() + "/" + today.getFullYear();
+    $('#ReturnedDt').val(start2);
+    var d_rangefrom = $('#ReturnedDt').datepicker({
+        toggleActive: true,
+        autoclose: true,
+        //startDate: start2,
+        todayHighlight: true
+    });
+    var d_rangefrom_hostel = $('#JoinDt').datepicker({
+        toggleActive: true,
+        autoclose: true,
+        //startDate: start2,
+        todayHighlight: true
+    });
+    function FileUploadToServer() {
+        var fileUpload = $("#File1").get(0);
+        var files = fileUpload.files;
+        var test = new FormData();
+        for (var i = 0; i < files.length; i++) {
+            test.append(files[i].name, files[i]);
+        }
+        $.ajax({
+            url: '/ImageUpload.ashx?type=EarlyJoining',
+            type: 'POST',
+            data: test,
+            cache: false,
+            contentType: false,
+            processData: false,
+            success: function (file) {
+                //$("#fileProgress").hide();
+                //$("#lblMessage").html("<b>" + file.name + "</b> has been uploaded.");
+                $('#File1').val("");
+            }
+        });
+    }
+</script>
+<script>
+        function openMyPayPopUp(popUrl, w, h) {
+            var width = 0;
+            var height = 0;
+            var left = 0;
+            var top = 0;
+            if (w == 0) {
+                width = screen.width;
+                height = screen.height;
+                left = 0;
+                top = 0;
+            }
+            else {
+                width = w;
+                height = h;
+                left = (screen.width - width) / 2;
+                top = (screen.height - height) / 2;
+            }
+            var params = 'width=' + width + ', height=' + height;
+
+            params += ', top=' + top + ', left=' + left;
+
+            params += ', directories=no';
+
+            params += ', fullscreen=no';
+
+            params += ', addressbar = no';
+
+            params += ', location=no';
+
+            params += ', menubar=no';
+
+            params += ', resizable=no';
+
+            params += ', scrollbars=yes';
+
+            params += ', titlebar = no';
+
+            params += ', status=no';
+
+            params += ', toolbar=no';
+
+            var openWindow = window.open(popUrl, generateUUID(), params);
+            if (openWindow == null || typeof (openWindow) == 'undefined') {
+                alert('Your Browser`s Popup is block. Please Allow/Unblock Your Pop-Up From Browser`s Setting To Open This Link....');
+            }
+            else {
+                //window.location = "RedirectRequest.aspx?Type=FeeProcessing";
+                //openWindow.focus();
+            }
+            return false;
+        }
+        function generateUUID() {
+            var d = new Date().getTime();
+            var uuid = 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+                var r = (d + Math.random() * 16) % 16 | 0;
+                d = Math.floor(d / 16);
+                return (c == 'x' ? r : (r & 0x7 | 0x8)).toString(16);
+            });
+            return uuid.toUpperCase();
+        }
+        function ValidateSize(file) {
+            var fileName = document.getElementById('File1').value.toLowerCase();
+            if (!fileName.endsWith('.pdf')) {
+                alert('Please upload pdf file only.');
+                $(file).val('');
+                return false;
+            }
+
+            var FileSize = file.files[0].size / 1024 / 1024; // in MB
+            if (FileSize > 4) {
+                alert('File size exceeds 4 MB');
+                $(file).val(''); //for clearing with Jquery
+            } else {
+
+            }
+        }
+</script>

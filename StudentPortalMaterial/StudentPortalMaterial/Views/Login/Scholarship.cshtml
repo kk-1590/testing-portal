@@ -1,0 +1,45 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta http-equiv="Content-Language" content="en">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Student Corner</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no" />
+    <meta name="description" content="GLA University, Mathura">
+    <link rel="shortcut icon" type="image/x-icon" href="~/Content/Image/logo.ico" />
+    <!-- Disable tap highlight on IE -->
+    <meta name="msapplication-tap-highlight" content="no">
+    <link href="~/main.cba69814a806ecc7945a.css" rel="stylesheet">
+    <script src="~/Scripts/angular.js"></script>
+    <script src="~/Scripts/angular-sanitize.js"></script>
+    <script src="~/Scripts/angular-route.js"></script>
+    <script src="~/Scripts/jqueryLive.min.js"></script>
+    <script src="~/Scripts/swalalert.js"></script>
+    <script>
+        var app = angular.module("myApp", ['ngSanitize', 'ngRoute']);
+    </script>
+</head>
+<body ng-app="myApp">
+    <div class="card">
+        <div class="card-header bg-arielle-smile">
+            <img src="~/Content/Image/logo.png" />
+            <div class="btn-actions-pane-right text-capitalize text-white">
+               @Session["Student_Name"]<span> ( @Session["Student_RNO"] )</span> &nbsp;&nbsp; <a class="btn btn-danger btn-flat btn-sm" onclick="window.close();">Close</a>    
+            </div>
+        </div>
+
+    </div>
+    <div class="m-4">
+        @Html.Partial("_Scholarship")
+    </div>
+    <script type="text/javascript" src="~/assets/scripts/main.cba69814a806ecc7945a.js"></script>
+</body>
+</html>

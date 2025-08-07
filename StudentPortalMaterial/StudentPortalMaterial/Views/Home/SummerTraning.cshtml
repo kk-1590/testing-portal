@@ -1,0 +1,1374 @@
+﻿
+@{
+    ViewBag.Title = "SummerTraning";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="card mb-3" ng-controller="summer" ng-cloak>
+    <div class="card-header">
+        <i class="header-icon icon-gradient bg-malibu-beach lnr-book"></i> Training/Internship Details
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-sm-6 col-md-4 col-xl-4" ng-repeat="x in slist">
+                <div class="card mb-2" title="Description : {{x.Desc}}">
+                    <div class="card-body pointMe" ng-class="{'blink card-shadow-info border border-info':x.FirstStepCompleted==0,'bg-happy-green text-white':x.FirstStepCompleted==1}" ng-click="Load(x.Sem,x.Id,$index,x.RefNo)">
+                        <h5 class="card-title text-capitalize" ng-class="{'text-white':x.PTitle!=null}">
+                            <i class="fa fa-check-circle" ng-class="{'lnr-alarm icon-gradient bg-danger':x.PTitle==null}"></i> {{x.Type}} @*| {{x.Days}} Days*@
+                            @*<br />
+                        <small class="text-capitalize">{{x.Title}}</small>*@
+                        </h5>
+                        <span><i class="fa fa-book icon-gradient bg-malibu-beach"></i> Sem : {{x.Sem}}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-8" ng-show="MemberCount < 4 && MemberCount!=''">
+                <div class="alert alert-info">
+                    <i class="fa fa-exclamation-circle"></i>
+                    Atleast {{4-MemberCount}} More Members Required In Group!!!
+                </div>
+            </div>
+
+            <div class="col-md-12">
+                <div ng-show="slist.length==0" class="alert alert-danger">
+                    Sorry !! No Record Found ....
+                </div>
+            </div>
+
+
+
+            <form name="frm" ng-submit="TraningSubmit()" ng-show="display=='No' && Submitted=='No' && glist.length>0">
+                <hr />
+                <div class="vertical-time-icons vertical-timeline vertical-timeline--animate vertical-timeline--one-column">
+
+                    <div class="vertical-timeline-item vertical-timeline-element">
+                        <div>
+                            <div class="vertical-timeline-element-icon bounce-in">
+                                <div class="timeline-icon border-primary bg-primary">
+                                    <i class="lnr-license text-white"></i>
+                                </div>
+                            </div>
+                            <div class="vertical-timeline-element-content bounce-in">
+                                <h4 class="timeline-title text-primary text-capitalize">{{glist[0].Type}} Details</h4>
+                                @*<p><b>Title : </b>{{glist[0].Title}}</p>*@
+                                <p><b>Description : </b>{{glist[0].Desc}}</p>
+                                <p><b>Completion Upto : </b>{{glist[0].ComDate}} | <span class="text-danger text-bold">{{glist[0].Sem}} Sem</span> </p>
+                                @*<p><b>Group Member : </b> {{GroupMemberList}}</p>*@
+                                <hr />
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        @*<label>Group Name <span class="text-info text-bold">(Like G1,G2,G3 ...)</span><small></small></label>*@
+                                        <div class="input-group input-group-sm ng-hide">
+                                            @* <input type="text" ng-model="InputGroupName" name="GroupName" ng-change="groupChange();InputGroupName = (InputGroupName | uppercase);" class="form-control input-sm" list="list1" id="InputGroupName" maxlength="5" ng-pattern-restrict="^[gG][0-9]*$" autocomplete="off" required />*@
+                                            <input type="text" ng-model="InputGroupName" name="GroupName" ng-change="groupChange();InputGroupName = (InputGroupName | uppercase);" class="form-control input-sm" list="list1" id="InputGroupName" maxlength="5" autocomplete="off" required />
+                                            <datalist id="list1">
+                                                <option ng-repeat="x in groupList |unique:'GroupName'" value="{{x.GroupName}}" />
+                                            </datalist>
+                                            <span ng-show="frm.GroupName.$error.pattern">Group Name Like G1,G2,G3 ...</span>
+                                        </div>
+
+                                        <label>Join Existing Group</label>
+                                        <div class="input-group input-group-sm">
+                                            <select class="form-control" id="JoinGroup" ng-model="JoinGroup" ng-change="SetGroups('Join')">
+                                                <option value="">Select Group</option>
+                                                <option value="{{x}}" ng-repeat="x in AlreadyCreated | unique:x">{{x}}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4"></div>
+                                    <div class="col-md-4">
+                                        <label>Create New Group</label>
+                                        <div class="input-group input-group-sm">
+                                            <select class="form-control" id="CreateGroup" ng-model="CreateGroup" ng-change="SetGroups('New')">
+                                                <option value="">Select Group</option>
+                                                <option value="{{x}}" ng-repeat="x in CreatedGroup | unique:x">{{x}}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <hr />
+                                <div class="row">
+
+                                    <div class="col-md-4" ng-show="glist[0].SupReq=='Yes'">
+                                        <label>Project Area : </label>
+                                        <div class="input-group input-group-sm">
+                                            <select class="form-control" ng-model="dd.PArea" id="RArea" ng-change="myfunc();" ng-required="glist[0].SupReq=='Yes'" ng-disabled="block=='Yes'">
+                                                <option value=""></option>
+                                                <option ng-repeat="x in ReList" value="{{x.ResearchArea}}">{{x.ResearchArea}}</option>
+                                            </select>
+                                        </div>
+
+
+
+                                    </div>
+                                    <div class="col-md-4" ng-show="glist[0].SupReq=='Yes'">
+                                        <label>Supervisor Name : </label>
+                                        <div class="input-group input-group-sm">
+                                            <select class="form-control" ng-model="dd.supervisor" ng-required="glist[0].SupReq=='Yes'"  id="mySuper" ng-change="CheckSup()" ng-disabled="block=='Yes'">
+                                                <option value=""></option>
+                                                <option ng-repeat="x in listE" value="{{x.Value}}">{{x.Text}}</option>
+                                            </select>
+                                        </div>
+                                        @*<div ng-show="mytempvar==true||myvar2==true">
+                                        <label>Supervisor Name : </label>
+                                        <div class="input-group input-group-sm">
+                                            <select class="form-control" ng-model="dd.supervisor" id="mySuper" ng-change="CheckSup()" ng-required="glist[0].SupReq=='Yes'" ng-disabled="block=='Yes'">
+                                                <option ng-repeat="y in listE" value="{{y.Value}}">{{y.Text}}</option>
+                                            </select>
+                                        </div>
+                                    </div>*@
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="vertical-timeline-item vertical-timeline-element">
+                        <div>
+                            <div class="vertical-timeline-element-icon bounce-in">
+                                <div class="timeline-icon border-success bg-success">
+                                    <i class="fa fa-building text-white"></i>
+                                </div>
+                            </div>
+                            <div class="vertical-timeline-element-content bounce-in">
+                                <h4 class="timeline-title text-success text-capitalize">Organization/Sponsored Details</h4>
+                                <p>
+                                    <div class="row">
+                                        <div class="col-md-12 mt-1">
+                                            <label>{{glist[0].Type}} Title</label>
+                                            <div class="input-group input-group-sm">
+                                                <input type="text" class="form-control" ng-model="dd.projectTitle" ng-disabled="block=='Yes'" required />
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-4 mt-1">
+                                            <label>Arranged/Sponsored By</label>
+                                            <div class="input-group input-group-sm">
+                                                <select class="form-control" ng-model="dd.arrangedBy" ng-change="arrangedBy_Change()" ng-disabled="block=='Yes'" required>
+                                                    <option value=""></option>
+                                                    <option value="By University">By University</option>
+                                                    @*<option value="By Self">By Self</option>*@
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 mt-1">
+                                            <label>Organization Name</label>
+                                            <div class="input-group input-group-sm">
+                                                <input type="text" class="form-control" id="orgName" list="cmp" ng-model="dd.orgName" ng-change="orgNameChanged()" ng-disabled="dd.arrangedBy=='By University' || block=='Yes'" required />
+                                                <datalist name="cmp" id="cmp">
+                                                    <option ng-repeat="x in listCmp" value="{{x}}"></option>
+                                                </datalist>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 mt-1">
+                                            <label>Organization Email</label>
+                                            <div class="input-group input-group-sm">
+                                                <input type="email" class="form-control" ng-model="dd.orgEmail" ng-disabled="dd.arrangedBy=='By University' || block=='Yes'" required />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 mt-1">
+                                            <label>Organization Contact Number</label>
+                                            <div class="input-group input-group-sm">
+                                                <input type="text" class="form-control" name="ocnt" ng-pattern="/^[0-9]{1,10}$/" maxlength="10" ng-model="dd.orgContact" ng-disabled="dd.arrangedBy=='By University' || block=='Yes'" required />
+                                                <span ng-show="frm.ocnt.$dirty && frm.ocnt.$error.pattern" class="text-danger"><small>Enter Valid Contact No.</small></span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 mt-1">
+                                            <label>Organization State</label>
+                                            <div class="input-group input-group-sm">
+                                                <select class="form-control" ng-model="dd.orgState" ng-change="orgStateChange()" ng-disabled="dd.arrangedBy=='By University' || block=='Yes'" required>
+                                                    <option value=""></option>
+                                                    <option ng-repeat="x in listS" value="{{x}}">{{x}}</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 mt-1">
+                                            <label>Organization District</label>
+                                            <div class="input-group input-group-sm">
+                                                <select class="form-control" ng-model="dd.orgDist" id="orgDist" ng-disabled="dd.arrangedBy=='By University' || block=='Yes'" required>
+                                                    <option value=""></option>
+                                                    <option ng-repeat="x in listDist" value="{{x}}">{{x}}</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12 mt-1" @*ng-class="{'col-md-8':glist[0].SupReq=='Yes','col-md-12':glist[0].SupReq=='No'}"*@>
+                                            <label>Organization Address</label>
+                                            <div class="input-group input-group-sm">
+                                                <input type="text" class="form-control" maxlength="200" ng-model="dd.orgAddress" ng-disabled="dd.arrangedBy=='By University' || block=='Yes'" required />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </p>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="vertical-timeline-item vertical-timeline-element">
+                        <div>
+                            <div class="vertical-timeline-element-icon bounce-in">
+                                <div class="timeline-icon border-alternate bg-alternate">
+                                    <i class="fa fa-user fa-w-16 text-white"></i>
+                                </div>
+                            </div>
+                            <div class="vertical-timeline-element-content bounce-in">
+                                <h4 class="timeline-title text-alternate text-capitalize">Concern/Related Person Details Of Organization</h4>
+                                <p>
+                                    <div class="row">
+                                        <div class="col-md-4 mt-1">
+                                            <label>Name</label>
+                                            <div class="input-group input-group-sm">
+                                                <input type="text" class="form-control" placeholder="Related Person Name" ng-model="dd.relName" ng-disabled="dd.arrangedBy=='By University' || block=='Yes'" required />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 mt-1">
+                                            <label>Designation</label>
+                                            <div class="input-group input-group-sm">
+                                                <input type="text" class="form-control" placeholder="Related Person Designation" ng-model="dd.relDesg" ng-disabled="dd.arrangedBy=='By University' || block=='Yes'" required />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 mt-1">
+                                            <label>Email</label>
+                                            <div class="input-group input-group-sm">
+                                                <input type="email" class="form-control" placeholder="Related Person Email" ng-model="dd.relEmail" ng-disabled="dd.arrangedBy=='By University' || block=='Yes'" required />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 mt-1">
+                                            <label>Contact</label>
+                                            <div class="input-group input-group-sm">
+                                                <input type="text" class="form-control" name="rcnt" ng-pattern="/^[0-9]{1,10}$/" maxlength="10" placeholder="Related Person Contact" ng-model="dd.relContact" ng-disabled="dd.arrangedBy=='By University' || block=='Yes'" required />
+                                                <span ng-show="frm.rcnt.$dirty && frm.rcnt.$error.pattern" class="text-danger"><small>Enter Valid Contact No.</small></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </p>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="vertical-timeline-item vertical-timeline-element">
+                        <div>
+                            <div class="vertical-timeline-element-icon bounce-in">
+                                <div class="timeline-icon border-info bg-info">
+                                    <i class="fa fa-book-open fa-w-16 text-white"></i>
+                                </div>
+                            </div>
+                            <div class="vertical-timeline-element-content bounce-in">
+                                <h4 class="timeline-title text-info text-capitalize">Other Details</h4>
+                                <p>
+                                    <div class="row">
+                                        <div class="col-md-4 mt-1">
+                                            <label>Expected Start Date</label>
+                                            <div class="input-group input-group-sm">
+                                                <input type="date" class="form-control" id="dfrom1" ng-model="dfrom1" ng-disabled="true" @*ng-disabled="block=='Yes'"*@ required />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 mt-1">
+                                            <label>Expected Completion Date</label>
+                                            <div class="input-group input-group-sm">
+                                                <input type="date" class="form-control" id="dto1" ng-model="dto1" ng-disabled="true" @*ng-disabled="block=='Yes'"*@ required />
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="btn-wide btn-hover-shine btn-shadow-danger btn btn-primary pull-right mt-2">Submit {{glist[0].Type}} Details</button>
+            </form>
+            <div class="row no-margin" ng-show="Submitted=='Yes'">
+                <div ng-class="{'col-md-6':glist[0].Pro.length>0,'col-md-12':glist[0].ProReq=='No'}">
+                    <hr />
+                    <div class="vertical-time-icons vertical-timeline vertical-timeline--animate vertical-timeline--one-column">
+                        <div class="vertical-timeline-item vertical-timeline-element">
+                            <div>
+                                <div class="vertical-timeline-element-icon bounce-in">
+                                    <div class="timeline-icon border-primary bg-primary">
+                                        <i class="lnr-license text-white"></i>
+                                    </div>
+                                </div>
+                                <div class="vertical-timeline-element-content bounce-in">
+                                    <h4 class="timeline-title text-primary text-capitalize">{{glist[0].Type}} Details</h4>
+                                    <p><b>Description : </b>{{glist[0].Desc}}</p>
+                                    <p><b>Completion Upto : </b>{{glist[0].ComDate}} | <span class="text-danger text-bold">{{glist[0].Sem}} Sem</span> </p>
+                                    <p><b>Group Member : </b>{{getNamesSeparatedByComma()}}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="vertical-timeline-item vertical-timeline-element">
+                            <div>
+                                <div class="vertical-timeline-element-icon bounce-in">
+                                    <div class="timeline-icon border-success bg-success">
+                                        <i class="fa fa-building text-white"></i>
+                                    </div>
+                                </div>
+                                <div class="vertical-timeline-element-content bounce-in">
+                                    <h4 class="timeline-title text-success text-capitalize ">Organization/Sponcered Details</h4>
+                                    <p>
+                                        <div class="row">
+                                            <div class="mt-1" ng-class="{'col-md-12':glist[0].Pro.length>0,'col-md-4':glist[0].Pro.length==0}">
+                                                <b class="text-muted">Group Name : </b>{{glist[0].GroupName}}
+                                            </div>
+                                            <div class="mt-1" ng-class="{'col-md-12':glist[0].Pro.length>0,'col-md-4':glist[0].Pro.length==0}">
+                                                <b class="text-muted">Title : </b>{{glist[0].Title}} <button type="button" style="background:none;border:none;cursor:pointer"><i class="fa fa-edit text-success" ng-click="getConfirmation(glist[0].GroupName,glist[0].ReferenceNo)"></i></button>
+                                            </div>
+                                            <div class="mt-1" ng-class="{'col-md-12':glist[0].Pro.length>0,'col-md-4':glist[0].Pro.length==0}" ng-show="glist[0].SupReq=='Yes'">
+                                                <b class="text-muted">Supervised By : </b>{{glist[0].Supervisor}}
+                                            </div>
+                                            <div class="mt-1" ng-class="{'col-md-12':glist[0].Pro.length>0,'col-md-4':glist[0].Pro.length==0}" ng-show="glist[0].SupReq=='Yes'">
+                                                <b class="text-muted">Research Area : </b>{{glist[0].SupervisorArea}}
+                                            </div>
+                                            <div class="mt-1" ng-class="{'col-md-12':glist[0].Pro.length>0,'col-md-4':glist[0].Pro.length==0}">
+                                                <b class="text-muted">Arranged/Sponsored By : </b>{{glist[0].ArragedBy}}
+                                            </div>
+                                            <div class="mt-1" ng-class="{'col-md-12':glist[0].Pro.length>0,'col-md-4':glist[0].Pro.length==0}">
+                                                <b class="text-muted">Organization Name : </b>{{glist[0].OrgName}}
+                                            </div>
+                                            <div class="mt-1" ng-class="{'col-md-12':glist[0].Pro.length>0,'col-md-4':glist[0].Pro.length==0}">
+                                                <b class="text-muted">Email : </b>{{glist[0].OrgEmail}}
+                                            </div>
+                                            <div class="mt-1" ng-class="{'col-md-12':glist[0].Pro.length>0,'col-md-4':glist[0].Pro.length==0}">
+                                                <b class="text-muted">Contact Number : </b>{{glist[0].OrgContact}}
+                                            </div>
+                                            <div class="mt-1" ng-class="{'col-md-12':glist[0].Pro.length>0,'col-md-4':glist[0].Pro.length==0}">
+                                                <b class="text-muted">State : </b>{{glist[0].OrgState}}
+                                            </div>
+                                            <div class="mt-1" ng-class="{'col-md-12':glist[0].Pro.length>0,'col-md-4':glist[0].Pro.length==0}">
+                                                <b class="text-muted">District: </b>{{glist[0].OrgDistrict}}
+                                            </div>
+                                            <div class="mt-1" ng-class="{'col-md-8':glist[0].SupReq=='Yes','col-md-12':glist[0].SupReq=='No'}">
+                                                <b class="text-muted">Address : </b>{{glist[0].OrgAddress}}
+                                            </div>
+                                        </div>
+                                    </p>
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="vertical-timeline-item vertical-timeline-element">
+                            <div>
+                                <div class="vertical-timeline-element-icon bounce-in">
+                                    <div class="timeline-icon border-alternate bg-alternate">
+                                        <i class="fa fa-user fa-w-16 text-white"></i>
+                                    </div>
+                                </div>
+                                <div class="vertical-timeline-element-content bounce-in">
+                                    <h4 class="timeline-title text-alternate text-capitalize">Concern/Related Person's Details Of Organization</h4>
+                                    <p>
+                                        <div class="row">
+                                            <div class="mt-1" ng-class="{'col-md-6':glist[0].Pro.length>0,'col-md-4':glist[0].Pro.length==0}">
+                                                <b class="text-muted">Name : </b>{{glist[0].RelName}}
+                                            </div>
+                                            <div class="mt-1" ng-class="{'col-md-6':glist[0].Pro.length>0,'col-md-4':glist[0].Pro.length==0}">
+                                                <b class="text-muted">Designation : </b>{{glist[0].RelDesg}}
+                                            </div>
+                                            <div class="mt-1" ng-class="{'col-md-6':glist[0].Pro.length>0,'col-md-4':glist[0].Pro.length==0}">
+                                                <b class="text-muted">Email : </b>{{glist[0].RelEmail}}
+                                            </div>
+                                            <div class="mt-1" ng-class="{'col-md-6':glist[0].Pro.length>0,'col-md-4':glist[0].Pro.length==0}">
+                                                <b class="text-muted">Contact : </b>{{glist[0].RelContact}}
+                                            </div>
+                                        </div>
+                                    </p>
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="vertical-timeline-item vertical-timeline-element">
+                            <div>
+                                <div class="vertical-timeline-element-icon bounce-in">
+                                    <div class="timeline-icon border-info bg-info">
+                                        <i class="fa fa-book-open fa-w-16 text-white"></i>
+                                    </div>
+                                </div>
+                                <div class="vertical-timeline-element-content bounce-in">
+                                    <h4 class="timeline-title text-info text-capitalize">Other Details</h4>
+                                    <p>
+                                        <div class="row">
+                                            <div class="col-md-4 mt-1">
+                                                <b class="text-muted">Start Date : </b>{{slist[0].StartDate}}
+                                            </div>
+                                            <div class="col-md-4 mt-1">
+                                                <b class="text-muted">Completion Date : </b>{{slist[0].ComDate}}
+                                            </div>
+
+                                        </div>
+                                    </p>
+                                </div>
+                            </div>
+
+                        </div>
+                        @*<div class="vertical-timeline-item vertical-timeline-element">
+                            <div>
+                                <div class="vertical-timeline-element-icon bounce-in">
+                                    <div class="timeline-icon border-primary bg-primary">
+                                        <i class="fa fa-file fa-w-16 text-white"></i>
+                                    </div>
+                                </div>
+                                <div class="vertical-timeline-element-content bounce-in">
+                                    <h4 class="timeline-title text-primary text-capitalize">Approval Form<span class="text-danger"> (.pdf)</span></h4>
+                                    <p>
+                                        <div ng-show="slist[0].Sub!=1 && ChckApproval=='No'&& slist[0].FirstStepCompleted==1">
+                                            <div class="row">
+                                                <div class="col-md-4 mt-1">
+                                                    <div class="input-group input-group-sm">
+                                                        <input type="file" class="form-control bg-info text-white" id="myfile" accept="application/pdf" onchange="ValidateSize(this)" ng-required="block=='No'" />
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4 mt-1">
+                                                    <div class="input-group input-group-sm">
+                                                        <input type="button" class="btn btn-success btn-sm" value="Upload Approval Form" ng-click="UploadApprovalForm();" />
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                        <div ng-show="slist[0].Sub==1">
+                                            <div class="row">
+                                                <div class="col-md-5 mt-1" ng-show="slist[0].Sub==1">
+                                                    <b class="text-muted">Acceptance/Confermation Letter : </b> <i class="fa fa-file-pdf text-danger" style="cursor:pointer" ng-click="openP(slist[0].ViewDocId)"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>*@
+                        <div>
+                            <div class="vertical-timeline-item vertical-timeline-element">
+                                <div ng-if="slist[0].SynopsysUploaded==0 && slist[0].FirstStepCompleted==1 && checkSynop=='No'">
+                                    <div class="vertical-timeline-element-icon bounce-in">
+                                        <div class="timeline-icon border-success bg-success">
+                                            <i class="fa fa-file-pdf fa-w-16 text-white"></i>
+                                        </div>
+                                    </div>
+                                    <div class="vertical-timeline-element-content bounce-in">
+                                        <h4 class="timeline-title text-success text-capitalize">Upload Synopsys<span class="text-danger"> (.pdf)</span></h4>
+                                        <p>
+                                            <hr />
+                                            <div class="row">
+                                                <div class="col-md-4 mt-1">
+                                                    <div class="input-group input-group-sm">
+                                                        <input type="file" class="form-control bg-info text-white" id="synopFile" accept="application/pdf" onchange="ValidateSize(this)" />
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4 mt-1">
+                                                    <div class="input-group input-group-sm">
+                                                        <input type="button" class="btn btn-success btn-sm" value="Upload Synopsys" ng-click="UploadSynopsys('Synopsys','synopFile')" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="vertical-timeline-item vertical-timeline-element" ng-show="glist[0].SynopsysUploaded==1">
+                            <div>
+                                <div class="vertical-timeline-element-icon bounce-in">
+                                    <div class="timeline-icon border-primary bg-primary">
+                                        <i class="fa fa-file-pdf fa-w-16 text-white"></i>
+                                    </div>
+                                </div>
+                                <div class="vertical-timeline-element-content bounce-in">
+                                    <h4 class="timeline-title text-info text-capitalize">Uploaded Document</h4>
+                                    <p>
+                                        <table class="table table-bordered table-hover table-responsive-md" cellspacing="3">
+                                            <thead>
+                                                <tr class="bg-arielle-smile">
+                                                    <th class="text-center text-white">Document</th>
+                                                    <th class="text-center text-white" style="width:130px">Uploaded On</th>
+                                                    <th class="text-center text-white" style="width:50px"><i class="fa fa-file-pdf"></i></th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr ng-show="Submitted=='Yes'">
+                                                    @*<td>Approval Form</td>
+                                                <td align="center">{{glist[0].SubOn}}</td>
+                                                <td align="center"><i class="fa fa-file-pdf text-danger" style="cursor:pointer" ng-click="openP(glist[0].Id)"></i></td>*@
+                                                </tr>
+                                                <tr ng-show="glist[0].SynopsysUploaded==1">
+                                                    <td>Synopsys</td>
+                                                    <td align="center">{{glist[0].SynopsysUploadedOn}}</td>
+                                                    <td align="center"><i class="fa fa-file-pdf text-danger" style="cursor:pointer" ng-click="openP(glist[0].SynopsysUrl)"></i></td>
+                                                </tr>
+                                                <tr ng-show="glist[0].PartialFinalReportUploaded==1">
+                                                    <td>Partial Final Report</td>
+                                                    <td align="center">{{glist[0].PartialFinalReportUploadedOn}}</td>
+                                                    <td align="center"><i class="fa fa-file-pdf text-danger" style="cursor:pointer" ng-click="openP(glist[0].PartialFinalReportUrl)"></i></td>
+                                                </tr>
+                                                <tr ng-show="glist[0].CertificateUploaded==1">
+                                                    <td>Certificate</td>
+                                                    <td align="center">{{glist[0].CertificateUploadedOn}}</td>
+                                                    <td align="center"><i class="fa fa-file-pdf text-danger" style="cursor:pointer" ng-click="openP(glist[0].CC)"></i></td>
+                                                </tr>
+                                                <tr ng-show="glist[0].FinalPresentationUploaded==1">
+                                                    <td>Final Presentation</td>
+                                                    <td align="center">{{glist[0].FinalPresentationUploadedOn}}</td>
+                                                    <td align="center"><i class="fa fa-file-pdf text-danger" style="cursor:pointer" ng-click="openP(glist[0].FinalPresentationUrl)"></i></td>
+                                                </tr>
+                                                <tr ng-show="glist[0].FinalReportUploaded==1">
+                                                    <td>Final Report</td>
+                                                    <td align="center">{{glist[0].FinalReportUploadedOn}}</td>
+                                                    <td align="center"><i class="fa fa-file-pdf text-danger" style="cursor:pointer" ng-click="openP(glist[0].FR)"></i></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <hr />
+                </div>
+                @*Progress visible Panel*@
+                <div ng-show="glist[0].ProReq=='Yes' && glist[0].Pro.length>0" class="col-md-6">
+                    <hr />
+                    <div class="vertical-time-icons vertical-timeline vertical-timeline--animate vertical-timeline--one-column">
+                        <div class="vertical-timeline-item vertical-timeline-element" ng-repeat="x in glist[0].Pro">
+                            <div>
+                                <div class="vertical-timeline-element-icon bounce-in">
+                                    <div class="timeline-icon" ng-class="{'border-danger bg-danger':x.Feedback==null,'border-success bg-success':x.Feedback!=null}">
+                                        <i class="text-white">{{x.ProgressRound}}</i>
+                                    </div>
+                                </div>
+                                <div class="vertical-timeline-element-content bounce-in">
+                                    <h4 class="timeline-title text-primary text-capitalize">Progress Details</h4>
+                                    <div ng-if="x.Feedback!=null">
+                                        <p><b>Task Completed : </b>{{x.TaskDone}}</p>
+                                        <p><b>Next Task : </b> <span class="text-alternate">{{x.NextTask}}</span> </p>
+                                        <p><b>Status : </b>{{x.Feedback}} <small>(Last Updated On : <span class="text-focus">{{x.On}}</span>)</small></p>
+                                        <p><b>Marks : </b> <span class="text-alternate">{{x.Marks}}</span> </p>
+                                        <p>
+
+                                            <div ng-show="x.Feedback=='Partial Completed' && glist[0].PartialFinalReportUploaded==0">
+                                                <hr />
+                                                <div class="row">
+                                                    <div class="col-md-8">
+                                                        <label> <b>Upload {{x.Feedback}} Report <span class="text-danger">(.pdf)</span> :</b></label>
+                                                        <input type="file" class="form-control bg-info text-white" id="partialFile{{$index}}" accept="application/pdf" onchange="ValidateSize(this)" />
+                                                    </div>
+                                                    <div class="col-md-4 mt-1">
+                                                        <label class="text-white">.</label>
+                                                        <div class="input-group input-group-sm">
+                                                            <input type="button" class="btn btn-success btn-sm" value="Upload Report" ng-click="UploadSynopsys('Partial Final Report','partialFile'+$index)" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </p>
+                                    </div>
+                                    <div ng-if="x.Feedback==null">
+                                        <p>Upcoming</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div ng-if="Submitted=='Yes' && finalSubmitVisible=='Yes'">
+                <div class="card mb-2 mt-4">
+                    <div class="card-header bg-info">
+                        <div class="card-title text-white">{{glist[0].FinalReportSubmitted=='No'?'Final Submit Panel':'Final Report Details'}}</div>
+                    </div>
+                    <div class="card-body">
+                        <div ng-show="glist[0].FinalReportSubmitted=='No'">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <label>Domain/Area</label>
+                                    <div class="input-group input-group-sm">
+                                        <select class="form-control" id="domain">
+                                            <option value=""></option>
+                                            <option ng-repeat="x in Domain" value="{{x.Text}}">{{x.Text}}</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mt-1">
+                                <div class="col-md-12">
+                                    <label>Company/University Feedback</label>
+                                    <div class="input-group input-group-sm">
+                                        <textarea class="form-control" id="cFeedback" cols="2"></textarea>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="row mt-1">
+                                <div class="col-md-12">
+                                    <label>Feedback About Learning</label>
+                                    <div class="input-group input-group-sm">
+                                        <textarea class="form-control" id="alFeedback" cols="2"></textarea>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="row mt-1">
+                                <div class="col-md-12">
+                                    <table class="table table-bordered table-hover table-responsive-md" cellspacing="3">
+                                        <thead>
+                                            <tr class="bg-arielle-smile">
+                                                <th class="text-center text-white">Document</th>
+                                                <th class="text-center text-white">Uploaded On</th>
+                                                <th class="text-center text-white" style="width:70px"><i class="fa fa-gear"></i></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr ng-show="glist[0].CertificateUploaded==0">
+                                                <td>Company/University Certificate (<span class="text-bold text-danger">.pdf</span>)</td>
+                                                <td>
+                                                    <input type="file" id="finalCertificate" accept="application/pdf" onchange="ValidateSize(this)" />
+                                                </td>
+                                                <td>
+                                                    <div class="input-group input-group-sm">
+                                                        <input type="button" class="btn btn-info btn-sm" value="Upload" ng-click="UploadSynopsys('Certificate','finalCertificate')" />
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr ng-show="glist[0].FinalReportUploaded==0">
+                                                <td>Final Report (<span class="text-bold text-danger">.pdf</span>)</td>
+                                                <td>
+                                                    <input type="file" id="finalReport" accept="application/pdf" onchange="ValidateSize(this)" />
+                                                </td>
+                                                <td>
+                                                    <div class="input-group input-group-sm">
+                                                        <input type="button" class="btn btn-info btn-sm" value="Upload" ng-click="UploadSynopsys('Final Report','finalReport')" />
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr ng-show="glist[0].FinalPresentationUploaded==0">
+                                                <td>Final Presentation (<span class="text-bold text-danger">.pdf</span>)</td>
+                                                <td>
+                                                    <input type="file" id="finalPresentation" accept="application/pdf" onchange="ValidateSize(this)" />
+                                                </td>
+                                                <td>
+                                                    <div class="input-group input-group-sm">
+                                                        <input type="button" class="btn btn-info btn-sm" value="Upload" ng-click="UploadSynopsys('Final Presentation','finalPresentation')" />
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                @*<div class="col-md-6">
+                                <label>Company/University Certificate(<span class="text-bold text-danger">.pdf</span>)</label>
+                                <div class="input-group input-group-sm">
+                                    <input type="file" class="form-control bg-info text-white" id="cFile" accept="application/pdf" onchange="ValidateSize(this)" />
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label>Complete/Final Report(<span class="text-bold text-danger">.zip</span>)</label>
+                                <div class="input-group input-group-sm">
+                                    <input type="file" class="form-control bg-primary text-white" id="crFile" accept="application/zip" onchange="ValidateZip(this)" />
+                                </div>
+
+                            </div>*@
+
+                            </div>
+                            <input type="button" class="btn btn-success btn-sm btn-hover-shine mt-2 pull-right" ng-click="FinalSubmit()" value="Final Submit" />
+                        </div>
+                        <div ng-show="glist[0].FinalReportSubmitted=='Yes'">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <b>Domain/Area :</b>
+                                    {{glist[0].Domain}}
+                                </div>
+                            </div>
+                            <div class="row mt-1">
+                                <div class="col-md-12">
+                                    <b>Company Feedback : </b>
+
+                                    {{glist[0].LearningFeedback}}
+                                </div>
+                            </div>
+                            <div class="row mt-1">
+                                <div class="col-md-12">
+                                    <b>Feedback About Learning : </b>
+                                    {{glist[0].CompanyFeedback}}
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="alert alert-success mt-2" ng-show="display=='Yes' && Submitted=='No'">
+                    Your Training/Internship Details Submitted Successfully ...
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+<script type="text/javascript">
+    app.filter('unique', function () {
+        return function (items, filterOn) {
+            if (filterOn === false) {
+                return items;
+            }
+            if ((filterOn || angular.isUndefined(filterOn)) && angular.isArray(items)) {
+                var hashCheck = {}, newItems = [];
+
+                var extractValueToCompare = function (item) {
+                    if (angular.isObject(item) && angular.isString(filterOn)) {
+                        return item[filterOn];
+                    } else {
+                        return item;
+                    }
+                };
+
+                angular.forEach(items, function (item) {
+                    var valueToCheck, isDuplicate = false;
+
+                    for (var i = 0; i < newItems.length; i++) {
+                        if (angular.equals(extractValueToCompare(newItems[i]), extractValueToCompare(item))) {
+                            isDuplicate = true;
+                            break;
+                        }
+                    }
+                    if (!isDuplicate) {
+                        newItems.push(item);
+                    }
+                });
+                items = newItems;
+            }
+            return items;
+        };
+    });
+    app.controller('summer', function ($scope, myService)
+    {
+        $scope.mytempvar = false;
+        $scope.myfunc = function () {
+            $scope.mytempvar = true;
+            var P3 = { RAreaOP: $("#RArea").val()  };
+            var Path = "/Home/GetEmployeeAccordingToArea";
+            var getData = myService.UserLogin(P3, Path);
+            getData.then(function success(d) {
+                $scope.listE = d.data.listE;
+            }, function error(d) {
+                console.log(d.data);
+            });
+        }
+        $scope.CheckSup = function () {
+            $scope.mytempid = $("#mySuper").val();
+            var P3 = { empId: $scope.mytempid.split('#')[0], refernceNo: $scope.slist[0].RefNo };
+            var Path = "/Home/checkSupervisorCount";
+            var getData3 = myService.UserLogin(P3, Path);
+            getData3.then(function success(d) {
+                if (d.data.Status == true) {
+                    swal("Alert", d.data.Mesg);
+                    $("#mySuper").val("");
+                }
+            }, function error(d) {
+                console.log(d.data);
+            });
+        }
+        $scope.dd = {};
+        $scope.display = "No";
+        {
+            $scope.CreatedGroup = [];
+            $scope.AlreadyCreated = [];
+            $scope.getAllSem = function () {
+                var Path = "/Home/GetAllTraning";
+                var P = "";
+                var getData = myService.UserLogin(P, Path);
+                getData.then(function success(d) {
+                    $scope.slist = d.data.list;
+                    $scope.MemberCount = d.data.dtMembersCount;
+                    $scope.TotalGroups = d.data.TotalGroup;
+                    $scope.already = d.data.GroupNames;
+                    $scope.NotShowGroup = d.data.RestrictGroup;
+                    $scope.alreadyarr = $scope.already.split(',');
+                    $scope.AlreadyCreated = [];
+                    $scope.CreatedGroup = [];
+
+                    for (var i = 1; i < $scope.TotalGroups + 1; i++) {
+                        var foundInAlreadyArr = false;
+
+                        // Loop through alreadyarr
+                        for (var j = 0; j < $scope.alreadyarr.length; j++) {
+
+                            if ($scope.alreadyarr[j].trim() == 'G' + i) {
+                                foundInAlreadyArr = true;
+                                break;
+                            }
+                        }
+                        if (foundInAlreadyArr) {
+                            let filteredList = $scope.NotShowGroup.filter(item => item === 'G' + i);
+                            if (filteredList.length == 0) {
+                                $scope.AlreadyCreated.push('G' + i);
+                            }
+                        } else {
+                            $scope.CreatedGroup.push('G' + i);
+                        }
+                    }
+
+
+
+                }, function error(d) {
+                    console.log(d.data);
+                });
+            }
+
+            $scope.getAllSem();
+            $scope.CreateGroup = "";
+            $scope.JoinGroup = "";
+            $scope.SetGroups = function (opr) {
+
+
+                if (opr == 'Join') {
+
+                    $scope.CreateGroup = "";
+                    $scope.InputGroupName = $scope.JoinGroup;
+
+
+                    console.log($scope.InputGroupName);
+                }
+                else {
+                    $scope.JoinGroup = "";
+                    $scope.InputGroupName = $scope.CreateGroup;
+
+                    console.log($scope.InputGroupName);
+                }
+
+                setTimeout(function () {
+                    $scope.groupChange();
+                }, 0);
+            }
+        }
+       
+        $scope.getAllSem();
+        $scope.Submitted = "No";
+        $scope.finalSubmitVisible = "No";
+        $scope.GroupMemberList = [];
+        $scope.Load = function (sem, refno, index, refenceNo)
+        {
+            $scope.sem = sem; $scope.refno = refno; $scope.index = index; $scope.refenceNo = refenceNo;
+            var Path = "/Home/GetBasicSummerTraing";
+            var P = {
+                'sem': sem, 'rf': refno, 'refenceNo': refenceNo
+            };
+            var getData = myService.UserLogin(P, Path);
+            getData.then(function success(d)
+            {
+                $scope.GroupMemberList = d.data.GroupMemList;
+                //console.log($scope.GroupMemberList);
+                $scope.glist = d.data.list;
+                //console.log($scope.glist); 
+                $scope.listS = d.data.listD;
+                $scope.ReList = d.data.listAreas;
+                $scope.Submitted = d.data.submitted;
+                $scope.groupList = d.data.listGroupInfo;
+                $scope.dto1 = new Date($scope.glist[0].CompleteDate);
+                $scope.dfrom1 = new Date($scope.glist[0].StartDate);
+                //document.getElementById("dfrom").setAttribute("min", getFullDate(new Date()));
+                
+                if ($scope.glist[0].Pro!=undefined && $scope.glist[0].Pro.length > 0) {
+                    if (($scope.glist[0].Pro.filter(x => x.Feedback == 'Completed')).length > 0) {
+                        $scope.finalSubmitVisible = "Yes";
+                    }
+                }
+                if ($scope.Submitted=='Yes')
+                   $scope.LoadDomain();
+                
+            }, function error(d)
+            {
+                console.log(d.data);
+            });
+        }
+        $scope.getNamesSeparatedByComma = function () {
+            var names = $scope.GroupMemberList.map(function (student) {
+                return student.Name;
+            });
+            return names.join(', ');
+        };
+        $scope.LoadDomain = function ()
+        {
+            var Path = "/Home/GetDomain";
+            var noP = "";
+            var feeDo = myService.UserLogin(noP, Path);
+            feeDo.then(function (d)
+            {
+                $scope.Domain = d.data;
+
+            });
+        }
+        $scope.orgStateChange = function ()
+        {
+            if ($('#orgName').val().length > 2)
+            {
+                var Path = "/Home/GetCompanyName";
+                var P = { Text: $scope.dd.orgState,Value:'District' };
+                var getData = myService.UserLogin(P, Path);
+                getData.then(function success(d)
+                {
+                    $scope.listDist = d.data;
+                }, function error(d)
+                {
+                    console.log(d.data);
+                });
+            }
+        }
+        $scope.orgNameChanged = function ()
+        {
+            if ($('#orgName').val().length > 2)
+            {
+                var Path = "/Home/GetCompanyName";
+                var P = { Text: $('#orgName').val(), Value: 'Company' };
+                var getData = myService.UserLogin(P, Path);
+                getData.then(function success(d)
+                {
+                    $scope.listCmp = d.data;
+                }, function error(d)
+                {
+                    console.log(d.data);
+                });
+            }
+        }
+        $scope.checkStudentInGroup = function () {
+            var P = {
+                'GpName': $scope.InputGroupName, 'ReferenceNo': $scope.slist[0].RefNo
+
+            };
+          /*  var P3 = $scope.InputGroupName;*/
+            var Path = "/Home/GetStuListtoAllowInGroup";
+            var getData3 = myService.UserLogin(P, Path);
+            getData3.then(function success(d) {
+                if (d.data.Status == true) {
+                    swal("Alert", d.data.Mesg);
+                    return false;
+                }
+                if (d.data.Status == false) {
+                    $scope.CallRE();
+                    return true;
+                }
+            }, function error(d) {
+                console.log(d.data);
+            });
+        }
+        function CallTraningSubmit()
+        {
+            $scope.dd.Id = $scope.glist[0].Id;
+            $scope.dd.Refernid = $scope.slist[0].RefNo;
+            $scope.dd.GroupName = $scope.InputGroupName;
+            $scope.dd.dfrom = new Date(GetFormattedDate($('#dfrom1').val()));
+            $scope.dd.dto = new Date(GetFormattedDate($("#dto1").val()));
+            var P3 = $scope.dd;
+            var Path = "/Home/SubmitSummerTraning";
+            var getData3 = myService.UserLogin(P3, Path);
+            getData3.then(function success(d) {
+                if (d.data.toString().indexOf("Successfully") != -1) {
+                    swal("Success", d.data, "success");
+                    $scope.dd = {};
+                    $scope.display = "Yes";
+                    $scope.getAllSem();
+                    //location.reload(true);
+                } else {
+                    swal("Alert", d.data);
+
+                }
+            }, function error(d) {
+                console.log(d.data);
+            });
+        }
+        $scope.TraningSubmit = function () {
+            $scope.checkStudentInGroup();
+        }
+        $scope.CallRE = function () {
+            var Start = new Date($('#dfrom1').val());
+            var End = new Date($("#dto1").val());
+            if (End < Start) {
+                alert('Sorry! Date To Must Be Greater Date From');
+                $("#dto").focus();
+                return;
+            }
+            CallTraningSubmit();
+        }
+        $scope.ChckApproval = "No";
+        $scope.UploadApprovalForm = function () {
+            if ($('#myfile').val() == '') {
+                alert('Please Upload Acceptance/Confirmation Letter(.pdf).');
+                return;
+            }
+            var fileName = document.getElementById("myfile").value.toLowerCase();
+            if (!fileName.endsWith('.pdf')) {
+                alert('Please upload pdf file only.');
+                document.getElementById("myfile").value = "";
+                return false;
+            }
+
+            var fileUpload = $("#myfile").get(0);
+            var files = fileUpload.files;
+            var test = new FormData();
+            for (var i = 0; i < files.length; i++) {
+                test.append(files[i].name, files[i]);
+            }
+            if (confirm('Are You Sure To Upload Approval Form ?')) {
+                $.ajax({
+                    url: '/ImageUpload.ashx?type=SummerTraning_ApprovalForm_' + $scope.slist[0].Id + $scope.slist[0].GroupName,
+                    type: 'POST',
+                    data: test,
+                    contentType: false,
+                    processData: false,
+                    success: function (result) {
+                        alert("Approval Document Uploaded Successfully");
+                        $scope.ChckApproval = "Yes";
+                        $scope.getAllSem();
+                    },
+                    error: function (err) {
+                        alert(err.statusText);
+                    }
+                });
+            }
+        }
+        $scope.FinalSubmit = function ()
+        {
+            if ($scope.glist[0].CertificateUploaded == 0 || $scope.glist[0].FinalReportUploaded == 0 || $scope.glist[0].FinalPresentationUploaded == 0) {
+                alert('Uploald All Required Documents');
+                return;
+            }
+            if($('#domain').val()==''){
+                swal("Alert", "Please Select Domain");
+                $('#domain').focus();
+                return;
+            }
+            if ($('#cFeedback').val() == '')
+            {
+                swal("Alert", "Please Mention Company Feedback");
+                $('#cFeedback').focus();
+                return;
+            }
+            if ($('#alFeedback').val() == '')
+            {
+                swal("Alert", "Please Mention Feedback About Learning");
+                $('#alFeedback').focus();
+                return;
+            }
+            
+
+            swal({
+                title: "Are You Sure To Submit ?",
+                text: "",
+                icon: "warning",
+                buttons: true,
+                dangerMode: true,
+            })
+          .then((willDelete) =>
+          {
+              if (willDelete)
+              {
+
+                  $scope.dd.Id = $scope.glist[0].tid;
+                  var P3 = { P1: $scope.dd.Id, P2: $('#cFeedback').val(), P3: $('#alFeedback').val(), P4: $('#domain').val() };
+                  var Path = "/Home/FinalSummerTraningSubmit";
+                  var getData3 = myService.UserLogin(P3, Path);
+                  getData3.then(function success(d) {
+                      if (d.data.toString().indexOf("Successfully") != -1) {
+                          swal("Success", d.data, "success");
+                          $scope.Load($scope.sem, $scope.refno, $scope.index);
+                          $scope.glist = [];
+                          $('#cFeedback').val('');
+                          $('#alFeedback').val('');
+                        
+                      } else {
+                          swal("Alert", d.data);
+
+                      }
+                  }, function error(d) {
+                      console.log(d.data);
+                  });
+              }
+          });
+
+        }
+        $scope.openP = function (url)
+        {
+            openMyPayPopUp(url, 800, 400);
+        }
+        $scope.getConfirmation = function (GpName, RefNo) {
+            var retVal = prompt("Enter Project Title : ", "Project Title Here");
+            if (retVal != '' && retVal != undefined && retVal != null) {
+                var Path = "/Home/UpdateProjectTitleSummerTraning";
+                var P = { 'GroupName': GpName, 'ReferNo': RefNo, PTitle: retVal};
+                var getData = myService.UserLogin(P, Path);
+                getData.then(function success(d) {
+                    if (d.data.Status = "Success") {
+                        alert(d.data.msg);
+                        $scope.glist[0].Title = retVal;
+                    }
+                    else {
+                        alert(d.data.msg);
+                    }
+                }, function error(d) {
+                    console.log(d.data.Status);
+                });
+            }
+            else {
+                alert("Please Enter Valid Project Title!!")
+            }
+        }
+        $scope.DownloadFile=function(url)
+        {
+            //Set the File URL.
+            // var url = "Files/" + fileName;
+
+            //Create XMLHTTP Request.
+            var req = new XMLHttpRequest();
+            req.open("GET", url, true);
+            req.responseType = "blob";
+            req.onload = function ()
+            {
+                //Convert the Byte Data to BLOB object.
+                var blob = new Blob([req.response], { type: "application/octetstream" });
+
+                //Check the Browser type and download the File.
+                var isIE = false || !!document.documentMode;
+                if (isIE)
+                {
+                    window.navigator.msSaveBlob(blob, fileName);
+                } else
+                {
+                    var url = window.URL || window.webkitURL;
+                    link = url.createObjectURL(blob);
+                    var a = document.createElement("a");
+                    a.setAttribute("download", fileName);
+                    a.setAttribute("href", link);
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                }
+            };
+            req.send();
+        };
+        $scope.arrangedBy_Change = function() {
+            if ($scope.dd.arrangedBy == 'By University') {
+                $scope.dd.orgName = "GLA University";
+                $('#orgName').val('GLA University');
+                $scope.dd.orgEmail = "glauniversity@gla.ac.in";
+                $scope.dd.orgContact = "9927064017";
+                $scope.dd.orgState = "Uttar Pradesh";
+                $scope.orgStateChange();
+
+                setTimeout(function () { $scope.dd.orgDist = "Mathura"; $('#orgDist').val('Mathura'); }, 1000);
+                
+                $scope.dd.orgAddress = "17 km Stone, NH-2,Mathura-Delhi RoadP.O. Chaumuhan,Mathura-281 406 (U.P.) India";
+                $scope.dd.relName = "GLA University";
+                $scope.dd.relDesg = "GLA University";
+                $scope.dd.relEmail = "glauniversity@gla.ac.in";
+                $scope.dd.relContact = "9927064017";
+
+            } else {
+                $scope.dd.orgName = "";
+                $('#orgName').val('');
+                $scope.dd.orgEmail = "";
+                $scope.dd.orgContact = "";
+                $scope.dd.orgState = "";
+                $scope.dd.orgDist = "";
+                $('#orgDist').val('');
+                $scope.dd.orgAddress = "";
+                $scope.dd.relName = "";
+                $scope.dd.relDesg = "";
+                $scope.dd.relEmail = "";
+                $scope.dd.relContact = "";
+            }
+        }
+        $scope.block = "No";
+        $scope.groupChange = function () {
+            $scope.myvar2 = false;
+            if ($scope.groupList.length > 0) {
+                var ind = $scope.groupList.findIndex(r => r.GroupName === $("#InputGroupName").val());
+                if (parseInt(ind) >= 0) {
+                    if ($scope.groupList[ind].SupervisorArea != null) {
+                      $scope.myvar2 = true;
+                    }
+                   
+                    $scope.dd.PArea = $scope.groupList[ind].SupervisorArea;
+                    $scope.dd.projectTitle = $scope.groupList[ind].projectTitle;
+                    $scope.dd.arrangedBy = $scope.groupList[ind].arrangedBy;
+                    $scope.dd.orgAddress = $scope.groupList[ind].orgAddress;
+                    $scope.dd.orgContact = $scope.groupList[ind].orgContact;
+                    $scope.dd.orgEmail = $scope.groupList[ind].orgEmail;
+                    $scope.dd.orgName = $scope.groupList[ind].orgName;
+                    $('#orgName').val($scope.groupList[ind].orgName);
+                    $scope.dd.orgState = $scope.groupList[ind].orgState;
+                    $scope.dd.projectTitle = $scope.groupList[ind].projectTitle;
+                    $scope.dd.relContact = $scope.groupList[ind].relContact;
+                    $scope.dd.relDesg = $scope.groupList[ind].relDesg;
+                    $scope.dd.relEmail = $scope.groupList[ind].relEmail;
+                    $scope.dd.relName = $scope.groupList[ind].relName;
+                
+                    $scope.orgStateChange();
+                    $("#RArea").val($scope.groupList[ind].SupervisorArea);
+                    setTimeout(function () { $scope.myfunc(); $scope.dd.supervisor = $scope.groupList[ind].supervisor; }, 1000);
+
+                    setTimeout(function () { $scope.dd.orgDist = $scope.groupList[ind].orgDist; $('#orgDist').val($scope.groupList[ind].orgDist); }, 1000);
+                    //$scope.dd.dfrom = new Date($scope.groupList[ind].dfrom);
+                    //$scope.dd.dto = new Date($scope.groupList[ind].dto);
+
+                    $scope.block = "Yes";
+                }
+                else {
+                    $scope.block = "No";
+                    $scope.dd = {};
+                    $scope.$apply();
+                }
+            }
+        }
+
+      
+
+
+        $scope.checkSynop = "No";
+        $scope.UploadSynopsys = function (type, fileid) {
+            if ($('#' + fileid).val() == '') {
+                alert('Please Upload ' + type);
+                $('#' + fileid).focus();
+                return;
+            }
+            if (confirm('Are You Sure To Upload ' + type + ' ?')) {
+                $scope.checkSynop = "Yes";
+                UploadFile(fileid, 'SummerTraning_' + type.replace(' ', '').replace(' ', '') + '_' + $scope.glist[0].tid, type);
+            }
+        }
+        function UploadFile(fileId, queryString,uploadType,ins,cnt) {
+            var fileUpload = $("#" + fileId).get(0);
+            var files = fileUpload.files;
+            var test = new FormData();
+            for (var i = 0; i < files.length; i++) {
+                test.append(files[i].name, files[i]);
+            }
+
+            $.ajax({
+                url: '/ImageUpload.ashx?type=' + queryString,
+                type: 'POST',
+                data: test,
+                contentType: false,
+                processData: false,
+                success: function (result) {
+                    if (ins == cnt) {
+                        alert(uploadType + ' Uploaded Successfully');
+                    }
+                    $scope.Load($scope.sem, $scope.refno, $scope.index, $scope.refenceNo);
+                },
+                error: function (err) {
+                    alert(err.statusText);
+                }
+            });
+        }
+    });
+    function GetFormattedDate(str)
+    {
+        var parts = str.split('-');
+        var mydate = parts[2] + "-" + parts[1] + "-" + parts[0];
+        return mydate;
+    }
+    function getFullDate(dt)
+    {
+        var today = new Date(dt);
+        var dd = today.getDate();
+        var mm = today.getMonth() + 1; //January is 0!
+        var yyyy = today.getFullYear();
+        if (dd < 10)
+        {
+            dd = '0' + dd
+        }
+        if (mm < 10)
+        {
+            mm = '0' + mm
+        }
+        today = yyyy + '-' + mm + '-' + dd;
+        return today;
+    }
+    function ValidateSize(file) {
+        var fileName = document.getElementById(file.id).value.toLowerCase();
+        if (!fileName.endsWith('.pdf')) {
+            alert('Please upload pdf file only.');
+            $(file).val('');
+            return false;
+        }
+        var FileSize = file.files[0].size / 1024 / 1024; // in MB
+        if (FileSize > 10) {
+            alert('Your File Should Not Larger Than 10 MB');
+            $(file).val(''); //for clearing with Jquery
+            return false;
+        }
+    }
+    function ValidateZip(file)
+    {
+        var fileName = document.getElementById(file.id).value.toLowerCase();
+        if (!fileName.endsWith('.zip'))
+        {
+            alert('Please upload zip file only.');
+            $(file).val('');
+            return false;
+        }
+        var FileSize = file.files[0].size / 1024 / 1024; // in MB
+        if (FileSize > 10)
+        {
+            alert('Your File Should Not Larger Than 10 MB');
+            $(file).val(''); //for clearing with Jquery
+            return false;
+        }
+    }
+    function DownloadFile(url)
+    {
+        //Set the File URL.
+       // var url = "Files/" + fileName;
+
+        //Create XMLHTTP Request.
+        var req = new XMLHttpRequest();
+        req.open("GET", url, true);
+        req.responseType = "blob";
+        req.onload = function ()
+        {
+            //Convert the Byte Data to BLOB object.
+            var blob = new Blob([req.response], { type: "application/octetstream" });
+
+            //Check the Browser type and download the File.
+            var isIE = false || !!document.documentMode;
+            if (isIE)
+            {
+                window.navigator.msSaveBlob(blob, fileName);
+            } else
+            {
+                var url = window.URL || window.webkitURL;
+                link = url.createObjectURL(blob);
+                var a = document.createElement("a");
+                a.setAttribute("download", fileName);
+                a.setAttribute("href", link);
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+            }
+        };
+        req.send();
+    };
+    function openPopUp(popUrl, w, h)
+    {
+        var width = w;
+        var height = h;
+        var left = (screen.width - width) / 2;
+        var top = (screen.height - height) / 2;
+        var params = 'width=' + width + ', height=' + height;
+        params += ', top=' + top + ', left=' + left;
+        params += ', directories=no';
+        params += ', fullscreen=no';
+        params += ', addressbar = no';
+        params += ', location=no';
+        params += ', menubar=no';
+        params += ', resizable=no';
+        params += ', scrollbars=yes';
+        params += ', titlebar = no';
+        params += ', status=no';
+        params += ', toolbar=no';
+        var openWindow = window.open(popUrl, null, params);
+        openWindow.focus();
+    }
+</script>
+

@@ -1,0 +1,239 @@
+﻿
+@{
+    ViewBag.Title = "GetOtherStateAddress";
+}
+
+<div ng-controller="otherAddress" ng-cloak>
+    <div class="card mb-2">
+        <div class="card-header-tab card-header-tab-animation card-header">
+            <div class="card-header-title">
+                <i class="header-icon lnr-book icon-gradient bg-malibu-beach"> </i> Add Other State Address
+            </div>
+        </div>
+        <div class="card-body">
+            <form name="frm" ng-submit="frm.$valid && sendForm()">
+                <div class="row">
+                    <div class="col-sm-12 col-md-6 col-lg-3 mt-1">
+                        <label>State <span class="text-danger">*</span></label>
+                        <div class="input-group input-group-sm">
+                            <select class="form-control" ng-model="fm.state" ng-change="state_change()" required>
+                                <option value=""></option>
+                                <option ng-repeat="x in list|unique:'state'" value="{{x.state}}">{{x.state}}</option>
+                            </select>
+                        </div>
+
+                    </div>
+                    <div class="col-sm-12 col-md-6 col-lg-3 mt-1">
+                        <label>District <span class="text-danger">*</span></label>
+                        <div class="input-group input-group-sm">
+                            <select class="form-control" ng-model="fm.district" required>
+                                <option value=""></option>
+                                <option ng-repeat="x in dist" value="{{x}}">{{x}}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-sm-12 col-md-6 col-lg-3 mt-1">
+                        <label>Contact Person Name <span class="text-danger">*</span></label>
+                        <div class="input-group input-group-sm">
+                            <input type="text" class="form-control" ng-model="fm.person" required />
+                        </div>
+
+                    </div>
+                    <div class="col-sm-12 col-md-6 col-lg-3 mt-1">
+                        <label>Person's Contact No </label>
+                        <div class="input-group input-group-sm">
+                            <input id="stuContactNo" ng-model="fm.contact" type="number" name="pincode" ng-pattern="/^[0-9]{1,10}$/" maxlength="10" class="form-control" style="width:100%" />
+                            @*<span style="color:Red" ng-show="frm.pincode.$dirty&&frm.pincode.$error.pattern">Only Numbers, Max 10 Characters</span>*@
+                        </div>
+
+                    </div>
+
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-12 col-lg-12 mt-1">
+                        <label>Address Line 1 </label>
+                        <div class="input-group input-group-sm">
+                            <input type="text" class="form-control" ng-model="fm.address1"/>
+                        </div>
+
+                    </div>
+                    
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-12 col-lg-9 mt-1">
+                        <label>Address Line 2 <span class="text-danger">*</span></label>
+                        <div class="input-group input-group-sm">
+                            <input type="text" class="form-control" ng-model="fm.address2" required />
+                        </div>
+
+                    </div>
+                    <div class="col-sm-12 col-md-6 col-lg-3 mt-1">
+                        <label class="text-white">. </label>
+                        <div class="input-group input-group-sm">
+                            <button type="submit" class="btn btn-success btn-block"><i class="fa fa-plus"></i> Add Address</button>
+                        </div>
+
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card mb-2" ng-show="mlist.length>0">
+        <div class="card-header-tab card-header-tab-animation card-header">
+            <div class="card-header-title">
+                <i class="header-icon lnr-book icon-gradient bg-malibu-beach"> </i> List Of Other State Address
+            </div>
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered table-striped" style="width:100%">
+                <tr class="bg-malibu-beach text-white">
+                    <th>SNo</th>
+                    <th>State</th>
+                    <th>District</th>
+                    <th>Address</th>
+                    <th>Contact Person</th>
+                    <th>Added On</th>
+                </tr>
+                <tr ng-repeat="x in mlist">
+                    <td style="width:15px" align="center">{{$index+1}}</td>
+                    <td>{{x.state}}</td>
+                    <td>{{x.district}}</td>
+                    <td>{{x.address}}</td>
+                    <td>{{x.person}}</td>
+                    <td style="width:150px" align="center">{{x.on}}</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</div>
+<script>
+    app.filter('unique', function ()
+    {
+        return function (items, filterOn)
+        {
+            if (filterOn === false)
+            {
+                return items;
+            }
+            if ((filterOn || angular.isUndefined(filterOn)) && angular.isArray(items))
+            {
+                var hashCheck = {}, newItems = [];
+
+                var extractValueToCompare = function (item)
+                {
+                    if (angular.isObject(item) && angular.isString(filterOn))
+                    {
+                        return item[filterOn];
+                    } else
+                    {
+                        return item;
+                    }
+                };
+
+                angular.forEach(items, function (item)
+                {
+                    var valueToCheck, isDuplicate = false;
+
+                    for (var i = 0; i < newItems.length; i++)
+                    {
+                        if (angular.equals(extractValueToCompare(newItems[i]), extractValueToCompare(item)))
+                        {
+                            isDuplicate = true;
+                            break;
+                        }
+                    }
+                    if (!isDuplicate)
+                    {
+                        newItems.push(item);
+                    }
+                });
+                items = newItems;
+            }
+            return items;
+        };
+    });
+    app.controller("otherAddress", function ($scope, myService)
+    {
+        $scope.list = [];
+        $scope.mlist = [];
+        $scope.pageLoad = function ()
+        {
+            var Path = "/Home/GetStateDistrict";
+            var User = "";
+            var getData = myService.UserLogin(User, Path);
+            getData.then(function success(d)
+            {
+                $scope.list = d.data;
+            }, function error(d)
+            {
+                console.log("Error in GetOtherStateAddress-> pageload Function");
+            });
+        }
+        $scope.pageLoad();
+        $scope.state_change = function ()
+        {
+
+            $scope.dist = [];
+            if ($scope.fm.state != undefined && $scope.fm.state != '')
+            {
+                angular.forEach($scope.list, function (value, key)
+                {
+                    if (value.state == $scope.fm.state)
+                    {
+                        $scope.dist.push(value.district);
+                    }
+                });
+            }
+        }
+        $scope.sendForm = function ()
+        {
+
+            if ($scope.fm.contact != undefined && $scope.fm.contact != '')
+            {
+
+                if ($scope.fm.contact.toString().length != 10)
+                {
+                    alert('Please enter valid contact number');
+                    return false;
+                }
+            }
+            if (confirm("Are you sure to add this address ?"))
+            {
+                var Path = "/Home/SubmitOtherStateAddress";
+                var User = $scope.fm;
+                var getData = myService.UserLogin(User, Path);
+                getData.then(function success(d)
+                {
+                    if (d.data == "ok")
+                    {
+                        alert('Other state address added successfully');
+                        $scope.fm = {};
+                        $scope.GetOtherStateDetails();
+                    } else
+                    {
+                        alert(d.data);
+                    }
+                }, function error(d)
+                {
+                    console.log("Error in GetOtherStateAddress-> senForm Function");
+                });
+            }
+        }
+        $scope.GetOtherStateDetails = function ()
+        {
+            var Path = "/Home/GetOtherStateDetails";
+            var User ="";
+            var getData = myService.UserLogin(User, Path);
+            getData.then(function success(d)
+            {
+                $scope.mlist = d.data;
+            }, function error(d)
+            {
+                console.log("Error in GetOtherStateAddress-> GetOtherStateDetails Function");
+            });
+        }
+        $scope.GetOtherStateDetails();
+    })
+</script>
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>

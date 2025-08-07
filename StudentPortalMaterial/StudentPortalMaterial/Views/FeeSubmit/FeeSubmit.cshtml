@@ -1,0 +1,1130 @@
+﻿@using StudentPortalMaterial.Models;
+@{
+    ViewBag.Title = "FeeSubmit";
+}
+<style>
+
+    .list-group-item {
+        position: relative;
+        display: block;
+        padding: .25rem 1.25rem;
+        margin-bottom: -1px;
+        background-color: #fff;
+        border: 1px solid rgba(0, 0, 0, 0.125);
+    }
+
+    .form-control {
+        transition: all .2s;
+    }
+
+    @@media screen and (prefers-reduced-motion: reduce) .form-control {
+        transition: none;
+    }
+
+    .form-control {
+        display: block;
+        width: 100%;
+        height: calc(1.55rem + 2px);
+        padding: .175rem .25rem;
+        font-size: 0.7rem;
+        font-weight: 400;
+        line-height: 1.0;
+        color: #495057;
+        background-color: #fff;
+        background-clip: padding-box;
+        border: 1px solid #ced4da;
+        border-radius: .25rem;
+        transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    }
+</style>
+
+<div ng-controller="feeController" ng-cloak>
+    <ul class="body-tabs body-tabs-layout tabs-animated body-tabs-animated nav" style="margin-top:-30px">
+        <li class="nav-item">
+            <a role="tab" class="nav-link active" id="tab-2" data-toggle="tab" href="#tab-content-2">
+                <span>Payment & Dues</span>
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a role="tab" class="nav-link" id="tab-1" data-toggle="tab" href="#tab-content-1">
+                <span>Make Payment</span>
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a role="tab" class="nav-link" id="tab-3" data-toggle="tab" href="#tab-content-3">
+                <span>Transaction History</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a role="tab" class="nav-link" id="tab-4" data-toggle="tab" href="#tab-content-4">
+                <span> Upload Cash Challan</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a role="tab" class="nav-link" id="tab-0" data-toggle="tab" href="#tab-content-0">
+                <span>Fee Details</span>
+            </a>
+        </li>
+    </ul>
+    <div class="tab-content">
+        <div class="tab-pane tabs-animation fade" id="tab-content-0" role="tabpanel">
+            <div class="main-card card card-border">
+                <div class="card-header">
+                    <i class="header-icon lnr-briefcase icon-gradient bg-love-kiss"> </i>
+                    Fee Structure (Tentative)
+                </div>
+                <div class="card-body">
+                    <div class="row">
+
+                        <div class="col-lg-6 col-xl-4" ng-repeat="x in feeDetails">
+                            <div class="card mb-3 widget-content">
+                                <div class="widget-content-wrapper">
+                                    <div class="widget-content-left">
+                                        <div class="widget-heading">{{x.FeeType.split(',')[0]}} - <span class="text-primary">{{x.FeeType.split(',')[1]}}</span></div>
+                                        <div ng-show="x.ExamSummer>0" class="widget-subheading">Exam Fee :<span class="text-bold"> &#8377; {{x.ExamSummer}}</span></div>
+                                        <div ng-show="x.Security>0" class="widget-subheading">Security :<span class="text-bold"> &#8377; {{x.Security}}</span></div>
+                                        <div ng-show="x.AlumniFee>0" class="widget-subheading">Alumni Fee :<span class="text-bold"> &#8377; {{x.AlumniFee}}</span></div>
+                                    </div>
+                                    <div class="widget-content-right">
+                                        <div class="widget-numbers text-success"><span style="font-size:large">&#8377; {{x.FeeAmmount}}</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-md-12">
+                            <div class="alert alert-success">
+                                You Can Deposit Your Fee In Two Installment With Rs. {{partPayment}}/- Part Payment Charges Per Semester.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-pane tabs-animation fade" id="tab-content-1" role="tabpanel">
+            <div class="row">
+                <div class="col-md-4">
+
+                </div>
+                <div class="col-md-8">
+
+                </div>
+            </div>
+            <div class="main-card mb-3 card">
+                <div class="card-body">
+                    <div class="text-bold text-success mb-2">
+
+                    </div>
+                    <div class="form-row">
+
+                        <div class="col-md-12 col-lg-6 col-xl-4">
+                            <div class="card-hover-shadow profile-responsive card-border mb-3 card border-secondary">
+
+                                <div class="p-0 card-body">
+                                    <div class="tab-content">
+                                        <div class="tab-pane active show" id="tab-2-eg1">
+                                            <div>
+                                                <div class="list-group-item" style="border:0px !important">
+                                                    <div class="widget-heading">Fee Type</div>
+                                                    <select id="dd_feetype" ng-model="dd_feetype" class="form-control" ng-change="dd_feetypeChange()">
+                                                        <option value="">Fee Type</option>
+                                                        <option ng-repeat="x in feeTypeArr" value="{{x}}">{{x}}</option>
+                                                    </select>
+                                                    <small class="text-info text-bold" id="feetypeL" style="display:none">Loading ....</small>
+                                                </div>
+                                                <div class="list-group-item" style="border:0px !important">
+                                                    <div class="widget-heading">Session</div>
+                                                    <input id="txt_session" type="text" ng-model="txt_session" ng-disabled="true" class="form-control" />
+                                                </div>
+                                                <div class="list-group-item" style="border:0px !important">
+                                                    <div class="widget-heading">Fee Mode</div>
+                                                    <select id="dd_feemode" ng-model="dd_feemode" class="form-control" ng-change="feeModeChange()" ng-disabled="dd_feetype!='Academic'">
+                                                        <option ng-repeat="option in feeMode" value="{{option}}">{{option}}</option>
+                                                    </select>
+                                                </div>
+
+                                                <div class="list-group-item" style="border:0px !important">
+                                                    <div class="widget-heading ">Category</div>
+                                                    <select id="dd_category" ng-model="dd_category" class="form-control" ng-change="CatChange()" ng-disabled="category.length==2">
+                                                        <option ng-repeat="option in category" value="{{option.Value}}">{{option.Text}}</option>
+                                                    </select>
+                                                </div>
+                                                <div ng-show="dd_category.length>0">
+
+                                                    <div ng-show="prevammount.toString().length>0 && prevammount!=0" class="list-group-item" style="border:0px !important">
+                                                        <div class="widget-heading">{{prevammount<=0?'Previous Balance Adjusted':'Previous Dues Adjusted'}}</div>
+                                                        <input id="prevammount" type="number" ng-model="prevammount" ng-disabled="true" value="0" class="form-control" ng-class="{'btn-info':prevammount<0,'btn-danger':prevammount>0,}" />
+                                                    </div>
+                                                    <div class="list-group-item" style="border:0px !important">
+                                                        <label class="text-bold">Payable Amount :</label>
+                                                        <hr class="m-0" />
+                                                    </div>
+                                                    <div class="list-group-item" style="border:0px !important">
+                                                        <div class="widget-heading">Base Fee Amount</div>
+                                                        <input id="txt_feeammount" ng-model="txt_feeammount" type="text" ng-disabled="feeammount" number class="form-control" value="0" ng-change="updateSum()" />
+                                                    </div>
+
+                                                    <div class="list-group-item" style="border:0px !important">
+                                                        <div class="widget-heading">Security Amount</div>
+                                                        <input id="txt_security" type="text" ng-model="txt_security" ng-disabled="true" number value="0" class="form-control" />
+                                                    </div>
+                                                    <div class="list-group-item" style="border:0px !important">
+                                                        <div class="widget-heading">Alumni Fee</div>
+                                                        <input id="txt_alumni" type="text" ng-model="txt_alumni" ng-disabled="true" number value="0" class="form-control" />
+                                                    </div>
+                                                    <div class="list-group-item" style="border:0px !important">
+                                                        <div class="widget-heading">Examination/Summer Fee</div>
+                                                        <input id="txt_summer" type="text" ng-model="txt_summer" ng-disabled="true" number value="0" class="form-control" />
+                                                    </div>
+                                                    <div class="list-group-item" style="border:0px !important">
+                                                        <div class="widget-heading">Any Other Fee</div>
+                                                        <input id="txt_other" type="text" ng-model="txt_other" ng-disabled="true" number value="0" class="form-control" />
+                                                    </div>
+                                                    <div class="list-group-item" style="border:0px !important">
+                                                        <div class="widget-heading">Miscellaneous</div>
+                                                        <input id="txt_mic" type="text" ng-model="txt_mic" ng-disabled="true" number value="0" class="form-control" />
+                                                    </div>
+                                                    <div class="list-group-item" style="border:0px !important">
+                                                        <div class="widget-heading">Registration Fine</div>
+                                                        <input id="txt_reg" type="text" ng-model="txt_reg" ng-disabled="true" number value="0" class="form-control" />
+                                                    </div>
+                                                    <div class="list-group-item" style="border:0px !important">
+                                                        <div class="widget-heading">Total Amount</div>
+                                                        <input id="txt_total" type="number" ng-model="txt_total" ng-disabled="true" number value="0" class="form-control" />
+
+                                                    </div>
+
+                                                    <div class="list-group-item text-center" style="border:0px !important" ng-show="txt_total>0">
+                                                        <hr />
+                                                        <button class="btn-shadow-primary btn btn-success btn-lg" ng-click="paynow('Pay')">Pay Now</button>
+                                                        @{
+                                                            if (Session["Employee_ID"] != null && Session["Employee_ID"].ToString() != "" && StudentPortalMaterial.MyClass.Export.IsAllowedForPaymentLink(Session["Employee_ID"].ToString()))
+                                                            {
+                                                                <button class="btn-shadow-primary btn btn-primary btn-lg" ng-click="paynow('GenLink')">Generate Link</button>
+                                                            }
+                                                        }
+                                                    </div>
+                                                </div>
+
+                                                <div ng-show="TypePayement !='' && TypePayement=='GenLink' && LinkGenerated!=''" style="margin-top:15px;">
+                                                    <hr style="margin:5px 0px;" />
+                                                    <div class="list-group-item" style="border:0px !important">
+                                                        <div class="widget-heading">Payment Link</div>
+
+                                                        <div class="input-group input-group-sm">
+                                                            <input id="LinkGenerated" type="text" ng-model="LinkGenerated" ng-disabled="true" class="form-control" />
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="row col-sm-12" style="margin-top:10px;margin-left:-5px;">
+                                                        <div class="col-sm-6">
+                                                            <button class="btn-shadow-primary btn btn-primary" style="width:99%" ng-click="SendMailMessage(LinkGenerated,'Message')">Send Message</button>
+                                                        </div>
+                                                        <div class="col-sm-6">
+                                                            <button class="btn-shadow-info btn btn-info" style="width:99%" ng-click="SendMailMessage(LinkGenerated,'Mail')">Send Mail</button>
+                                                        </div>
+
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="text-center d-block  card-footer" style="border: none;">
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-lg-6 col-xl-8">
+                            <div class="main-card mb-3 card">
+                                <div class="card-header">
+                                    <i class="header-icon lnr-alarm icon-gradient bg-love-kiss"> </i>
+                                    Notice
+                                    <div class="btn-actions-pane-right actions-icon-btn">
+                                        <div role="group" class="btn-group-sm nav btn-group">
+                                            <a data-toggle="tab" href="#tab-eg3-0" class="btn-shadow active btn btn-dark">Academic</a>
+                                            <a data-toggle="tab" href="#tab-eg3-1" class="btn-shadow  btn btn-dark">Hostel</a>
+                                            <a data-toggle="tab" href="#tab-eg3-2" class="btn-shadow  btn btn-dark">Mess</a>
+                                            <a data-toggle="tab" href="#tab-eg3-3" class="btn-shadow  btn btn-dark">Transport</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="tab-content">
+                                        <div class="tab-pane active show" id="tab-eg3-0" role="tabpanel">
+                                            * In case of any academic discrepancy please contact
+                                            <div ng-repeat="x in listPerson|filter:{Type:'Academic'}">
+                                                <div class="text-bold mt-1">
+                                                    <i class="lnr lnr-user text-info"></i>&nbsp;&nbsp;{{x.Name}}
+                                                </div>
+
+                                                <span style="display:flex" class="mb-1"><i class="lnr lnr-envelope text-success"></i>&nbsp;&nbsp; {{x.Email}}</span>
+                                                <span style="display:flex"> <i class="lnr lnr-phone text-primary"></i>&nbsp;&nbsp; {{x.Mob}}</span>
+                                            </div>
+                                        </div>
+                                        <div class="tab-pane" id="tab-eg3-1" role="tabpanel">
+                                            * In case of any hostel discrepancy please contact
+                                            <div ng-repeat="x in listPerson|filter:{Type:'Hostel'}">
+                                                <div class="text-bold mt-1"><i class="lnr lnr-user text-info"></i>&nbsp;&nbsp;{{x.Name}}</div>
+
+                                                <span style="display:flex" class="mb-1"><i class="lnr lnr-envelope text-success"></i>&nbsp;&nbsp; {{x.Email}}</span>
+                                                <span style="display:flex"> <i class="lnr lnr-phone text-primary"></i>&nbsp;&nbsp; {{x.Mob}}</span>
+                                            </div>
+                                        </div>
+                                        <div class="tab-pane" id="tab-eg3-2" role="tabpanel">
+                                            * In case of any mess discrepancy please contact
+                                            <div ng-repeat="x in listPerson|filter:{Type:'Mess'}">
+                                                <div class="text-bold mt-1"><i class="lnr lnr-user text-info"></i>&nbsp;&nbsp;{{x.Name}}</div>
+
+                                                <span style="display:flex" class="mb-1"><i class="lnr lnr-envelope text-success"></i>&nbsp;&nbsp; {{x.Email}}</span>
+                                                <span style="display:flex"> <i class="lnr lnr-phone text-primary"></i>&nbsp;&nbsp; {{x.Mob}}</span>
+                                            </div>
+                                        </div>
+                                        <div class="tab-pane" id="tab-eg3-3" role="tabpanel">
+                                            * In case of any transport discrepancy please contact
+                                            <div ng-repeat="x in listPerson|filter:{Type:'Bus'}">
+                                                <div class="text-bold mt-1"><i class="lnr lnr-user text-info"></i>&nbsp;&nbsp; {{x.Name}}</div>
+
+                                                <span style="display:flex" class="mb-1"><i class="lnr lnr-envelope text-success"></i>&nbsp;&nbsp; {{x.Email}}</span>
+                                                <span style="display:flex"> <i class="lnr lnr-phone text-primary"></i>&nbsp;&nbsp; {{x.Mob}}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    @*<button class="btn-wide btn-pill btn-shadow btn-hover-shine btn btn-success btn-lg pull-right" ng-click="counsellingClick()" ng-disabled="!(age && fage && sibling && mage && sdetails && purpose && hobby && description)">Submit Details</button>*@
+
+                </div>
+            </div>
+        </div>
+        <div class="tab-pane tabs-animation fade show active" id="tab-content-2" role="tabpanel">
+            <div class="main-card card mb-2">
+                <div class="card-header">
+                    <i class="header-icon lnr-cloud icon-gradient bg-malibu-beach"> </i>
+                    Payment & Dues &nbsp;
+                    <div class="spinner-border text-info" role="status" id="load">
+                        <span class="sr-only">Loading...</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-1">
+
+                        <div class="col-md-4" ng-repeat="x in feeStucture">
+                            <div class="main-card card mb-1 card-border border-warning">
+                                <div class="card-body">
+                                    <h5 class="card-title text-white text-capitalize ng-binding text-center bg-arielle-smile p-2">{{x.FeeType}}</h5>
+                                    <table class="mb-0 table">
+
+                                        <tbody>
+                                            <tr>
+                                                <th>Fee</th>
+                                                <td class="text-bold">{{x.Required}}</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Mode</td>
+                                                <td>{{x.FeeMode}}</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Paid</td>
+                                                <td class="text-success text-bold">{{x.Deposite}}</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Scholar.</td>
+                                                <td class="text-primary text-bold">{{x.Scholership}}</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Balance</td>
+                                                <td class="text-bold text-warning">{{x.Balance}}</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Semester</td>
+                                                <td>
+                                                    <div ng-show="x.FeeType=='Academic'">
+                                                        <span ng-show="x.SemStatus=='No Dues'" class="badge badge-pill badge-success">{{x.SemStatus}}</span>
+                                                        <span ng-show="x.SemStatus=='Dues'" class="badge badge-pill badge-danger">{{x.SemBalance}}  Rs. ({{x.SemStatus}})</span>
+                                                        <a ng-show="x.SemStatus=='Dues'" ng-click="switchToMakePayment()" class="badge badge-pill bg-arielle-smile text-white text-capitalize" style="cursor:pointer"><i class="fa fa-link"></i>&nbsp;Pay</a>
+                                                    </div>
+                                                    <span ng-show="x.FeeType!='Academic'">---</span>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>Annual</td>
+                                                <td>
+                                                    <span ng-show="x.Status=='No Dues'" class="badge badge-pill badge-success">{{x.Status}}</span>
+                                                    <span ng-show="x.Status=='Dues'" class="badge badge-pill badge-danger">{{x.Balance}}  Rs. ({{x.Status}})</span>
+                                                    <a ng-show="x.Status=='Dues'" ng-click="switchToMakePayment()" class="badge badge-pill bg-arielle-smile text-white text-capitalize" style="cursor:pointer"><i class="fa fa-link"></i>&nbsp;Pay</a>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mbg-3 alert alert-info alert-dismissible fade show mt-1 mb-1" role="alert" ng-if="feeStucture.length==0">
+                        Sorry !! No Basic Payment & Basic Dues Details Found
+                    </div>
+                    <div ng-show="otherDues.length>0">
+                        <table class="table table-bordered table-hover table-striped table-responsive-md table-responsive-sm">
+                            <thead>
+                                <tr class="bg-malibu-beach text-white">
+                                    <th align="center" colspan="9" class="text-center">Other Dues / Dues Status</th>
+                                </tr>
+                                <tr class="bg-malibu-beach text-white text-center">
+                                    <th style="width:25px">Sno</th>
+                                    <th style="width:80px">Session</th>
+                                    <th>Category</th>
+                                    <th>Remark</th>
+                                    <th style="width:100px">Add On</th>
+                                    <th style="width:80px">Amount</th>
+                                    <th style="width:80px">Status</th>
+                                    <th style="width:80px">Paid On</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="x in otherDues">
+                                    <td align="center">{{$index+1}}</td>
+                                    <td align="center">{{x.Session}}</td>
+                                    <td>{{x.Category}}</td>
+                                    <td title="Description : {{x.Comment}}">{{x.Remark}}</td>
+                                    <td align="center" title="Added By : {{x.AddBy}}">{{x.AddOn}}</td>
+                                    <td align="center">{{x.Balance}}</td>
+                                    <td align="center" class="text-white" ng-class="{'bg-success':x.Status!='Pending','bg-danger':x.Status=='Pending'}"> {{x.Status}}</td>
+                                    <td align="center">
+                                        <span ng-show="x.Status!='Pending'">{{x.PaidOn}}</span>
+                                        <a ng-show="feeallow=='1' && x.TID!='0' && x.Balance>10" class="badge badge-info text-white" ng-click="otherDuesPayment(x.Cat,x.TID,x.Remark,x.Balance)" style="cursor:pointer">Pay Now</a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+
+                </div>
+            </div>
+
+        </div>
+        <div class="tab-pane tabs-animation fade" id="tab-content-3" role="tabpanel">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card card-border mb-3">
+                        <div class="card-header">
+                            <div class="row" style="width:100%;">
+                                <div class="col-md-5 text-left">
+                                    <i class="header-icon icon-gradient lnr-bullhorn bg-love-kiss"></i> Transaction History
+                                    &nbsp;
+                                    <div class="spinner-border text-info" role="status" id="loadH">
+                                        <span class="sr-only">Loading...</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-7 text-right pull-right">
+                                    @{
+                                        if (System.Web.HttpContext.Current.Session["Campus"].ToString() == "Online Campus#103")
+                                        {
+                                            <select ng-model="Filter.statusFilter" id="statusFilter" class="form-control" style="width: 300px; float: right; font-size: 13px;">
+                                                <option value="">All</option>
+                                                <option value="Aborted">Aborted</option>
+                                                <option value="Reject">Reject</option>
+                                                <option value="Cancelled">Cancelled</option>
+                                                <option value="In-Process">In-Process</option>
+                                                <option value="Pending">Pending</option>
+                                                <option value="Success">Success</option>
+                                            </select>
+                                        }
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            @*<h5 class="card-title">{{x.FeeType}}</h5>*@
+                            <table class="mb-0 table table-bordered table-responsive-md">
+                                <thead>
+                                    <tr class="bg-arielle-smile">
+                                        <th class="text-center text-white" style="width:80px">Session</th>
+                                        <th class="text-center text-white" style="width:80px">Ref. No</th>
+                                        <th class="text-center text-white">Fee Head</th>
+                                        <th class="text-center text-white" style="width:80px">Pay Mode</th>
+                                        <th class="text-center text-white" style="width:50px">Bank</th>
+                                        @*<th>Amount</th>
+                                            <th>Sec.</th>
+                                            <th>Alu.</th>
+                                            <th>Exam</th>
+                                            <th>Other</th>
+                                            <th>Misc.</th>*@
+                                        <th class="text-center text-white" style="width:50px">Total</th>
+                                        <th class="text-center text-white" style="width:150px">Transaction Date</th>
+                                        <th class="text-center text-white" style="width:100px">Approved On</th>
+                                        <th class="text-center text-white" style="width:60px">Status</th>
+                                        <th class="text-center text-white" style="width:50px">Details</th>
+                                        <th class="text-center text-white" style="width:50px">Print</th>
+                                    </tr>
+                                </thead>
+                                <tbody ng-repeat="x in feeHistory | filter:{Message:Filter.statusFilter}">
+                                    <tr>
+                                        <td align="center">{{x.Paymode}}</td>
+                                        <td align="center">{{x.RefNo}}</td>
+                                        <td>
+                                            {{x.FeeType}}
+                                            @*<span ng-if="x.Category=='HDFCRO' && (x.FinalStatus=='Pending' || x.FinalStatus=='Aborted')">
+                                                    &nbsp;<button class="badge badge-warning" style="cursor:pointer;" ng-click="ReCheckTransaction(x.RefNo,x.Category)" ng-disabled="isDisabled">Re Check Transaction</button>&nbsp;&nbsp;<span class="badge badge-danger" ng-show="isDisabled">{{count}}</span>
+                                                </span>*@
+                                        </td>
+                                        <td align="center">{{x.FeeMode}}</td>
+
+                                        <td align="center">{{x.Category}}</td>
+
+                                        @*<td class="text-success text-bold">{{x.FeeAmmount}}</td>
+
+                                            <td>{{x.Security}}</td>
+
+                                            <td>{{x.AlumniFee}}</td>
+
+                                            <td>{{x.ExamSummer}}</td>
+
+                                            <td>{{x.AnyOther}}</td>
+
+                                            <td>{{x.Misc}}</td>*@
+
+                                        <td align="center">{{x.TotalAmount}}</td>
+                                        <td align="center">{{x.Settle}}</td>
+                                        <td align="center">{{x.FeeSession}}</td>
+                                        <td align="center">
+                                            <span class="badge badge-pill" style="min-width:60px !important" ng-class="{'badge-success':x.Message=='Success','badge-danger':x.Message=='Reject' || x.Message=='Aborted' || x.Message=='Cancelled','badge-info':x.Message=='In-Process','badge-warning':x.Message=='Pending'}">{{x.Message}}</span>
+                                        </td>
+                                        <td align="center">
+                                            <div class="btn-actions-pane-right text-capitalize actions-icon-btn card-border border-success" style="margin-top: -10px;margin-bottom:-10px">
+                                                <div class="btn-group dropdown">
+                                                    <button type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="btn-icon btn-icon-only btn btn-link">
+                                                        <i class="pe-7s-menu btn-icon-wrapper text-info"></i>
+                                                    </button>
+                                                    <div tabindex="-1" role="menu" aria-hidden="true" class="dropdown-menu-right rm-pointers dropdown-menu-shadow dropdown-menu-hover-link dropdown-menu">
+                                                        <h6 tabindex="-1" class="dropdown-header">Fee Details</h6>
+                                                        <button type="button" tabindex="0" class="dropdown-item"><i class="dropdown-icon lnr-inbox"> </i><span>Fee Amount : <span class="text-bold text-success">{{x.FeeAmmount}}</span></span></button>
+                                                        <button type="button" tabindex="0" class="dropdown-item"><i class="dropdown-icon lnr-book"> </i><span>Security : <span class="text-bold">{{x.Security}}</span></span></button>
+                                                        <button type="button" tabindex="0" class="dropdown-item"><i class="dropdown-icon lnr-book"> </i><span>Alumni Fee : <span class="text-bold">{{x.AlumniFee}}</span></span></button>
+                                                        <button type="button" tabindex="0" class="dropdown-item"><i class="dropdown-icon lnr-book"> </i><span>Examination Fee : <span class="text-bold">{{x.AlumniFee}}</span></span></button>
+                                                        <button type="button" tabindex="0" class="dropdown-item"><i class="dropdown-icon lnr-book"> </i><span>Other Fee : <span class="text-bold">{{x.AlumniFee}}</span></span></button>
+                                                        <button type="button" tabindex="0" class="dropdown-item"><i class="dropdown-icon lnr-book"> </i><span>Miscellaneous : <span class="text-bold">{{x.Misc}}</span></span></button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td align="center">
+                                            <img src="~/Content/Image/Printer-Icon.png" height="25px" width="25px" ng-click="PrintTR(x.PrevBal)" alt="" />
+                                        </td>
+
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div class="mbg-3 alert alert-info alert-dismissible fade show mt-1" role="alert" ng-if="feeHistory.length==0">
+                                Sorry !! No Transaction History Found
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="tab-pane tabs-animation fade" id="tab-content-4" role="tabpanel">
+            <div class="main-card card card-border">
+                <div class="card-header">
+                    <i class="header-icon lnr-briefcase icon-gradient bg-love-kiss"> </i>
+                    Upload Cash Challan
+                </div>
+                <div class="card-body">
+
+                    <table class="mb-0 table table-bordered table-responsive-md">
+                        <thead>
+                            <tr class="bg-arielle-smile">
+                                <th class="text-center text-white" style="width:80px">Session</th>
+                                <th class="text-center text-white" style="width:80px">Ref. No</th>
+                                <th class="text-center text-white">Fee Head</th>
+                                <th class="text-center text-white" style="width:100px">Fee Mode</th>
+                                <th class="text-center text-white" style="width:50px">Bank</th>
+                                <th class="text-center text-white" style="width:50px">Total</th>
+                                <th class="text-center text-white" style="width:150px">Transaction Date</th>
+                                <th class="text-center text-white" style="width:150px">Approved On</th>
+                                @*<th class="text-center text-white" style="width:100px">upload Challan</th>*@
+                                @*<th class="text-center text-white" style="width:150px">Payment Status</th>*@
+                                <th class="text-center text-white" style="width:150px">Approved Status</th>
+                                <th class="text-center text-white" style="width:50px">Download/Upload</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="x in feeCashChallanDetail track by $index">
+                                <td style="text-align:center">{{x.Session}}</td>
+                                <td>{{x.RefNo}}</td>
+                                <td>{{x.ChallanFor}}</td>
+                                <td style="text-align:center">{{x.PaymentMode}}</td>
+                                <td>{{x.BankName}}</td>
+                                <td>{{x.Amount}}</td>
+                                <td style="text-align:center">{{x.ProcessedOn.split(' ')[0]}}</td>
+                                <td style="text-align:center">{{x.AppOn==''?'--':x.AppOn.split(' ')[0]}}</td>
+                                @*<td style="text-align:center"><span class="badge badge-pill" ng-class="{'badge-success':x.Status=='Success'}">{{x.Status}}</span></td>*@
+                                <td style="text-align:center"><span class="badge badge-pill" ng-class="{'badge-success':x.AppStatus=='Approved','badge-danger':x.AppStatus=='Rejected','badge-warning':x.AppStatus=='Pending' || x.AppStatus==''}">{{x.AppStatus==''?'Not Uploaded':x.AppStatus}}</span><span ng-show="x.Remark!=''" style="color:red;"><br />(Reason : {{x.Remark}})</span></td>
+                                <td style="text-align:center"><div ng-show="x.AppStatus=='' || x.AppStatus=='Rejected'"><input type="file" accept="application/pdf" data-max-size="2048" name="FileCashChallan" id="FileCashChallan{{$index}}" value="" /></div><div ng-show="x.AppStatus=='Pending'||x.AppStatus=='In-Process' ||x.AppStatus=='Approved' "><a href="#"><u style="color:blue;text-align:center" ng-click="ShowChallan(x.EncFileName)">View</u></a></div></td>
+                                <td style="width:20px;"><span ng-show="x.AppStatus=='' || x.AppStatus=='Rejected'"><i class="fa fa-upload" ng-click="UploadChallanFile($index)"></i></span><span style="color: red" ng-show="x.AppStatus=='Pending'"><i class="fa fa-times" ng-click="DeleteChallan(x.Id)"></i></span> </td>
+                            </tr>
+                        </tbody>
+
+
+                    </table>
+                    <div class="mbg-3 alert alert-info alert-dismissible fade show mt-1" role="alert" ng-if="feeCashChallanDetail.length==0||feeCashChallanDetail==undefined">
+                        Sorry !! No Transaction Found
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@*<script src="~/Scripts/MyAngularScript/FeeSubmit.js"></script>*@
+<script>
+    app.directive('number', function () {
+        return {
+            require: 'ngModel',
+            restrict: 'A',
+            link: function (scope, element, attrs, ctrl) {
+                ctrl.$parsers.push(function (input) {
+                    if (input == undefined) return ''
+                    var inputNumber = input.toString().replace(/[^0-9.]/g, '');
+                    if (inputNumber != input) {
+                        ctrl.$setViewValue(inputNumber);
+                        ctrl.$render();
+                    }
+                    return inputNumber;
+                });
+            }
+        };
+    });
+    app.controller("feeController", function ($scope, myService) {
+        $scope.dd_feetype = "";
+        $scope.feeMode = [];
+        $scope.category = [];
+        $scope.feeData = [];
+        $scope.feeStucture = [];
+        $scope.feeHistory = [];
+
+        $scope.feeDetails = [];
+        $scope.otherDues = [];
+        $scope.feeTypeArr = [];
+        $scope.feeammount = false;
+        var campusData = '@(HttpContext.Current.Session["Campus"]?.ToString())';
+        
+        $scope.updateSum = function () {
+
+            var totalBase = 0;
+            var tut = parseInt($scope.txt_feeammount);
+            var prevBalance = parseInt($scope.prevammount);
+            if ((prevBalance > 0) && tut == 0 && $scope.IsFullFeeZeroInTable=="Yes")
+            {
+                totalBase = tut + prevBalance;
+            }
+            else {
+                totalBase = tut;
+            }
+            $scope.txt_total = parseInt(totalBase) + parseInt($scope.txt_security) + parseInt($scope.txt_alumni) + parseInt($scope.txt_summer) + parseInt($scope.txt_mic) + parseInt($scope.txt_other) + parseInt($scope.txt_reg); // this code used for previous dues + base ammount payment
+
+            //$scope.txt_total = parseInt($scope.txt_feeammount) + (parseInt($scope.txt_feeammount) == 0 ? parseInt($scope.prevammount) : 0) + parseInt($scope.txt_security) + parseInt($scope.txt_alumni) + parseInt($scope.txt_summer) + parseInt($scope.txt_mic) + parseInt($scope.txt_other) + parseInt($scope.txt_reg); // this code used for previous dues + base ammount payment
+            //$scope.txt_total = parseInt($scope.txt_feeammount) + parseInt($scope.txt_security) + parseInt($scope.txt_alumni) + parseInt($scope.txt_summer) + parseInt($scope.txt_mic) + parseInt($scope.txt_other) + parseInt($scope.txt_reg); // this code used for only base ammount payment
+        },
+            $scope.clearMe = function (i) {
+
+                $scope.txt_feeammount = 0;
+                $scope.prevammount = 0;
+                $scope.txt_security = "0";
+                $scope.txt_alumni = "0";
+                $scope.txt_summer = "0";
+                $scope.txt_mic = "0";
+                $scope.txt_other = "0";
+                $scope.txt_reg = "0";
+                if (i == "1") {
+                    $scope.txt_session = "";
+                    $scope.dd_feemode = "";
+                    //$scope.category = [];
+                }
+                if (i == "2") {
+                    //$scope.category = [];
+                }
+                $scope.updateSum();
+            },
+            $scope.LoadBasic = function () {
+                var feeType = {};
+                var Path = "/FeeSubmit/LoadBasicData";
+                var getData3 = myService.UserLogin(feeType, Path);
+                getData3.then(function success(d) {
+                    $scope.feeTypeArr = d.data.list2;
+                    $scope.listPerson = d.data.listD;
+                }, function error(d) {
+                    console.log("Error in FeeSubmit -> LoadBasic Function");
+                });
+            }
+        $scope.LoadBasic();
+        $scope.dd_feetypeChange = function () {
+            $("#feetypeL").show();
+            $scope.clearMe("1");
+            $scope.category = [];
+            $scope.TypePayement = "";
+            $scope.LinkGenerated = "";
+            if ($scope.dd_feetype != "") {
+                var feeType = {
+                    Username: $scope.dd_feetype
+                };
+                var Path = "/FeeSubmit/FeeTypeChange";
+                var getData2 = myService.UserLogin(feeType, Path);
+                getData2.then(function success(d) {
+
+                    if (d.data.reMsg == "") {
+                        $scope.feeMode = d.data.list;
+                        $scope.txt_session = d.data.sess2;
+                        if ($scope.dd_feetype != "Academic") {
+                            $scope.dd_feemode = "Full Payment";
+                        }
+                        if (d.data.list.length == 1) {
+                            $scope.feeModeChange();
+                        }
+                        else {
+                            if (d.data.list.length == 2 && d.data.list[0] == '' && d.data.list[1] != '') {
+                                $scope.dd_feemode = d.data.list[1];
+                                $scope.feeModeChange();
+                            }
+                        }
+                        $scope.feeammount = false;
+
+                        //all case disabled base amount for online students
+                        if (campusData == 'Online Campus#103') {
+                            $scope.feeammount = true;
+                        }
+                        $("#feetypeL").hide();
+                    }
+                    else {
+                        $scope.feeammount = true;
+                        $scope.dd_feetype = "";
+                        $scope.category = [];
+                        if (d.data.reMsg == undefined) {
+                            window.location = "/Main/Index";
+                        } else {
+                            alert(d.data.reMsg);
+                        }
+                    }
+                }, function error(d) {
+                    console.log("Error in FeeSubmit -> dd_feetypeChange Function");
+                });
+            }
+
+        },
+
+            $scope.feeModeChange = function () {
+                $scope.clearMe("2");
+                if ($scope.dd_feemode != "") {
+                    var feeType = {
+                        Username: $scope.dd_feemode,
+                        LoginType: $scope.dd_feetype
+                    };
+                    var Path = "/FeeSubmit/FeeModeChange";
+                    var getData3 = myService.UserLogin(feeType, Path);
+                    getData3.then(function success(d) {
+                        $scope.category = d.data.list;
+                        $scope.feeData = d.data.flist;
+
+                        if ($scope.feeData[0].Message != "Error") {
+                            alert($scope.feeData[0].Message);
+                        } else {
+                            if (d.data.list.length == 1 || d.data.list.length == 0) {
+                                $scope.feeammount = true;//disable if
+                            }
+                            else {
+                                $scope.feeammount = false;
+                            }
+                            if (d.data.list.length == 2) {
+                                //$scope.dd_category = d.data.list[1].Text;
+                                $scope.dd_category = d.data.list[1].Value;
+                                $scope.CatChange();
+                            }
+                            //all case disabled base amount for online students
+                            if (campusData == 'Online Campus#103') {
+                                $scope.feeammount = true;
+                            }
+                        }
+                    }, function error(d) {
+                        console.log("Error in FeeSubmit -> dd_feeModeChange Function");
+                    });
+                }
+            },
+
+            $scope.CatChange = function () {
+                $scope.clearMe("9");
+                //alert($scope.dd_category);
+                var feeType2 = {
+                    Username: $scope.dd_category,
+                    Password: $scope.dd_feetype,
+                    LoginType: $scope.dd_feemode
+                };
+                //alert($scope.dd_category);
+                if ($scope.dd_category != "" && $scope.dd_category != null) {
+                    var Path = "/FeeSubmit/CategoryChange";
+                    var getData4 = myService.UserLogin(feeType2, Path);
+                    getData4.then(function success(d) {
+                        $scope.feeData = d.data.flist;
+
+                        $scope.IsFullFeeZeroInTable = $scope.feeData[0].IsFullFeeZeroInTable;
+                        $scope.txt_feeammount = parseInt($scope.feeData[0].FeeAmmount);
+                        $scope.prevammount = parseInt($scope.feeData[0].PrevBal);
+                        $scope.txt_security = $scope.feeData[0].Security;
+                        $scope.txt_alumni = $scope.feeData[0].AlumniFee;
+                        $scope.txt_summer = $scope.feeData[0].ExamSummer;
+                        $scope.txt_mic = $scope.feeData[0].Misc;
+                        $scope.txt_other = $scope.feeData[0].AnyOther;
+                        $scope.txt_reg = $scope.feeData[0].Fine;
+                        if (parseInt($scope.txt_feeammount) < 5000) {
+                            //$("#txt_feeammount").attr("disabled", "disabled");
+                            $scope.feeammount = true;
+                        } else {
+                            //$("#txt_feeammount").removeAttr("disabled");
+                            $scope.feeammount = false;
+                        }
+
+                        //all case disabled base amount for online students
+                        if (campusData == 'Online Campus#103') {
+                            $scope.feeammount = true;
+                        }
+
+                        $scope.updateSum();
+                    }, function error(d) {
+                        console.log("Error in FeeSubmit -> CatChange Function");
+                    });
+
+                }
+            },
+
+            $scope.TypePayement = "";
+        $scope.LinkGenerated = "";
+        $scope.paynow = function (type) {
+            $scope.TypePayement = type;
+            $scope.LinkGenerated = "";
+            if ($("#dd_category").val() === "") {
+                alert('Please Select Category');
+                $("#dd_category").focus();
+                return false;
+            }
+            if (parseInt($scope.txt_total) < 10) {
+                alert('Sorry! Amount Is Less Than 10 Rupees. Please Clear It From Concern Department.');
+                return false;
+            } else if ((parseInt($scope.txt_total) < parseInt($scope.feeData[0].MinAmount))) {
+                alert('Sorry! You Have To Atleast Pay ' + $scope.feeData[0].MinAmount + ' Rs/- As Minimum Amount');
+                return false;
+            } else {
+                var fee = {
+                    FeeType: $scope.dd_feetype,
+                    FeeSession: $scope.txt_session,
+                    FeeMode: $scope.dd_feemode,
+                    // Paymode:$scope.dd_feetype,
+                    Category: $scope.dd_category,
+                    FeeAmmount: $scope.txt_feeammount,
+                    PrevBal: $scope.prevammount,
+                    Security: $scope.txt_security,
+                    AlumniFee: $scope.txt_alumni,
+                    ExamSummer: $scope.txt_summer,
+                    Misc: $scope.txt_mic,
+                    AnyOther: $scope.txt_other,
+                    Fine: $scope.txt_reg,
+                    TotalAmount: $scope.txt_total,
+                    MinAmount: $scope.feeData[0].MinAmount,
+                    OprType: type,
+                    IsFullFeeZeroInTable: $scope.IsFullFeeZeroInTable
+                };
+                var Path = "/FeeSubmit/PayNow";
+                var getData = myService.UserLogin(fee, Path);
+                getData.then(function success(d) {
+                    if (d.data.toString().indexOf("Ok:") != -1) {
+                        if (type == 'Pay') {
+                            openMyPayPopUp(d.data.toString().replace("Ok:", ""), 0, 0);
+                        }
+                        if (type == 'GenLink') {
+                            $scope.LinkGenerated = d.data.toString().replace("Ok:", "");
+                        }
+
+                        $scope.txt_feeammount = 0;
+                        $scope.prevammount = 0;
+                        $scope.txt_security = "0";
+                        $scope.txt_alumni = "0";
+                        $scope.txt_summer = "0";
+                        $scope.txt_mic = "0";
+                        $scope.txt_other = "0";
+                        $scope.txt_reg = "0";
+                        $scope.dd_feetype = "";
+                        $scope.txt_session = "";
+                        $scope.dd_feemode = "";
+                        $scope.dd_category = "";
+                        $scope.txt_total = 0;
+                        $scope.dd_category = "";
+                        $scope.category = [];
+
+                        window.location = "/FeeSubmit/RedirectRequest";
+                    }
+                    else {
+                        swal("Alert", d.data);
+                    }
+                }, function error(d) {
+                    console.log("Error in FeeSubmit -> paynow Function");
+                });
+            }
+        },
+
+
+
+
+
+            $scope.otherDuesPayment = function (Cat, TID, Remark, Balance) {
+                var Path = "/FeeSubmit/PayOtherDues";
+                var noP = {
+                    P1: Cat,
+                    P2: TID,
+                    P3: Remark,
+                    P4: Balance
+                };
+                var feeSt = myService.UserLogin(noP, Path);
+                feeSt.then(function success(d) {
+                    if (d.data.toString().indexOf("Ok:") != -1) {
+                        openMyPayPopUp(d.data.toString().replace("Ok:", ""), 0, 0);
+                        window.location = "/FeeSubmit/RedirectRequest";
+                    }
+                    else {
+                        swal("Alert", d.data);
+                    }
+                }, function error(d) {
+                    console.log("Error in FeeSubmit -> otherDuesPayment Function");
+                });
+            }
+        $scope.SendMailMessage = function (x, y) {
+            if (confirm("Are You Sure To Send Payment Details Via " + y + " ?")) {
+                var Path = "/FeeSubmit/SendMailMessage";
+                var noP = {
+                    P1: x,
+                    P2: y
+                };
+                var feeSt = myService.UserLogin(noP, Path);
+                feeSt.then(function success(d) {
+                    if (d.data.toString().indexOf("Ok:") != -1) {
+                        swal("Alert", "Payment Details Send Successfully Through " + y + ". ");
+                    }
+                    else {
+                        swal("Alert", d.data);
+                    }
+                }, function error(d) {
+                    console.log("Error in FeeSubmit -> SendMailMessage Function");
+                });
+            }
+        }
+
+        $scope.feeallow = "0";
+        $scope.switchToMakePayment = function () {
+            document.getElementById("tab-1").click();
+        }
+        $scope.feeStustureFn = function () {
+            $("#load").show();
+            var Path = "/FeeSubmit/FeeStructureAndStatus";
+            var noP = "";
+            var feeSt = myService.UserLogin(noP, Path);
+            feeSt.then(function success(d) {
+                $scope.feeStucture = d.data.sList;
+                $scope.otherDues = d.data.oList;
+                $scope.feeallow = d.data.ofeeallow;
+                $("#load").hide();
+            }, function error(d) {
+                console.log("Error in FeeSubmit -> feeStustureFn Function" + d.status);
+                $("#load").hide();
+            });
+        },
+            $("#tab-2").click(function () {
+                $scope.feeStustureFn();
+            }),
+            $scope.feeHistoryFn = function () {
+                $scope.feeHistory = [];
+                var Path = "/FeeSubmit/TransactionHistory";
+                var noP = "";
+                var feeSt = myService.UserLogin(noP, Path);
+                feeSt.then(function success(d) {
+                    $scope.feeHistory = d.data;
+                    $('#loadH').hide();
+                }, function error(d) {
+                    console.log("Error in FeeSubmit -> feeHistoryFn Function");
+                    $('#loadH').hide();
+                });
+            },
+
+            $("#tab-3").click(function () {
+
+                $scope.feeHistoryFn();
+            }),
+            $scope.partPayment = 0;
+            $scope.DetailsFn = function () {
+                var Path = "/FeeSubmit/FeeDetails";
+                var noP = "";
+                var feeD = myService.UserLogin(noP, Path);
+                feeD.then(function success(d) {
+                    $scope.feeDetails = d.data.DList;
+                    $scope.partPayment = d.data.partPayment;
+                }, function error(d) {
+                    console.log("Error in FeeSubmit -> DetailsFn Function");
+                });
+            },
+            $("#tab-0").click(function () {
+                $scope.DetailsFn();
+            });
+        $scope.feeStustureFn();
+        $scope.PrintTR = function (ref) {
+            openMyPayPopUp("https://glauniversity.in/Payment/Response.aspx?RefID=" + ref, 0, 0);
+        },
+
+            $scope.DetailsFn1 = function () {
+                var Path = "/FeeSubmit/getCashChallanFeeDetail";
+                var noP = "";
+                var feeD = myService.UserLogin(noP, Path);
+                feeD.then(function success(d) {
+                    console.log(d.data);
+                    $scope.feeCashChallanDetail = d.data;
+                }, function error(d) {
+                    console.log("Error in FeeSubmit -> DetailsFn Function");
+                });
+            },
+            $("#tab-4").click(function () {
+                $scope.DetailsFn1();
+            }),
+
+            $scope.UploadChallanFile = function (ind) {
+
+                var k = document.getElementById('FileCashChallan' + ind).files[0];
+
+                if (k == undefined || k == '' || k == null) {
+                    alert("Please Select File(.pdf)");
+                    return;
+                }
+
+                if (k.size > 2e+6) {
+                    alert('File Size Can not Be Greater Then 2 MB');
+                    return;
+                }
+
+                if (confirm("Are You Sure To Upload This File") == true) {
+
+                    var formData = new FormData();
+                    formData.append("file", k);
+                    formData.append("refNo", $scope.feeCashChallanDetail[ind].RefNo);
+
+                    $.ajax({
+                        url: "/ImageUpload.ashx?type=CashChallanFile",
+                        type: 'POST',
+                        data: formData,
+                        cache: false,
+                        contentType: false,
+                        processData: false,
+                        success: function (file) {
+
+
+                            $scope.DetailsFn1();
+                            alert("Challan Upload SuccessFully");
+                            return;
+                        }
+                    });
+                }
+                else {
+                    return;
+                }
+
+            },
+
+            $scope.DeleteChallan = function (id) {
+
+                if (confirm("Are You Sure To Delete This File") == true) {
+                    var Path = "/FeeSubmit/DeleteChallanDetail";
+                    var noP = {
+                        id: id
+                    };
+                    var feeD = myService.UserLogin(noP, Path);
+                    feeD.then(function success(d) {
+                        $scope.DetailsFn1();
+                        alert('File Delete Successfully');
+                        return;
+
+                    }, function error(d) {
+                        console.log("Error in FeeSubmit -> DetailsFn Function");
+                    });
+                }
+                else {
+
+                }
+
+
+            },
+
+            $scope.ShowChallan = function (val1) {
+                url = "https://glauniversity.in/Students/Challan/" + val1;
+                openMyPayPopUp(url, 800, 400);
+            }
+        $scope.ReCheckTransaction = function (refNo, bankName) {
+            $scope.isDisabled = true;
+            $scope.count = 60;
+            var timer = setInterval(function () {
+                if ($scope.count == 1) {
+                    $scope.isDisabled = false;
+                    clearInterval(timer);
+                }
+                $scope.$apply(() => {
+                    $scope.count--;
+                })
+            }, 1000);
+            var Path = "/FeeSubmit/RecheckPaymentTransaction";
+            var noP = {
+                refNo: refNo,
+                bankName: bankName
+            };
+            var feeD = myService.UserLogin(noP, Path);
+            feeD.then(function success(d) {
+
+                if (d.data.Status == 'Success') {
+                    swal("", d.data.Message);
+
+                }
+                else {
+                    swal("Alert", d.data.Message);
+                }
+                return;
+
+            }, function error(d) {
+                console.log("Error in FeeSubmit -> DetailsFn Function");
+            });
+        }
+
+
+    });
+
+    //setInterval("heartbeat()", 1*60*1000); // every 1 min
+    //function heartbeat() {
+    //    $.get(
+    //        "/KeepSessionAlive.ashx",
+    //        null,
+    //        function (data) {
+    //           //success
+    //        },
+    //        "json"
+    //    );
+    //}
+
+
+
+
+</script>
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>
+<script src="~/Scripts/MyAngularScript/MyPopup.js"></script>

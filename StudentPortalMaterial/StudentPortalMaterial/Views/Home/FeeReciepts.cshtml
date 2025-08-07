@@ -1,0 +1,372 @@
+﻿
+@{
+    ViewBag.Title = "FeeReciepts";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div ng-controller="FeeReciepts" class="ng-scope">
+
+    <div class="tab-content">
+        <div class="tab-pane tabs-animation fade show active" id="tab-content-2" role="tabpanel">
+            <div class="main-card card mb-2">
+                <div class="card-header">
+                    <i class="header-icon lnr-cloud icon-gradient bg-malibu-beach"> </i>
+                    Fee Receipt Details
+                </div>
+                <div class="card-body">
+                    <div class="row mb-1">
+                        <div class="col-md-12 ng-scope">
+                            <div class="">
+                                <div class="">
+                                    <h5 class="card-title text-white text-capitalize ng-binding  bg-arielle-smile p-2">Fee Receipt Details</h5>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            Note : Please Type <b>Payment Mode</b> Like <span class="text-info"> UPI, Credit Card, Debit Card, Net Banking</span>
+                                        </div>
+                                    </div>
+                                    <div class="row m-t-10" style="padding-top:10px" >
+                                       
+                                        <div class="col-md-6 col-sm-12 col-xl-2">
+                                            <label>Transaction Date</label>
+                                            <div class="input-group input-group-sm">
+                                                <input type="date" id="TransactionDate" class="form-control ng-pristine ng-untouched ng-valid ng-empty" ng-model="filterRec.TransactionDate" max="{{Date | date:'yyyy-MM-dd'}}" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 col-sm-12 col-xl-2">
+                                            <label>Amount</label>
+                                            <div class="input-group input-group-sm">
+                                                <input type="text" onkeydown="if(event.key==='.'){event.preventDefault();}" oninput="event.target.value = event.target.value.replace(/[^0-9]*/g,'');" id="Amount" class="form-control ng-pristine ng-untouched ng-valid ng-empty" ng-model="filterRec.Amount" placeholder="Amount" />
+
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 col-sm-12 col-xl-2">
+                                            <label>Payment Mode</label>
+                                            <div class="input-group input-group-sm">
+                                                <input type="text" id="PaymentMode" class="form-control ng-pristine ng-untouched ng-valid ng-empty" ng-model="filterRec.PaymentMode" validatedinput placeholder="Payment Mode" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 col-sm-12 col-xl-4">
+                                            <label>Remark</label>
+                                            <div class="input-group input-group-sm">
+                                                <input type="text" id="Remarks" class="form-control ng-pristine ng-untouched ng-valid ng-empty" ng-model="filterRec.Remarks" validatedinput placeholder="Remark Here..." />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 col-sm-12 col-xl-2">
+                                            <label>Attachment </label>
+                                            <div class="input-group input-group-sm text-white">
+                                                <input type="file" id="myFile" accept="application/pdf" class="form-control bg-info text-white" onchange="CheckIsValidFile('myFile','pdf')">
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="row  ">
+                                        <div class="col-sm-11">
+                                            
+                                        </div>
+                                        <div class="col-md-1">
+                                            <div class="input-group input-group-sm text-white">
+                                                <button type="button" id="savedetails" ng-click="SaveRecieptDetails();" style="margin-top: 10px" class="btn btn-success pull-right">Save Details</button>
+                                            </div>
+                                        </div>
+                                      
+                                    </div>
+
+                                        <br />
+
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="widget-content-wrapper" ng-show="Records.length>0">
+                                                    <div class="card-title">
+                                                        My Fee Receipt Details
+                                                    </div>
+                                                    <table style="width:100%" class="table-sm table-bordered table-hover table-striped table-responsive-sm ">
+                                                        <thead>
+                                                            <tr class="bg-arielle-smile">
+                                                                <th class="text-center text-white">#</th>
+                                                                <th class="text-center text-white" style="width:115px;">Tran. Date</th>
+                                                                <th class="text-center text-white" style="width:100px;">Amount</th>
+                                                                <th class="text-center text-white">Mode</th>
+                                                                <th class="text-center text-white">Remark</th>
+                                                                <th class="text-center text-white" style="width:150px;">Upload On</th>
+                                                                <th class="text-center text-white"><i class="fa fa-file-pdf"></i></th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <tr ng-repeat="x in Records" class="ng-scope">
+                                                                <td class="text-center ng-binding" style="width:40px" scope="row">{{$index+1}}</td>
+                                                                <td class="text-center ng-binding">{{x.TDate}}</td>
+                                                                <td class="text-center ng-binding">{{x.Amount}}</td>
+                                                                <td class="ng-binding">{{x.PaymentMode}}</td>
+                                                                <td class="ng-binding">{{x.Remark}}</td>
+                                                                <td class="text-center">{{x.UplOn}}</td>
+                                                                <td style="text-align:center;width:50px;" >
+                                                                <i class="fa fa-file-pdf text-danger" ng-click="OpenPdf(x.FilePath)" ></i>
+                                                                </td>
+                                                            </tr>
+                                                            <tr ng-show="Records.length==0">
+                                                                <td colspan="8">
+                                                                    <div class="alert alert-danger">
+                                                                        Sorry! No Record Found .....
+                                                                    </div>
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<script>
+    function CheckIsValidFile(id, ext) {
+        var file = document.getElementById(id).files[0];
+        var fileExtension = file.name.split('.').pop();
+        if (fileExtension != ext) {
+            alert("Sorry!! Select Only " + ext + " File.");
+            document.getElementById(id).value = "";
+            return;
+        }
+        if (ext == "pdf" && file.size > 5242880) {
+            alert("Sorry!! File Size Should Be Less Than 5 MB.");
+            document.getElementById(id).value = "";
+            return;
+        }
+    }
+</script>
+<script type="text/javascript">
+
+    app.directive('validatedinput', function () {
+        return {
+            require: 'ngModel',
+            link: function (scope, element, attr, ngModelCtrl) {
+                function fromUser(text) {
+                    var transformedInput = text.replaceAll("'", "").replaceAll("\"","");
+                    if (transformedInput !== text) {
+                        ngModelCtrl.$setViewValue(transformedInput);
+                        ngModelCtrl.$render();
+                    }
+                    return transformedInput;
+                }
+                ngModelCtrl.$parsers.push(fromUser);
+            }
+        };
+    });
+    app.controller('FeeReciepts', function ($scope, myService) {
+
+
+        $scope.isLoading = false;
+
+        $scope.Date = new Date();
+        $scope.filterRec = {
+            TransactionDate: "",
+            Amount: "",
+            PaymentMode: "",
+            Remarks: ""
+        }
+
+        $scope.Records = [];
+        $scope.GetRecieptRecords = function () {
+
+            $scope.isLoading = true;
+            $scope.Records = [];
+            var Path = "/Home/GetRecieptRecords";
+            var nop = {}
+            var feeSp31 = myService.UserLogin(nop, Path);
+            feeSp31.then(function success(d) {
+                if (d.data.Status == "Success") {
+                    $scope.Records = d.data.Records;
+                    $scope.isLoading = false;
+                }
+                else {
+                    alert(d.data.Message);
+                    $scope.isLoading = false;
+                    return;
+                }
+            }, function error(d) {
+                console.log(d);
+                console.log("Error in FeeReciepts -> GetRecieptRecords Function");
+                alert("Sorry!! Error Occured During Fetching Records. Try After Some Time...");
+                $scope.isLoading = false;
+                return;
+            })
+        }
+        $scope.GetRecieptRecords();
+
+        $scope.SaveRecieptDetails = function () {
+            if (IsNullOrEmpty($("#TransactionDate").val())) {
+                alert("Please Select Transaction Date");
+                $('#TransactionDate').focus();
+                return false;
+            }
+            else if (IsNullOrEmpty($("#Amount").val())) {
+                alert("Please Fill Amount");
+                $('#Amount').focus();
+                return false;
+
+            }
+            else if (parseInt($("#Amount").val()) <= 0) {
+                alert("Please Fill Valid Amount ( Amount Should be Greater 0 )");
+                $('#Amount').focus();
+                return false;
+            }
+            else if (IsNullOrEmpty($("#PaymentMode").val())) {
+                alert("Please Fill Payment Mode");
+                $('#PaymentMode').focus();
+                return false;
+            }
+            else if (IsNullOrEmpty($("#Remarks").val())) {
+                alert("Please Fill Remarks");
+                $('#Remarks').focus();
+                return false;
+            
+            }
+
+            else if($("#myFile").val() == "") {
+                alert("Please Select Attachment");
+                $('#myFile').focus();
+                return false;
+            }
+            else if ($("#myFile").val() != "") {
+                var file = document.getElementById("myFile").files[0];
+                var fileExtension = file.name.split('.').pop();
+                if (fileExtension != "pdf") {
+                    alert("Sorry!! Select Only PDF File.");
+                    document.getElementById("myFile").value = "";
+                    return;
+                }
+                if (file.size > 5242880) {
+                    alert("Sorry!! File Size Should Be Less Than 5 MB.");
+                    document.getElementById("myFile").value = "";
+                    return;
+                }
+            }
+
+            if (confirm("Are You Sure You Want To Save Details ?")) {
+                $scope.isLoading = true;
+
+                var Path = "/Home/PaymentReceiptDetailInsert";
+                var nop = { TransactionDate: $("#TransactionDate").val(), Amount: $("#Amount").val(), PaymentMode: $("#PaymentMode").val(), Remarks: $("#Remarks").val() }
+                var feeSp31 = myService.UserLogin(nop, Path);
+                feeSp31.then(function success(d) {
+                    if (d.data.Status == "Success") {
+                        var fileUpload = $("#myFile").get(0);
+                        var files = fileUpload.files;
+                        var test = new FormData();
+                        for (var i = 0; i < files.length; i++) {
+                            test.append(files[i].name, files[i]);
+                        }
+                        $.ajax({
+                            url: "/ImageUpload.ashx?type=FeeReciepts_" + d.data.RecordId,
+                            type: 'POST',
+                            data: test,
+                            cache: false,
+                            contentType: false,
+                            processData: false,
+                            success: function (file) {
+                                console.log(file)
+                                if (file.name == "Success") {
+                                    alert("Record Submitted Successfully...");
+                                    $('#myFile').val("");
+                                    $("#TransactionDate").val('');
+                                    $("#Amount").val('');
+                                    $("#PaymentMode").val('');
+                                    $("#Remarks").val('');
+                                    $("#myFile").val('');
+                                    $scope.GetRecieptRecords();
+                                }
+                                else {
+                                    alert(file.name);
+                                    $scope.isLoading = false;
+                                }
+                            },
+                            error: function (d) {
+                                console.log(d);
+                                console.log("Error in FeeReciepts -> FileUploadToServer Function");
+                                alert("Sorry!! Error Occured During File Upload. Try After Some Time...");
+                                $scope.isLoading = false;
+                            }
+
+                        });
+                    }
+                    else {
+                        alert(d.data.Message);
+                        $scope.isLoading = false;
+                        return;
+                    }
+                }, function error(d) {
+                    console.log(d);
+                    console.log("Error in FeeReciepts -> SaveRecieptDetails Function");
+                    $scope.isLoading = false;
+                    return;
+                })
+            }
+        }
+
+        $scope.OpenPdf = function (path) {
+            openPopUp(path, 0, 0);
+        }
+
+        function openPopUp(name, w, h) {
+
+            var width = 640;
+            var height = 480;
+            var left = 0;
+            var top = 0;
+            if (w == 0) {
+                width = screen.width;
+                height = screen.height;
+                left = 0;
+                top = 0;
+            }
+            else {
+                width = w;
+                height = h;
+                left = (screen.width - width) / 2;
+                top = (screen.height - height) / 2;
+            }
+
+            var params = 'width=' + width + ', height=' + height;
+
+            params += ', top=' + top + ', left=' + left;
+
+            params += ', directories=no, fullscreen=no';
+
+
+
+            params += ', addressbar = no';
+
+            params += ', location=no';
+
+            params += ', menubar=no';
+
+            params += ', resizable=no';
+
+            params += ', scrollbars=yes';
+
+            params += ', titlebar = no';
+
+            params += ', status=no';
+
+            params += ', toolbar=no';
+
+
+            var openWindow = window.open(name, 'Document', params);
+
+            openWindow.focus();
+            return false;
+        }
+
+        function IsNullOrEmpty(x) {
+            return x == undefined || x == null || x == "";
+        }
+    });
+</script>
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>

@@ -1,0 +1,2009 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Manage Club</title>
+    <link rel="shortcut icon" href="~/assets/images/logo.ico">
+    <link rel="stylesheet" href="~/Content/assets/fonts/remix/remixicon.css">
+    <link rel="stylesheet" href="~/Content/assets/css/main.min.css">
+    <link href="~/Content/assets/css/main.min.css" rel="stylesheet" />
+    <script src="~/Scripts/angular.min.js"></script>
+    <script src="~/Scripts/angular-route.js"></script>
+    <script src="~/Scripts/angular-sanitize.js"></script>
+    <script src="~/Scripts/ui-bootstrap-tpls-0.10.0.js"></script>
+    @*<script src="~/MyAngularScript/MyApp.js"></script>*@
+    <script src="~/Scripts/MyAngularScript/MyApp.js?p"></script>
+    <style>
+        .mainContainer {
+            padding: 10px;
+        }
+
+        .HeadingTop {
+            padding: 10px;
+            background: #116aef;
+            color: #fff;
+        }
+
+        .carousel-caption {
+            position: absolute;
+            right: 15%;
+            bottom: 1.25rem;
+            font-size: 17px;
+            font-weight: 500;
+            left: 15%;
+            padding-top: 1.25rem;
+            padding-bottom: 1.25rem;
+            color: #ffffff;
+            box-shadow: 0px 0px 5px 0px #fff;
+            text-align: center;
+            background: #a1a1a182;
+            border-radius: 7px;
+        }
+
+        .innerBox {
+            margin: 0 auto;
+            background: #ffffff94;
+            padding: 22px;
+            border-radius: 5px;
+            box-shadow: 0 0 13px 0 #fff;
+        }
+
+            .innerBox img {
+                border-radius: 50%;
+                border: 2px solid #fff;
+            }
+
+        .card-img-overlay {
+            background: #116aef5e;
+        }
+
+        .custom-tabs-container .nav-tabs {
+            padding: 0;
+            margin: 0;
+        }
+
+        .custom-tabs-container .tab-content {
+            padding: 0
+        }
+
+        .text-left {
+            text-align: left;
+            padding-left: 5px;
+        }
+
+        .modal .modal-dialog {
+            max-width: 95%;
+            top: 0%;
+        }
+
+        .modal {
+            background: #0000005c;
+        }
+
+        .newRow {
+            width: 100%;
+        }
+
+        .text-left {
+            text-align: left;
+        }
+
+        .text-end {
+            text-align: end;
+        }
+
+        .cusAlert-danger {
+            background: #ff00001f;
+            padding: 1px 4px;
+            color: red;
+            border-radius: 5px;
+        }
+    </style>
+    <style>
+        .modalImg {
+            display: none;
+            position: fixed;
+            z-index: 200;
+            padding-top: 100px;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgb(0, 0, 0);
+            background-color: rgba(0, 0, 0, 0.9);
+        }
+
+        .closeImg {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .modalImg-content, #captionImg {
+            -webkit-animation-name: zoom;
+            -webkit-animation-duration: 0.6s;
+            animation-name: zoom;
+            animation-duration: 0.6s;
+        }
+
+        .modalImg-content {
+            margin: auto;
+            display: block;
+            width: 100%;
+            max-width: 56%;
+        }
+
+        .requestTable tr th {
+            background: skyblue;
+        }
+
+        .custB {
+            padding: 1px 11px;
+            background: #328cff80;
+            border-radius: 30px;
+            box-shadow: 0 0 5px 0 #91befa;
+            font-weight: 700;
+            color: #00384f;
+            width: 75px;
+            display: inline-block;
+        }
+
+        .loadingN {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            left: 0;
+            top: 0;
+            display: inline-flex;
+            right: 0;
+            z-index: 9999999999;
+            background: #000000cf;
+            align-items: center;
+            color: #fff;
+        }
+
+            .loadingN span {
+                position: absolute;
+                left: 46%;
+            }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        .spinner-wrapper {
+            /* height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f0f0f0;*/
+            border: 1px solid black;
+        }
+
+        .spinner {
+            font-size: 46px;
+            color: #0ba3ff;
+            animation: spin 1s linear infinite;
+            display: inline-flex;
+            position: fixed;
+            left: 48%;
+            top: 45%;
+            background: #fff;
+            border-radius: 50%;
+            width: 3rem;
+            height: 3rem;
+            align-items: center;
+            border: 1px solid #000000;
+        }
+
+        @@keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .edit-btn {
+            position: absolute;
+            right: -5px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            padding: 4px 7px;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0px 0px 5px rgba(0,0,0,0.2);
+        }
+    </style>
+    <link rel="stylesheet" href="~/Content/assets/vendor/overlay-scroll/OverlayScrollbars.min.css">
+</head>
+<body>
+    <div class="wrapper" ng-app="clubApp">
+        <div class="row text-center HeadingTop">
+            <h4>Club Management System</h4>
+        </div>
+        <div class="mainContainer" ng-controller="clubHome">
+            <div ng-show="loadingN" class="loadingN spinner-wrapper">
+                <i class="ri-loader-line spinner"></i><br/><span style="left:48%;top:51%;font-weight:600">Loading..</span>
+                @*<span>Loading...</span>*@
+            </div>
+            <div class="row gx-3">
+                <div class="col-sm-12">
+                    <div class="card mb-3" style=" background: aliceblue;">
+                        <div class="card-header">
+                            <h5 class="card-title">Club Operation</h5>
+                        </div>
+                        <div class="card-body" style=" padding: 0;">
+                            <div class="custom-tabs-container">
+                                <ul class="nav nav-tabs" id="customTab3" role="tablist" style="background: #fff;">
+                                    <li class="nav-item" role="presentation">
+                                        <a class="nav-link active" id="tab-oneAA" data-bs-toggle="tab" href="#oneAA" role="tab"
+                                           aria-controls="oneAA" aria-selected="true">
+                                            <i class="ri-shake-hands-line me-2"></i>Dashboard
+                                        </a>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <a class="nav-link" id="tab-twoAA" data-bs-toggle="tab" href="#twoAA" role="tab"
+                                           aria-controls="twoAA" aria-selected="false" tabindex="-1" ng-click="GetClub()">
+                                            <i class="ri-service-line me-2"></i>Create Club
+                                        </a>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <a class="nav-link" id="tab-threeAA" data-bs-toggle="tab" href="#threeAA" role="tab"
+                                           aria-controls="threeAA" aria-selected="false" tabindex="-1">
+                                            <i class="ri-emoji-sticker-line me-2"></i>Add Students In Club
+                                        </a>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <a class="nav-link" id="tab-fourAA" data-bs-toggle="tab" href="#fourAA" role="tab"
+                                           aria-controls="fourAA" aria-selected="false" tabindex="-1" ng-click="loadBasicFilter()">
+                                            <i class="ri-water-percent-fill me-2"></i>Student Requests
+                                        </a>
+                                    </li>
+                                </ul>
+                                <div class="tab-content" id="customTabContent3">
+                                    <div class="tab-pane fade show active" id="oneAA" role="tabpanel" aria-labelledby="tab-oneAA">
+                                        <div class="p-3">
+                                            <div class="col-lg-12 mx-auto">
+                                                <div class="row gx-3">
+                                                    <div class="col-xl-3 col-sm-6 col-12">
+                                                        <div class="card mb-3">
+                                                            <div class="card-body">
+                                                                <div class="d-flex flex-column align-items-center">
+                                                                    <div class="icon-box md rounded-5 bg-primary mb-3">
+                                                                        <i class="ri-verified-badge-line fs-4 lh-1"></i>
+                                                                    </div>
+                                                                    <h6>Total Club</h6>
+                                                                    <h2 class="text-primary m-0">{{club.length}}</h2>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-xl-3 col-sm-6 col-12">
+                                                        <div class="card mb-3">
+                                                            <div class="card-body">
+                                                                <div class="d-flex flex-column align-items-center">
+                                                                    <div class="icon-box md rounded-5 bg-primary mb-3">
+                                                                        <i class="ri-stethoscope-line fs-4 lh-1"></i>
+                                                                    </div>
+                                                                    <h6>Upcoming Event</h6>
+                                                                    <h2 class="text-primary m-0">{{upcomimg.length}}</h2>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-xl-3 col-sm-6 col-12">
+                                                        <div class="card mb-3">
+                                                            <div class="card-body">
+                                                                <div class="d-flex flex-column align-items-center">
+                                                                    <div class="icon-box md rounded-5 bg-primary mb-3">
+                                                                        <i class="ri-psychotherapy-line fs-4 lh-1"></i>
+                                                                    </div>
+                                                                    <h6>Held Event</h6>
+                                                                    <h2 class="text-primary m-0">{{held.length}}</h2>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-xl-3 col-sm-6 col-12">
+                                                        <div class="card mb-3">
+                                                            <div class="card-body">
+                                                                <div class="d-flex flex-column align-items-center">
+                                                                    <div class="icon-box md rounded-5 bg-primary mb-3">
+                                                                        <i class="ri-lungs-line fs-4 lh-1"></i>
+                                                                    </div>
+                                                                    <h6>Total Event</h6>
+                                                                    <h2 class="text-primary m-0">{{held.length+upcomimg.length}}</h2>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row gx-3">
+                                                    <div class="col-md-6">
+                                                        <div class="card mb-3">
+                                                            <div class="card-body">
+                                                                <div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel">
+                                                                    <div class="carousel-indicators">
+                                                                        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0"
+                                                                                class="active" aria-current="true" aria-label="Slide 1"></button>
+                                                                        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1"
+                                                                                aria-label="Slide 2"></button>
+                                                                        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2"
+                                                                                aria-label="Slide 3"></button>
+                                                                    </div>
+                                                                    <div class="carousel-inner">
+                                                                        <div class="carousel-item active">
+                                                                            <img src="~/Image/badmin.jpg" class="d-block w-100" alt="Hospital Admin Templates">
+                                                                            <div class="carousel-caption d-none d-md-block">
+                                                                                <h5>BADMINTON CLUB</h5>
+                                                                                <p> "GLAU Badminton Club, established in 2012-13 under the guidance of our respected coach Amit Sharma."</p>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="carousel-item">
+                                                                            <img src="~/Image/chess.jpg" class="d-block w-100" alt="Hospital Admin Templates">
+                                                                            <div class="carousel-caption d-none d-md-block">
+                                                                                <h5>CHESS CLUB</h5>
+                                                                                <p>"Chess is the gymnasium of the mind. So, why not do a bit of movement and rack our brains to get ourselves charged up."</p>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="carousel-item">
+                                                                            <img src="~/Image/nat.jpg" class="d-block w-100" alt="Hospital Admin Templates">
+                                                                            <div class="carousel-caption d-none d-md-block">
+                                                                                <h5>NATRAJ DANCE CLUB</h5>
+                                                                                <p>"NATRAJ is the official Dance Club of GLA University, Mathura."NATRAJ is not just a dance club, it is more like a family of students."</p>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions"
+                                                                            data-bs-slide="prev">
+                                                                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                                                    </button>
+                                                                    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions"
+                                                                            data-bs-slide="next">
+                                                                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                                                    </button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="card mb-3">
+                                                            <div class="card-body">
+                                                                <div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel">
+                                                                    <div class="carousel-indicators">
+                                                                        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0"
+                                                                                class="active" aria-current="true" aria-label="Slide 1"></button>
+                                                                        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1"
+                                                                                aria-label="Slide 2"></button>
+                                                                        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2"
+                                                                                aria-label="Slide 3"></button>
+                                                                    </div>
+                                                                    <div class="carousel-inner">
+                                                                        <div class="carousel-item active">
+                                                                            <img src="~/Image/club0.jpg" class="d-block w-100" alt="Hospital Admin Templates">
+                                                                            <div class="carousel-caption d-none d-md-block">
+                                                                                <h5>JAVAPIE</h5>
+                                                                                <p>"Around 3 billion devices are running on JAVA, hence it is an ocean of opportunities.Apart from JAVA the club also focuses on JAVA support in Big Data, JAVA support in Machine Learning.</p>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="carousel-item">
+                                                                            <img src="~/Image/kaviraj.jpg" class="d-block w-100" alt="Hospital Admin Templates">
+                                                                            <div class="carousel-caption d-none d-md-block">
+                                                                                <h5>POETRY CLUB</h5>
+                                                                                <p>"Poetry Club is one of the most renowned clubs in GLA University.The club was established to nurture young and budding poets and their abilities to represent rhythms, styles, music, emotions."</p>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="carousel-item">
+                                                                            <img src="~/Image/ninad.jpg" class="d-block w-100" alt="Hospital Admin Templates">
+                                                                            <div class="carousel-caption d-none d-md-block">
+                                                                                <h5>NINAD MUSIC CLUB</h5>
+                                                                                <p>   NINAD - the music hub of GLA University is a place where passionate music lovers find their home. Music explains and connects people when words fail to do so.</p>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions"
+                                                                            data-bs-slide="prev">
+                                                                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                                                    </button>
+                                                                    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions"
+                                                                            data-bs-slide="next">
+                                                                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                                                    </button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row gx-3">
+                                                    <div class="col-md-12">
+                                                        <div class="card mb-3">
+                                                            <div class="card-header">
+                                                                <div class="row">
+                                                                    <div class="col-md-6">
+                                                                        <h2 class="font-medium text-inverse">Our Clubs</h2>
+                                                                    </div>
+                                                                    <div class="col-md-6 text-end">
+                                                                        <h6 class="card-subtitle"><span class="badge bg-primary">{{upcomimg.length}}</span> Events Found</h6>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="card-body">
+                                                                <div class="p-20">
+                                                                    <div class="message-box m-t-30">
+                                                                        <div class="message-widget">
+                                                                            <!-- Message -->
+                                                                            <div class="row">
+                                                                                <div class="col-md-4" ng-repeat="x in club">
+                                                                                    <div class="border rounded-2 p-3 mh-100 mb-2">
+                                                                                        <div class="d-flex align-items-start">
+                                                                                            <div class="icon-box lg rounded-3 bg-primary-subtle text-primary">
+                                                                                                <div class="d-flex flex-column text-center">
+                                                                                                    <p class="m-0">
+                                                                                                        <img ng-src="~/Static/images/{{x.Poster}}" onerror="if(!this._errorHandled){ this._errorHandled=true; this.src='/Content/assets/images/users/noperson.png'; }" alt="user" class="img-circle" id="cl_{{$index}}" onclick="Open(this);" style="cursor:pointer;height:50px;width:50px">
+                                                                                                        @*<span class="icon-box md bg-primary-subtle rounded-5" id="cl_{{$index}}" onclick="Open(this);">
+                                                                                                                <i class="ri-lungs-line fs-4 text-primary"></i>
+                                                                                                            </span>*@
+                                                                                                    </p>
+                                                                                                    <span class="profile-status online pull-right"></span>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                            <div class="ms-3">
+                                                                                                <h6 class="mb-1">{{x.club}}</h6>
+                                                                                                <p class="mb-1">Title</p>
+                                                                                                <span class="badge bg-primary">{{x.On}}</span>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+
+
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="card-footer">
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row gx-3">
+                                                    <div class="col-md-12">
+                                                        <div class="card mb-3">
+                                                            <div class="card-header"></div>
+                                                            <div class="card-body">
+                                                                <h2 class="font-medium text-inverse">Events Graph In <h6 class="text-muted"><i class="fa fa-circle m-r-5 text-success"></i>@DateTime.Now.Year</h6></h2>
+                                                                <div id="perChart"></div>
+                                                            </div>
+                                                            <div class="card-footer"></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row gx-3">
+                                                    <div class="col-md-6">
+                                                        <div class="card mb-3">
+                                                            <div class="card-header">
+                                                                <div class="row">
+                                                                    <div class="col-md-6">
+                                                                        <h2>Upcoming Events</h2>
+                                                                    </div>
+                                                                    <div class="col-md-6 text-end">
+                                                                        <h6><span class="badge bg-primary">{{upcomimg.length}}</span> Events Found</h6>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="card-body">
+                                                                <div class="d-flex flex-row comment-row" ng-class="{'active':$index==0}" ng-repeat="x in upcomimg" ng-show="upcomimg.length > 0">
+                                                                    <div class="p-2"><span class="round"><img ng-src="~/Content/assets/club_doc/EventPoster/{{x.Poster}}" onerror="if(!this._errorHandled){ this._errorHandled=true; this.src='/Content/assets/images/users/noperson.png'; }" alt="" style="height:50px !important;width:50px !important;cursor:pointer" id="up_{{$index}}" onclick="Open(this);"></span></div>
+                                                                    <div class="comment-text active w-100">
+                                                                        <h5>{{x.club}}</h5>
+                                                                        <div class="comment-footer ">
+                                                                            <span class="text-muted pull-right">Reg : {{x.regDT}}</span>
+                                                                            <span class="label label-light-success">Event : {{x.eventDT}}</span>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div ng-show="upcomimg.length <= 0" class="text-center">
+                                                                    <span class="text-danger"> Sorry !! No Record Found</span>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="card mb-3">
+                                                            <div class="card-header">
+                                                                <div class="row">
+                                                                    <div class="col-md-6">
+                                                                        <h2>Held Events</h2>
+                                                                    </div>
+                                                                    <div class="col-md-6 text-end">
+                                                                        <h6><span class="badge bg-primary">{{held.length}}</span> Events Found</h6>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="card-body">
+                                                                <div class="d-flex flex-row comment-row" ng-class="{'active':$index==0}" ng-repeat="x in held" ng-show="held.length > 0">
+                                                                    <div class="p-2"><span class="round"><img ng-src="~/Content/assets/club_doc/EventPoster/{{x.Poster}}" alt="" onerror="if(!this._errorHandled){ this._errorHandled=true; this.src='/Content/assets/images/users/noperson.png'; }" style="height:50px !important;width:50px !important;cursor:pointer" id="up_{{$index}}" onclick="Open(this);"></span></div>
+                                                                    <div class="comment-text active w-100">
+                                                                        <h5>{{x.club}}</h5>
+                                                                        <div class="comment-footer ">
+                                                                            <span class="text-muted pull-right">Reg : {{x.regDT}}</span>
+                                                                            <span class="label label-light-success">Event : {{x.eventDT}}</span>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div ng-show="held.length <= 0" class="text-center">
+                                                                    <span class="text-danger"> Sorry !! No Record Found</span>
+                                                                </div>
+                                                            </div>
+                                                            <div class="card-footer"></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="tab-pane fade" id="twoAA" role="tabpanel" aria-labelledby="tab-twoAA">
+                                        <div class="p-3 text-center">
+                                            <div class="col-lg-12 mx-auto">
+                                                <div class="row gx-3 mb-3">
+                                                    <div class="col-md-12 text-end">
+                                                        <div style=" float: right; display: inline-flex;">
+                                                            @*<input ng-model="clubFilter" class="form-control" name="clubFilter" style="width:300px" placeholder="Search Club" />&nbsp;&nbsp;*@
+                                                            <button class="btn btn-primary pull-right hidden-sm-down" data-toggle="modal" data-target="#myModal" ng-click="GetEmployee();openModal('myModal');"><i class="mdi mdi-plus-circle"></i> Create</button>
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-12 mx-auto" id="secondTabs">
+                                                <div class="row gx-3 mb-3" ng-repeat="x in listClub" ng-init="pindex=$index">
+                                                    <div class="col-lg-3 col-xl-3 col-md-3">
+                                                        <div class="card leftProfileCard">
+                                                            <img class="card-img" src="~/Content/assets/images/background/socialbg.jpg" alt="Card image" />
+                                                            <div class="card-img-overlay card-inverse social-profile d-flex ">
+                                                                <div class="align-self-center innerBox">
+                                                                    <div>
+                                                                        <img ng-src="~/Static/images/clubImages/{{x.Category.toLowerCase()}}/{{x.Logo}}"
+                                                                             onerror="if(!this._errorHandled){ this._errorHandled=true; this.src='/Static/images/logog.jpg'; }"
+                                                                             class="img-circle"
+                                                                             width="100"
+                                                                             height="100" />
+
+                                                                        @*<img src="~/Static/images/clubImages/{{x.Category.toLower()}}/{{x.Logo}}" class="img-circle" width="100" height="100">*@
+                                                                      
+                                                                    </div>
+                                                                    
+                                                                    <h4 class="card-title">{{x.ClubName}}</h4>
+                                                                    <h6 class="card-subtitle">{{x.OpenTime}} - {{x.CloseTime}}</h6>
+                                                                    <p class=""><i class="ti-user"></i> {{x.SuperAdminName}}({{x.SuperAdminDept}})</p>
+                                                                    <p class=""><i class="ti-user"></i> {{x.AdminName}}({{x.AdminCourse}})</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-9 col-xl-9 col-md-9">
+                                                        <div class="card RightProfileCard">
+                                                            <ul class="nav nav-tabs profile-tab" role="tablist">
+                                                                <li class="nav-item"> <a class="nav-link active" data-toggle="tab" href="#home{{pindex}}" role="tab">Events</a> </li>
+                                                                <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#profile{{pindex}}" ng-click="GetMember($index,'Member');GetEmployee()" role="tab">Authority</a> </li>
+                                                                <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#settings{{pindex}}" ng-click="GetMember($index,'Slider');" role="tab">Upload Slider</a> </li>
+                                                                <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#about{{pindex}}" role="tab">About Club</a> </li>
+                                                            </ul>
+                                                            <!-- Tab panes -->
+                                                            <div class="tab-content">
+                                                                <div class="tab-pane fade show active" id="home{{pindex}}" role="tabpanel">
+                                                                    <div class="card-body">
+                                                                        <div class="profiletimeline">
+                                                                            <div ng-show="x.eList.length==0" class="alert alert-danger">Sorry !! No Events Found ...</div>
+                                                                            <div class="sl-item" ng-repeat="y in x.eList">
+                                                                                <div class="sl-left"> <img src="~/Content/assets/club_doc/EventPoster/{{y.Poster}}" height="40" width="40" alt="user" class="img-circle"> </div>
+                                                                                <div class="sl-right">
+                                                                                    <div>
+                                                                                        <a href="#" class="link">{{y.EventName}}</a> <span class="sl-date">{{y.EventDt}}</span>
+                                                                                        <p>Registration : {{y.RegtDt}} <a href=""> Fee {{y.EntryFeeGlau}} Rs./</a></p>
+                                                                                        <blockquote class="m-t-10">
+                                                                                            {{y.Description}}
+                                                                                        </blockquote>
+                                                                                        <div class="like-comm"> <a href="javascript:void(0)" ng-init="showMember=false" ng-click="showMember=!showMember" class="link m-r-10"><i class="fa fa-user text-primary"></i> {{y.Member.length}}  Members</a> <a href="javascript:void(0)" class="link m-r-10"><i class="fa fa-heart text-danger"></i> 5 Love</a> </div>
+                                                                                        <div class="table-responsive" ng-show="showMember==true">
+                                                                                            <table class="table color-table primary-table">
+                                                                                                <thead>
+                                                                                                    <tr>
+                                                                                                        <th>#</th>
+                                                                                                        <th>Name</th>
+                                                                                                        <th>Course</th>
+                                                                                                        <th>Role</th>
+                                                                                                    </tr>
+                                                                                                </thead>
+                                                                                                <tbody ng-repeat="z in y.Member">
+                                                                                                    <tr>
+                                                                                                        <td>{{$index+1}}</td>
+                                                                                                        <td>{{z.Name}}</td>
+                                                                                                        <td>{{z.Course}}</td>
+                                                                                                        <td>{{z.Role}}</td>
+                                                                                                    </tr>
+                                                                                                </tbody>
+                                                                                            </table>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                                <hr />
+                                                                            </div>
+
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <!--second tab-->
+                                                                <div class="tab-pane fade" id="profile{{pindex}}" role="tabpanel" ng-init="openAddMem=false;">
+                                                                    <div class="card" style="box-shadow:unset !important">
+                                                                        <div class="card-header text-end" style="padding-bottom:0px">
+                                                                            <span class="pull-right m-b-5 btn btn-info" ng-click="openAddMem=!openAddMem" style="cursor:pointer"><i class="fa fa-plus"></i> Add Authority</span>
+                                                                        </div>
+                                                                        <div class="card-body" style="padding-top:10px">
+                                                                            <div ng-show="openAddMem==true">
+                                                                                <div class="row text-left">
+                                                                                    <div class="col-md-6 col-lg-6 p-0">
+                                                                                        <label class="col-form-label">Authority Type</label>
+                                                                                        <select class="form-control" id="mtype{{pindex}}" ng-model="mtype">
+                                                                                            <option value="Staff">Staff</option>
+                                                                                            <option value="Student">Student</option>
+                                                                                        </select>
+                                                                                    </div>
+                                                                                    <div class="col-md-6 col-lg-6">
+                                                                                        <label class="col-form-label">Role</label>
+                                                                                        <div>
+                                                                                            <select class="form-control" ng-model="mrole" id="mrole{{pindex}}">
+                                                                                                <option value=""></option>
+                                                                                                <option ng-repeat="x in listRole"
+                                                                                                        ng-if="mtype == 'Student' || (x != 'Captain' && x != 'Vice Captain')"
+                                                                                                        value="{{x}}">
+                                                                                                    {{x}}
+                                                                                                </option>
+                                                                                            </select>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div class="row">
+                                                                                    <div class="col-md-12 col-lg-12 text-left">
+                                                                                        <label class="col-form-label">Role Description</label>
+                                                                                        <textarea id="roleDesc{{pindex}}" ng-model="roleDesc" class="form-control"></textarea>
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div class="row">
+
+                                                                                    <div class="col-md-9 col-lg-9 text-left mb-3">
+                                                                                        <label class="col-form-label">{{mtype=='Student'?'Student Roll Number':'Select Staff'}}</label>
+                                                                                        <div>
+                                                                                            <input ng-show="mtype=='Student'" class="form-control input-sm" type="text" ng-model="mroll" id="mroll{{pindex}}" number>
+                                                                                            <select class="form-control" ng-model="mstaff" id="mstaff{{pindex}}" ng-show="mtype=='Staff'">
+                                                                                                <option value=""></option>
+                                                                                                <option ng-repeat="x in emp" value="{{x.Value}}">{{x.Text}}</option>
+                                                                                            </select>
+                                                                                        </div>
+                                                                                    </div>
+
+                                                                                    <div class="col-md-3 col-lg-3 text-end mb-3">
+                                                                                        <label class="text-white">.</label>
+                                                                                        <div>
+                                                                                            <input type="button" class="btn btn-success button-sm pull-right" value="Add Authority" ng-click="AddMember(pindex)" />
+                                                                                        </div>
+                                                                                    </div>
+                                                                                    <hr />
+                                                                                </div>
+                                                                                <hr />
+                                                                            </div>
+                                                                            <div class="profiletimeline">
+                                                                                <div class="sl-item mb-4"
+                                                                                     ng-repeat="x in listMember[$index]"
+                                                                                     style="background: #f0f8ff; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); padding: 16px;">
+                                                                                    <div class="row align-items-center">
+                                                                                        <!-- Profile Image -->
+                                                                                        <div class="col-12 col-md-2 text-center mb-3 mb-md-0">
+                                                                                            <img ng-src="{{x.trustedUrl}}"
+                                                                                                 onerror="if(!this._errorHandled){ this._errorHandled=true; this.src='/Content/assets/images/users/noperson.png'; }"
+                                                                                                 alt="user"
+                                                                                                 class="img-fluid rounded-circle"
+                                                                                                 style="width: 100px; height: 100px; object-fit: cover; border: 2px solid #ddd;" />
+                                                                                        </div>
+
+                                                                                        <!-- Member Info -->
+                                                                                        <div class="col-12 col-md-10">
+                                                                                            <div class="d-flex flex-column flex-md-row justify-content-between align-items-start">
+                                                                                                <h6 class="mb-1">{{ x.Name }}&nbsp;&nbsp;<small class="badge bg-success text-white">{{ x.Role }}</small></h6>
+                                                                                                <i class="ri-close-line ri-2x text-danger mt-2 mt-md-0"
+                                                                                                   style="cursor: pointer;"
+                                                                                                   ng-click="DelMember(x.Id, x.Name, pindex, 'Member')"></i>
+                                                                                            </div>
+
+                                                                                            <div class="text-left">
+                                                                                                <p class="mb-1"><strong><span class="ri-graduation-cap-fill me-2"></span> Course:</strong>&nbsp; {{ x.Course }}</p>
+                                                                                                <p class="mb-1"><strong><span class="ri-phone-fill me-2"></span> Mobile:</strong>&nbsp; {{ x.MobS || 'NA'}}</p>
+                                                                                                <p class="mb-1"><strong><span class="ri-mail-add-fill me-2"></span> Email:</strong>&nbsp;<a href="#"> {{ x.MEmail || 'NA'}} </a></p>
+                                                                                                <div class="mt-2" ng-bind-html="x.trustedDesc"></div>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="card-footer" style="border-top: unset !important"></div>
+                                                                    </div>
+
+                                                                </div>
+                                                                <div class="tab-pane fade" id="settings{{pindex}}" role="tabpanel" ng-init="openSlider=false;">
+                                                                    <div class="card">
+                                                                        <div class="card-header" style=" padding-bottom: 0;">
+                                                                            <span class="pull-right m-b-5 btn btn-info" ng-click="openSlider=!openSlider" style="cursor:pointer;float:right"> Add Slider Image</span>
+                                                                        </div>
+                                                                        <div class="card-body" style=" padding-top: 10px;">
+                                                                            <div ng-show="openSlider==true">
+                                                                                <div class="row">
+                                                                                    <div class="col-md-12 col-lg-12 text-left">
+                                                                                        <label class="col-form-label">Description</label>
+                                                                                        <textarea id="sDes{{pindex}}" class="form-control"></textarea>
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div class="row">
+                                                                                    <div class="col-md-6 col-lg-6 text-left">
+                                                                                        <label class="col-form-label">Select Image</label>
+                                                                                        <input type="file" accept=".jpg" id="sfile{{pindex}}" onchange="ValidateSize(this);" class="form-control" />
+                                                                                    </div>
+                                                                                    <div class="col-md-6 col-lg-6 text-end">
+                                                                                        <label class="text-white">.</label>
+                                                                                        <div>
+                                                                                            <input type="button" class="btn btn-success button-sm pull-right" value="Add Image" ng-click="AddSlider(pindex)" />
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                                <hr />
+                                                                            </div>
+                                                                            <div>
+                                                                                <div ng-repeat="x in listSlider[pindex] track by $index" style=" border: 1px solid #d9d9d9; border-radius: 10px;" ng-if="listSlider[pindex].length > 0">
+                                                                                    <div class="card card-body" style="box-shadow:unset !important">
+                                                                                        <div class="row">
+                                                                                            <div class="col-md-4 col-lg-4 text-left" style="align-content: center;">
+                                                                                                <img ng-src="{{x.trustedUrl}}" height="250" width="350" onerror="if(!this._errorHandled){ this._errorHandled=true; this.src='/Content/assets/images/users/noperson.png'; }" style=" width: 300px; height: 250px; border: 1px solid green; padding: 5px; border-radius: 5px;" />
+                                                                                            </div>
+                                                                                            <div class="col-md-6 col-lg-6" style="align-content: center; border-radius: 5px;">
+                                                                                                <div ng-bind-html="x.trustedDesc"></div>
+                                                                                            </div>
+                                                                                            <div class="col-md-2" style="align-content: center;">
+                                                                                                <a class="pull-right text-danger" style="cursor:pointer" ng-click="DelMember(x.Id, '', pindex, 'Slider')">
+                                                                                                    <i class="ri-close-line me-2 ri-2x"></i>
+                                                                                                </a>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div ng-if="listSlider[pindex].length == 0" class="alert alert-danger">
+                                                                                    Sorry !! No Slider Data Found
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="card-footer"></div>
+                                                                    </div>
+
+                                                                </div>
+                                                                <div class="tab-pane fade" id="about{{pindex}}" role="tabpanel">
+                                                                    <div class="comment-text w-100" style="padding: 15px;text-align:left">
+                                                                        <h5>Description</h5>
+                                                                        <p class="m-b-5"><div ng-bind-html="trustHtml(x.Description)"></div></p>
+                                                                        <hr />
+                                                                        <h5>Club Rule</h5>
+                                                                        <p class="m-b-5"><div ng-bind-html="trustHtml(x.Rule)"></div></p>
+                                                                        <hr />
+                                                                        <h5>Fee Rules</h5>
+                                                                        <p class="m-b-5"><div ng-bind-html="trustHtml(x.FeeRules)"></div></p>
+
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="modal" id="myModal" role="modal" data-keyboard="false" data-backdrop='static'>
+                                                    <div class="modal-dialog modal-dialog-full-width-base">
+                                                        <div class="modal-content modal-dialog-full-width">
+
+                                                            <!-- Modal Header -->
+                                                            <div class="modal-header">
+                                                                <div class="row newRow">
+                                                                    <div class="col-md-6 text-left"><h4 class="modal-title">Add Club</h4></div>
+                                                                    <div class="col-md-6 text-end"><span type="button" class="close" id="close" data-dismiss="modal" ng-click="closeModal('myModal')" style=" font-size: 21px;">&times;</span></div>
+                                                                </div>
+                                                            </div>
+
+                                                            <!-- Modal body -->
+                                                            <div class="modal-body" style=" padding: 10px 30px;">
+                                                                <div class="row">
+
+                                                                    <div class="col-md-6 col-lg-6 text-left">
+                                                                        <label class="col-form-label">Club Name</label>
+                                                                        <div>
+                                                                            <input class="form-control" type="text" ng-model="clubName" id="club">
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-2 col-lg-2 text-left">
+                                                                        <label class="col-form-label">Club Category</label>
+                                                                        <select class="form-control" ng-model="type" id="type" ng-change="clubType_Change()">
+                                                                            <option value=""></option>
+                                                                            <option ng-repeat="x in listCtype" value="{{x}}">{{x}}</option>
+                                                                        </select>
+                                                                    </div>
+                                                                    <div class="col-md-3 col-lg-3 text-left">
+                                                                        <label class="col-form-label">Enter Club Admin Univ. Roll</label>
+                                                                        <div>
+                                                                            <input class="form-control input-sm" type="text" ng-model="roll" id="roll" number>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-1 col-lg-1 text-left">
+                                                                        <label class="text-white col-form-label">&nbsp;</label>
+                                                                        <div>
+                                                                            <input type="button" class="btn btn-warning pull-right" value="Validate" ng-click="ValidateStudent()" />
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="row">
+                                                                    <div class="col-md-12 text-left">
+                                                                        <label class="col-form-label">Club Description</label>
+                                                                        <textarea class="form-control" ng-model="desc" style="height:70px" id="desc"> </textarea>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="row">
+                                                                    <div class="col-md-12 text-left">
+                                                                        <label class="col-form-label">Club Rule</label>
+                                                                        <textarea class="form-control" ng-model="rule" style="height:70px" id="rule"> </textarea>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="row">
+                                                                    <div class="col-md-12 text-left">
+                                                                        <label class="col-form-label">Club Fee Rule</label>
+                                                                        <textarea class="form-control" ng-model="feeRule" style="height:70px" id="feeRule"> </textarea>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="row form-group mb-4">
+                                                                    <div class="col-md-6 text-left">
+                                                                        <label class="col-form-label">Select Super Admin/Faculty Coordinator</label>
+                                                                        <select class="form-control" ng-model="superAdmin" id="superAdmin">
+                                                                            <option value=""></option>
+                                                                            <option ng-repeat="x in emp" value="{{x.Value}}">{{x.Text}}</option>
+                                                                        </select>
+                                                                    </div>
+                                                                    <div class="col-md-3 text-left">
+                                                                        <label class="col-form-label">Open Time</label>
+                                                                        <input type="time" class="form-control" id="openTime" ng-model="openTime" />
+                                                                    </div>
+                                                                    <div class="col-md-3 text-left">
+                                                                        <label class="col-form-label">Close Time</label>
+                                                                        <input type="time" class="form-control" id="closeTime" ng-model="closeTime" />
+                                                                    </div>
+                                                                </div>
+
+                                                                <div class="row gx-3 alert alert-info" ng-show="valid=='Yes'" style=" padding: 0px 0 20px 0;">
+                                                                    <h4 class="text-info" style=" border-bottom: 1px solid #9ad7f3; background: #bdebff; padding: 5px;"><i class="fa fa-exclamation-circle"></i> Found</h4>
+                                                                    <div class="row" style=" background: #e0ebef; margin: 0 0px; padding: 14px 14px;">
+                                                                        <div class="col-md-2">
+                                                                            <img src="{{list[0].Url}}" height="100" width="100" alt="Student" />
+                                                                        </div>
+                                                                        <div class="col-md-10">
+                                                                            <div class="row">
+                                                                                <div class="col-md-4">
+                                                                                    <i class="ti-user"></i> {{list[0].Name}}
+                                                                                </div>
+                                                                                <div class="col-md-4">
+                                                                                    <i class="ti-bookmark"></i> {{list[0].Course}}
+                                                                                </div>
+                                                                                <div class="col-md-4">
+                                                                                    <i class="ti-book"></i> {{list[0].Sem}} - Sem
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="row">
+                                                                                <div class="col-md-4">
+                                                                                    <i class="ti-home"></i> {{list[0].Type}}
+                                                                                </div>
+                                                                                <div class="col-md-4">
+                                                                                    <i class="ti-email"></i> {{list[0].Email}}
+                                                                                </div>
+                                                                                <div class="col-md-4">
+                                                                                    <i class="ti-mobile"></i> {{list[0].Mob}}
+                                                                                </div>
+                                                                            </div>
+                                                                            <hr />
+                                                                            <div class="row">
+                                                                                <div class="col-md-4" ng-class="{'col-md-4':type=='Departmental','col-md-8':type!='Departmental'}">
+                                                                                    <label class="col-form-label">Upload {{clubName}} Logo</label>
+                                                                                    <input type="file" class="form-control bg-gray" id="file" accept=".jpg" onchage="ValidateSize(this);" />
+                                                                                </div>
+                                                                                <div class="col-md-4" ng-show="type=='Departmental'">
+                                                                                    <label class="col-form-label">Allow Course</label>
+                                                                                    <select class="form-control" ng-model="dept" id="dept">
+                                                                                        <option value=""></option>
+                                                                                        <option ng-repeat="x in courseList" value="{{x.Value}}#{{x.Text}}">{{x.Text}}</option>
+                                                                                    </select>
+                                                                                </div>
+                                                                                <div class="col-md-4 text-end">
+                                                                                    <label class="text-white">.</label>
+                                                                                    <br />
+                                                                                    <a href="#" class="btn btn-success waves-green" ng-click="Add()"><i class="fa fa-plus"></i> Add Club</a>
+                                                                                    <a href="#" class="btn btn-danger pull-right" ng-click="roll='';club='';valid='No';desc=''">Cancel</a>
+                                                                                </div>
+
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+
+                                                                </div>
+                                                            </div>
+
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="modal fade" id="myModalMem" role="modal" data-keyboard="false" data-backdrop='static'>
+                                                    <div class="modal-dialog modal-dialog-full-width-base">
+                                                        <div class="modal-content modal-dialog-full-width">
+                                                            <!-- Modal Header -->
+                                                            <div class="modal-header">
+                                                                <div class="row">
+                                                                    <div class="col-md-6">
+                                                                        <h4 class="modal-title">{{name}}</h4>
+                                                                    </div>
+                                                                    <div class="col-md-6 text-end">
+                                                                        <span class="close" id="close2" data-dismiss="modal" ng-click="closeModal('myModalMem')" style=" font-size: 21px;"><i class="fa fa-times"></i></span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <!-- Modal body -->
+                                                            <div class="modal-body">
+                                                                <div class="row">
+                                                                    <div class="col-lg-12">
+                                                                        <div class="edit-profile">
+                                                                            <div class="row">
+                                                                                <div class="col-md-4" ng-show="type=='Add'">
+                                                                                    <div class="row">
+                                                                                        <div class="form-group col-md-12 col-lg-12">
+                                                                                            <label class="col-form-label">Authority Type</label>
+                                                                                            <select class="form-control" id="mtype" ng-model="mtype">
+                                                                                                <option value="Staff">Staff</option>
+                                                                                                <option value="Student">Student</option>
+                                                                                            </select>
+                                                                                        </div>
+                                                                                        <div class="form-group col-md-12 col-lg-12" ng-show="mtype=='Student'">
+                                                                                            <label class="col-form-label">Student Roll Number</label>
+                                                                                            <div>
+                                                                                                <input class="form-control input-sm" type="text" ng-model="mroll" id="mroll" number>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        <div class="form-group col-md-12 col-lg-12" ng-show="mtype=='Staff'">
+                                                                                            <label class="col-form-label">Select Staff</label>
+                                                                                            <div>
+                                                                                                <select class="form-control" ng-model="mstaff" id="mstaff">
+                                                                                                    <option value=""></option>
+                                                                                                    <option ng-repeat="x in emp" value="{{x.Value}}">{{x.Text}}</option>
+                                                                                                </select>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        <div class="form-group col-md-12 col-lg-12">
+                                                                                            <label class="col-form-label">Role</label>
+                                                                                            <div>
+                                                                                                <select class="form-control" ng-model="mrole" id="mrole">
+                                                                                                    <option value=""></option>
+                                                                                                    <option ng-repeat="x in listRole" value="{{x}}">{{x}}</option>
+                                                                                                </select>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        <div class="form-group col-md-12 col-lg-12">
+                                                                                            <label class="col-form-label">Role Description</label>
+                                                                                            <textarea id="roleDesc" ng-model="roleDesc" class="form-control"></textarea>
+                                                                                        </div>
+                                                                                        <div class="form-group col-md-12 col-lg-12">
+                                                                                            <label class="text-white">.</label>
+                                                                                            <div>
+                                                                                                <input type="button" class="btn btn-success button-sm pull-right" value="Add Authority" ng-click="AddMember()" />
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div ng-class="{'col-md-8':type=='Add','col-md-12':type!='Add'}">
+                                                                                    <div class="row">
+
+                                                                                        <div class="col-md-6 col-lg-6 col-xlg-4" ng-repeat="x in listMember">
+                                                                                            <div class="card card-body" style="background-color:aliceblue">
+                                                                                                <div class="row">
+                                                                                                    <div class="col-md-4 col-lg-3 text-center">
+                                                                                                        <a href="app-contact-detail.html"><img ng-src="{{trustUrl(x.Url)}}" alt="user" class="img-circle img-responsive"></a>
+                                                                                                    </div>
+                                                                                                    <div class="col-md-8 col-lg-9">
+                                                                                                        <h3 class="box-title m-b-0">{{x.Name}}</h3> <small>{{x.Role}}</small>
+                                                                                                        <div class="row">
+                                                                                                            <div class="col-md-9">
+                                                                                                                <address>
+                                                                                                                    {{x.Course}}
+                                                                                                                    <br>
+                                                                                                                    <div ng-repeat="y in x.RoleDesc.split('##')">
+                                                                                                                        {{y}}
+                                                                                                                    </div>
+                                                                                                                </address>
+                                                                                                            </div>
+                                                                                                            <div class="col-md-3">
+                                                                                                                <a class="btn button-sm text-danger pull-right" ng-click="DelMember(x.Id,x.Name)">Remove</a>
+                                                                                                            </div>
+                                                                                                        </div>
+
+
+                                                                                                    </div>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>
+
+                                                                                </div>
+                                                                            </div>
+
+                                                                        </div>
+                                                                    </div>
+                                                                    <!-- Your Profile Views Chart END-->
+                                                                </div>
+                                                            </div>
+
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="modal fade" id="myPoster" role="modal" data-keyboard="false" data-backdrop='static'>
+                                                    <div class="modal-dialog modal-dialog-full-width-base">
+                                                        <div class="modal-content modal-dialog-full-width">
+                                                            <div class="modal-header">
+                                                                <div class="row">
+                                                                    <div class="col-md-6">
+                                                                        <h4 class="modal-title">{{name}}</h4>
+                                                                    </div>
+                                                                    <div class="col-md-6 text-end">
+                                                                        <span class="close" id="close2" data-dismiss="modal" ng-click="closeModal('myModalMem')" style=" font-size: 21px;"><i class="fa fa-times"></i></span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="modal-body">
+
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="tab-pane fade" id="threeAA" role="tabpanel" aria-labelledby="tab-threeAA">
+                                        <div class="p-3 text-center">
+                                            <div class="col-lg-12 mx-auto">
+                                                <form action="#">
+                                                    <div class="row">
+                                                        <div class="col-md-3 text-left">
+                                                            <label>Select Club</label>
+                                                            <select class="form-control" id="SelClubName">
+                                                                <option value="">Select Club Name</option>
+                                                                <option ng-repeat="y in club" value="{{y.Cid}}#{{y.club}}">{{y.club}}</option>
+                                                            </select>
+                                                        </div>
+                                                        <div class="col-md-3 text-left">
+                                                            <label>University Roll No</label>
+                                                            <input type="text" id="RollN" class="form-control" ng-blur="fetchStudentDetails()" ng-model="AddrollNumber" />
+
+                                                        </div>
+                                                        <div class="col-md-3 text-left">
+                                                            <label>Name</label>
+                                                            <input type="text" id="NameId" class="form-control" />
+                                                        </div>
+                                                        <div class="col-md-3 text-left">
+                                                            <label>Course</label>
+                                                            <input type="text" id="Course" class="form-control" />
+                                                        </div>
+                                                        <div class="col-md-3 text-left">
+                                                            <label>Branch</label>
+                                                            <input type="text" id="Branch" class="form-control" />
+                                                        </div>
+                                                        <div class="col-md-3 text-left">
+                                                            <label>Attachment</label>
+                                                            <input type="file" id="file1" class="form-control" />
+                                                        </div>
+                                                        <div class="col-md-6 text-left">
+                                                            <label>Remark</label>
+                                                            <input type="text" id="Remark" class="form-control" />
+                                                        </div>
+                                                    </div>
+                                                    <br />
+                                                    <div class="form-actions">
+                                                        <button type="button" ng-click="AddStudent();" class="btn btn-success pull-right"> <i class="fa fa-check"></i> Save</button>
+                                                        <button type="button" ng-click="RefershAlumniLetter();" class="btn btn-danger pull-left">Cancel</button>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="tab-pane fade" id="fourAA" role="tabpanel" aria-labelledby="tab-fourAA">
+                                        <div class="p-3 text-center">
+                                            <div class="col-lg-12 mx-auto">
+                                                <div class="row" style="padding-left:0.7rem;padding-right:0.7rem;margin-bottom:15px;">
+                                                    <div class="col-md-3 text-left">
+                                                        <label>Select Hostel</label>
+                                                        <select class="form-control" id="hostelFilter" ng-model="hostelFilter" name="hostelFilter">
+                                                            <option value="">Select Hostel</option>
+                                                            <option ng-repeat="y in HostalData" value="{{y.hname}}">{{y.hname}}</option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-md-3 text-left">
+                                                        <label>Select Club</label>
+                                                        <select class="form-control" id="clubFilter" ng-model="clubFilter" name="clubFilter">                                                            
+                                                                <option value="">Select Club</option>
+                                                                <option ng-repeat="y in ClubData" value="{{y.cname}}">{{y.cname}}</option>
+                                                            </select>
+                                                    </div>
+                                                    <div class="col-md-3 text-left">
+                                                        <label>Status</label>
+                                                        <select class="form-control" id="statusFilter" ng-model="statusFilter" name="statusFilter">
+                                                            <option value="">Select Status</option>
+                                                            <option value="Request">Request</option>
+                                                            <option value="Active">Active</option>
+                                                            <option value="Cancelled">Cancelled</option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-md-2 text-left" style="display:none">
+                                                        <label>Status</label>
+                                                        <input class="form-control" id="masterSearch" ng-model="masterSearch" name="masterSearch" />
+                                                            
+                                                    </div>
+                                                    <div class="col-md-1 text-right">
+                                                        <button class="btn btn-success" ng-click="searchdetails()" style="margin-top:23px;">Search</button>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-md-12 text-end"><span>Showing <strong>{{visibleStudents.length}}</strong>, Total <strong>{{studentDataList.length}}</strong></span></div>
+                                                    <div class="col-md-12 table-responsive" style="max-height: 600px; overflow-y: auto;" when-scrolled="loadMore()" id="scrollContainer">
+                                                        <table class="table table-bg table-bordered table-striped requestTable">
+                                                            <thead style="position:sticky;top:-1px;background:skyblue">
+                                                                <tr>
+                                                                    <th width="40">#</th>
+                                                                    <th width="120">Univroll</th>
+                                                                    <th align="left">Name</th>
+                                                                    <th>Course</th>
+                                                                    <th>Branch</th>
+                                                                    <th width="40">Year</th>
+                                                                    <th width="110">Mbnos</th>
+                                                                    <th width="110">Mbnoh</th>
+                                                                    <th align="left">Hostel</th>
+                                                                    <th width="80">R.No</th>
+                                                                    <th align="left">Clubname</th>
+                                                                    <th width="80">Status</th>
+                                                                    <th width="30"><input type="checkbox" ng-model="selectAll" ng-change="toggleAll()"></th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr ng-repeat="x in visibleStudents | filter:{Name:masterSearch} track by $index">
+                                                                    <td>{{$index + 1}}</td>
+                                                                    <td>{{x.Univroll}}</td>
+                                                                    <td align="left">{{x.Name}}</td>
+                                                                    <td>{{x.Course}}</td>
+                                                                    <td>{{x.Branch}}</td>
+                                                                    <td>{{x.Year}}</td>
+                                                                    <td>{{x.Mbnos}}</td>
+                                                                    <td>{{x.Mbnoh}}</td>
+                                                                    <td align="left">{{x.hname}}</td>
+                                                                    <td><span class="custB">{{x.roomno}}</span></td>
+                                                                    <td align="left">{{x.ClubName}}</td>
+                                                                    <td>{{x.status}}</td>
+                                                                    <td>
+                                                                        <input type="checkbox" ng-model="x.selected">
+                                                                    </td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+
+                                                    </div>
+                                                    <div ng-show="loading" class="text-info spinner-wrapper" style=" padding: 0; font-size: 15px; font-weight: 900; margin-bottom: 10px; position: fixed; background: #000000cf; left: 0; right: 0; width: 100%; z-index: 999; top: 0; height: 100%; bottom: 0; color: #fff !important;"><span style=" position: absolute; bottom: 50%; top: 50%;left:45%;"><i class="ri-loader-line spinner"></i><br />Fetching More Recods </span></div>
+                                                </div>
+                                                <div class="form-actions" style="position: fixed; bottom: 0; background: #87ceeb; width: 100%; padding: 10px; left: 0; right: 0;">
+                                                    <button class="btn btn-success btn-sm" ng-click="bulkUpdateStatus('Approved')">Approve</button>
+                                                    <button class="btn btn-danger btn-sm" ng-click="bulkUpdateStatus('Delete')">Delete</button>
+                                                    <button class="btn btn-danger btn-sm" ng-click="bulkUpdateStatus('Cancel')">Cancel</button>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="myModalImg" class="modalImg">
+                <div>
+                    <span class="closeImg" id="closeMe">&times;</span>
+                    <img class="modalImg-content" id="img01">
+                    <div id="captionImage"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="~/assets/plugins/Chart.js/Apexchart.js"></script>
+    <script src="~/Content/assets/js/jquery.min.js"></script>
+    <script src="~/Content/assets/js/bootstrap.bundle.min.js"></script>
+    <script src="~/Content/assets/js/moment.min.js"></script>
+    <!-- Overlay Scroll JS -->
+    <script src="~/Content/assets/vendor/overlay-scroll/jquery.overlayScrollbars.min.js"></script>
+    <script src="~/Content/assets/vendor/overlay-scroll/custom-scrollbar.js"></script>
+    <!-- Apex Charts -->
+    <script src="~/Content/assets/vendor/apex/apexcharts.min.js"></script>
+    <script src="~/Content/assets/vendor/apex/custom/home/patients.js"></script>
+    <script src="~/Content/assets/vendor/apex/custom/home/treatment.js"></script>
+    <script src="~/Content/assets/vendor/apex/custom/home/available-beds.js"></script>
+    <script src="~/Content/assets/vendor/apex/custom/home/earnings.js"></script>
+    <script src="~/Content/assets/vendor/apex/custom/home/gender-age.js"></script>
+    <script src="~/Content/assets/vendor/apex/custom/home/claims.js"></script>
+    <!-- Custom JS files -->
+    <script src="~/Content/assets/js/custom.js"></script>
+    <script>
+        $(document).ready(function () {
+            // Use event delegation to handle dynamically added elements
+            $('#secondTabs').on('click', '.nav-tabs .nav-item a', function (e) {
+                console.log("Tab clicked!", $(this).closest('.nav-tabs').next('.tab-content').find('.tab-pane'));
+                e.preventDefault(); // Prevent default link behavior
+
+                var href = $(this).attr('href');
+
+                // Remove 'active' from <a> tags in the current .nav-tabs
+                $(this).closest('.nav-tabs').find('.nav-item a').removeClass('active');
+                $(this).addClass('active');
+
+                // Remove 'active show' from .tab-pane elements in the associated .tab-content
+                $(this).closest('.nav-tabs').next('.tab-content').find('.tab-pane').removeClass('active show');
+                $(href).addClass('active show');
+            });
+        });
+
+    </script>
+    <script>
+        var clubApp = angular.module('clubApp', []);
+        clubApp.service("ClubService", function ($http) {
+
+            this.UserLogin = function (User, Path) {
+                var response = $http({
+                    method: "post",
+                    url: Path,
+                    data: JSON.stringify(User),
+                    dataType: "json"
+                });
+                return response;
+            }
+        });
+        app.filter('trustUrl', ['$sce', function ($sce) {
+            return function (url) {
+                return $sce.trustAsResourceUrl(url);
+            };
+        }]);
+        clubApp.directive('whenScrolled', function () {
+            return function (scope, elm, attr) {
+                elm.bind('scroll', function () {
+                    if (elm[0].scrollTop + elm[0].clientHeight >= elm[0].scrollHeight) {
+                        scope.$apply(attr.whenScrolled);
+                    }
+                });
+            };
+        });
+
+        clubApp.controller("clubHome", function ($sce, $scope, ClubService, $timeout) {
+            console.log("Df");
+            $scope.closeModal = function (modalName) {
+                $('#' + modalName).hide();
+            }
+            $scope.LoadHome = function () {
+                var User = '';
+                var Path = "/Main/LoadHome";
+                var getData = ClubService.UserLogin(User, Path);
+                getData.then(function (d) {
+                    console.log("calling..df");
+                    if (d.data.msg.toString() != "") {
+                        alert(d.data.msg.toString());
+                        return;
+                    }
+                    else {
+                        $scope.club = d.data.club;
+                        $scope.upcomimg = d.data.upcomimg;
+                        $scope.held = d.data.held;
+                        $scope.per(d.data.gr);
+                    }
+                });
+            }
+            $scope.LoadHome();
+            $scope.per = function (arr) {
+                var options = {
+                    series: [{
+                        name: "Event",
+                        data: arr//[10, 41, 35, 51, 49, 62, 69, 91, 148,5,10,87]
+                    }],
+                    chart: {
+                        height: 350,
+                        type: 'area',
+                        zoom: {
+                            enabled: false
+                        }
+                    },
+                    dataLabels: {
+                        enabled: true
+                    },
+                    stroke: {
+                        curve: 'straight'
+                    },
+                    title: {
+                        text: 'Month Wise Event',
+                        align: 'left'
+                    },
+                    grid: {
+                        row: {
+                            colors: ['#f3f3f3', 'transparent'], // takes an array which will be repeated on columns
+                            opacity: 0.3
+                        },
+                    },
+                    colors: ['#4c1864'],
+                    xaxis: {
+                        categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                    }
+                };
+
+                var chart = new ApexCharts(document.querySelector("#perChart"), options);
+                chart.render();
+            }
+            {
+                //club controller
+                $scope.valid = "No";
+                $scope.list = [];
+                $scope.listClub = [];
+                $scope.listMember = {};
+                $scope.listSlider = {};
+                $scope.ValidateStudent = function () {
+                    if ($scope.clubName == undefined || $scope.clubName == '') {
+                        alert("Please Enter Club Name");
+                        $('#club').focus();
+                        return;
+                    }
+                    if ($scope.roll == undefined || $scope.roll == '') {
+                        alert("Please Enter Admin University Roll Number Of `" + $scope.clubName + "` Club ");
+                        $('#roll').focus();
+                        return;
+                    }
+                    var User = {
+                        P1: $scope.roll,
+                    };
+                    var Path = "/Main/ValidateStudent";
+                    var getData = ClubService.UserLogin(User, Path);
+                    getData.then(function (d) {
+                        if (d.data.msg.toString() != "") {
+                            alert(d.data.msg.toString());
+                            return;
+                        }
+                        if (d.data.list.length == 0) {
+                            alert("Invalid University Roll Number");
+                        }
+                        else {
+                            $scope.list = d.data.list;
+                            $scope.valid = 'Yes';
+                        }
+                    });
+                }
+                $scope.Add = function () {
+                    if ($scope.clubName == undefined || $scope.clubName == '') {
+                        alert("Please Enter Club Name");
+                        return;
+                    }
+                    if ($scope.type == undefined || $scope.type == '') {
+                        alert("Please Select " + $scope.clubName + " Club Category");
+                        $('#type').focus();
+                        return;
+                    }
+                    if ($scope.roll == undefined || $scope.roll == '') {
+                        alert("Please Enter Admin University Roll Number Of `" + $scope.clubName + "` Club ");
+                        return;
+                    }
+                    if ($scope.desc == undefined || $scope.desc == '') {
+                        alert("Please Enter " + $scope.clubName + " Club Description");
+                        $('#desc').focus();
+                        return;
+                    }
+                    if ($scope.rule == undefined || $scope.rule == '') {
+                        alert("Please Enter " + $scope.clubName + " Club Rules");
+                        $('#rule').focus();
+                        return;
+                    }
+                    if ($scope.feeRule == undefined || $scope.feeRule == '') {
+                        alert("Please Enter " + $scope.clubName + " Club Fee Rules");
+                        $('#feeRule').focus();
+                        return;
+                    }
+                    if ($scope.superAdmin == undefined || $scope.superAdmin == '') {
+                        alert("Please Select Super Admin Of " + $scope.clubName + " Club");
+                        $('#superAdmin').focus();
+                        return;
+                    }
+                    if ($scope.openTime == undefined || $scope.openTime == '') {
+                        alert("Please Enter " + $scope.clubName + " Club Open Time");
+                        $('#openTime').focus();
+                        return;
+                    }
+                    if ($scope.closeTime == undefined || $scope.closeTime == '') {
+                        alert("Please Enter " + $scope.clubName + " Club Close Time");
+                        $('#closeTime').focus();
+                        return;
+                    }
+                    if ($('#file').val() == '' || $('#file').val() == undefined) {
+                        alert("Please Upload " + $scope.clubName + " Club Logo");
+                        $('#file').focus();
+                        return;
+                    }
+                    if ($('#type').val() == 'Departmental') {
+                        if ($('#dept').val() == '') {
+                            alert("Please Select Allow Course To `" + $scope.clubName + "` Club");
+                            $('#dept').focus();
+                            return;
+                        }
+                    }
+                    if (confirm("Are You Sure To Add `" + $scope.clubName + "` Club ?")) {
+                        var User = {
+                            P1: $scope.clubName,
+                            P2: $scope.list[0].RNo,
+                            P3: $scope.list[0].Name,
+                            P4: $scope.list[0].Course,
+                            P5: $scope.desc,
+                            P6: $scope.superAdmin,
+                            P7: $scope.type,
+                            P8: $('#rule').val().trim().replace(/\r\n|\r|\n/g, "<br />"),
+                            P9: $scope.openTime,
+                            P10: $scope.closeTime,
+                            P11: $('#feeRule').val().trim().replace(/\r\n|\r|\n/g, "<br />"),
+                            P12: $scope.dept,
+                        };
+                        var Path = "/Main/AddClub";
+                        var getData = ClubService.UserLogin(User, Path);
+                        getData.then(function success(d) {
+                            if (d.data.msg.toString() != "") {
+                                alert(d.data.msg.toString());
+                                return;
+                            } else if (d.data.alt.toString() != '') {
+                                alert(d.data.alt.toString());
+                                return;
+                            }
+                            else {
+                                FileUploadToServer(d.data.Id, 'file', 'ClubLogo', $scope.type, $scope.clubName);
+                                console.log("calling...", d.data, d.data.Id);
+                                alert($scope.clubName + " Created Successfully");
+                                $scope.roll = '';
+                                $scope.clubName = '';
+                                $scope.desc = '';
+                                $scope.valid = 'No';
+                                $scope.openTime = '';
+                                $scope.closeTime = '';
+                                $scope.superAdmin = '';
+                                $scope.feeRule = '';
+                                $scope.rule = '';
+                                $scope.type = '';
+                                $scope.dept = '';
+                                $scope.GetClub();
+                                $('#close').click();
+                            }
+
+                        }, function error(d) {
+                            console.log(d);
+                        });
+                    }
+                }
+                $scope.listRole = [];
+                $scope.GetClub = function () {
+                    var User = '';
+                    var Path = "/Main/GetClubDetails";
+                    var getData = ClubService.UserLogin(User, Path);
+                    getData.then(function (d) {
+                        console.log("d=", d);
+                        if (d.data.msg.toString() != "") {
+                            alert(d.data.msg.toString());
+                            return;
+                        }
+                        else {
+                            $scope.listClub = d.data.list;
+                            $scope.listRole = d.data.role;
+                            $scope.listCtype = d.data.ctype;
+                            setTimeout(function () {
+                                $('.RightProfileCard .tab-content').css({ 'height': ($('.leftProfileCard').height() - 62) + 'px', 'overflow-y': 'scroll', 'margin': '0 0 21px 0' });
+                            }, 500);
+                        }
+                    });
+                }
+                //$scope.GetClub();
+                $scope.GetEmployee = function () {
+                    $scope.loadingN = true;
+                    var User = '';
+                    var Path = "/Main/GetEmployee";
+                    var getData = ClubService.UserLogin(User, Path);
+                    getData.then(function (d) {
+                        console.log(d);
+                        if (d.data.msg.toString() != "") {
+                            alert(d.data.msg.toString());
+                            $scope.loadingN = false;
+                            return;
+                        }
+                        else {
+                            $scope.emp = d.data.list;
+                            $scope.loadingN = false;
+                        }
+                    });
+                }
+                $scope.openModal = function () {
+                    $('#myModal').show();
+                }
+                $scope.GetCourse = function () {
+                    $scope.loadingN = true;
+                    var User = '';
+                    var Path = "/Main/GetCourse";
+                    var getData = ClubService.UserLogin(User, Path);
+                    getData.then(function (d) {
+                        $scope.courseList = d.data;
+                        $scope.loadingN = false;
+                    });
+                }
+                $scope.clubType_Change = function () {
+                    if ($('#type').val() == 'Departmental') {
+                        $scope.GetCourse();
+                    }
+                }
+                $scope.Member = function (id, name, type) {
+                    $scope.id = id;
+                    $scope.name = name;
+                    $scope.type = type;
+                    //$('#myModalMem').modal('show');
+                    $scope.GetMember();
+
+                }
+                $scope.AddMember = function (index) {
+                    if ($('#mtype' + index).val() == '') {
+                        alert("Please Select Club Member Type");
+                        $('#mtype').focus();
+                        return;
+                    }
+                    if ($('#mtype' + index).val() == 'Staff') {
+                        if ($('#mstaff' + index).val() == '') {
+                            alert("Please Select Staff");
+                            $('#mstaff').focus();
+                            return;
+                        }
+                    }
+                    if ($('#mtype' + index).val() == 'Student') {
+                        if ($('#mroll' + index).val() == '') {
+                            alert("Please Enter Member University Roll Number");
+                            $('#mroll').focus();
+                            return;
+                        }
+                    }
+                    if ($('#mrole' + index).val() == '') {
+                        alert("Please Select Club Member Role");
+                        $('#mrole').focus();
+                        return;
+                    }
+                    if ($('#roleDesc' + index).val() == '') {
+                        alert("Please Mention Club Member Role");
+                        $('#roleDesc').focus();
+                        return;
+                    }
+                    if (confirm("Are You Sure To Add This Member On `" + $scope.listClub[index].ClubName + "` Club ?")) {
+                        $scope.loadingN = true;
+                        var User = {
+                            P1: $('#mtype' + index).val(),
+                            P2: $('#mstaff' + index).val(),
+                            P3: $('#mroll' + index).val(),
+                            P4: $('#mrole' + index).val(),
+                            P5: $scope.listClub[index].Id,
+                            P6: $scope.listClub[index].ClubName,
+                            P7: $('#roleDesc' + index).val().trim().replace(/\r\n|\r|\n/g, "<br />")
+                        };
+                        var Path = "/Main/AddClubMember";
+                        var getData = ClubService.UserLogin(User, Path);
+                        getData.then(function success(d) {
+                            if (d.data != "") {
+                                alert(d.data);
+                                return;
+                            } else {
+                                $scope.GetMember(index, 'Member');
+                                $('#mtype' + index).val('');
+                                $('#mstaff' + index).val('');
+                                $('#mroll' + index).val('');
+                                $('#mrole' + index).val('');
+                            }
+                        }, function error(d) {
+                            console.log(d);
+                            $scope.loadingN = false;
+                        });
+                    }
+                }
+                $scope.trustHtml = function (html) {
+                    return $sce.trustAsHtml(html);
+                };
+                $scope.trustUrl = function (url) {
+                    return $sce.trustAsResourceUrl(url);
+                };
+                $scope.GetMember = function (index, type) {
+                    $scope.loadingN = true;
+                    console.log("calling get Member", index, type);
+                    var User = { P1: $scope.listClub[index].Id, P2: type };
+                    var Path = "/Main/GetClubMember";
+                    var getData = ClubService.UserLogin(User, Path);
+                    getData.then(function (d) {
+                        if (!$scope.listSlider[index]) {
+                            $scope.listSlider[index] = [];
+                        }
+                        if (!$scope.listMember[index]) {
+                            $scope.listMember[index] = [];
+                        }                        
+                        if (d.data.msg.toString() != "") {
+                            alert(d.data.msg.toString());
+                            $scope.loadingN = false;
+                            return;
+                        }
+                        else {
+                            if (type == 'Member') {
+                                $scope.listMember[index] = d.data.list;
+                                $timeout(function () {
+                                    angular.forEach($scope.listMember[index], function (item) {
+                                        item.trustedUrl = $sce.trustAsResourceUrl(item.Url);
+                                        item.trustedDesc = $sce.trustAsHtml(item.RoleDesc);
+                                    });
+                                    $scope.loadingN = false;
+                                });
+                            } else {
+                                $scope.listSlider[index] = d.data.list;
+                                $timeout(function () {
+                                    angular.forEach($scope.listSlider[index], function (item) {
+                                        console.log(item.Url);
+                                        item.trustedUrl = $sce.trustAsResourceUrl('/Content/assets/club_doc/ClubSlider/' + item.Url);
+                                        item.trustedDesc = $sce.trustAsHtml(item.Desc);
+                                    });
+                                    $scope.loadingN = false;
+                                });
+                            }
+                        }
+                    });
+                }
+                $scope.DelMember = function (id, name, index, type) {
+                    if (confirm("Are You Sure To Remove " + name + " ?")) {
+                        var person = prompt("Please Enter Reason for Remove " + name + "", "");
+                        if (person == "") {
+                            alert("Please Enter Reason for Remove This");
+                            return;
+                        } else if (person != null) {
+                            {   
+                                var User = { P1: id, P2: person, P3: type };
+                                var Path = "/Main/DelMember";
+                                var getData = ClubService.UserLogin(User, Path);
+                                getData.then(function (d) {
+                                    alert(d.data);
+                                    $scope.GetMember(index, type);
+                                });
+                            }
+                        }
+                    }
+                }
+                $scope.AddSlider = function (index) {
+                    if ($('#sDes' + index).val() == "") {
+                        alert("Please Enter Description");
+                        $('#sDes' + index).focus();
+                        return;
+                    }
+                    if ($('#sfile' + index).val() == "") {
+                        alert("Please Upload Image");
+                        $('#sfile' + index).focus();
+                        return;
+                    }
+                    console.log("calling.....", $('#sDes' + index).val(), $scope.listClub[index].Id)
+                    if (confirm("Are You Sure To Add This Slider Image ?")) {
+                        $scope.loadingN = true;
+                        var User = {
+                            P1: $('#sDes' + index).val(),
+                            P2: $scope.listClub[index].Id
+                        };
+                        var Path = "/Main/AddSlider";
+                        var getData = ClubService.UserLogin(User, Path);
+                        getData.then(function success(d) {
+                            FileUploadToServer(d.data, 'sfile' + index, 'ClubSlider','','')
+                            $('#sDes' + index).val('');
+                            $timeout(function () {
+                                $scope.GetMember(index, 'Slider');
+                            },500);
+                            
+                        }, function error(d) {
+                            console.log(d);
+                            $scope.loadingN = false;
+                        });
+                    }
+                }
+                //function FileUploadToServer(id, fileId, type) {
+                //    var fileUpload = $("#" + fileId).get(0);
+                //    var files = fileUpload.files;
+                //    var test = new FormData();
+                //    for (var i = 0; i < files.length; i++) {
+                //        test.append(files[i].name, files[i]);
+                //    }
+                //    $.ajax({
+                //        url: '/FileUploaded.ashx?type=' + type + '_' + id,
+                //        type: 'POST',
+                //        data: test,
+                //        cache: false,
+                //        contentType: false,
+                //        processData: false,
+                //        success: function (file) {
+                //            $('#' + fileId).val("");
+                //        }
+                //    });
+                //}
+                //club controller
+                $scope.triggerImageUpload = function () {
+                    document.getElementById('logoUploader').click();
+                };
+
+                $scope.uploadLogo = function (input) {
+                    if (input.files && input.files[0]) {
+                        var reader = new FileReader();
+                        reader.onload = function (e) {
+                            $scope.$apply(function () {
+                                x.Logo = e.target.result;  // You might want to upload to server instead
+                            });
+                        };
+                        reader.readAsDataURL(input.files[0]);
+                    }
+                };
+
+            }
+            {
+                $scope.fetchStudentDetails = function () {
+                    if ($("#RollN").val() == undefined || $("#RollN").val() == '') {
+                        alert("Please Enter University Roll No");
+                        $('#RollN').focus();
+                        return;
+                    }
+                    if ($scope.AddrollNumber) {
+                        $scope.loadingN = true;
+                        var User = {
+                            rollNumber: $("#RollN").val()
+                        }
+                        var Path = "/Main/fetchStudentDetails";
+                        var getData = ClubService.UserLogin(User, Path);
+                        getData.then(function success(d) {
+                            if (d.data.Status == "Success") {
+                                $("#NameId").val(d.data.list[0].name);
+                                $("#Course").val(d.data.list[0].course);
+                                $("#Branch").val(d.data.list[0].branch);
+                                $scope.loadingN = false;
+                            } else {
+                                alert("No Record Found For University Roll No: " + $("#RollN").val());
+                                $("#NameId").val("");
+                                $("#Course").val("");
+                                $("#Branch").val("");
+                                $scope.loadingN = false;
+                            }
+                        }, function error(d) {
+                            console.log(d);
+                            $scope.loadingN = false;
+                        });
+                    }
+                };
+
+                $scope.AddStudent = function () {
+                    if ($("#SelClubName").val() == undefined || $("#SelClubName").val() == '') {
+                        alert("Please Select " + $("#SelClubName").val() + " Club");
+                        $('#SelClubName').focus();
+                        return;
+                    }
+                    if ($("#RollN").val() == undefined || $("#RollN").val() == '') {
+                        alert("Please Enter University Roll No");
+                        $('#RollN').focus();
+                        return;
+                    }
+                    if ($("#NameId").val() == undefined || $("#NameId").val() == '') {
+                        alert("Please Enter Name");
+                        $('#NameId').focus();
+                        return;
+                    }
+                    if ($("#Course").val() == undefined || $("#Course").val() == '') {
+                        alert("Please Enter Course");
+                        $('#Course').focus();
+                        return;
+                    }
+                    if (confirm("Are You Sure To Add `" + $("#NameId").val() + " In " + $("#SelClubName").val().split('#')[1] + " Club ?")) {
+                        var User = {
+                            ClbName: $("#SelClubName").val(),
+                            Clbid: $("#SelClubName").val(),
+                            SrollNo: $("#RollN").val(),
+                            StName: $("#NameId").val(),
+                            Course: $("#Course").val(),
+                            Branch: $("#Branch").val(),
+                            AttachmentFile: $("#file1").val(),
+                            Rem: $("#Remark").val()
+                        }
+                        var Path = "/Main/AddStudentInClb";
+                        var getData = ClubService.UserLogin(User, Path);
+                        getData.then(function success(d) {
+                            if (d.data.msg.toString() != "") {
+                                alert(d.data.msg.toString());
+                                return;
+                            } else if (d.data.alt.toString() != '') {
+                                alert(d.data.alt.toString());
+                                return;
+                            }
+                            else {
+                                (d.data.Id, 'file', 'StudentFile');
+                                alert($("#NameId").val() + " Added Successfully In " + $("#SelClubName").val().split('#')[1] + "!!!!!");
+                                $("#SelClubName").val("");
+                                $("#NameId").val("");
+                                $("#RollN").val("");
+                                $("#Course").val("");
+                                $("#Branch").val("");
+                                $("#file1").val("");
+                                $("#Remark").val("");
+                            }
+
+
+                        },
+                            function error(d) {
+                                console.log(d);
+                            });
+                    }
+
+                }
+                function FileUploadToServer(id, fileId, type,clubType,clubName) {
+                    console.log("inside=", id, fileId, type);
+                    var fileUpload = $("#" + fileId).get(0);
+                    var files = fileUpload.files;
+                    var test = new FormData();
+                    for (var i = 0; i < files.length; i++) {
+                        test.append(files[i].name, files[i]);
+                    }
+                    $.ajax({
+                        url: '/ImageUpload.ashx?type=' + type + '_' + id + '&ctype=' + clubType + '&cname=' + clubName,
+                        type: 'POST',
+                        data: test,
+                        cache: false,
+                        contentType: false,
+                        processData: false,
+                        success: function (file) {
+                            $('#' + fileId).val("");
+                        }
+                    });
+                }
+            }
+            //student Request Details
+            {
+                $scope.loadBasicFilter = function () {
+                    var User = '';
+                    var Path = "/Main/loadBasicFilter";
+                    var getData = ClubService.UserLogin(User, Path);
+                    getData.then(function (d) {
+                        if (d.data.status = "Success") {
+                            $scope.HostalData = d.data.HostalData;
+                            $scope.ClubData = d.data.ClubData;
+                            console.log($scope.HostalData, $scope.ClubData)
+                        }
+                    });
+                }
+                $scope.loadBasicFilter();
+                $scope.searchdetails = function () {
+                    $scope.loadingN = true;
+                    var User = { hostel: $scope.hostelFilter, club: $scope.clubFilter, status: $scope.statusFilter };
+                    var Path = "/Main/searchdetails";
+                    var getData = ClubService.UserLogin(User, Path);
+                    getData.then(function (d) {
+                        if (d.data.status = "Success") {
+                            $scope.studentDataList = d.data.list;
+                            $scope.visibleStudents = $scope.studentDataList.slice(0, $scope.itemsPerPage);
+                            console.log($scope.studentDataList)
+                            $scope.loadingN = false;
+                        } else {
+                            alert(d.data.msg);
+                        }
+                    });
+                }
+                $scope.statusFilter = "Request";
+                $scope.searchdetails();
+            
+                $scope.bulkUpdateStatus = function (newStatus) {                   
+                        $scope.SelectRows = {
+                            selectedStus: []
+                        };
+                        var selected = $scope.visibleStudents.filter(function (x) {
+                            if (x.selected) $scope.SelectRows.selectedStus.push({ id: x.id, name: x.Name, roll: x.Univroll });
+                            return x.selected;
+                        });
+
+                        if (selected.length === 0) {
+                            alert("Please select at least one student.");
+                            return;
+                    }
+                    if (confirm("Do You Want to Continue?")) {
+                        $scope.loadingN = true;
+                        var User = { StatusRequested: newStatus, selectedRows: $scope.SelectRows, hostel: $scope.hostelFilter, club: $scope.clubFilter, status: $scope.statusFilter };
+                        var Path = "/Main/UpdateStatusOfRequest";
+                        var getData = ClubService.UserLogin(User, Path);
+                        getData.then(function (d) {
+                            if (d.data.status = "Success") {
+                                alert("Status Updated Successfully");
+                                $scope.SelectRows = [];
+                                $scope.searchdetails();
+                                $scope.loadingN = false;
+                            } else {
+                                $scope.SelectRows = [];
+                                $scope.searchdetails();
+                                $scope.loadingN = false;
+                            }
+                        });
+                    }
+                };
+                $scope.toggleAll = function () {
+                    angular.forEach($scope.visibleStudents, function (x) {
+                        x.selected = $scope.selectAll;
+                    });
+                };
+
+                $scope.itemsPerPage = 50;
+                $scope.currentPage = 1;
+                $scope.loading = false;
+                $scope.loadMore = function () {
+                    if ($scope.loading) return;
+                    $scope.loading = true;
+                    setTimeout(() => {
+                        $scope.currentPage++;
+                        const total = $scope.itemsPerPage * $scope.currentPage;
+                        $scope.visibleStudents = $scope.studentDataList.slice(0, total);
+                        $scope.loading = false;
+                        $scope.$applyAsync();
+                    }, 1000);
+                };
+            }
+        });
+        function ValidateSize(file) {
+            var fileName = document.getElementById(file.id).value.toLowerCase();
+
+            var FileSize = file.files[0].size / 1024 / 1024; // in MB
+            if (FileSize > 3) {
+                alert('File size exceeds 3 MB');
+                $(file).val('');
+            }
+        }
+    </script>
+    <script>
+        var modal = document.getElementById("myModalImg");
+        function Open(dd) {
+            img = document.getElementById(dd.id);
+            modal.style.display = "block";
+            modalImg.src = img.src;
+        }
+        var modalImg = document.getElementById("img01");
+        var span = document.getElementById("closeMe");
+        span.onclick = function () {
+            modal.style.display = "none";
+        }
+    </script>
+</body>
+</html>

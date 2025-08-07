@@ -1,0 +1,309 @@
+﻿
+<div ng-controller="stuCtrl">
+    <div ng-cloak ng-if="val==true">
+
+
+        <div class="card card-border border-primary">
+            <div class="card-header text-primary">
+                <i class="header-icon lnr-users icon-gradient bg-tempting-azure"> </i>  Personal Details Updation
+            </div>
+            <div class="card-body">
+                <form name="personForm" ng-submit="personForm.$valid && sendForm()">
+                    <span class="text-primary">* Please select/fill the required information correctly if you have valid supporting documents(Cast/PWD).</span>
+                    <hr />
+                    <div class="row">
+                        <div class="col-sm-12 col-md-6 col-lg-2">
+                            <label>Student's Contact Number <span class="text-danger">*</span> </label>
+                            <div class="input-group input-group-sm">
+                                <input id="stuContactNo" ng-model="stuContactNo" type="text" name="pincode" ng-pattern="/^[0-9]{1,10}$/" required maxlength="10" ng-value="{{clist[0].Contact}}" class="form-control" style="width:100%" ng-disabled="dis=='Yes'" />
+                                <span style="color:Red" ng-show="personForm.pincode.$dirty&&personForm.pincode.$error.pattern">Only Numbers, Max 10 Characters</span>
+                            </div>
+                        </div>
+                        <div class="col-sm-12 col-md-6 col-lg-3">
+                            <label>Student's Personal Email <span class="text-danger">*</span></label>
+                            <div class="input-group input-group-sm">
+                                <input id="stuPerEmail" name="semail" type="email" ng-model="stuPerEmail" class="form-control" ng-disabled="dis=='Yes'" required />
+                            </div>
+                        </div>
+                        <div class="col-sm-12 col-md-6 col-lg-3">
+                            <label>Religion <span class="text-danger">*</span></label>
+                            <div class="input-group input-group-sm">
+                                <select id="religion" class="form-control" required ng-disabled="dis=='Yes'">
+                                    <option value=""></option>
+                                    <option ng-repeat="x in Rlist" value="{{x}}">{{x}}</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-sm-12 col-md-6 col-lg-2">
+                            <label>Category <span class="text-danger">*</span></label>
+                            <div class="input-group input-group-sm">
+                                <select id="category" class="form-control" required ng-disabled="dis=='Yes'">
+                                    <option value=""></option>
+                                    <option ng-repeat="x in Calist" value="{{x}}">{{x}}</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-sm-12 col-md-6 col-lg-2">
+                            <label>Person With Disability <span class="text-danger">*</span></label>
+                            <div class="input-group input-group-sm">
+                                <select id="pwd" class="form-control" required ng-disabled="dis=='Yes'">
+                                    <option selected>No</option>
+                                    <option>Yes</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-3">
+                        <div class="col-md-12 bg-success text-white">
+                            <span class="text-bold"> Father's Details</span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12 col-md-6 col-lg-3">
+                            <div class="input-group input-group-sm">
+                                <label> Father's Contact Number <span class="text-danger">*</span></label>
+                                <input id="fContactNo" ng-model="fContactNo" type="text" name="fcontact" ng-pattern="/^[0-9]{1,10}$/" required maxlength="10" class="form-control" style="width:100%" ng-disabled="dis=='Yes' || clist[0].fContact!=''" />
+                                <span style="color:Red" ng-show="personForm.fcontact.$dirty&&personForm.fcontact.$error.pattern">Only Numbers, Max 10 Characters</span>
+                            </div>
+                       </div>
+                        <div class="col-sm-12 col-md-6 col-lg-3">
+                            <label>Father's Email</label>
+                            <div class="input-group input-group-sm">
+                                <input id="fatherEmail" type="email" ng-model="fatherEmail" value="{{clist[0].FEmail}}" class="form-control" ng-disabled="dis=='Yes'" />
+                            </div>
+                        </div>
+                        <div class="col-sm-12 col-md-6 col-lg-3">
+                            <label>Your Father is Income Tax Payer ? <span class="text-danger">*</span></label>
+                            <div class="input-group input-group-sm">
+                                <select id="fatherIncome" class="form-control" ng-model="fatherIncome" ng-disabled="dis=='Yes'" required>
+                                    <option value=""></option>
+                                    <option>Yes</option>
+                                    <option>No</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-sm-12 col-md-6 col-lg-3" ng-show="fatherIncome=='Yes'">
+                            <label>Father's PAN Number <span class="text-danger">*</span></label>
+                            <div class="input-group input-group-sm">
+                                <input type="text" id="fatherPANNo" ng-disabled="dis=='Yes'" ng-model="fatherPANNo" name="fpan" class="form-control" ng-pattern="/^([a-zA-Z]{5})(\d{4})([a-zA-Z]{1})$/" ng-change="fatherPANNo = (fatherPANNo | uppercase);" ng-required="fatherIncome=='Yes'" />
+                                <span style="color:Red" ng-show="personForm.fpan.$dirty&&personForm.fpan.$error.pattern">Enter Valid PAN Number</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-md-12 bg-success text-white">
+                            <span class="text-bold"> Mother's Details</span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12 col-md-6 col-lg-3">
+                            <label> Mother's Contact Number <span class="text-danger">*</span></label>
+                            <div class="input-group input-group-sm">
+                                <input id="mContactNo" ng-model="mContactNo" type="text" name="mcontact" ng-pattern="/^[0-9]{1,10}$/" required maxlength="10" class="form-control" style="width:100%" ng-disabled="dis=='Yes' || clist[0].mContact!=''" />
+                                <span style="color:Red" ng-show="personForm.mcontact.$dirty&&personForm.mcontact.$error.pattern">Only Numbers, Max 10 Characters</span>
+                            </div>
+                            </div>
+                        <div class="col-sm-12 col-md-6 col-lg-3">
+                            <label>Mother's Email</label>
+                            <div class="input-group input-group-sm">
+                                <input id="motherEmail" ng-model="motherEmail" type="email" class="form-control" ng-disabled="dis=='Yes'" />
+                            </div>
+                        </div>
+                        <div class="col-sm-12 col-md-6 col-lg-3">
+                            <label>Your Mother is Income Tax Payer ? <span class="text-danger">*</span></label>
+                            <div class="input-group input-group-sm">
+                                <select id="motherIncome" class="form-control" ng-model="motherIncome" ng-disabled="dis=='Yes'" required>
+                                    <option value=""></option>
+                                    <option>Yes</option>
+                                    <option>No</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-sm-12 col-md-6 col-lg-3" ng-show="motherIncome=='Yes'">
+                            <label>Mother's PAN Number <span class="text-danger">*</span></label>
+                            <div class="input-group input-group-sm">
+                                <input type="text" id="motherPANNo" ng-disabled="dis=='Yes'" ng-model="motherPANNo" name="mpan" ng-pattern="/^([a-zA-Z]{5})(\d{4})([a-zA-Z]{1})$/" class="form-control" ng-change="motherPANNo = (motherPANNo | uppercase);" ng-required="motherIncome=='Yes'" />
+                                <span style="color:Red" ng-show="personForm.mpan.$dirty&&personForm.mpan.$error.pattern">Enter Valid PAN Number</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mt-3">
+                        <div class="col-md-12">
+                            <hr />
+                            <div class="custom-control custom-checkbox">
+                                <input id="Checkbox1" ng-disabled="dis=='Yes'" ng-model="Checkbox1" ng-true-value="'YES'" ng-false-value="'NO'" type="checkbox" class="custom-control-input" />
+                                <label class="custom-control-label text-danger text-bold" for="Checkbox1"> I hereby declare that all the above-mentioned information given by me is true and correct to the best of my knowledge and belief and I have all the suppoting documents.</label>
+                            </div>
+                         </div>
+                    </div>
+                    <div class="row mt-2" ng-show="dis=='No'">
+                        <div class="col-md-12">
+                            <button type="submit" class="btn-wide btn-shadow btn btn-primary pull-right">Click Here For OTP</button>
+                        </div>
+                    </div>
+                </form>
+                <div>
+                    
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-3 mt-2 card card-body card-border border-info" ng-show="dis=='Yes'">
+            <h5 class="card-title">OTP Verification</h5>
+            <span class="text-bold"> Please enter your OTP received on Mobile number <span class="text-bold text-success">{{mob}}</span> </span><br />
+            <div class="row">
+                <div class="col-md-6 col-lg-6">
+                    <div class="input-group input-group-sm">
+                        <input type="number" maxlength="6" id="otp" class="form-control text-center mt-2" placeholder="Enter 6 Digits OTP Here " />
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-6">
+                    <button class="btn btn-primary mt-2 text-center" ng-click="proceed();">Validate OTP</button>
+                    <div class="spinner-border text-info hide" id="load"></div>
+                </div>
+            </div>
+            
+            
+        </div>
+    </div>
+
+</div>
+<script>
+
+    app.controller("stuCtrl", function ($scope, myService, $location) {
+
+        var ur = $location.$$absUrl.split('?');
+        var qParam = ur[1].split('=')[1];
+        $scope.email = "/^[^\s@@]+@@[^\s@@]+\.[^\s@@]{2,}$/";
+
+        $scope.clist = [];
+        $scope.Rlist = [];
+        $scope.Calist = [];
+        $scope.val = true;
+        $scope.dis = "No";
+        $scope.StuUpdateLoad = function () {
+            var Path = "/MyAccount/GetStuDetails";
+            var User = "";
+            var getData = myService.UserLogin(User, Path);
+            getData.then(function success(d) {
+                $scope.clist = d.data.list;
+                console.log($scope.clist);
+                $scope.Rlist = d.data.rlist;
+                $scope.Calist = d.data.catlist;
+                if ($scope.clist.length > 0) {
+                    $scope.stuContactNo = $scope.clist[0].Contact;
+                    $scope.stuPerEmail = $scope.clist[0].SEmail;
+                    $scope.fatherEmail = $scope.clist[0].FEmail;
+                    $scope.motherEmail = $scope.clist[0].MEmail;
+                    $scope.mContactNo = $scope.clist[0].mContact;
+                    $scope.fContactNo = $scope.clist[0].fContact;
+                }
+            }, function error(d) {
+                console.log("Error in Club Registration -> ClubLoad Function");
+            });
+        }
+        $scope.StuUpdateLoad();
+        
+        $scope.conta = "";
+        $scope.sendForm = function () {
+
+            $scope.dis = "No";
+            
+            if ($("#stuContactNo").val() == "" || $("#stuPerEmail").val() == "" || $("#religion").val() == "" || $("#category").val() == "" ) {
+                swal("Alert", "Please Fill All Required Fileds");
+                return false;
+            }
+            if ($("#fatherIncome").val() == "Yes") {
+                if ($("#fatherPANNo").val() == "") {
+                    swal("Alert", "Please Enter Father PAN Number");
+                    return false;
+                }
+            }
+            if ($("#motherIncome").val() == "Yes") {
+                if ($("#motherPANNo").val() == "") {
+                    swal("Alert", "Please Enter Mother PAN Number");
+                    return false;
+                }
+            }
+            if ($("#stuContactNo").val() == $("#mContactNo").val()) {
+                swal("Alert", "Your Mobile Number and Your Mother Mobile Number Cannot be Same ");
+                $("#mContactNo").val("");
+                return false;
+            }
+            if (document.getElementById("Checkbox1").checked ==false) {
+                swal("Alert", "Please Select Agreement");
+                return false;
+            }
+            
+            $scope.dis = "Yes";
+            $scope.mob = $("#stuContactNo").val().toString().replace(/^.{6}/g, '******');
+
+            var Path = "/MyAccount/SendOtp";
+            var User = { text: $("#stuContactNo").val() };
+            var getData = myService.UserLogin(User, Path);
+            getData.then(function success(d) {
+                if(d.data.toString().indexOf("myK")!=-1){
+                    $scope.conta = d.data.toString().split(":")[1];
+                } else {
+                    swal("Alert",d.data);
+                }
+            }, function error(d) {
+                console.log("Error in Student Update -> Send otp");
+            });
+        }
+
+        $scope.proceed = function () {
+
+            if ($("#otp").val()=="") {
+                swal("Alert","Please Enter OTP");
+                return false;
+            }
+            if ($("#otp").val().length != 6) {
+                swal("Alert","Please Enter Valid OTP");
+                return false;
+            }
+            if ($scope.conta == $("#otp").val()) {
+                $("#load").show();
+                var dd = {
+                    sContact: $("#stuContactNo").val(),
+                    sEmail: $("#stuPerEmail").val(),
+                    sReg: $("#religion option:selected").val(),
+                    sCat: $("#category option:selected").val(),
+                    sPWD: $("#pwd option:selected").val(),
+                    fEmail: $("#fatherEmail").val(),
+                    fIncome: $("#fatherIncome option:selected").val(),
+                    fPan: $("#fatherPANNo").val(),
+                    mEmail: $("#motherEmail").val(),
+                    mIncome: $("#motherIncome option:selected").val(),
+                    mPan: $("#motherPANNo").val(),
+                    fContact: $("#fContactNo").val(),
+                    mContact: $("#mContactNo").val(),
+                }
+                var Path = "/MyAccount/UpdateStudent";
+                var getData3 = myService.UserLogin(dd, Path);
+                getData3.then(function (d) {
+
+                    if (d.data.toString().indexOf("successfully") != -1) {
+                        swal("Success", d.data, "success").then(function () {
+                            if (qParam === 'No') {
+                                //window.location = "/Home/Index";
+                                location.reload();
+                            }
+                            $("#load").hide();
+                        });
+
+                    } else {
+                        swal(d.data);
+                        $("#load").hide();
+                    }
+                });
+            } else {
+                swal("Alert", "Please Enter Valid OTP");
+                return false;
+            }
+        }
+    });
+</script>
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>

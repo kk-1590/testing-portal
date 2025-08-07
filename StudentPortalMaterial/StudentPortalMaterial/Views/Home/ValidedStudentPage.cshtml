@@ -1,0 +1,76 @@
+﻿
+@{
+    ViewBag.Title = "ValidedStudentPage";
+}
+<style>
+    .alert {
+        margin-bottom:5px;
+        margin-top:5px;
+    }
+        .alert > a {
+            cursor:pointer;
+        }
+</style>
+
+<div class="row" ng-controller="validatePage" ng-cloak>
+    <div class="col-md-12" >
+        <center>
+            <div class="spinner-border text-info pull-left hide" id="loadR"></div>
+        </center>
+        <div class="main-card mb-3 card hide" id="malert">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-2">
+                        <span class="text-bold">Activity</span>
+                    </div>                    
+                    <div class="col-md-10">
+                        <span class="text-bold text-primary">{{activityMsg}}</span> 
+                    </div>
+                </div>
+                <br />
+                <div class="row">
+                    <div class="col-md-2">
+                        <span class="text-bold">Status</span>
+                    </div>                   
+                    <div class="col-md-10">
+                        <span ng-class="{'text-danger text-bold':flag=='Neg','text-success text-bold':flag=='Pos'}" ng-bind-html="Message| to_trusted"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+
+    app.filter('to_trusted', ['$sce', function ($sce)
+    {
+        return function (text)
+        {
+            return $sce.trustAsHtml(text);
+        };
+    }]);
+
+    app.controller('validatePage', function ($scope, myService) {
+        $scope.valid = function () {
+            $('#loadR').show();
+            var Path = "/Home/ValidatePage";
+            var noP = "";
+            var feeSp = myService.UserLogin(noP, Path);
+            feeSp.then(function (d)
+            {
+                //console.log(d.data.result);
+                $scope.flag = d.data.respo;
+                $scope.activityMsg = d.data.activity;
+                if (d.data.result.toString().indexOf("Ok:") != -1)
+                    window.location = d.data.result.toString().replace("Ok:", "");
+                else {
+                    $("#malert").show();
+                    $scope.Message = d.data.result;
+                }
+                $('#loadR').hide();
+            });
+        },
+        $scope.valid();
+    });
+</script>
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>

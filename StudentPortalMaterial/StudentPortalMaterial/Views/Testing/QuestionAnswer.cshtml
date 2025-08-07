@@ -1,0 +1,182 @@
+﻿ 
+@{
+    ViewBag.Title = "QuestionAnswer";
+}
+
+<style>
+ 
+.table-outer-wrapper {
+    border:1px solid #ccc;
+    max-width:700px;
+}
+
+.scrolling-lock-table-wrapper {
+    overflow-x:scroll;
+    overflow-y:visible;
+    width:100%;
+    padding-left: 280px;
+}
+td, th {
+    padding: 5px 20px;
+    text-align:left;
+    white-space: nowrap;
+}
+th:nth-of-type(1), td:nth-of-type(1) {
+    position: absolute;
+    left: 0;
+    width: 80px;
+    background-color: #eee;
+}
+
+th:nth-of-type(2), td:nth-of-type(2) {
+    position: absolute;
+    left: 80px;
+    width: 100px;
+    background-color: #eee;
+}
+
+th:nth-of-type(3), td:nth-of-type(3) {
+    position: absolute;
+    left: 180px;
+    width: 100px;
+    background-color: #eee;
+}
+
+</style>
+
+<div class="table-outer-wrapper">
+    <div class="scrolling-lock-table-wrapper">
+        <table class="tbl-search-results tbl-mobile-headers" id="tbl_mobile_headers_0">
+            <thead>
+                <tr>
+                    <th><a href="#" class="sortable">Error(s)</a></th>
+                    <th><a href="#" class="sortable">Last</a></th>
+                    <th><a href="#" class="sortable">First</a></th>
+                    <th><a href="#" class="sortable">Student #</a></th>
+                    <th><a href="#" class="sortable sorted-asc">Year</a></th>
+                    <th><a href="#" class="sortable">DOB</a></th>
+                    <th><a href="#" class="sortable">PRM</a></th>
+                    <th><a href="#" class="sortable">SRM</a></th>
+                    <th><a href="#" class="sortable">ORM</a></th>
+                    <th><a href="#" class="sortable">Grd</a></th>
+                    <th><a href="#" class="sortable">Func</a></th>
+                    <th><a href="#" class="sortable">Lang</a></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>red</td>
+                    <td>Swordfish</td>
+                    <td>Marlin</td>
+                    <td>123456</td>
+                    <td>2017</td>
+                    <td>08/08/2005</td>
+                    <td>V</td>
+                    <td>A</td>
+                    <td>NA</td>
+                    <td>06</td>
+                    <td>MDB</td>
+                    <td>EN</td>
+                </tr>
+                <tr>
+                    <td>yellow</td>
+                    <td>Swordfish</td>
+                    <td>Marlin</td>
+                    <td>123456</td>
+                    <td>2017</td>
+                    <td>08/08/2005</td>
+                    <td>V</td>
+                    <td>A</td>
+                    <td>NA</td>
+                    <td>06</td>
+                    <td>MDB</td>
+                    <td>EN</td>
+                </tr>
+                <tr>
+                    <td>--</td>
+                    <td>Swordfish</td>
+                    <td>Marlin</td>
+                    <td>123456</td>
+                    <td>2017</td>
+                    <td>08/08/2005</td>
+                    <td>V</td>
+                    <td>A</td>
+                    <td>NA</td>
+                    <td>06</td>
+                    <td>MDB</td>
+                    <td>EN</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<hr />
+<select class="form-control" onchange="textChange()">
+    <option value=""></option>
+    <option value="Hemanta">Hemanta</option>
+</select>
+
+<script>
+    function textChange() {
+        $.post("/Testing/GetQuestion", { name: "John"})
+            .done(function (data) {
+                alert("Data Loaded: " + data);
+                console.log(data);
+            })
+            .fail(function () {
+                alert("error");
+            });
+        //$.post("/Testing/GetQuestion", function () {
+        //    alert("success");
+        //})
+        //    .done(function () {
+        //        alert("second success");
+        //    })
+        //    .fail(function () {
+        //        alert("error");
+        //    })
+        //    .always(function () {
+        //        alert("finished");
+        //    });
+    }
+</script>
+
+@*<div ng-controller="doc" ng-cloak>
+    <div class="card mb-3">
+        <div class="card-header">
+            <div class="card-title">
+                <i class="lnr-upload header-icon icon-gradient bg-malibu-beach"></i> Upload Documents
+                &nbsp; <div class="spinner spinner-border text-info" id="load"></div>
+            </div>
+        </div>
+        <div class="card-body">
+           
+
+        </div>
+    </div>
+</div>
+<script>
+    app.controller("doc", function ($scope, myService)
+    {
+        $scope.qList = [];
+        $scope.LoadQuestion = function ()
+        {
+            var path = '/Testing/GetQuestion';
+            var param = {};
+            var res = myService.UserLogin(param, path);
+            res.then(function success(d)
+            {
+                $scope.qList = d.data;
+                console.log($scope.qList);
+            }, function error(d)
+            {
+                console.log(d);
+            });
+
+        }
+        $scope.LoadQuestion();
+    });
+   
+</script>
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>*@
+

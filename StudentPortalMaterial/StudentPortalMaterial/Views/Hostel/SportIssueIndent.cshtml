@@ -1,0 +1,289 @@
+﻿
+@{
+    ViewBag.Title = "SportIssueIndent";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div ng-controller="sport" ng-cloak>
+    <div class="card mb-3">
+        <div class="card-header">
+            <i class="header-icon icon-gradient bg-malibu-beach lnr-cart"></i> Sport Issue Indent
+        </div>
+        <div class="card-body">
+            <div ng-show="PendingItems==''">
+                <div class="row">
+                    <div class="col-md-7">
+                        <label>Search Items</label>
+                        <div class="input-group input-group-sm">
+                            <select class="form-control" ng-change="item_change()" ng-model="item" id="item">
+                                <option value=""></option>
+                                <option ng-repeat="x in ilist" value="{{x.Id}}">{{x.Text}}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <label>In Stock</label>
+                        <div class="input-group input-group-sm">
+                            <input type="text" class="form-control" ng-model="InStock" id="InStock" placeholder="In Stock" disabled />
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <label>Request Quantity</label>
+                        <div class="input-group input-group-sm">
+                            <input type="text" maxlength="2" class="form-control" ng-model="IssueQty" id="IssueQty" number placeholder="Issue" />
+                        </div>
+                    </div>
+                    <div class="col-md-1">
+                        <label class="text-white">.</label>
+                        <div class="input-group input-group-sm">
+                            <a class="btn btn-flat btn-hover-shine btn-success text-white pull-right btn-sm" ng-click="Add()"><i class="fa fa-plus-circle"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-2" ng-show="dd.length>0">
+                    <div class="col-md-12 col-lg-12">
+                        <table class="table table-bordered table-striped table-responsive-sm" style="width:100%">
+                            <tr class="bg-malibu-beach text-white">
+                                <th style="width:15px">#</th>
+                                <th>Item</th>
+                                <th style="width:60px">Unit</th>
+                                <th style="width:90px">Req.Quantity</th>
+                                <th style="width:15px"><i class="fa fa-trash"></i></th>
+                            </tr>
+                            <tr ng-repeat="x in dd">
+                                <td align="center">{{$index+1}}</td>
+                                <td>{{x.item}}</td>
+                                <td align="center">{{x.unit}}</td>
+                                <td align="center">{{x.issued}}</td>
+                                <td align="center"><i class="fa fa-trash text-danger" style="cursor:pointer" ng-click="delete($index)"></i></td>
+                            </tr>
+                        </table>
+                        <input type="button" class="btn btn-flat btn-sm btn-primary btn-hover-shine mt-1 pull-right" value="Submit Indent" ng-click="Submit()" />
+                    </div>
+                </div>
+            </div>
+            <div ng-show="PendingItems!=''">
+                <div class="alert alert-danger">
+                    {{PendingItems}}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-3">
+        <div class="card-header">
+            <i class="header-icon icon-gradient bg-malibu-beach lnr-cart"></i> Sport Issue Indent Details
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-12 col-lg-12">
+                    <table class="table table-bordered table-striped table-responsive-sm" style="width:100%">
+                        <tr class="bg-malibu-beach text-white">
+                            <th style="width:15px">#</th>
+                            <th style="width:35px">Sem</th>
+                            <th>Item</th>
+                            <th style="width:50px">Unit</th>
+                            <th style="width:57px">Request</th>
+                            <th style="width:50px">Issue</th>
+                            <th style="width:50px">Return</th>
+                            <th style="width:60px">Damage</th>
+                            <th style="width:35px">Lost</th>
+                            <th style="width:35px">Fine</th>
+                            <th style="width:105px">Transaction</th>
+                            <th style="width:65px">Approval</th>
+                            <th style="width:72px">Submitted</th>
+                            <th style="width:15px"><i class="fa fa-trash"></i></th>
+                        </tr>
+                        <tr ng-repeat="x in glist">
+                            <td align="center">{{$index+1}}</td>
+                            <td align="center">{{x.sem}}</td>
+                            <td>{{x.name}}</td>
+                            <td align="center">{{x.unit}}</td>
+                            <td align="center">{{x.Request}}</td>
+                            <td align="center">{{x.issue}}</td>
+                            <td align="center">{{x.retur}}</td>
+                            <td align="center">{{x.daimage}}</td>
+                            <td align="center">{{x.lost}}</td>
+                            <td align="center">{{x.fine}}</td>
+                            <td align="center"><span ng-class="{'text-warning':x.status=='Pending','text-danger':x.status=='Reject','text-success':x.status=='Complete Return'}">{{x.status}}</span></td>
+                            <td align="center"><span ng-class="{'text-danger':x.approval=='Pending','text-success':x.approval=='Approved'}">{{x.approval}}</span> </td>
+                            <td align="center">{{x.On}}</td>
+                            <td align="center"><i ng-if="x.status=='Pending' && x.approval=='Pending'" class="fa fa-trash text-danger" style="cursor:pointer" ng-click="deletePer(x.id)"></i></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    <script>
+    app.directive('number', function ()
+    {
+        return {
+            require: 'ngModel',
+            restrict: 'A',
+            link: function (scope, element, attrs, ctrl)
+            {
+                ctrl.$parsers.push(function (input)
+                {
+                    if (input == undefined) return ''
+                    var inputNumber = input.toString().replace(/[^0-9]/g, '');
+                    if (inputNumber != input)
+                    {
+                        ctrl.$setViewValue(inputNumber);
+                        ctrl.$render();
+                    }
+                    return inputNumber;
+                });
+            }
+        };
+    });
+    app.controller('sport', function ($scope, myService)
+    {
+        $scope.PendingItems = '';
+        $scope.getDetails = function ()
+        {
+            var Path = "/Hostel/GetQuantity";
+            var P = "";
+            var getData = myService.UserLogin(P, Path);
+            getData.then(function success(d)
+            {
+                $scope.ilist = d.data.item;
+                $scope.PendingItems = d.data.alItems;
+                $scope.returnStep = d.data.returnStep;
+                console.log(d.data.returnStep);
+                console.log(d.data.item);
+
+                $scope.Load();
+            }, function error(d)
+            {
+                console.log(d.data);
+            });
+        }
+        $scope.getDetails();
+
+        $scope.Load = function ()
+        {
+            var Path = "/Hostel/GetAllSportIndent";
+            var P = '';
+            var getData = myService.UserLogin(P, Path);
+            getData.then(function success(d)
+            {
+                $scope.glist = d.data;
+            }, function error(d)
+            {
+                console.log(d.data);
+            });
+        }
+        $scope.item_change = function ()
+        {
+            if ($scope.item != null && $scope.item != undefined && $scope.item != '')
+            {
+                var ll = $scope.ilist.filter(r=>r.Id == $scope.item);
+                if (ll.length > 0)
+                {
+                    $scope.InStock = ll[0].Qty;
+                }
+            } else
+            {
+                $scope.InStock = "";
+                $scope.IssueQty = "";
+            }
+        }
+        $scope.dd = [];
+        $scope.Add = function ()
+        {
+            if(($scope.dd.filter(r=>r.id==$scope.item)).length>0){
+                alert('Duplicate Entry .Try Different');
+                return;
+            }
+            if ($('#item').val() == '')
+            {
+                alert('Please Select Item.');
+                $('#item').focus();
+                return false;
+            }
+            if ($('#IssueQty').val() == '' || $('#IssueQty').val() == '0' || $('#IssueQty').val() == '00')
+            {
+                alert('Please Enter Request Quantity.');
+                $('#IssueQty').focus();
+                return false;
+            }
+            if (parseInt($('#IssueQty').val()) > parseInt($('#InStock').val()))
+            {
+                alert('Insufficient Stock.Please Enter Valid Request Quantity.');
+                $('#IssueQty').focus();
+                return false;
+            }
+            var ll = $scope.ilist.filter(r=>r.Id == $scope.item);
+            $scope.dd.push({ item: $('#item option:selected').text(), issued: $scope.IssueQty, id: $scope.item, name: ll[0].name, unit: ll[0].unit, code: ll[0].code, category: ll[0].category });
+            $scope.item = ''; $scope.IssueQty = ''; $scope.InStock = '';
+        }
+        $scope.delete = function (index)
+        {
+            $scope.dd.splice(index, 1);
+        }
+        $scope.Submit = function ()
+        {
+
+            swal({
+                title: "Are You Sure To Submit ?",
+                text: "",
+                icon: "warning",
+                buttons: true,
+                dangerMode: true,
+            })
+            .then((willDelete) =>
+            {
+                if (willDelete)
+                {
+                    var P3 = $scope.dd;
+                    var Path = "/Hostel/SubmitSportIndent";
+                    var getData3 = myService.UserLogin(P3, Path);
+                    getData3.then(function success(d)
+                    {
+                        if (d.data.toString().indexOf("Successfully") != -1)
+                        {
+                            swal("Success", d.data, "success");
+                            $scope.Load();
+                            $scope.getDetails();
+                        } else
+                        {
+                            swal("Alert", d.data);
+
+                        }
+                    }, function error(d)
+                    {
+                        console.log(d.data);
+                    });
+                }
+            });
+        }
+        $scope.deletePer = function (id)
+        {
+            
+            if (confirm('Are Sure To Delete This Request ? '))
+            {
+                var P3 = {Text:id};
+                var Path = "/Hostel/DeleteIndent";
+                var getData3 = myService.UserLogin(P3, Path);
+                getData3.then(function success(d)
+                {
+                    if (d.data.toString().indexOf("Successfully") != -1)
+                    {
+                        swal("Success", d.data, "success");
+                        $scope.Load();
+                        $scope.getDetails();
+                    } else
+                    {
+                        swal("Alert", d.data);
+
+                    }
+                }, function error(d)
+                {
+                    console.log(d.data);
+                });
+            }
+        }
+    });
+    </script>
+

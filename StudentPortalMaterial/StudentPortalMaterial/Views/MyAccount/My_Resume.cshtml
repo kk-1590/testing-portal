@@ -1,0 +1,287 @@
+﻿
+@{
+    ViewBag.Title = "My_Resume";
+}
+<link href="~/Content/mycss.css" rel="stylesheet" />
+
+<div ng-controller="resumeCntrl" ng-cloak>
+    
+    <div class="row">
+        <div class="col-md-12">
+            <div class="main-card mb-3 card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <i class="fa fa-arrow-down icon-gradient bg-tempting-azure"></i>
+                            <span ng-show="r[0].PhotoSt=='Yes'">
+                                <span class="hide" id="urlI">{{r[0].PhotoStSrc}}</span>
+                                 @Html.ActionLink("Download Photograph", "DownloadPhotograph")
+                                 @*<a ng-href="{{r[0].PhotoStSrc}}" download="Photo.jpg" target="_blank">Download Photograph</a>*@
+                                </span>
+                                <span ng-show="r[0].PhotoSt=='No'">Photograph Not Updated Yet</span>
+                            </div>
+                        <div class="col-md-4">
+                            <i class="fa fa-arrow-down icon-gradient bg-tempting-azure"></i>
+                            <span ng-show="r[0].ShowResume=='Yes'">
+                                @Html.ActionLink("Download Resume", "DownloadResume")
+                                @*<a ng-href="{{r[0].ResumeStSrc}}" download="DownloadResume" target="_blank">Download Resume</a>*@
+                            </span>
+                            <span ng-show="r[0].ShowResume=='No'">Resume Not Updated Yet</span>
+                        </div>
+                        <div class="col-md-4">
+                            <i class="fa fa-arrow-down icon-gradient bg-tempting-azure"></i>
+                            <span ng-show="r[0].TraningCertoficateSt=='Yes'">
+                                @Html.ActionLink("Download Training Certificate", "DownloadCertificate")
+                                @*<a ng-href="{{r[0].TraningCertoficatePath}}" download="TraningCertificate" target="_blank" >Traning Certificate</a>*@
+                            </span>
+                            <span ng-show="r[0].TraningCertoficateSt=='No'">Traning Certificate</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="main-card mb-3 card">
+                <div class="card-body">
+                    @*<h5 class="card-title">Personal Details</h5>*@
+                    <div class="ribbon ribbon-bookmark  ribbon-info">Personal Details</div><br />
+                    <div class="spinner-border text-info" role="status" id="load">
+                        <span class="sr-only">Loading...</span>
+                    </div>
+                    <br />
+                    <div class="row form-group">
+                        <div class="col-md-4">
+                            <label>University Roll Number <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" ng-model="rollno" ng-disabled="true" />
+                        </div>
+                        <div class="col-md-4">
+                            <label>Name <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" ng-model="name" ng-disabled="true" />
+                        </div>
+                        <div class="col-md-4">
+                            <label>Father's Name <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" ng-model="fname" ng-disabled="true"/>
+                        </div>
+                    </div>
+                   
+                    <div class="row form-group">
+                        <div class="col-md-4">
+                            <label>D.O.B. <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" ng-model="dob" ng-disabled="true" />
+                        </div>
+                        <div class="col-md-4">
+                            <label>Marital Status <span class="text-danger">*</span></label>
+                            <select id="marital" ng-model="marital" class="form-control">
+                                <option value="Single">Single</option>
+                                <option value="Married">Married</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label>Gender <span class="text-danger">*</span></label>
+                            <select id="sex" ng-model="sex" class="form-control" ng-disabled="true">
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row form-group">
+                        <div class="col-md-4">
+                            <label>Email-ID <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" ng-model="email" ng-disabled="true" />
+                        </div>
+                        <div class="col-md-4">
+                            <label>Contact Number <span class="text-danger">*</span></label>
+                            <input type="number" maxlength="10" class="form-control" id="contactNo" ng-model="contactNo" />
+                        </div>
+                        <div class="col-md-4">
+                            <label>Resident Contact Number <span class="text-danger">*</span></label>
+                            <input type="number" maxlength="10" class="form-control" id="resContactNo" ng-model="resContactNo"  />
+                        </div>
+                    </div>
+                    
+                    <div class="row form-group">
+                        <div class="col-md-12">
+                            <label>Permanent Address</label>
+                            <input type="text" class="form-control" ng-model="perAddress" ng-disabled="true" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="main-card mb-3 card">
+                <div class="card-body">
+                    
+                    <div class="ribbon ribbon-bookmark  ribbon-info">Educational Qualification</div><br /><br />
+                    <div class="row">
+                        <div class="col-md-12">
+                            <label class="text-danger">* Please fill %Age instead of CGPA/CGI & for any other query kindly report to the concern class advisor.</label>
+                        </div>
+                    </div>
+                    <div class="row form-group">
+                        <div class="col-md-12">
+                            <label>Pursuing Qualification</label>
+                            <select  ng-model="pQualification" id="pQualification" class="form-control" ng-disabled="true">
+                                <option value="1">10th</option>
+                                <option value="2">12th/Diploma</option>
+                                <option value="3">Graduation</option>
+                                <option value="4">Post Graduation</option>
+                            </select>
+                        </div>
+                    </div>
+                   
+                    <div class="row form-group">
+                        <div class="col-md-2">
+                            <label class="text-bold text-primary">10th Standard</label>
+                        </div>
+                        <div class="col-md-4">
+                            <label>Board</label>
+                            <input type="text" class="form-control" ng-model="boardTenth" ng-disabled="true" />
+                        </div>
+                        <div class="col-md-4">
+                            <label>School</label>
+                            <input type="text" class="form-control" ng-model="schoolTenth" ng-disabled="true" />
+                        </div>
+                        <div class="col-md-2">
+                            <label>% Age</label>
+                            <input type="number" class="form-control" ng-model="perTenth" ng-disabled="true" />
+                        </div>
+                    </div>
+                    
+                    <div class="row form-group">
+                        <div class="col-md-2">
+                            <label class="text-bold text-primary">12th / Diploma </label>
+                        </div>
+                        <div class="col-md-4">
+                            <label>Board</label>
+                            <input type="text" class="form-control" id="boardTwelev" ng-model="boardTwelev" ng-disabled="true" />
+                        </div>
+                        <div class="col-md-4">
+                            <label>School</label>
+                            <input type="text" class="form-control" id="schoolTwelev" ng-model="schoolTwelev" ng-disabled="true" />
+                        </div>
+                        <div class="col-md-2">
+                            <label>% Age</label>
+                            <input type="number" class="form-control" id="perTwelev" ng-model="perTwelev" ng-disabled="true"/>
+                        </div>
+                    </div>
+                    
+                    <div class="row form-group">
+                        <div class="col-md-2">
+                            <label class="text-bold text-primary">B.Tech. / Graduation</label>
+                        </div>
+                        <div class="col-md-4">
+                            <label>Board</label>
+                            <input type="text" class="form-control" id="boardGraduation" ng-model="boardGraduation" ng-disabled="true" />
+                        </div>
+                        <div class="col-md-4">
+                            <label>School</label>
+                            <input type="text" class="form-control" id="schoolGraduation" ng-model="schoolGraduation" ng-disabled="true" />
+                        </div>
+                        <div class="col-md-2">
+                            <label>% Age</label>
+                            <input type="number" class="form-control" id="perGraduation" ng-model="perGraduation" ng-disabled="true" />
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-2">
+                            <label class="text-bold text-primary"> Post Graduation</label>
+                        </div>
+                        <div class="col-md-4">
+                            <label>Board</label>
+                            <input type="text" class="form-control" id="boardPGraduation" ng-model="boardPGraduation" ng-disabled="true" />
+                        </div>
+                        <div class="col-md-4">
+                            <label>School</label>
+                            <input type="text" class="form-control" id="schoolPGraduation" ng-model="schoolPGraduation" ng-disabled="true" />
+                        </div>
+                        <div class="col-md-2">
+                            <label>% Age</label>
+                            <input type="number" class="form-control" id="perPGraduation" ng-model="perPGraduation" ng-disabled="true" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="main-card mb-3 card">
+                <div class="card-body">
+                    <div class="ribbon ribbon-bookmark  ribbon-info">Technical / Professional Skills</div><br /><br />
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="position-relative form-group">
+                                <label for="Subject" class="">Subjects of Interest <span class="text-danger"> *</span> </label>
+                                <textarea name="sInerest" id="sInerest" ng-model="sInterest" cols="20" rows="2" class="form-control" ></textarea>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="position-relative form-group">
+                                <label for="Subject" class="">Technical Languages & Tools Expertise</label>
+                                <textarea name="language" id="language" ng-model="language" ng-trim="false" cols="20" rows="2" class="form-control" ></textarea>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="position-relative form-group">
+                                <label for="Subject" class="">Special Achievements</label>
+                                <textarea name="achiveMent" id="achiveMent" ng-model="achiveMent" ng-trim="false" cols="20" rows="2" maxlength="200" class="form-control" ></textarea>
+                                <span>{{200 - achiveMent.length}} Left</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+        
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="main-card mb-3 card">
+                <div class="card-body">
+                    
+                    <div class="ribbon ribbon-bookmark  ribbon-info">Training / Project</div><br /><br />
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="position-relative form-group">
+                                <label for="Subject" class="">Training Title</label>
+                                <textarea name="sInerest" id="sInerest" ng-model="traningTitle" ng-trim="false" cols="20" rows="2" class="form-control" ></textarea>
+                                <span>{{100 - traningTitle.length}} Left</span>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="position-relative form-group">
+                                <label for="Subject" class="">Projects Undertaken</label>
+                                <textarea name="projectUndertaken" id="projectUndertaken" ng-model="projectUndertaken" ng-trim="false" cols="20" rows="2" maxlength="100" class="form-control" ></textarea>
+                                <span>{{100 - projectUndertaken.length}} Left</span>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="position-relative form-group">
+                                <label for="Subject" class="">Seminars & Conference / Paper Presentations</label>
+                                <textarea name="seminars" id="seminars" ng-model="seminars" ng-trim="false" cols="20" rows="2" maxlength="200" class="form-control" ></textarea>
+                                <span>{{200 - seminars.length}} Left</span>
+                            </div>
+                        </div>
+                    </div>
+                   
+                </div>
+            </div>
+        </div>
+    </div>
+    <button class="mt-1 btn-wide btn-hover-shine btn btn-primary  pull-left" style="margin-bottom:10px" ng-click="Refill()"> Refill Resume</button>
+    <button class="mt-1 btn-wide btn-shadow btn btn-success  pull-right" style="margin-bottom:10px" ng-click="Submit()"> Save Resume</button>
+    @*<button ng-show="Dues[0].LockButton=='YES' && HostelST='Registered'" class="mt-1 btn btn-gradient-success  pull-right" style="margin-bottom:10px" ng-click="Submit()"> Register Me</button>*@
+</div>
+
+<script src="~/Scripts/MyAngularScript/resume.js"></script>
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>

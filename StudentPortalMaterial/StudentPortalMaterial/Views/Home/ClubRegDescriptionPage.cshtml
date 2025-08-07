@@ -1,0 +1,163 @@
+﻿
+@{
+    ViewBag.Title = "ClubRegDescriptionPage";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="tabs-animation">
+    <style>
+        .odd {
+            background-color: #e9f2f2 !important;
+        }
+
+        .even {
+            background-color: white !important;
+        }
+    </style>
+    <div ng-controller="RegClub" class="ng-scope">
+        <div class="card mb-3">
+            <div class="card-header">
+                <i class="header-icon icon-gradient bg-malibu-beach lnr-book"></i> Club Registration
+                <div class="spinner-border text-info" role="status" id="load" style="display: none;">
+                </div>
+                <div class="btn-actions-pane-right">
+                    @*<div class="input-group input-sm">
+                        <select class="form-control ng-pristine ng-untouched ng-valid ng-empty" ng-model="st">
+                            <option value="" selected="selected">All</option>
+                            <option value="O">Reg. Open</option>
+                            <option value="C">Reg. Close</option>
+                        </select>
+                    </div>*@
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row ng-scope" ng-repeat="x in mainList">
+                    <div class="col-sm-12 col-md-12 col-xl-12">
+                        <div class="card mb-2">
+                            <div class="card-header bg-arielle-smile">
+                                <span class="text-capitalize text-white ng-binding"><i class="fa fa-book"></i> {{x.ActivityName}}</span>
+                                <div class="btn-actions-pane-right">
+                                    <span class="text-capitalize text-white badge ng-binding bg-danger" ng-class="{'bg-success':x.RegStatus=='R','bg-danger':x.RegStatus=='E','bg-warning':x.RegStatus=='U'}">Registration :{{x.RegFrom}} To {{x.RegTill}}</span> <span class="badge bg-success text-white ng-binding">{{x.RegOpenDays}}</span>
+                                    <span class="text-capitalize text-white badge bg-success ng-hide">Already Registerd</span>
+                                </div>
+                            </div>
+                            <div class="card-body ng-binding odd" ng-class-odd="'odd'" ng-class-even="'even'">
+                                {{x.Descript}}
+                                <div class="row mt-2">
+                                    <div class="col-md-6">
+                                        <b class="ng-binding">Contact Person : {{x.RelativePersonName}} ({{x.RelativeDepartment}})</b>
+                                    </div>
+                                    <div class="col-md-6" ng-hide="x.PerList[0].ReqStatus=='Approved' ||x.PerList[0].ReqStatus=='Pending'||x.PerList[0].ReqStatus=='Reject'">
+                                        <b class="ng-binding pull-right">For Registration: <button class="btn btn-sm btn-flat btn-hover-shine btn-success" ng-click="GetRequestToJoinClub($index);">Click Here</button></b>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <b class="ng-binding" style="color:green" ng-show="x.PerList[0].ReqStatus!='' && x.PerList[0].ReqStatus!=undefined">Reg Approved Status: : {{x.PerList[0].ReqStatus}}</b>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <b class="text-alternate" ng-show="x.PerList[0].Permitted_On!='' && x.PerList[0].Permitted_On!=undefined">Reg Approved On: : {{x.PerList[0].Permitted_On}}</b>
+                                    </div>
+                                </div>
+
+                                <div class="row mt-2">
+                                    <div class="col-md-5 text-alternate ng-binding">
+                                        <b>Club Timing :</b> {{x.Club_Timing_Start}} <b>To</b> {{x.Club_Timing_Close}}
+                                    </div>
+                                    <div class="col-md-4">
+                                        <span class="text-bold text-alternate ng-binding">Registration Fees {{x.Amount}} Rs./-</span>
+                                    </div>
+                                    <div class="col-md-3" ng-init="flag=false">
+                                        <a class="pointMe btn btn-flat btn-hover-shine pull-right text-white btn-primary" ng-class="{'btn-primary':flag==false,'btn-danger':flag==true}" ng-click="flag=!flag"> <i class="fa fa-plus" ng-class="{'fa-plus':flag==false,'fa-minus':flag==true}"></i> More Details</a>
+                                    </div>
+
+                                </div>
+                                <div ng-show="flag==true" class="ng-hide">
+                                    <hr>
+                                    <h3 class="badge bg-info text-white ng-binding">Fee Rule</h3>&nbsp;{{x.Feerule}}
+                                    <br />
+                                    <h3 class="badge bg-primary text-white ng-binding">Club Rule</h3>&nbsp;{{x.Rule}}
+                                    <hr>
+                                    <b class="text-info">Applicable Course/Year</b>
+                                    <div class="row mt-2">
+                                        <div class="col-md-12 ng-binding ng-scope">
+                                            <p id="tag1" class="pull-left">{{x.Tag}} </p><div id="yr1">{{x.Yr}} </div>
+                                            <input type="text" id="codeCourse" ng-hide="true" value="{{x.Course_Code}}" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div ng-show="mainList.length==0" class="alert alert-danger mt-2 ng-hide">
+                    Sorry !! No Record Found ....
+                </div>
+            </div>
+        </div>
+    </div>
+    <script type="text/javascript">
+   
+    app.controller('RegClub', function ($scope, myService)
+    {
+
+        $scope.mainList = [];
+        $scope.getClubRegDetails = function ()
+        {
+            var Path = "/Home/ClubRegDetails";
+            var P = "";
+            var getData = myService.UserLogin(Path,P);
+            getData.then(function success(d)
+            {
+                $scope.mainList = d.data.list;
+                
+                $('#load').hide();
+            }, function error(d)
+            {
+                $('#load').hide();
+                console.log(d.data);
+            });
+        }
+        $scope.getClubRegDetails();
+        $scope.GetRequestToJoinClub = function (ind) {
+            if (confirm("Are You Sure You Want To Register Yourself For " + $scope.mainList[ind].ActivityName +"?")) {
+                var Path = "/Home/isertClubJoinerDetails";
+                var user = {
+                    'course_cc': $("#codeCourse").val(),
+                    'yr': $("#yr1").val(),
+                    'refno': $scope.mainList[ind].ReferenceNo,
+                    'clubName': $scope.mainList[ind].ActivityName,
+                    'clubId': $scope.mainList[ind].ID,
+                    'Session': $scope.mainList[ind].Session,
+                    'RegFee': $scope.mainList[ind].Amount,
+                    ContactPerId: $scope.mainList[ind].RelativePersonID,
+                    ContactPerDept: $scope.mainList[ind].RelativeDepartment,
+                    ContactPerName: $scope.mainList[ind].RelativePersonName,
+                    ontactPerDesig: $scope.mainList[ind].RelativeDesignation,
+                    Club_Timing_Close: $scope.mainList[ind].Club_Timing_Close,
+                    Club_Timing_Start: $scope.mainList[ind].Club_Timing_Start,
+                    RegFrom: $scope.mainList[ind].RegFrom,
+                    RegTill: $scope.mainList[ind].RegTill,
+                    Feerule: $scope.mainList[ind].Feerule
+                };
+                console.log(user);
+                var getData = myService.UserLogin(Path, user);
+                getData.then(function success(d) {
+                    alert(d.data);
+                });
+            }
+        }
+
+    });
+    app.service("myService", function ($http) {
+            this.UserLogin = function (Path, user) {
+                var response = $http({
+                    method: "post",
+                    url: Path,
+                    data: JSON.stringify(user),
+                    dataType: "json"
+                });
+                return response;
+            }
+        });
+    </script>
+</div>
+

@@ -1,0 +1,285 @@
+﻿
+@{
+    ViewBag.Title = "FeeSource";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div ng-controller="SourceD" class="ng-scope">
+    
+    <div class="tab-content">
+        <div class="tab-pane tabs-animation fade show active" id="tab-content-2" role="tabpanel">
+            <div class="main-card card mb-2">
+                <div class="card-header">
+                    <i class="header-icon lnr-cloud icon-gradient bg-malibu-beach"> </i>
+                    Payment &amp; Source Details
+                </div>
+                <div class="card-body">
+                    <div class="row mb-1">
+                        <div class="col-md-12 ng-scope">
+                            <div class="">
+                                <div class="">
+                                    <h5 class="card-title text-white text-capitalize ng-binding  bg-arielle-smile p-2">Fee Deposite Source Details</h5>
+                                    <div class="row mt-3" ng-hide="getRecord.length>0">
+                                        <div class="col-md-12">
+                                            <div class="custom-checkbox custom-control">
+                                                <input type="checkbox" id="confirmCheckbox" name="confirmCheckbox" class="custom-control-input"><label style="font-weight:700" class="custom-control-label" for="confirmCheckbox">
+                                                    All the information submitted by me, is correct. I am fully responsible for this information. If this information founds incorrect, I will take the responsibility and ready for any action against to me.
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <hr />
+                                    <div class="row" ng-hide="getRecord.length>0">
+                                        <div class="col-md-6 col-sm-12 col-xl-2">
+                                            <label>Select Fee Source</label>
+                                            <div class="input-group input-group-sm">
+                                                <select id="source_by" class="form-control ng-pristine ng-untouched ng-valid ng-empty" ng-model="source_by">
+                                                    <option value="" selected="selected"></option>
+                                                    <option value="Self">Self</option>
+                                                    <option value="Scholarship">Scholarship</option>
+                                                    <option value="ThroughLoan">Through Loan</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 col-sm-12 col-xl-2">
+                                            <label>Select Fee Sub Source</label>
+                                            <div class="input-group input-group-sm">
+                                                <select id="sub_source_by" ng-disabled="source_by=='Self'" class="form-control ng-pristine ng-untouched ng-valid ng-empty" ng-model="sub_source_by">
+                                                    <option value="" selected="selected"></option>
+                                                    <optgroup label="Scholarship">
+                                                        <option value="Central Government Scholarships">Central Government Scholarship</option>
+                                                        <option value="State Government Scholarships">State Government Scholarship</option>
+                                                        <option value="Academic Merit Scholarships">Academic Merit Scholarship</option>
+                                                        <option value="Disability Scholarships">Disability Scholarship</option>
+                                                        <option value="Minority Scholarships">Minority Scholarship</option>
+                                                        <option value="other">Other</option>
+                                                    </optgroup>
+                                                    <optgroup label="Through Loan">
+                                                        <option value="DRCC">DRCC(Bihar Student Credit Card Scheme)</option>
+                                                        <option value="Bank">Bank</option>
+                                                        <option value="other">Other</option>
+                                                    </optgroup>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 col-sm-12 col-xl-2">
+                                            <label>Sensioned Amount</label>
+                                            <div class="input-group input-group-sm">
+                                                <input type="number" onkeydown="if(event.key==='.'){event.preventDefault();}" oninput="event.target.value = event.target.value.replace(/[^0-9]*/g,'');" ng-disabled="source_by=='Self'" id="sen_amt" class="form-control" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 col-sm-12 col-xl-2">
+                                            <label>Session</label>
+                                            <div class="input-group input-group-sm">
+                                                <select id="ses_id" ng-model="ses_id" class="form-control ng-pristine ng-untouched ng-valid ng-empty">
+                                                    <option value="">Select Session</option>
+                                                    <option>2023-24</option>
+                                                    <option>2022-23</option>
+                                                    <option>2021-22</option>
+                                                    <option>2020-21</option>
+                                                    <option>2019-20</option>
+                                                    <option>2018-19</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 col-sm-12 col-xl-2">
+                                            <label>Attachment </label>
+                                            <div class="input-group input-group-sm text-white">
+                                                <input type="file" id="myFile" accept="image/*,application/pdf" class="form-control bg-info text-white">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 col-sm-12 col-xl-2">
+                                            <label>  </label>
+                                            <div class="input-group input-group-sm text-white">
+                                                <button type="button" id="savedetails" ng-click="SavesourceDetails();" style="margin-top: 7px" class="btn btn-success pull-right">Save Details</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <br />
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="widget-content-wrapper" ng-show="getRecord.length>0">
+                                                <div class="card-title">
+                                                    My Fee Source Details
+                                                </div>
+                                                <table style="width:100%" class="table-sm table-bordered table-hover table-striped table-responsive-sm ">
+                                                    <thead>
+                                                        <tr class="bg-arielle-smile">
+                                                            <th class="text-center text-white">#</th>
+                                                            <th class="text-center text-white">Session</th>
+                                                            <th class="text-center text-white">Source</th>
+                                                            <th class="text-center text-white">Sub Source</th>
+                                                            <th class="text-center text-white">Amount</th>
+                                                            <th class="text-center text-white">Submitted On</th>
+                                                            <th class="text-center text-white">Attachment</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr ng-repeat="x in getRecord" class="ng-scope">
+                                                            <td class="text-center ng-binding" style="width:40px" scope="row">{{$index+1}}</td>
+                                                            <td class="text-center ng-binding">{{x.Session}}</td>
+                                                            <td class="ng-binding">{{x.Source}}</td>
+                                                            <td class="ng-binding">{{x.Sub_Source}}</td>
+                                                            <td class="text-center"><span style="min-width:38px !important" class="ng-binding badge badge-success">{{x.Amount}}</span></td>
+                                                            <td class="text-center ng-binding">{{x.Submitted_On}}</td>
+                                                            <td style="text-align:center;"><a ng-show="x.Attachment!=''" href="http://glauniversity.in/Students/FeeSource/{{x.Attachment}}" target="_blank">Click Here</a></td>
+                                                        </tr>
+                                                        <tr ng-show="getRecord.length==0">
+                                                            <td colspan="8">
+                                                                <div class="alert alert-danger">
+                                                                    Sorry! No Record Found .....
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+
+    app.controller('SourceD', function ($scope, myService) {
+      
+        $(document).ready(function () {
+
+            var $submit = $("#savedetails").hide(),
+                $cbs = $('input[name="confirmCheckbox"]').click(function () {
+                    $submit.toggle($cbs.is(":checked"));
+                });
+
+        });
+        function FileUploadToServer1(x) {
+            $scope.str1 = "";
+            var isBy = "";
+            var today = new Date();
+            var start = today.getMonth() + "" + today.getDate() + "" + today.getHours() + "" + today.getMinutes() + "" + today.getSeconds();
+            fnm = start + isBy;
+            var fileUpload = $("#myFile").get(0);
+            var files = fileUpload.files;
+            var test = new FormData();
+            for (var i = 0; i < files.length; i++) {
+                test.append(files[i].name, files[i]);
+                $scope.str1 = $scope.str1 + fnm + "." + files[i].name.split('.')[1];
+            }
+            $.ajax({
+                url: '/FileUploader.ashx?FileName=' + x,
+                type: 'POST',
+                data: test,
+                contentType: false,
+                processData: false,
+                success: function (result) {
+                },
+                error: function (err) {
+                    alert(err.statusText);
+                }
+            });
+        }
+        function FileUploadToServer(x) {
+
+            var fileUpload = $("#myFile").get(0);
+            var files = fileUpload.files;
+            var test = new FormData();
+            for (var i = 0; i < files.length; i++) {
+                test.append(files[i].name, files[i]);
+            }
+            $.ajax({
+                url: "/ImageUpload.ashx?type=FeeSourse_" + x,
+                type: 'POST',
+                data: test,
+                cache: false,
+                contentType: false,
+                processData: false,
+                success: function (file) {
+                    return file.name;
+                    $('#myFile').val("");
+                }
+            });
+        }
+        $scope.SavesourceDetails = function () {
+            if (($("#source_by").val() == null || $("#source_by").val() == '') && $("#source_by").val() != "Self") {
+                document.getElementById('source_by').focus();
+                alert("Please Select Source");
+
+                return false;
+            }
+            else if (($("#sub_source_by").val() == null || $("#sub_source_by").val() == '') && $("#source_by").val() != "Self") {
+                document.getElementById('sub_source_by').focus();
+                alert("Please Select Sub Source");
+                return false;
+            }
+            else if (($("#sen_amt").val() == null || $("#sen_amt").val() == '') && $("#source_by").val() != "Self") {
+                document.getElementById('sen_amt').focus();
+                alert("Please Fill Amount");
+                return false;
+            }
+
+            else if (($("#ses_id").val() == null || $("#ses_id").val() == '') && $("#source_by").val() != "Self") {
+                document.getElementById('ses_id').focus();
+                alert("Please Select Session");
+                return false;
+            }
+            else {
+                if (confirm("Are You Sure You Want To Save Details ?")) {
+
+                    var Path = "/Home/PaymentSourceDetailInsert";
+                    var nop = { Source: $("#source_by").val(), sess: $("#ses_id").val(), SubSource: $("#sub_source_by").val(), Amount: $("#sen_amt").val() }
+                    var feeSp31 = myService.UserLogin(nop, Path);
+                    feeSp31.then(function success(d) {
+                        if (d.data.Status == "Success") {
+                            FileUploadToServer(d.data.max);
+                            alert("Record Successfully Saved!!!");
+                            $scope.fetchSourceDetails();
+                            $scope.refersh();
+                        }
+                        else {
+                            console.log(d);
+                            alert("Error!!During Record Process.");
+                        }
+                    }, function error(d) {
+                        console.log(d);
+                        console.log("Error in HomeIndexj -> GetPrepDetails Function", d.data.status);
+                    })
+
+                }
+            }
+        }
+        $scope.fetchSourceDetails = function () {
+
+            var Path = "/Home/getpaymentResDetails";
+            var noP = "";
+            var feeSp31 = myService.UserLogin(noP, Path);
+            feeSp31.then(function success(d) {
+                if (d.data.Status == "Success") {
+                    $scope.getRecord = d.data.list;
+                }
+                else {
+                    console.log(d);
+                    alert("Error!!During Record Process.");
+                }
+            }, function error(d) {
+                console.log(d);
+                console.log("Error in HomeIndexj -> GetPrepDetails Function", d.data.status);
+            })
+        }
+        $scope.fetchSourceDetails();
+        $scope.refersh = function () {
+            $("#source_by").val("");
+            $("#ses_id").val("");
+            $("#sub_source_by").val("");
+            $("#sen_amt").val("");
+            //$("#myFile").val("");
+        }
+    });
+</script>
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>
+

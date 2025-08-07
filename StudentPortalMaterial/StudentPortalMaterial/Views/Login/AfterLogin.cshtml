@@ -1,0 +1,76 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta http-equiv="Content-Language" content="en">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Student Corner</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no" />
+    <meta name="description" content="GLA University, Mathura">
+    <link rel="shortcut icon" type="image/x-icon" href="~/Content/Image/logo.ico" />
+    <!-- Disable tap highlight on IE -->
+    <meta name="msapplication-tap-highlight" content="no">
+    <link href="~/main.cba69814a806ecc7945a.css" rel="stylesheet">
+    <script src="~/Scripts/angular.js"></script>
+    <script src="~/Scripts/angular-sanitize.js"></script>
+    <script src="~/Scripts/angular-route.js"></script>
+    <script src="~/Scripts/jqueryLive.min.js"></script>
+    <script src="~/Scripts/swalalert.js"></script>
+    <script src="~/assets/scripts/ui-bootstrap-tpls-0.10.0.js"></script>
+    <script>
+        var app = angular.module("myApp", ['ngSanitize', 'ngRoute', 'ui.bootstrap']);
+    </script>
+</head>
+<body ng-app="myApp">
+    <div class="card">
+        <div class="card-header bg-arielle-smile">
+            <img src="~/Content/Image/logo.png" />
+            <div class="btn-actions-pane-right text-capitalize">
+                <a class="mb-2 mr-2 border-0 btn-transition btn btn-outline-danger text-white pull-right" href="/Home/Logout">
+                    Logout
+                </a>
+            </div>
+        </div>
+        
+    </div>
+    <div class="m-4">
+        @{
+            if (ViewBag.LockPage == "GLAMS Notification")
+            {
+                @Html.Partial("_GlamBlock")
+            }
+            else if (ViewBag.LockPage == "Personal Details")
+            {
+                @Html.Partial("_StudentPersonDetails")
+            }
+            else if (ViewBag.LockPage == "Club Registration")
+            {
+                @Html.Partial("_ClubRegistration")
+            }
+            else if (ViewBag.LockPage == "Previous Semester Subjects" || ViewBag.LockPage == "Subjects" || ViewBag.LockPage == "Questionnaire")
+            {
+                @Html.Partial("_MyFeedback")
+            }
+            else if (ViewBag.LockPage == "Offer Letter")
+            {
+                @Html.Partial("_GetOfferLetter")
+            }
+            else if (ViewBag.LockPage == "Aadhar Validate")
+            {
+                @Html.Partial("_AadharAuth")
+            }
+        }
+        @*@Html.Partial("_ClubRegistration")*@
+        @*@Html.Partial("_StudentPersonDetails")*@
+
+    </div>
+    <script type="text/javascript" src="~/assets/scripts/main.cba69814a806ecc7945a.js"></script>
+</body>
+</html>

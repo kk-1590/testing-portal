@@ -1,0 +1,710 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml" ng-app="myApp">
+<head id="Head1">
+    <title>GLA University - Approval Form</title>
+    <meta http-equiv="x-ua-compatible" content="IE=8">
+    <link rel="shortcut icon" href="../assets/images/logo.ico" type="image/x-icon">
+    <script src="js/DemoSec.js" type="text/javascript"></script>
+    <script src="~/Scripts/angular.js"></script>
+    <style type="text/css" media="all">
+        .green {
+            color: green;
+        }
+
+        .red {
+            color: red;
+        }
+        .blue {
+            color: blue;
+        }
+        .bg{
+            background-color: rgb(239, 239, 239);
+        }
+        @@page {
+            margin: 20px 20px 50px 20px;
+        }
+
+        .myaccept {
+            background-image: url('../img/appstmp.png') !important;
+            background-repeat: no-repeat !important;
+            /*background-attachment: fixed;*/
+            background-position: center !important;
+        }
+
+
+        @@media print {
+            .myreject {
+                background-image: url('../img/rejstamp.png') !important;
+                background-repeat: no-repeat !important;
+                /*background-attachment: fixed;*/
+                background-position: center !important;
+            }
+
+            .myaccept {
+                background-image: url('../img/appstmp.png') !important;
+                background-repeat: no-repeat !important;
+                background-position: center !important;
+            }
+        }
+
+
+
+        .myreject {
+            background-image: url('../img/rejstamp.png') !important;
+            background-repeat: no-repeat !important;
+            /*background-attachment: fixed;*/
+            background-position: center !important;
+        }
+
+
+        fieldset {
+            border: 1px solid #0F3714;
+            padding: 1px;
+        }
+
+        legend {
+            text-align: left;
+            z-index: 100;
+            padding: 0px 2px;
+        }
+
+        .show {
+            /*display:block;*/
+            position: fixed;
+            z-index: 99999;
+            top: 5%;
+            left: 5%;
+            background-color: lightgray;
+            border-radius: 60px;
+            -moz-border-radius: 60px;
+            width: 105px;
+            height: 75px;
+            padding-top: 25px;
+            opacity: .75;
+        }
+
+            .show:hover {
+                opacity: 1;
+            }
+
+
+        .hide {
+            display: none;
+        }
+
+        .style1 {
+            width: 100%;
+            font-weight: normal;
+            font-family: Trebuchet MS;
+            font-size: 11px;
+        }
+
+        .style3 {
+            font-family: Trebuchet MS;
+        }
+
+        .style4 {
+            font-size: 11px;
+        }
+
+        p.MsoNormal {
+            margin-top: 0in;
+            margin-right: 0in;
+            margin-bottom: 10.0pt;
+            margin-left: 0in;
+            line-height: 115%;
+            font-size: 11.0pt;
+            font-family: Trebuchet MS;
+        }
+
+        .mytab {
+            width: 100%;
+            font-family: Trebuchet MS;
+            background-color: #ffffff;
+            margin: 5px 0 10px 0;
+            border: solid 1px #525252 !important;
+            border-collapse: separate;
+            border-collapse:collapse; 
+        }
+
+            .mytab > tbody > tr > th {
+                background: #EFEFEF repeat-x 50% top;
+                padding: 2px;
+                border: solid 1px #CCCCCC;
+                text-align: center !important;
+                border-collapse:collapse;
+                font-size: 10px;
+            }
+
+            .mytab > tbody > tr > td {
+                padding: 2px;
+                border: solid 1px #CCCCCC;
+                border-width: 1px 1px 1px 1px;
+                font-size: 10px;
+                text-align: left;
+                border: solid 1px #CCCCCC;
+                border-collapse: separate;
+                border-collapse:collapse;
+            }
+
+            .mytab > tbody > tr {
+                border: solid 1px #CCCCCC;
+                border-collapse: separate;
+            }
+
+            .mytab th {
+                padding: 4px 2px 0px 5px;
+                color: #000000;
+                background: #E6EEEE repeat-x 50% top;
+                border: solid 1px #c1c1c1;
+                text-align: center !important;
+                font-size: 11px;
+                border-collapse:collapse;
+            }
+
+        td.LeftMe {
+            text-align: left !important;
+        }
+
+        .style7 {
+            text-align: center;
+        }
+    </style>
+    <script type="text/javascript">
+        function printnow() {
+            //var obj = document.createElement('print');
+            prn.className = "hide";
+            //print.style["display"] = "none";
+            window.print();
+            prn.className = "show";
+            //print.style["display"] = "block";
+        }
+    </script>
+    <script>
+        document.addEventListener("contextmenu", function (e) {
+            e.preventDefault();
+        }, false);
+
+
+        if (typeof document.onselectstart != "undefined") {
+            document.onselectstart = new Function("return false");
+        }
+        else {
+            document.onmousedown = new Function("return false");
+            document.onmouseup = new Function("return true");
+        }
+    </script>
+</head>
+<body id="bdi" style="font-size: 11px; font-family:Trebuchet MS; font-weight: 700;background-repeat:no-repeat;">
+    <form id="form2" ng-controller="lprintController" ng-cloak>
+        <div id="prn" class="show">
+            <center>
+                <img id="ImageButton1"
+                     src="~/Content/Image/print-icon.png" onclick="printnow(); return false; "
+                     ToolTip="Click Here To Print" width="40" />
+                <img id="ImageButton2"
+                     src="~/Content/Image/cancel_ic.png" onclick="javascript:window.close(); "
+                     ToolTip="Click Here To Close" width="35" />
+            </center>
+        </div>
+        <center>
+            <div id="my"
+                 style="padding: 0px; width:700px;">
+
+                <table class="style1" cellpadding="0" cellspacing"0" style="width:100%">
+                    <tr>
+                        <td>
+                            <table class="style1" style="width:100%" cellpadding="1">
+                                <tr>
+                                    <td style="text-align: left" colspan="2">
+                                        <table cellpadding="0" cellspacing="0" style="width:100%">
+                                            <tr>
+                                                <td width="120">
+                                                    <img ID="Image1" src="~/Content/Image/gla.JPG" height="45"
+                                                         width="120" />
+                                                </td>
+                                                <td style="padding-left: 5px">
+                                                    <span class="style3">
+                                                        17km Stone, NH-2, Mathura-Delhi Road
+                                                        <br />
+                                                        P.O. Chaumuhan, Mathura-281 406 (U.P.) INDIA<span class="style4">
+                                                            <br />
+                                                            Tel.:<strong> </strong>
+                                                        </span>
+                                                        +91-5662-250900, 250909
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align: left" colspan="2">
+                                        <hr size="1" style="color: #000000; background-color: #000000; margin: 0px" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align: center; font-size: 12px;" colspan="2">
+                                        <strong>
+                                            Leave Application Form For Student
+
+                                            ( Printed On :
+                                            @DateTime.Now.ToString("dd.MM.yyyy hh:mm:ss tt")
+                                            )
+                                        </strong>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 0px; text-align: left" align="left" valign="top"
+                                        width="50%">
+                                        <table cellpadding="3" cellspacing="0"
+                                               style="border: 1px solid #EFEFEF; float: left;width:99%; border-collapse: collapse;">
+                                            <tr>
+                                                <td align="center" bgcolor="#EFEFEF" colspan="3">
+                                                    <strong>Course &amp; Respective Details</strong>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="border: 1px solid #EFEFEF; text-align: left;" width="90"
+                                                    valign="top">
+                                                    <strong>Course</strong>
+                                                </td>
+                                                <td align="center" style="border: 1px solid #EFEFEF" width="10" valign="top">
+                                                    <b>:</b>
+                                                </td>
+                                                <td align="left" style="border: 1px solid #EFEFEF" valign="top">
+                                                    
+                                                        {{sl[0].Course}}
+                                                   
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="border: 1px solid #EFEFEF; text-align: left;" width="90"
+                                                    valign="top">
+                                                    <b>Branch</b>
+                                                </td>
+                                                <td align="center" style="border: 1px solid #EFEFEF" width="10" valign="top">
+                                                    <b>:</b>
+                                                </td>
+                                                <td align="left" style="border: 1px solid #EFEFEF" valign="top">
+                                                   
+                                                        {{sl[0].BG}}
+                                                   
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="border: 1px solid #EFEFEF; text-align: left;" width="90"
+                                                    valign="top">
+                                                    <b>Sem . &amp; Section</b>
+                                                </td>
+                                                <td align="center" style="border: 1px solid #EFEFEF" width="10" valign="top">
+                                                    <b>:</b>
+                                                </td>
+                                                <td style="border: 1px solid #EFEFEF" align="left" valign="top">
+                                                   
+                                                        {{sl[0].CSem}} ( {{sl[0].Section}} )
+                                                   
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                    <td style="padding: 0px; text-align: left" valign="top">
+                                        <table cellpadding="3" cellspacing="0"
+                                               style="border: 1px solid #EFEFEF;width:99%; float: right; border-collapse: collapse;">
+                                            <tr>
+                                                <td align="center" bgcolor="#EFEFEF" colspan="3">
+                                                    <strong>Initiated Details</strong>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="border: 1px solid #EFEFEF; text-align: left;" width="90"
+                                                    valign="top">
+                                                    <strong>Roll / Reg. No.</strong>
+                                                </td>
+                                                <td align="center" style="border: 1px solid #EFEFEF" width="10" valign="top">
+                                                    :
+                                                </td>
+                                                <td align="left" style="border: 1px solid #EFEFEF" valign="top">
+                                                    
+                                                        {{sl[0].RollNo}}
+                                                    
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="border: 1px solid #EFEFEF; text-align: left;" width="90"
+                                                    valign="top">
+                                                    <b>Student Name</b>
+                                                </td>
+                                                <td align="center" style="border: 1px solid #EFEFEF" width="10" valign="top">
+                                                    :
+                                                </td>
+                                                <td align="left" style="border: 1px solid #EFEFEF" valign="top">
+                                                    
+                                                        {{sl[0].Name}}
+                                                   
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="border: 1px solid #EFEFEF; text-align: left;" width="90"
+                                                    valign="top">
+                                                    <b>Contact No.</b>
+                                                </td>
+                                                <td align="center" style="border: 1px solid #EFEFEF" width="10" valign="top">
+                                                    :
+                                                </td>
+                                                <td style="border: 1px solid #EFEFEF" align="left" valign="top">
+                                                   
+                                                        {{sl[0].MobileS}}
+                                                   
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+                            <table class="style1" style="width:100%" cellpadding="1">
+                                <tr>
+                                    <td style="padding: 0px; text-align: right">
+                                        <table cellpadding="3" cellspacing="0"
+                                               style="border: 1px solid #EFEFEF;width:99%; float: right; border-collapse: collapse;">
+                                            <tr>
+                                                <td align="center" bgcolor="#EFEFEF" colspan="6">
+                                                    <strong>
+                                                        Leave Details Requested On
+                                                        {{ll[0].RequestDate}}
+                                                        &nbsp;[ Status :
+                                                        <span ng-class="{'green':ll[0].Status=='Approved','blue':ll[0].Status=='Pending' ,'red':ll[0].Status=='Rejected'}">{{ll[0].Status}}</span>
+                                                        &nbsp;]
+                                                    </strong>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="border: 1px solid #EFEFEF; text-align: left;" width="80"
+                                                    valign="top">
+                                                    <strong>Reference No.</strong>
+                                                </td>
+                                                <td align="center" style="border: 1px solid #EFEFEF" width="10" valign="top">
+                                                    :
+                                                </td>
+                                                <td align="left" style="border: 1px solid #EFEFEF" valign="top" colspan="4">
+                                                    <strong>
+                                                        <i> {{ll[0].Refno}}</i>
+                                                    </strong>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="border: 1px solid #EFEFEF; text-align: left;" width="80"
+                                                    valign="top">
+                                                    <b>Purpose</b>
+                                                </td>
+                                                <td align="center" style="border: 1px solid #EFEFEF" width="10" valign="top">
+                                                    :
+                                                </td>
+                                                <td align="left" style="border: 1px solid #EFEFEF" valign="top" colspan="4">
+                                                    <strong>
+                                                        <i> {{ll[0].Remark}}</i>
+                                                    </strong>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="border: 1px solid #EFEFEF; text-align: left;" width="80"
+                                                    valign="top">
+                                                    <b>Leave Type</b>
+                                                </td>
+                                                <td align="center" style="border: 1px solid #EFEFEF" width="10" valign="top">
+                                                    :
+                                                </td>
+                                                <td align="left" style="border: 1px solid #EFEFEF" valign="top" width="260">
+                                                   
+                                                        {{ll[0].LeaveType}} ( {{ll[0].LeaveCat}} )
+                                                   
+                                                </td>
+                                                <td align="left" style="border: 1px solid #EFEFEF" valign="top" width="70px">
+                                                    <b>
+                                                        Total Days
+                                                    </b>
+                                                </td>
+                                                <td style="border: 1px solid #EFEFEF" valign="top" width="10" class="style7">
+                                                    :
+                                                </td>
+                                                <td align="left" style="border: 1px solid #EFEFEF" valign="top">
+                                                    {{ll[0].LeaveDays}}
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="border: 1px solid #EFEFEF; text-align: left;" width="80"
+                                                    valign="top">
+                                                    <b>Leave From</b>
+                                                </td>
+                                                <td align="center" style="border: 1px solid #EFEFEF" width="10" valign="top">
+                                                    :
+                                                </td>
+                                                <td align="left" style="border: 1px solid #EFEFEF" valign="top" width="260">
+                                                   
+                                                        {{ll[0].DateFrom}}
+                                                    
+                                                </td>
+                                                <td style="border: 1px solid #EFEFEF; text-align: left;" width="80"
+                                                    valign="top">
+                                                    <b>Leave To</b>
+                                                </td>
+                                                <td align="center" style="border: 1px solid #EFEFEF" width="10" valign="top">
+                                                    :
+                                                </td>
+                                                <td align="left" style="border: 1px solid #EFEFEF" valign="top" width="260">
+                                                   
+                                                        <span> {{ll[0].DateTo==''?'----':ll[0].DateTo}}</span>
+                                                    
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="border: 1px solid #EFEFEF; text-align: left;" width="80"
+                                                    valign="top">
+                                                    <b>Father&#39;s Name</b>
+                                                </td>
+                                                <td align="center" style="border: 1px solid #EFEFEF" width="10" valign="top">
+                                                    :
+                                                </td>
+                                                <td style="border: 1px solid #EFEFEF" align="left" valign="top" width="260">
+                                                   
+                                                        {{sl[0].FName}}
+                                                   
+                                                </td>
+                                                <td style="border: 1px solid #EFEFEF" align="left" valign="top" width="70px">
+                                                    <strong>Father Mob.</strong>
+                                                </td>
+                                                <td style="border: 1px solid #EFEFEF" valign="top" width="10" class="style7">
+                                                    :
+                                                </td>
+                                                <td style="border: 1px solid #EFEFEF" align="left" valign="top">
+                                                   
+                                                            {{sl[0].MobileF}}
+                                                       
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="border: 1px solid #EFEFEF; text-align: left;" width="80"
+                                                    valign="top">
+                                                    <b>Address</b>
+                                                </td>
+                                                <td align="center" style="border: 1px solid #EFEFEF" width="10" valign="top">
+                                                    :
+                                                </td>
+                                                <td style="border: 1px solid #EFEFEF" align="left" valign="top" colspan="4">
+                                                   
+                                                        {{sl[0].AddSt}}
+                                                   
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+                            <table class="style1" style="width:100%" cellpadding="1">
+                                <tr>
+                                    <td style="text-align: left">
+                                        &nbsp;
+                                    </td>
+                                    <td style="text-align: left">
+                                        &nbsp;
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align: left">
+                                        &nbsp;
+                                    </td>
+                                    <td style="text-align: right">
+                                        <strong>(Signature of Student)</strong>
+                                    </td>
+                                </tr>
+                            </table>
+                            <table class="style1" style="width:100%" cellpadding="1">
+                                <tr>
+                                    <td style="padding: 5px 0px 0px 0px; text-align: left" colspan="2">
+                                        <div id="Panel1" ng-if="al.length>0">
+                                            <table cellpadding="0" cellspacing="0"
+                                                   style="float: right;width:100%; border-collapse: collapse;">
+                                                <tr>
+                                                    <td align="center" bgcolor="#EFEFEF" style="padding: 3px">
+                                                        <strong>
+                                                            Uploaded Date Wise Attendance Details In Duration ( if uploaded till
+                                                            that time )
+                                                        </strong>
+                                                    </td>
+                                                </tr>
+                                                <tr >
+                                                    <td >
+                                                        <table class="mytab" cellspacing="0" style="width:100%">
+                                                            <tr>
+                                                                <th style="width:25px;text-align:center">#</th>
+                                                                <th style="width:70px;text-align:center">Date</th>
+                                                                <th style="text-align:center">Details</th>
+                                                            </tr>
+                                                            <tr ng-repeat="x in al">
+                                                                <td style="text-align:center">{{$index+1}}</td>
+                                                                <td style="text-align:center">{{x.LecDate}}</td>
+                                                                <td>{{x.Details}}</td>
+                                                            </tr>
+                                                        </table>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                        <div id="Panel2" ng-if="pl.length>0">
+                                            <table cellpadding="0" cellspacing="0"
+                                                   style="float: right;width:100%; border-collapse: collapse;">
+                                                <tr>
+                                                    <td align="center" bgcolor="#EFEFEF" style="padding: 3px">
+                                                        <strong>
+                                                            Attendance Status of Student Before
+                                                            {{ll[0].DateFrom}} &nbsp;( uploaded till that time )
+                                                        </strong>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <table style="width:100%" class="mytab" cellspacing="0">
+                                                            <tr>
+                                                                <th style="width:25px;text-align:center">#</th>
+                                                                <th style="width:70px;text-align:center">Code</th>
+                                                                <th style="text-align:center">Name</th>
+                                                                <th style="width:35px;text-align:center">Type</th>
+                                                                <th style="width:35px;text-align:center">%Age</th>
+                                                            </tr>
+                                                            <tr ng-repeat="x in pl" ng-class="{'bg':x.SuCode=='Total'}">
+                                                                <td style="text-align:center"><span ng-if="x.SuCode!='Total'">{{$index+1}}</span> </td>
+                                                                <td style="text-align:center">{{x.SuCode=='Total'?'':x.SuCode}}</td>
+                                                                <td>{{x.SuName}}</td>
+                                                                <td style="text-align:center">{{x.SuType=='Total'?'':x.SuType}}</td>
+                                                                <td style="text-align:center">{{x.Percentage}}</td>
+                                                            </tr>
+                                                        </table>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 0px; text-align: center" colspan="2"></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 0px; text-align: center" colspan="2">
+                                        <hr size="1"
+                                            style="color: #000000; background-color: #000000; padding: 0px; margin: 0px" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 0px; text-align: center">
+                                        <div ng-if="ll[0].RecStatus!='Pending'">
+                                            <img id="app1cell" ng-src="{{ll[0].RecSrc}}"
+                                                 style="z-index:0; margin-bottom:-15px; display:inline; width:70px; height:40px;" />
+                                        </div>
+
+                                        <span>{{ll[0].RecBy}}</span>
+                                        <br />
+                                        <span>{{ll[0].RecDes}}</span>
+                                        <br />
+                                        <span>{{ll[0].RecOn}}</span>
+                                    </td>
+                                    <td style="text-align: center" width="50%">
+                                        <div ng-if="ll[0].PassStatus!='Pending'">
+                                            <img id="app1cell0" ng-src="{{ll[0].PassSrc}}" style="z-index:0; margin-bottom:-15px; display:inline; width:70px; height:40px;" /><br />
+                                        </div>
+                                        <span>{{ll[0].PassBy}}</span>
+                                        <br />
+                                        <span>{{ll[0].PassDeg}}</span>
+                                        <br />
+                                        <span>{{ll[0].PassOn}}</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 0px; text-align: center" colspan="2">
+                                        <hr size="1"
+                                            style="color: #000000; background-color: #000000; padding: 0px; margin: 0px" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 0px; text-align: center">
+                                        <b>(Recommended By)</b>
+                                    </td>
+                                    <td style="text-align: center" width="50%">
+                                        <strong><span>(Approved By)</span></strong>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 0px; text-align: center">
+                                        &nbsp;
+                                    </td>
+                                    <td style="text-align: center" width="50%">
+                                        &nbsp;
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 0px; text-align: center" colspan="2">
+                                        <div ng-if="ll[0].AppStatus!='Pending'">
+                                            <img id="Img1" ng-src="{{ll[0].AppSrc}}"
+                                                 style="z-index:0; margin-bottom:-15px; display:inline; width:70px; height:40px;" /><br />
+                                        </div>
+                                        <span>{{ll[0].AppBy}}</span>
+                                        <br />
+                                        <span>{{ll[0].AppDes}}</span>
+                                        <br />
+                                        <span>{{ll[0].AppOn}}</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 0px; text-align: center" colspan="2">
+                                        <hr size="1"
+                                            style="color: #000000; background-color: #000000; padding: 0px; margin: 0px" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 0px; text-align: center" colspan="2">
+                                        <b>(Final </b><strong><span>Approved By)</span></strong>
+                                    </td>
+
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+
+
+            </div>
+        </center>
+    </form>
+
+
+    <script>
+        var app = angular.module("myApp", []);
+        app.controller('lprintController', function ($scope, myService) {
+            $scope.sl = [];
+            $scope.ll = [];
+            $scope.al = [];
+            $scope.pl = [];
+            $scope.loadPrint = function () {
+                var User = "";
+                var Path = "/LeaveRequest/LoadPrintDetails";
+                var getData = myService.UserLogin(User, Path);
+                getData.then(function (d) {
+                    $scope.sl = d.data.slist;
+                    $scope.ll = d.data.llist;
+                    $scope.al = d.data.adl;
+                    $scope.pl = d.data.apl;
+                   
+                });
+            },
+		$scope.loadPrint();
+        })
+    </script>
+    <script src="~/Scripts/MyAngularScript/MyService.js"></script>
+</body>
+
+</html>

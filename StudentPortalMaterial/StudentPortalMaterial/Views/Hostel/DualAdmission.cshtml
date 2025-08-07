@@ -1,0 +1,239 @@
+﻿
+@{
+    ViewBag.Title = "DualAdmission";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div ng-controller="DualCtrl" ng-cloak>
+    <div ng-cloak>
+
+        <div class="card mb-3">
+            <div class="card-header">
+                <i class="header-icon lnr-book icon-gradient bg-malibu-beach"></i> Dual Admission Request
+            </div>
+            <div class="card-body" ng-show="dualList.length==0">
+                <div class="row">
+                    <div class="col-md-2">
+                        <label><b>Select Course :</b></label>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group input-group-sm">
+                            <select class="ht-30 form-control" id="course" ng-model="course">
+                                <option value=""></option>
+                                <option ng-repeat="x in cList" value="{{x.Value}}">{{x.Text}}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="text-bold"><span class="text-info">{{course.split('#')[1]}}</span> <span class="text-primary" ng-show="course.split('#')[2].length>0"> - {{course.split('#')[2].length>0?course.split('#')[2]:''}}</span> </label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-2">
+                        <label><b>Any Remark :</b></label>
+                    </div>
+                    <div class="col-md-10">
+                        <textarea class="form-control" id="remark" ng-model="remark" ng-trim="false" maxlength="250"></textarea>
+                        <small>{{250 - remark.length}} Left</small>
+                    </div>
+                </div>
+
+                <div class="main-card mb-3 mt-4">
+                    <div class="">
+                        <div class="card-title">
+                            <center>Agreement & Lock</center>
+                        </div>
+                        <div class="row form-group">
+                            <div class="col-sm-2">
+                                <input id="Checkbox1" ng-model="Checkbox1" ng-true-value="'YES'" ng-false-value="'NO'" type="checkbox" /> Agreement
+                            </div>
+                            <div class="col-sm-10">
+                                I have read all the instructions carefully.<br /> <span class="text-success">
+                                    <strong>
+                                        All the details provided here
+                                        by me is correct from best of my knowledge.
+                                    </strong>
+                                </span><br /> In case of any misprint on
+                                marksheet or anywhere else, I will be responsible for that.<br />
+                                <span class="text-danger">
+                                    <strong>
+                                        In case of rectification in Name, Parent&#39;s Name
+                                        (Hindi / English), Please Contact To Exam Section.
+                                    </strong>
+                                </span><br />
+                                <span class="text-danger">
+                                    <strong>
+                                        In case of rectification in Contact No., Address,
+                                        Email-Id, Please Contact To Class Advisor.
+                                    </strong>
+                                </span><br />
+                                <span class="text-bold">
+                                    <strong>
+                                        Please make sure that you have selected all the
+                                        essential subjects that are required to register you in this semester
+                                    </strong>
+                                </span>.<br />
+                                I have agree, In case of any other correction which are not editable here, I
+                                will contact to my class advisor to update them.
+                            </div>
+                        </div>
+
+
+                    </div>
+
+                    <button class="mt-1 btn-wide btn-shadow btn btn-success  pull-right" style="margin-bottom:10px" ng-click="RegisterInDualCourse()"> Register In Dual Course</button>
+                </div>
+
+
+            </div>
+
+
+            <div ng-if="dualList.length>0" style="margin-right:11px">
+                <table class="mt-2 table table-bordered w-100 ml-1 mr-1" style="width:100%">
+                    <thead>
+                        <tr class="bg-success text-white">
+                            <th style="text-align:center">Basic Info</th>
+                            <th style="text-align:center">Approval Status</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="x in dualList">
+                            <td style="width:60%">
+                                <center><h5 ng-show="x.GlaRegNoDual.length>0">{{x.GlaRegNoDual}}</h5></center>
+                                <b>Apply For : </b> {{x.CourseDual}}<br />
+                                {{x.Name}}<br />
+                                <i class="fa fa-calendar icon-gradient bg-malibu-beach"></i><span class="text-bold text-primary"> Apply On : {{x.ApplyOn}}</span><br />
+                                <div ng-show="x.FinalStatus=='Rejected'"><b> Reason :</b> {{x.RejectedReason}}</div>
+                            </td>
+                            <td style="width:40%" align="center">
+                                <div ng-repeat="y in x.Authority">
+                                    <span style="border: none !important">
+                                        <span class="text-bold" ng-class="{'text-primary':y.Status=='Pending','text-success':y.Status=='Approved','text-danger':y.Status=='Rejected'}">{{y.EmpName}} ({{y.Status=='Pending'?'Waiting':y.AppDate}}) </span>
+                                    </span>
+                                </div>
+                             </td>
+                            <td valign="middle" ng-show="x.FinalStatus=='Pending'">
+                                <i class="fa fa-times text-danger text-bold" style="cursor:pointer" ng-click="DeleteRequest(x.ReferenceNo)"></i>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <center style="margin-bottom:15px">
+                    <span class="text-bold text-blue">* Waiting for member Approval</span>
+                </center>
+            </div>
+
+        </div>
+    </div>
+    
+</div>
+
+
+
+
+<script>
+    app.controller("DualCtrl", function ($scope, myService) {
+        $scope.cList = [];
+        $scope.dualList = [];
+        $scope.st = "";
+        $scope.getD = function () {
+            $scope.cList = [];
+            var Path = "/Hostel/GetDualElegibleCourse";
+            var noP = {};
+            var getData = myService.UserLogin(noP, Path);
+            getData.then(function success(d) {
+                console.log(d);
+                if (d.data.Status == "Success") {
+                    $scope.cList = d.data.Courses;
+                }
+                else {
+                    alert(d.data.Message);
+                }
+            }, function error(d) {
+                console.log("Error in OtherExam -> LoadExam Function");
+            });
+        }
+        
+
+        $scope.getDualSummery = function () {
+            $scope.cList = [];
+            var Path = "/Hostel/GetDualSummery";
+            var noP = {};
+            var getData = myService.UserLogin(noP, Path);
+            getData.then(function success(d) {
+                if (d.data.Status == "Success") {
+                    $scope.dualList = d.data.dualList;
+                    $scope.getD();
+                }
+                else {
+                    alert(d.data.Message);
+                }
+            }, function error(d) {
+                console.log("Error in OtherExam -> LoadExam Function");
+            });
+        }
+        $scope.getDualSummery();
+
+        $scope.DeleteRequest = function (refNo) {
+            if (confirm('Are You Sure To Delete Dual Degree Request ?')) {
+                var Path = "/Hostel/DeleteDualAdmission";
+                var noP = { "refNo": refNo };
+                var getData = myService.UserLogin(noP, Path);
+                getData.then(function success(d) {
+                    if (d.data.Status == "Success") {
+                        alert(d.data.Message);
+                        $scope.getD();
+                    }
+                    else {
+                        alert(d.data.Message);
+                    }
+                }, function error(d) {
+                    console.log("Error in OtherExam -> LoadExam Function");
+                });
+            }
+            
+        }
+
+        $scope.RegisterInDualCourse = function () {
+            if ($('#course').val() == "") {
+                alert("Please Select Course");
+                return;
+            }
+            if ($('#remark').val() == "") {
+                alert("Please Mention Remark");
+                return;
+            }
+            if ($scope.Checkbox1 != "YES") {
+                alert("Please Accept Agreement");
+                return;
+            }
+            if (confirm('Are You Sure To Submit Dual Degree Request ?')) {
+                var Path = "/Hostel/SubmitDualAdmission";
+                var noP = { "course": $scope.course, "remark": $scope.remark };
+                var getData = myService.UserLogin(noP, Path);
+                getData.then(function success(d) {
+                    console.log(d);
+                    if (d.data.Status == "Success") {
+                        alert(d.data.Message);
+                        $scope.course = '';
+                        $scope.remark = '';
+                        $scope.getDualSummery();
+                    }
+                    else {
+                        alert(d.data.Message);
+                    }
+                }, function error(d) {
+                    console.log("Error in OtherExam -> LoadExam Function");
+                });
+            }
+        }
+
+        $scope.showAttachment = function (fname) {
+            openMyPayPopUp(fname, 640, 480);
+        }
+    });
+</script>
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>
+<script src="~/Scripts/MyAngularScript/MyPopup.js"></script>
+

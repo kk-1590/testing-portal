@@ -1,0 +1,79 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Azure New\\Student8085-28July\\StudentCornerNew\\StudentPortalMaterial\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{D35F3FF5-6DB8-4FF5-9C0B-ED8CEF2C6336}|StudentPortalMaterial\\StudentPortalMaterial.csproj|D:\\Azure New\\Student8085-28July\\StudentCornerNew\\StudentPortalMaterial\\studentportalmaterial\\controllers\\myaccountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D35F3FF5-6DB8-4FF5-9C0B-ED8CEF2C6336}|StudentPortalMaterial\\StudentPortalMaterial.csproj|solutionrelative:studentportalmaterial\\controllers\\myaccountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D35F3FF5-6DB8-4FF5-9C0B-ED8CEF2C6336}|StudentPortalMaterial\\StudentPortalMaterial.csproj|d:\\azure new\\student8085-28july\\studentcornernew\\studentportalmaterial\\studentportalmaterial\\views\\myaccount\\temp.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D35F3FF5-6DB8-4FF5-9C0B-ED8CEF2C6336}|StudentPortalMaterial\\StudentPortalMaterial.csproj|solutionrelative:studentportalmaterial\\views\\myaccount\\temp.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D35F3FF5-6DB8-4FF5-9C0B-ED8CEF2C6336}|StudentPortalMaterial\\StudentPortalMaterial.csproj|D:\\Azure New\\Student8085-28July\\StudentCornerNew\\StudentPortalMaterial\\studentportalmaterial\\views\\myaccount\\studentprofile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D35F3FF5-6DB8-4FF5-9C0B-ED8CEF2C6336}|StudentPortalMaterial\\StudentPortalMaterial.csproj|solutionrelative:studentportalmaterial\\views\\myaccount\\studentprofile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "MyAccountController.cs",
+              "DocumentMoniker": "D:\\Azure New\\Student8085-28July\\StudentCornerNew\\StudentPortalMaterial\\StudentPortalMaterial\\Controllers\\MyAccountController.cs",
+              "RelativeDocumentMoniker": "StudentPortalMaterial\\Controllers\\MyAccountController.cs",
+              "ToolTip": "D:\\Azure New\\Student8085-28July\\StudentCornerNew\\StudentPortalMaterial\\StudentPortalMaterial\\Controllers\\MyAccountController.cs",
+              "RelativeToolTip": "StudentPortalMaterial\\Controllers\\MyAccountController.cs",
+              "ViewState": "AgIAAFkaAAAAAAAAAAAAAH0aAAA2AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-28T04:59:33.934Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Temp.cshtml",
+              "DocumentMoniker": "D:\\Azure New\\Student8085-28July\\StudentCornerNew\\StudentPortalMaterial\\StudentPortalMaterial\\Views\\MyAccount\\Temp.cshtml",
+              "RelativeDocumentMoniker": "StudentPortalMaterial\\Views\\MyAccount\\Temp.cshtml",
+              "ToolTip": "D:\\Azure New\\Student8085-28July\\StudentCornerNew\\StudentPortalMaterial\\StudentPortalMaterial\\Views\\MyAccount\\Temp.cshtml",
+              "RelativeToolTip": "StudentPortalMaterial\\Views\\MyAccount\\Temp.cshtml",
+              "ViewState": "AgIAAJkAAAAAAAAAAAAywKUAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-06T13:11:03.42Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "StudentProfile.cshtml",
+              "DocumentMoniker": "D:\\Azure New\\Student8085-28July\\StudentCornerNew\\StudentPortalMaterial\\StudentPortalMaterial\\Views\\MyAccount\\StudentProfile.cshtml",
+              "RelativeDocumentMoniker": "StudentPortalMaterial\\Views\\MyAccount\\StudentProfile.cshtml",
+              "ToolTip": "D:\\Azure New\\Student8085-28July\\StudentCornerNew\\StudentPortalMaterial\\StudentPortalMaterial\\Views\\MyAccount\\StudentProfile.cshtml",
+              "RelativeToolTip": "StudentPortalMaterial\\Views\\MyAccount\\StudentProfile.cshtml",
+              "ViewState": "AgIAAJ8AAAAAAAAAAAAnwLIAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-28T05:27:46.82Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

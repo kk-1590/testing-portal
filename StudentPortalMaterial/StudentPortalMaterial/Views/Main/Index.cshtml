@@ -1,0 +1,776 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Home.cshtml";
+}
+
+<link href="/Static/css/slider/skin.css" rel="stylesheet" />
+@*clubs Css*@
+<style>
+    .custom-card {
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        background: white;
+        padding: 12px;
+        border: 1px solid #e8eef7;
+    }
+
+        .custom-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        .custom-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: fill;
+            border-radius: 9px;
+        }
+
+    .card-body {
+        padding: 20px;
+    }
+
+    .card-title {
+        font-size: 1.3rem;
+        font-weight: bold;
+    }
+
+    .card-text {
+        color: #555;
+    }
+
+    .university-logo {
+        width: 30px !important;
+        height: 30px !important;
+        border-radius: 50%;
+        margin-right: 10px;
+    }
+
+    .university-name {
+        font-weight: bold;
+        color: #007bff;
+    }
+
+    .btn-custom {
+        background-color: #007bff;
+        color: white;
+        padding: 10px;
+        border-radius: 8px;
+        text-decoration: none;
+        display: block;
+        text-align: center;
+        font-weight: bold;
+    }
+
+        .btn-custom:hover {
+            background-color: #0056b3;
+        }
+
+    .home-top-cour-rat {
+        position: absolute !important;
+        background: #ffc003;
+        padding: 0px 5px;
+        float: right;
+        font-weight: 600;
+        color: #000000;
+        right: 20px;
+        top: unset !important;
+        font-size: 14px;
+        border-radius: 2px;
+    }
+
+    .hom-list-share ul li:nth-child(1) a {
+        color: #fff;
+        /* border: 1px solid #149acc; */
+        background: #1aa5d8;
+        background: linear-gradient(to bottom, #1aa5d8, #1386b1);
+        text-transform: uppercase;
+        font-weight:;
+        border-radius: 5PX;
+    }
+
+    .hom-list-share ul li a {
+        display: block;
+        /* border: 1px solid #ececec; */
+        /* margin: 2px; */
+        padding: 4px 5px;
+        font-size: 12px;
+        color: #8a8a8a;
+        text-align: center;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .d-flex {
+        display: inline-flex;
+    }
+</style>
+@*clubs Css*@
+
+@*Animation CSS*@
+<style>
+    .custom-anim {
+        animation: zoom-in-zoom-out 2s ease-out infinite;
+    }
+    @@keyframes zoom-in-zoom-out {
+        0% {
+            Box-shadow: 0px 0px 5px -2px #996d5d;
+            background: #5b4740;
+        }
+
+        50% {
+            Box-shadow: 0px 0px 15px -2px #e66030;
+            background: #e66030;
+        }
+
+        100% {
+            Box-shadow: 0px 0px 5px 0px #996d5d;
+            background: #5b4740;
+        }
+    }
+    .ho-lat-ev {
+        border: 1px solid #ffffff5c;
+        padding: 6px 24px;
+        border-radius: 16px;
+        background: #ffffff36;
+        box-shadow: 0px 0px 9px 0px #fff;
+    }
+    .ho-ev-latest {
+        position: relative;
+        overflow: hidden;
+        width: 100%;
+        padding: 35px;
+        margin-bottom: 30px;
+        border-radius: 4px;
+        border-radius: 10px;
+        box-shadow: 0px 0px 17px 0px #04aace;
+    }
+</style>
+<div ng-controller="Main_SetupHome" ng-cloak>
+    <!-- SLIDER -->
+    <section>
+        <div class="h2-hero">
+            <div class="container">
+                <div class="row">
+                    <div class="h2-hero-inn">
+                        <div class="h2-hero-left">
+                            <div class="ed-ban-tit">
+                                <div class="ed-ban-tit-1">
+                                    <h1>Welcome to GLA University <span>Feel The Difference With Us</span></h1>
+                                </div>
+                                <div class="ed-ban-tit-2">
+                                    <h4>India's Leading Private University</h4>
+                                </div>
+                                <div class="ed-ban-tit-3">
+                                    <div class="ed-ban-tit-3-com ed-ban-tit-31">
+                                        <div class="ed-sprit ed-ban-cal-le">
+                                            <span>{{Student.split('|')[0]}}</span><span>{{Student.split('|')[1]}}</span>
+                                        </div>
+                                        <div class="ed-ban-cal-ri">
+                                            <a href="#"><span>{{Student.split('|')[2]}}</span></a><span>{{Student.split('|')[3]}}</span>
+                                        </div>
+                                    </div>
+                                    <div class="ed-ban-tit-3-com ed-ban-tit-32">
+                                        <div class="ed-sprit ed-ban-cal-le">
+                                            <span>{{Hostel.split('|')[0]}}</span><span>{{Hostel.split('|')[1]}}</span>
+                                        </div>
+                                        <div class="ed-ban-cal-ri">
+                                            <a href="#"><span>{{Hostel.split('|')[2]}}</span></a><span>{{Hostel.split('|')[3]}}</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="ed-ban-tit-3-com ed-ban-tit-31">
+                                        <div class="ed-sprit ed-ban-cal-le">
+                                            <span>{{Course.split('|')[0]}}</span><span>{{Course.split('|')[1]}}</span>
+                                        </div>
+                                        <div class="ed-ban-cal-ri">
+                                            <a href="/Main/Course"><span>{{Course.split('|')[2]}}</span></a><span>{{Course.split('|')[3]}}</span>
+                                        </div>
+                                    </div>
+                                    <div class="ed-ban-tit-3-com ed-ban-tit-32">
+                                        <div class="ed-sprit ed-ban-cal-le">
+                                            <span>{{Club.split('|')[0]}}</span><span>{{Club.split('|')[1]}}</span>
+                                        </div>
+                                        <div class="ed-ban-cal-ri">
+                                            <a href="/Main/Club"><span>{{Club.split('|')[2]}}</span></a><span>{{Club.split('|')[3]}}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="h2-hero-right" ng-show="AllowSignUp!=''">
+                            <div class="ed-ref-form">
+                                <div class="ed-ref-form-inn">
+                                    <div class="map-head">
+                                        <p>Existing Students</p>
+                                    </div>
+                                    <form autocomplete="off">
+                                        <ul>
+                                            <li>
+                                                <input type="button" class="text-white" href="#!" data-toggle="modal" data-target="#modal1" value="Click To Login">
+                                            </li>
+                                        </ul>
+                                    </form>
+                                    <div class="map-head hide">
+                                        <p>Apply for New Admission {{AdmSes}} </p>
+                                    </div>
+                                    <form class="hide" autocomplete="off">
+                                        <ul>
+                                            <li>
+                                                <input type="button" class="text-white" onclick="window.location='/Main/Admission'" value="Click To Apply">
+                                            </li>
+                                        </ul>
+                                    </form>
+                                    <div class="map-head hide">
+                                        <p>Register for the</p>
+                                        <h2>Admissions</h2> <span class="footer-ser-re">fill below details</span>
+                                    </div>
+                                    <form autocomplete="off" class="hide">
+                                        <ul>
+                                            <li>
+                                                <i class="fa fa-graduation-cap" style="position: absolute;font-size: 23px;top: 10px;left: 5px; color:#000000a6;"></i>
+                                                <input type="text" id="ForName" maxlength="50" class="alphaonly" required="" />
+                                                <span class="floating-label">Name</span>
+                                            </li>
+                                            <li>
+                                                <i class="fa fa-user" style="position: absolute;font-size: 23px;top: 10px;left: 5px; color:#000000a6;"></i>
+                                                <input type="text" id="ForFName" maxlength="50" class="alphaonly" required="" />
+                                                <span class="floating-label">Father's Name</span>
+                                            </li>
+                                            <li>
+                                                <i class="fa fa-phone" style="position: absolute;font-size: 23px;top: 10px;left: 5px; color:#000000a6;"></i>
+                                                <input type="text" id="ForPhone" maxlength="10" class="numberonly" required="">
+                                                <span class="floating-label">Phone number</span>
+                                            </li>
+                                            <li>
+                                                <i class="fa fa-birthday-cake" style="position: absolute;font-size: 23px;top: 10px;left: 5px; color:#000000a6;"></i>
+                                                <input type="date" id="dob" required="">
+                                            </li>
+
+                                            <li>
+                                                <input type="button" class="text-white" ng-click="ValidateSubmit()" value="Proceed Now">
+                                            </li>
+                                        </ul>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <style>
+            .bottomCurve {
+                position: absolute;
+                width: 100%;
+                margin-top: -116px;
+            }
+
+                .bottomCurve path {
+                    fill: #fff;
+                }
+
+            .h2-hero {
+                border-radius: 10px;
+                margin: 9px;
+            }
+
+            .ed-ban-tit {
+                padding: 26px 50px 25px 50px;
+                border-radius: 10px;
+            }
+
+            .ed-ban-cal-le {
+                border-radius: 5px;
+            }
+
+                .ed-ban-cal-le span:nth-child(2) {
+                    border-bottom-left-radius: 5px;
+                    border-bottom-right-radius: 5px;
+                }
+
+            .DescriptionC {
+                max-height: 70px;
+                overflow: auto;
+                height: 70px
+            }
+        </style>
+        <figure class="position-absolute bottom-0 left-0 w-100 d-md-block mb-n3 z-index-9 bottomCurve">
+            <svg class="fill-body" width="100%" height="150" viewBox="0 0 500 150" preserveAspectRatio="none">
+                <path d="M0,150 L0,40 Q250,150 500,40 L580,150 Z"></path>
+            </svg>
+        </figure>
+    </section>
+
+    <!-- QUICK LINKS -->
+    <section>
+        <div class="container">
+            <div class="row">
+                <div class="wed-hom-ser">
+                    <ul>
+                        @*<li>
+                                <a href="/Main/Course" class="waves-effect waves-light btn-large wed-pop-ser-btn"><img src="/Static/images/icon/h-ic4.png" alt=""> Courses</a>
+                            </li>*@
+                        <li>
+                            <a href="/Main/Admission" class="custom-anim waves-effect waves-light btn-large wed-pop-ser-btn"><img src="/Static/images/icon/h-ic2.png" alt=""> Admission</a>
+                        </li>
+                        @*<li>
+                                <a href="/Main/Placement" class="waves-effect waves-light btn-large wed-pop-ser-btn"><img src="/Static/images/icon/h-ic1.png" alt=""> Placement</a>
+                            </li>*@
+                        <li>
+                            <a href="/Main/Event" class="custom-anim waves-effect waves-light btn-large wed-pop-ser-btn"><img src="/Static/images/icon/h-ic3.png" alt=""> Events</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- POPULAR COURSES -->
+    <section class="pop-cour">
+        <div class="container com-sp pad-bot-50">
+            <div class="row">
+                <div class="con-title">
+                    <h2>Popular <span>Student </span>Clubs</h2>
+                    <p>There are several clubs that students can be a member of, take membership of in order to be part of the cultural landscape of the University.</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-6 col-md-6 col-lg-4 col-xl-4" ng-repeat="C in Clubs" style=" margin-bottom: 20px;">
+                    <div class="custom-card">
+                        <img ng-src="/Static/images/clubImages/{{C.Name}}.jpg" onerror="this.src = '/Static/images/h-cam1.jpg';" this.src='/Static/images/h-cam1.jpg' " alt="Club Logo" />
+                        <div class="card-body">
+                            <div class="d-flex align-items-center">
+                                <img src="/Static/logog.png" class="university-logo" alt="University Logo" />
+                                <p class="university-name mb-0">{{C.Name}}</p><span class="home-top-cour-rat">{{C.Rating}}</span>
+                            </div>
+                            @*<h5 class="card-title mt-3">Master of Engineering in Engineering Management</h5>*@
+                            <p ng-bind-html="C.Description" class="card-text DescriptionC" title="{{C.Description}}"></p>
+                            <div class="hom-list-share">
+                                <ul>
+                                    <li><a href="/Main/ClubDetails?Key={{C.Key}}">Details</a> </li>
+                                    <li><a href="/Main/ClubDetails?Key={{C.Key}}">{{C.Event}}&nbsp;Upcoming</a> </li>
+                                    <li><a href="/Main/ClubDetails?Key={{C.Key}}">{{C.Event}}&nbsp;Events</a> </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row text-center">
+                <div class="col s5"></div>
+                <div class="input-field col-sm-2">
+                    <i class="waves-effect waves-light light-btn waves-input-wrapper my-btn-viewall" style="" href="/Main/Club"><a href="/Main/Club">View All</a></i>
+                </div>
+                <div class="col s5"></div>
+            </div>
+        </div>
+    </section>
+    <!-- UPCOMING EVENTS -->
+    <section>
+        <div class="container com-sp pad-bot-0">
+            <div class="row">
+                <div class="col-md-4">
+                    <!--<div class="ho-ex-title">
+                        <h4>Upcoming Event</h4>
+                    </div>-->
+                    <div class="ho-ev-latest ho-ev-latest-bg-1">
+                        <div class="ho-lat-ev">
+                            <h4>Upcoming Activities</h4>
+                            <p>Find and register for upcoming activities in GLA University. <a class="label label-warning label-sm text-white" href="/Main/Event?Mode=University">View All</a></p>
+                        </div>
+                    </div>
+                    <div class="ho-event ho-event-mob-bot-sp">
+                        <ul style="max-height:460px; overflow:hidden;">
+                            <li ng-repeat="E in Events_Other">
+                                <div class="ho-ev-date">
+                                    <span>{{E.EveFromM.split('.')[0]}}</span><span>{{E.EveFromM.split('.')[1]}}, {{E.EveFromM.split('.')[2]}}</span>
+                                </div>
+                                <div class="ho-ev-link">
+                                    <a href="/Main/EventDetails?Key={{E.Key}}">
+                                        <sup class="label label-success label-sm text-white pull-right" style="line-height:15px;" ng-class="{'label-success':E.EveStatus=='U','label-warning':E.EveStatus=='C','label-info':E.EveStatus=='O'}">{{(E.EveStatus=='U'?'Upcoming':(E.EveStatus=='O'?'Active':'Closed'))}}</sup>
+                                        <h4>{{E.EventName}}</h4>
+                                    </a>
+                                    <p>{{E.Description}}</p>
+                                    <span>On : {{E.EveFrom}}-{{E.EveTill}}</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <!--<div class="ho-ex-title">
+                        <h4>Upcoming Event</h4>
+                    </div>-->
+                    <div class="ho-ev-latest ho-ev-latest-bg-2">
+                        <div class="ho-lat-ev">
+                            <h4>Placement Activity</h4>
+                            <p>Find all information related to upcoming placement related activities. @*<a class="label label-warning label-sm text-white" href="/Main/Placement">View All</a>*@</p>
+                        </div>
+                    </div>
+                    <div class="ho-event ho-event-mob-bot-sp">
+                        <ul style="max-height:460px; overflow:hidden;">
+                            @*<li ng-repeat="C in Companies">
+                                    <div class="ho-ev-date">
+                                        <span>{{C.VisitFromM.split('.')[0]}}</span><span>{{C.VisitFromM.split('.')[1]}}, {{C.VisitFromM.split('.')[2]}}</span>
+                                    </div>
+                                    <div class="ho-ev-link">
+                                        <a href="/Main/Placement?Key={{C.Key}}">
+                                            <sup class="label label-success label-sm text-white pull-right" style="line-height:15px;" ng-class="{'label-success':C.EveStatus=='U','label-warning':C.EveStatus=='C','label-info':C.EveStatus=='O'}">{{(C.EveStatus=='U'?'Upcoming':(C.EveStatus=='O'?'Active':'Closed'))}}</sup>
+                                            <h4>{{C.Name}}</h4>
+                                        </a>
+                                        <p>{{C.Type}}</p>
+                                        <span>Schedule : {{C.VisitFrom}}-{{C.VisitTill}}</span>
+                                    </div>
+                                </li>*@
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <!--<div class="ho-ex-title">
+                            <h4>Upcoming Event</h4>
+                        </div>-->
+                    <div class="ho-ev-latest ho-ev-latest-bg-1">
+                        <div class="ho-lat-ev">
+                            <h4>Upcoming Club Events</h4>
+                            <p>Find and register for upcoming club events in GLA University. <a class="label label-warning label-sm text-white" href="/Main/Event?Mode=Club">View All</a></p>
+                        </div>
+                    </div>
+                    <div class="ho-event ho-event-mob-bot-sp">
+                        <ul style="max-height:460px; overflow:hidden;">
+                            <li ng-repeat="E in Events">
+                                <div class="ho-ev-date">
+                                    <span>{{E.EveFromM.split('.')[0]}}</span><span>{{E.EveFromM.split('.')[1]}}, {{E.EveFromM.split('.')[2]}}</span>
+                                </div>
+                                <div class="ho-ev-link">
+                                    <a href="/Main/EventDetails?Key={{E.Key}}">
+                                        <sup class="label label-success label-sm text-white pull-right" style="line-height:15px;" ng-class="{'label-success':E.EveStatus=='U','label-warning':E.EveStatus=='C','label-info':E.EveStatus=='O'}">{{(E.EveStatus=='U'?'Upcoming':(E.EveStatus=='O'?'Active':'Closed'))}}</sup>
+                                        <h4>{{E.EventName}}</h4>
+                                    </a>
+                                    <p>{{E.Description}}</p>
+                                    <span>On : {{E.EveFrom}}-{{E.EveTill}}</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4 hide">
+                    <div class="ho-ev-latest ho-ev-latest-bg-3">
+                        <div class="ho-lat-ev">
+                            <h4>Register & Login</h4>
+                            <p>Student area velit convallis venenatis lacus quis, efficitur lectus.</p>
+                        </div>
+                    </div>
+                    <div class="ho-st-login">
+                        <ul class="tabs tabs-hom-reg">
+                            <li class="tab col s6">
+                                <a href="#hom-vijay">Register</a>
+                            </li>
+                            <li class="tab col s6">
+                                <a href="#hom_log">Login</a>
+                            </li>
+                        </ul>
+                        <div id="hom-vijay" class="col s12">
+                            <form class="col s12">
+                                <div class="row">
+                                    <div class="input-field col s12">
+                                        <input type="text" class="validate">
+                                        <label>User name</label>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="input-field col s12">
+                                        <input type="text" class="validate">
+                                        <label>Email id</label>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="input-field col s12">
+                                        <input type="password" class="validate">
+                                        <label>Password</label>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="input-field col s12">
+                                        <input type="password" class="validate">
+                                        <label>Confirm password</label>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="input-field col s12">
+                                        <input type="submit" value="Register" class="waves-effect waves-light light-btn">
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        <div id="hom_log" class="col s12">
+                            <form class="col s12">
+                                <div class="row">
+                                    <div class="input-field col s12">
+                                        <input type="text" class="validate">
+                                        <label>Student user name</label>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="input-field col s12">
+                                        <input type="text" class="validate">
+                                        <label>Password</label>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="input-field col s12">
+                                        <input type="submit" value="Login" class="waves-effect waves-light light-btn">
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- NEWS AND EVENTS -->
+    <section>
+        <div class="container com-sp">
+            <div class="row">
+                <div class="con-title">
+                    <h2>Exam, Academics <span>and</span> Updates</h2>
+                    <p>Latest updates related to various activities of examination / academics / research.</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="bot-gal h-blog ho-event">
+                        <h4>Examination Updates</h4>
+                        <div class="ho-event news">
+                            <ul>
+                                <li ng-repeat="E in Events_Exam">
+                                    <div class="ho-ev-date">
+                                        <span>{{E.EveFromM.split('.')[0]}}</span><span>{{E.EveFromM.split('.')[1]}}, {{E.EveFromM.split('.')[2]}}</span>
+                                    </div>
+                                    <div class="ho-ev-link">
+                                        <a href="/Main/EventDetails?Key={{E.Key}}">
+                                            <sup class="label label-success label-sm text-white pull-right" style="line-height:15px;" ng-class="{'label-success':E.EveStatus=='U','label-warning':E.EveStatus=='C','label-info':E.EveStatus=='O'}">{{(E.EveStatus=='U'?'Upcoming':(E.EveStatus=='O'?'Active':'Closed'))}}</sup>
+                                            <h4>{{E.EventName}}</h4>
+                                        </a>
+                                        <p>{{E.Description}}</p>
+                                        <span>Schedule : {{E.EveFrom}}-{{E.EveTill}}</span>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="bot-gal h-gal ho-event-mob-bot-sp">
+                        <h4>Photo Gallery</h4>
+                        <ul class="hide">
+                            <li>
+                                <img class="materialboxed" data-caption="Education master image captions" src="/Static/images/ami/8.jpg" alt="">
+                            </li>
+                            <li>
+                                <img class="materialboxed" data-caption="Education master image captions" src="/Static/images/ami/9.jpg" alt="">
+                            </li>
+                            <li>
+                                <img class="materialboxed" data-caption="Education master image captions" src="/Static/images/ami/10.jpg" alt="">
+                            </li>
+                            <li>
+                                <img class="materialboxed" data-caption="Education master image captions" src="/Static/images/ami/11.jpg" alt="">
+                            </li>
+                            <li>
+                                <img class="materialboxed" data-caption="Education master image captions" src="/Static/images/ami/1.jpg" alt="">
+                            </li>
+                            <li>
+                                <img class="materialboxed" data-caption="Education master image captions" src="/Static/images/ami/2.jpg" alt="">
+                            </li>
+                            <li>
+                                <img class="materialboxed" data-caption="Education master image captions" src="/Static/images/ami/3.jpg" alt="">
+                            </li>
+                            <li>
+                                <img class="materialboxed" data-caption="Education master image captions" src="/Static/images/ami/4.jpg" alt="">
+                            </li>
+                            <li>
+                                <img class="materialboxed" data-caption="Education master image captions" src="/Static/images/ami/5.jpg" alt="">
+                            </li>
+                            <li>
+                                <img class="materialboxed" data-caption="Education master image captions" src="/Static/images/ami/6.jpg" alt="">
+                            </li>
+                            <li>
+                                <img class="materialboxed" data-caption="Education master image captions" src="/Static/images/ami/7.jpg" alt="">
+                            </li>
+                            <li>
+                                <img class="materialboxed" data-caption="Education master image captions" src="/Static/images/ami/8.jpg" alt="">
+                            </li>
+                        </ul>
+                        <div class="alert alert-info alert-dismissible" role="alert">
+                            <strong>Gallery</strong> would be coming soon.
+                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="bot-gal h-blog ho-event">
+                        <h4>Research Updates</h4>
+                        <div class="alert alert-info alert-dismissible" role="alert">
+                            <strong>Research</strong> updates would be coming soon.
+                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        @*<div class="ho-event news">
+                                <ul>
+                                    <li ng-repeat="E in Events_Other">
+                                        <div class="ho-ev-date">
+                                            <span>{{E.EveFromM.split('.')[0]}}</span><span>{{E.EveFromM.split('.')[1]}}, {{E.EveFromM.split('.')[2]}}</span>
+                                        </div>
+                                        <div class="ho-ev-link">
+                                            <a href="/Main/EventDetails?Key={{E.Key}}">
+                                                <sup class="label label-success label-sm text-white pull-right" style="line-height:15px;" ng-class="{'label-success':E.EveStatus=='U','label-warning':E.EveStatus=='C','label-info':E.EveStatus=='O'}">{{(E.EveStatus=='U'?'Upcoming':(E.EveStatus=='O'?'Active':'Closed'))}}</sup>
+                                                <h4>{{E.EventName}}</h4>
+                                            </a>
+                                            <p>{{E.Description}}</p>
+                                            <span>Schedule : {{E.EveFrom}}-{{E.EveTill}}</span>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>*@
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- FOOTER COURSE BOOKING -->
+    <section>
+        <div class="full-bot-book">
+            <div class="container">
+                <div class="row">
+                    <div class="bot-book">
+                        <div class="col-md-2 bb-img">
+                            <img src="/Static/images/3.png" alt="">
+                        </div>
+                        <div class="col-md-7 bb-text">
+                            <h4>University Courses Offered</h4>
+                            <p>Find the list of various program running in GLA University.</p>
+                        </div>
+                        <div class="col-md-3 bb-link">
+                            <a href="/Main/Course">View Courses</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<script>
+    app.controller("Main_SetupHome", function ($scope, myService) {
+
+        $scope.AdmSes = "";
+        $scope.AllowSignUp = "";
+
+
+        $scope.MinAge = function (yr) {
+            var today = new Date();
+            var dd = today.getDate();
+            var mm = today.getMonth() + 1;
+            var yyyy = today.getFullYear() - yr;
+            if (dd < 10) {
+                dd = '0' + dd
+            }
+            if (mm < 10) {
+                mm = '0' + mm
+            }
+            today = yyyy + '-' + mm + '-' + dd;
+            return today;
+        }
+
+        $scope.Setup = function () {
+            $("#MyLoader").show();
+            var User = '';
+            var Path = "/Main/SetupHome";
+            var getData = myService.UserLogin(User, Path);
+            getData.then(function (d) {
+                if (d.data.RStatus.toString() != "" && d.data.RStatus.toString() != "Error") {
+                    $scope.Clubs = d.data.Clubs;
+                    $scope.Events = d.data.Events;
+                    $scope.Companies = d.data.Companies;
+
+                    $scope.Events_Other = d.data.Events_Other;
+
+                    $scope.Student = d.data.Student;
+                    $scope.Hostel = d.data.Hostel;
+                    $scope.Club = d.data.Club;
+                    $scope.Course = d.data.Course;
+
+                    $scope.AdmSes = d.data.AdmSes;
+                    $scope.AllowSignUp = d.data.AllowSignUp;
+                    if ($scope.AllowSignUp == 'Yes')
+                        document.getElementById("dob").setAttribute("max", $scope.MinAge(13));
+
+                    $scope.Events_Exam = d.data.Events_Exam;
+                }
+                else {
+                    alert(d.data.RMsg);
+                }
+                $("#MyLoader").hide();
+            });
+        }
+        $scope.Setup();
+        $scope.HideWait = function () {
+            $("#MyLoader").hide();
+        }
+
+        $scope.ValidateSubmit = function () {
+
+            if ($("#ForName").val().trim().length < 2) {
+                CallSwal('Oops..', 'error', 'Please Enter Your Name As Per 10th Marksheet', 'ForName', ''); return false;
+            }
+
+            if ($("#ForFName").val().trim().length < 2) {
+                CallSwal('Oops..', 'error', 'Please Enter Your Father`s Name As Per 10th Marksheet', 'ForFName', ''); return false;
+            }
+
+            if (document.getElementById("ForPhone").value.toString().trim().length < 10) {
+                CallSwal('Oops..', 'error', 'Please Enter Valid Mobile No.', 'ForPhone', ''); return false;
+            }
+
+            if (document.getElementById("dob").value.toString().trim() == "") {
+                CallSwal('Oops..', 'error', 'Please Enter Your Date of Birth As Per 10th Marksheet', 'dob', ''); return false;
+            }
+            else {
+                if ((new Date($("#dob").val())) > (new Date($scope.MinAge(13)))) {
+                    CallSwal('Oops..', 'error', 'Please Enter Valid Date of Birth As Per 10th Marksheet From Calender', 'dob', ''); return false;
+                }
+            }
+
+            localStorage.setItem("V_ForName", $("#ForName").val().trim());
+            localStorage.setItem("V_ForFName", $("#ForFName").val().trim());
+            localStorage.setItem("V_ForPhone", $("#ForPhone").val().trim());
+            localStorage.setItem("V_dob", formatDate(new Date($("#dob").val())));
+
+            window.location = '/Main/Admission';
+        }
+    });
+</script>
+<script src="/Scripts/MyAngularScript/MyService.js"></script>
+<style>
+    .h2-hero {
+        background: url(/Static/images/ban-bg.png) center bottom repeat-x, url(/Static/banner-bg.jpg) repeat-x center;
+    }
+
+    @@media (max-width: 400px) {
+        .h2-hero {
+            background: url(/Static/images/ban-bg.png) center bottom repeat-x, url(/Static/banner-bg.jpg);
+        }
+    }
+</style>
+
+

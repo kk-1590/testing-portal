@@ -1,0 +1,36 @@
+﻿@using StudentPortalMaterial.Models;
+@{
+    ViewBag.Title = "Feedback";
+}
+
+<div class="card mb-2">
+    <div class="card-header">
+        <i class="header-icon icon-gradient bg-happy-itmeo lnr-alarm"></i> Feedback
+    </div>
+    <div class="card-body">
+        <table class="table table-bordered table-striped">
+            <tr class="bg-malibu-beach text-white">
+                <th style="width:25px">Sno</th>
+                <th style="width:85px">Roll</th>
+                <th style="width:25px">Rating</th>
+                <th >Remark</th>
+                <th style="width:125px">Feedback On</th>
+            </tr>
+            @{
+                List<StudentBasicDetails> list = (List<StudentBasicDetails>)ViewBag.myData;
+                foreach (StudentBasicDetails l in list)
+                {
+                  <tr>
+                      <td align="center">@l.CPin</td>
+                      <td align="center">@l.RollNo</td>
+                      <td align="center">@l.Adhar</td>
+                      <td>@l.Category</td>
+                      <td align="center">@l.Other</td>
+                  </tr>
+                }
+           }
+        </table>
+    </div>
+</div>
+
+

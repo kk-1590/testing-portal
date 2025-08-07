@@ -1,0 +1,1452 @@
+﻿
+@{
+    ViewBag.Title = "Booking";
+}
+<style>
+    .chat-layout.app-inner-layout .app-inner-layout__sidebar {
+    width: 200px;
+    flex: 0 0 200px
+}
+.myli{
+    display: inline-block;
+  font-size: 1.5em;
+  list-style-type: none;
+  padding: 1em;
+  text-transform: uppercase;
+}
+.myli span {
+  display: block;
+  font-size: 4.5rem;
+}
+</style>
+
+
+<style>
+    .chat-layout .app-inner-layout__top-pane h4 {
+        font-size: 1.25rem;
+        font-size: 13px;
+        font-weight: bold;
+        padding: .33rem 0rem;        
+        background: #ffffff !important;
+        color: #555f78 !important;
+        
+    }
+    .customCard:hover {
+        background: #e7e7e7;
+    }
+</style>
+<style>
+    .subjectCard {
+        border: 1px solid #8080804f;
+        border-radius: 10px;
+        transition: transform 0.5s;
+    }
+
+        .subjectCard:hover {
+            transform: scale(1.04);
+            transition: transform 0.5s;
+        }
+
+    .customImg-danger {
+        background: #ff00001a;
+    }
+
+    .customImg-success {
+        background: #00b9182b;
+    }
+
+    .customImg-info {
+        background: #16aaff47;
+    }
+
+    .customImg {
+        width: 66px;
+        /*height: 80px;*/
+        height:inherit;
+        padding: 0px;
+        display: inline-grid;
+        border-radius: 7px;
+        vertical-align: middle;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .mobileCompet.col-sm-3 {
+        width: 25%;
+    }
+
+    .mobileCompet.col-sm-9 {
+        width: 75%;
+        align-content: center;
+    }
+    .app-inner-layout .app-inner-layout__wrapper .app-inner-layout__sidebar.card {
+        position: fixed;
+        right: 0;
+        border: 1px solid #16b6ff5c;
+        box-shadow: 0px 1px 22px -10px #16b6ff;
+    }
+    .slideButton {
+        position: absolute;
+        background: #2ec8eb;
+        padding: 4px;
+        color: #fff;
+        top: 50%;
+        left: -73px;
+        font-size: 25px;
+        cursor: pointer;
+        width: 3rem;
+        height: 3rem;
+        box-shadow: 0px 0px 14px 0px #46aef7;
+        border-radius: 50%;
+        text-align: center;
+    }
+    .custom-anim {
+        animation: zoom-in-zoom-out 2s ease-out infinite;
+    }
+    @@keyframes zoom-in-zoom-out{
+        0% {
+            Box-shadow: 0px 0px 5px -2px #2ec8eb;
+            background: #2ec8eb;
+        }
+        50% {
+            Box-shadow: 0px 0px 15px -2px #e66030;
+            background: #e66030;
+        }
+        100% {
+            Box-shadow: 0px 0px 5px 0px #2ec8eb;
+            background: #2ec8eb;
+        }
+    }
+    .chat-wrapper {
+        padding: 1rem;
+    }
+    .app-inner-layout .app-inner-layout__wrapper .app-inner-layout__sidebar.card {
+        top: 25%;
+    }
+    .showonmobile{
+        display:none;
+    }
+
+    @@media(max-width:546px) {
+        .app-inner-layout .app-inner-layout__wrapper .app-inner-layout__content .app-inner-layout__top-pane{
+            display:block;
+        }
+        .app-inner-layout .app-inner-layout__wrapper .app-inner-layout__content .pane-right {
+            padding: 1.375rem 0.75rem;
+        }
+        .app-inner-layout .app-inner-layout__wrapper .app-inner-layout__content .pane-right button{
+            position:relative;
+        }
+        .showonmobile{
+            display:inline-block;
+        }
+        .hideonmobile{
+            display:none;
+        }
+        .hostalHeader{
+            margin:0
+        }
+        .hostalBlock .hostalHeader{
+            font-size:11px;
+        }
+        .hostalBlock .card-header {
+            padding: 3px 9px !important;
+            /*padding: 12px !important;*/
+            text-align: left;
+        }
+        .app-inner-layout .app-inner-layout__wrapper .app-inner-layout__sidebar.card {
+            top: 14%;
+        }
+    }
+    .mobileCompet.col-sm-9 {
+        width: 75%;
+        align-content: center;
+        padding-left: 20px;
+    }
+    @@keyframes scalePulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+    .hosFilter:hover {
+        background: #36c0ef !important;
+        color: #fff;
+    }
+    .chat-layout.app-inner-layout .app-inner-layout__sidebar {
+        width: 275px;
+        flex: 0 0 200px;
+    }
+    .popover__wrapper {       
+        margin-left: 4px;
+    }
+
+
+</style>
+@*<script src="~/assets/scripts/jquery.min.js"></script>
+<script src="~/assets/scripts/bootstrap.min.js"></script>*@
+<div ng-controller="bookingCtrl" ng-cloak>
+      
+    @{
+        
+        if (ViewBag.Error == "" && ViewBag.AnyPending=="")
+        {
+            <div class="card mb-2" ng-if="list.length>0">
+                <div class="card-header">
+                    <i class="header-icon lnr-home icon-gradient bg-malibu-beach"></i> Hostel Details
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-12 text-center"><span class="text-center text-primary text-bold">Your Hostel Successfully Booked. Hostel Details Below ...</span></div>
+                    </div>
+                    <div class="no-gutters row">
+                        <div class="col-sm-6 col-md-4 col-xl-4">
+                            <div class="card no-shadow rm-border bg-transparent widget-chart text-left">
+                                <div class="icon-wrapper rounded-circle">
+                                    <div class="icon-wrapper-bg opacity-10 bg-warning"></div>
+                                    <i class="lnr-home text-dark opacity-8"></i>
+                                </div>
+                                <div class="widget-chart-content">
+                                    <div class="widget-subheading">Hostel Name</div>
+                                    <div class="widget-numbers font-size-md">{{list[0].HostelName}}</div>
+
+                                </div>
+                            </div>
+                            <div class="divider m-0 d-md-none d-sm-block"></div>
+                        </div>
+                        <div class="col-sm-6 col-md-4 col-xl-4">
+                            <div class="card no-shadow rm-border bg-transparent widget-chart text-left">
+                                <div class="icon-wrapper rounded-circle">
+                                    <div class="icon-wrapper-bg opacity-9 bg-danger"></div>
+                                    <i class="fa fa-building text-white"></i>
+                                </div>
+                                <div class="widget-chart-content">
+                                    <div class="widget-subheading">Floor</div>
+                                    <div class="widget-numbers  font-size-md"><span>{{list[0].Floor}}</span></div>
+                                </div>
+                            </div>
+                            <div class="divider m-0 d-md-none d-sm-block"></div>
+                        </div>
+                        <div class="col-sm-12 col-md-4 col-xl-4">
+                            <div class="card no-shadow rm-border bg-transparent widget-chart text-left">
+                                <div class="icon-wrapper rounded-circle">
+                                    <div class="icon-wrapper-bg opacity-9 bg-success"></div>
+                                    <i class="lnr-apartment text-white"></i>
+                                </div>
+                                <div class="widget-chart-content">
+                                    <div class="widget-subheading">Room No : <span class="text-bold text-purple"> {{list[0].RoomNO}}</span></div>
+                                    <div class="widget-numbers text-success  font-size-md"><span>{{list[0].RoomType}}</span></div>
+                                    <div class="widget-description text-focus">
+                                        Bed No
+                                        <span class="text-warning pl-1">
+                                            <i class="fa fa-angle-up"></i>
+                                            <span class="pl-1">{{list[0].BedNo}}</span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mbg-3 alert alert-info alert-dismissible fade show mt-1" role="alert" ng-if="list.length==0">
+                        Sorry !! This service temporarily locked
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card" ng-show="hlist.length>0">
+
+                <div class="card-header-tab card-header">
+                    <div class="card-header-title">
+                        <i class="header-icon icon-gradient lnr-home bg-malibu-beach"></i> Hostel Booking
+                        &nbsp;
+                        <div class="spinner-border text-info" id="load"></div>
+                    </div>
+                    <div class="btn-actions-pane-right text-capitalize hide" id="waitbtn">
+                        <div class="input-group input-group-sm">
+                            <a class="blink btn btn-primary btn-shadow-info text-white" data-toggle="modal" data-target="#exampleModalWaiting" ng-click="getwait()">Go For Waiting List ></a>
+                        </div>
+                    </div>
+                </div>
+
+                
+                    <div class="alert alert-info" style="margin-bottom: 0rem !important;">
+                        <ul>
+                            <li>In case the Bank Account is not debited, the User may initiate a fresh transaction (clear previous pending transaction) to make payment/booking.</li>
+                            <li>In case the Bank Account appears to be debited, ensure that he/ she does not make the payment twice and immediately thereafter contact the GLA University via e-mail or any other mode of contact as provided by the GLA University to confirm payment.</li>
+                            <li>The User shall directly contact the GLA University for duplicate transaction(s) alone in line with their policies and rules.</li>                            
+                        </ul>
+                        
+                    </div>
+               
+            </div>
+            <div class="mbg-3 alert alert-info alert-dismissible fade show mt-1 hide" id="bookAlert">
+                Sorry !! No  seater decided for you.
+            </div>
+            <div class="mbg-3 alert alert-danger alert-dismissible fade show mt-1" ng-if="msgHeader!='Ok' && msgHeader!=''">
+                <h6 class="text-bold">{{msgHeader}}</h6> 
+                <hr />
+                <b>Message : </b>{{msg}}
+            <div ng-if="refTime!=0">
+                <hr />
+                Remaining : <span class="text-right text-bold" style="font-size:medium" id="sTime"></span> Seconds &nbsp;&nbsp; <b>(Do Not Refresh Window To Avoid Logout or Other Issue ....)</b>
+                <div class="container hide">
+                    <h1>Countdown to Hostel Booking</h1>
+                    <ul>
+                        <li class="myli"><span id="days"></span>days</li>
+                        <li class="myli"><span id="hours"></span>Hours</li>
+                        <li class="myli"><span id="minutes"></span>Minutes</li>
+                        <li class="myli"><span id="seconds"></span>Seconds</li>
+                    </ul>
+                </div>
+            </div>
+            </div>
+            <div class="app-main__inner p-0 mt-1 hide" id="mainw" ng-show="list.length==0">
+                <div class="app-inner-layout chat-layout">
+                    <div class="app-inner-layout__wrapper">
+                        <div class="app-inner-layout__content card">
+                            <div class="">
+                                <div class="app-inner-layout__top-pane bg-arielle-smile" style=" background: #fff !important; border-bottom: 1px solid #e5e5e5;">
+                                    <div class="pane-left">
+                                        <div class="mobile-app-menu-btn">
+                                            <button type="button" class="hamburger hamburger--elastic">
+                                                <span class="hamburger-box">
+                                                    <span class="hamburger-inner"></span>
+                                                </span>
+                                            </button>
+                                        </div>
+                                        <h4 class="mb-0 text-nowrap text-white" style="color:#555f78 !important;font-size:15px">
+                                            <i class="fa fa-home text-info"></i> Available Hostel
+                                        </h4>
+                                       
+                                    </div>
+                                    <div class="pane-right">
+                                        <div style="display: inline-flex; right: 20px; position: absolute;">
+                                            <button class="btn btn-sm btn-outline-info showSeater" ng-click="showSeater(1)" style=" margin-right: 6px;">1-Seater</button>
+                                            <button class="btn btn-sm btn-outline-info showSeater" ng-click="showSeater(2)" style=" margin-right: 6px;">2-Seater</button>
+                                            <button class="btn btn-sm btn-outline-info showSeater" ng-click="showSeater(3)" style=" margin-right: 6px;">3-Seater</button>
+                                            <button class="btn btn-sm btn-outline-info showSeater" ng-click="showSeater(null)">All</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="chat-wrapper">
+                                    <div class="card mb-5 mt-2 ml-1 mr-1 hostalBlock" ng-repeat="x in hlist |filter:{Hostel:hostel1} |filter:{HostelF:true,HostelTypeF:true}  |unique:'Hostel'" ng-init="parent=$index" id="hosname_{{$index}}">
+                                        <div class="card-header" style=" height: 2.5rem; background: #ebebeb;">
+                                            <div class="row hostalHeader" style="width:100%;">
+                                                <div class="col-md-12" style=" padding: 7px;" ng-class="{'p-0':(hlist |filter: {Hostel:x.Hostel} |unique:'HostelType').length>1}">
+                                                    <span style="color:#0b5885"> <i class="lnr-home icon-gradient btn-gradient-primary text-bold"></i><span id="hostel_{{$index}}"> {{x.Hostel}}</span> </span>                                                  &nbsp;-&nbsp;
+                                                    <span class="hideonmobile" ng-if="(hlist |filter: {Hostel:x.Hostel}  |unique:'HostelType').length==1">
+                                                        <span> {{x.HostelType}}</span>
+                                                    </span>
+                                                    <span style=" width: 150px; display: inline-block;" class="" ng-show="(hlist |filter: {Hostel:x.Hostel} |unique:'HostelType').length>1">
+                                                        <select class="form-control dropdown" id="hosteltype_{{$index}}" style=" height: calc(2rem + 2px);" ng-model="selectedhType" ng-change="floor='';flag=true;checkAvailable($index,parent,x.Hostel,'',selectSeater,'','',selectedhType,'')" ng-init="selectedhType = (hlist | filter:{Hostel:x.Hostel} | unique:'HostelType')[0].HostelType">
+                                                            <option ng-repeat="x in hlist |filter: {Hostel:x.Hostel,HostelTypeF:true} |unique:'HostelType'" value="{{x.HostelType}}">{{x.HostelType}}</option>
+                                                        </select>
+                                                    </span>
+                                                    <span style="float: right; margin-top: 8px;">
+                                                        <a ng-show="flag==true" id="minus_{{parent}}" class="badge badge-danger text-white ml-1 text-right showonmobile" ng-click="flag=!flag"><i class="fa fa-minus"></i></a>
+                                                        <a ng-show="flag ==false" id="minus_{{parent}}" class="badge badge-success text-white ml-1 text-right showonmobile" ng-click="flag=!flag"><i class="fa fa-plus"></i></a>
+                                                    </span>
+                                                    <span class="text-right pull-right hideonmobile">
+                                                        <a ng-show="flag==true" id="minus_{{parent}}" class="btn btn-danger btn-sm text-white ml-1 text-right" ng-click="flag=!flag"><i class="fa fa-minus"></i></a>
+                                                        <a ng-show="flag ==false" id="minus_{{parent}}" class="btn btn-info btn-sm text-white ml-1 text-right" ng-click="flag=!flag"><i class="fa fa-plus"></i></a>
+                                                    </span>
+                                                </div>
+                                               
+                                            </div>
+                                        </div>
+                                        <div class="card-body" ng-init="flag=false">
+                                            <div class="row">
+                                                <div class="col-md-3 col-sm-6 col-xl-3 mb-2">
+                                                    <div class="input-group input-group-sm">
+                                                        <select class="form-control dropdown" ng-model="selectSeater" id="seater_{{$index}}" ng-init="selectSeater = (hlist | filter:{Hostel:x.Hostel} | unique:'Seater')[0].Seater" ng-change="flag=true;checkAvailable($index,parent,x.Hostel,'',selectSeater,'','',selectedhType,'');">
+                                                            <option ng-repeat="x in hlist |filter:{Hostel:x.Hostel} |unique:'Seater'" value="{{x.Seater}}">{{x.Seater}}</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3 col-sm-6 col-xl-3 mb-2">
+                                                    <div class="input-group input-group-sm">
+                                                        <a href="#" class="btn btn-outline-info btn-shadow-info w-75 text-center" ng-click="flag=true;checkAvailable($index,parent,x.Hostel,'',selectSeater,'','',selectedhType,'');" style=" margin: 0 auto; width: 150px !important;">@*{{(seat[$index] |filter:{Hostel:x.Hostel}).length}}*@ {{getAvailableRooms(seat[$index] |filter:{Hostel:x.Hostel},floor)==0 ? 'Get' : getAvailableRooms(seat[$index] |filter:{Hostel:x.Hostel},floor)}}&nbsp;Availability&nbsp; <div class="spinner-border text-danger hide" style="font-size: 10px; width: 1rem; height: 1rem; " id="load_{{$index}}"></div><i class="ion-refresh" ng-show="!loaderTrial"></i></a>
+                                                        <a ng-show="flag==true && false" id="minus_{{parent}}" class="btn btn-danger btn-sm text-white ml-1" ng-click="flag=!flag"><i class="fa fa-search-minus"></i></a>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3 col-sm-6 col-xl-3 mb-2" ng-show="flag==true">
+                                                    <input type="text" class="form-control input-sm" placeholder="Room No" ng-model="hlist[parent].rm" style="height: calc(2rem + 2px); padding: .375rem .75rem; font-size: 13px;"/>
+                                                </div>
+                                                <div class="col-md-3 col-sm-6 col-xl-3 mb-2" ng-show="flag==true">
+                                                    <select class="form-control dropdown" id="floor" ng-model="floor"  style="height: calc(2rem + 2px); padding: .375rem .75rem; font-size: 13px;">
+                                                        <option value="">Floor</option>
+                                                        <option ng-repeat="x in seat[$index] |filter:{Hostel:x.Hostel} |unique:'Floor'" value="{{x.Floor}}">{{x.Floor}}</option>
+                                                    </select>
+                                                </div>
+
+                                                </div>
+                                         
+                                            <div class="mt-4" ng-show="flag==true">
+                                                <hr ng-show="(seat[$index] |filter:{Floor:floor,RoomNo:hlist[parent].rm}).length>0"/>
+                                                @*<div class="spinner-border text-info hide" id="load_{{$index}}"></div>*@
+                                                <div class="row">
+                                                    <div class="col-sm-12 col-md-6 col-lg-6 col-xl-4 mb-4" ng-repeat="x in seat[$index] |filter:{Floor:floor,RoomNo:hlist[parent].rm}" ng-init="seatparent=$index" style="padding-left: 8px; padding-right: 8px;">
+                                                        <div class="card-shadow-primary card card-body subjectCard" style="padding:0.5rem !important">
+                                                            <div class="row">
+                                                                <div class="col-sm-3 col-md-3 col-lg-3 col-xl-3 mobileCompet">
+                                                                    <div style="height:100%;">
+                                                                        <span class="customImg customImg-danger" style="font-size:larger !important;font-weight:bold;"><span style="margin-top: 21px; color: #46aef7; text-align: center; ">{{x.RoomNo}}</span><span style="font-size:10px">Room No</span></span>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-sm-9 col-md-9 col-lg-9 col-xl-6 mobileCompet" style=" padding: 8px;">
+                                                                    <div class="widget-content p-0">
+                                                                        <div class="">
+                                                                            <div style="text-decoration:unset; color:unset;" id="query_{{$index}}">
+                                                                                <div class="widget-content-left">
+                                                                                    <div class="row">
+                                                                                        <div class="col-md-12" style=" padding: 0px 0px 0px 21px;">
+                                                                                            <div class="row">
+                                                                                                <div class="col-md-12" ng-repeat="y in x.RoomDetails" ng-init="bedparent=$index" style=" display: inline-flex; padding: 0 0 0px 16px;">
+                                                                                                    <div class="widget">
+                                                                                                        <span class="pull-left">
+                                                                                                            <span class="fa fa-chair"></span> <a ng-click="booknowClk(x.Hostel,x.RoomNo,x.Seater,y.SeatNo,x.Floor,x.HostelType,y.hid);" ng-if="y.Status=='Vacant'" class="badge badge-info text-capitalize text-white ml-1" style="cursor: pointer; background:#2f9fdfeb;" data-toggle="modal" data-target="#exampleModal" title="Bed No  {{y.SeatNo}} ">
+                                                                                                                <span class="text-bold ml-1">Bed  {{y.SeatNo}} </span> | Book Now
+                                                                                                            </a>
+                                                                                                        </span>
+                                                                                                    </div>
+                                                                                                    <div class="popover__wrapper">
+                                                                                                        <a ng-show="y.Status!='Vacant'" class="badge badge-danger btn-sm text-capitalize text-white ml-1" ng-mouseover="showPopover=true;" ng-mouseleave="showPopover=false;">
+                                                                                                            <span class="text-bold  ml-1">Bed {{y.SeatNo}} </span> | Booked
+                                                                                                        </a>
+                                                                                                        <div class="popover__content">
+                                                                                                            <span class="text-white-50">Bed : {{y.SeatNo}}</span><br />
+                                                                                                            <span>{{ y.StudentName }}</span><br /><span>{{ y.Course }} ( {{y.Year}} Year ) </span>
+                                                                                                        </div>
+                                                                                                    </div>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-sm-12 col-md-12 col-lg-12 col-xl-3 mobileCompet text-center" style="padding: 7px; align-content: center; ">
+                                                                    <span style="font-size: 17px; font-weight: 700; color: #3fa7e2; animation: scalePulse 0.2s"><i class="fa fa-rupee-sign"></i> {{requiredFees}}</span>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <!--<div class="col-md-3" ng-repeat="x in seat[$index] |filter:{Floor:floor,RoomNo:hlist[parent].rm}" ng-init="seatparent=$index">
+        <div class="card mb-2 customCard">
+            <div class="card-body">
+                Room No: <span class="text-primary text-bold">{{x.RoomNo}}</span>
+                <div ng-repeat="y in x.RoomDetails" ng-init="bedparent=$index">
+                    <div style="display:inline-block" ng-class="{'mb-2':x.Seater!='1-Seater'}" class="input-group input-group-sm">-->
+                                                    @*<span class="badge badge-pill" ng-class="{'badge-success':y.Status=='Vacant','badge-danger':y.Status!='Vacant'}"></span>*@
+                                                    <!--<a ng-click="booknowClk(x.Hostel,x.RoomNo,x.Seater,y.SeatNo,x.Floor,x.HostelType,y.hid);" ng-if="y.Status=='Vacant'" class="badge badge-success text-capitalize text-white ml-1" style="cursor:pointer" data-toggle="modal" data-target="#exampleModal" title="Bed No  {{y.SeatNo}} ">
+                                <span class="text-bold ml-1">Bed  {{y.SeatNo}} </span> | Book Now
+                            </a>
+
+                            <div class="popover__wrapper">
+                                <a ng-show="y.Status!='Vacant'" class="badge badge-danger btn-sm text-capitalize text-white ml-1" ng-mouseover="showPopover=true;" ng-mouseleave="showPopover=false;">
+                                    <span class="text-bold  ml-1">Bed {{y.SeatNo}} </span> | Booked
+                                </a>
+                                <div class="popover__content">
+                                    <span class="text-white-50">Bed : {{y.SeatNo}}</span><br />
+                                    <span>{{ y.StudentName }}</span><br /><span>{{ y.Course }} ( {{y.Year}} Year ) </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>-->
+                                                    <div class="col-md-12 text-center" ng-if="seat[$index].length==0 || (seat[$index] |filter:{Floor:floor,RoomNo:hlist[parent].rm}).length==0">
+                                                        <span colspan="2" align="center">
+                                                            <span class="text-bold text-danger">Sorry !! No Room Available</span>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                                <div class="text-center mbg-3 alert alert-info alert-dismissible fade show mt-2 ml-3 mr-5" ng-if="(seat[$index] |filter:{Floor:floor,RoomNo:roomno}).length==0">
+                                                    No beds are available for the filter(s) you have entered.
+                                                </div>
+                                            </div>
+                                            </div>
+
+                                    </div>
+
+                                    <div class="mbg-3 alert alert-info alert-dismissible fade show mt-1 ml-1 mr-1" ng-if="(hlist |filter:{Hostel:hostel1} |filter:{HostelF:true,HostelTypeF:true} |unique:'Hostel').length==0">
+                                        No hostels are available for the filter(s) you have selected.
+                                    </div>
+                                </div>
+
+
+
+                            </div>
+                        </div>
+                        <div class="app-inner-layout__sidebar card bg-white">
+                            <div class="app-inner-layout__sidebar-header">
+                                <span class="slideButton toggled custom-anim" ng-click="toggleSlide()">
+                                    <i class="fa fa-caret-right"></i>
+                                </span>
+                                <ul class="nav flex-column " style="background: #d0eeff; ">
+                                    <li class="pt-4 pl-3 pr-3 pb-3 nav-item hide">
+                                        <div class="input-group">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text">
+                                                    <i class="fa fa-search"></i>
+                                                </div>
+                                            </div>
+                                            <input placeholder="Search..." type="text" ng-model="fname" class="form-control">
+                                        </div>
+                                    </li>
+                                    <li class="nav-item-header nav-item text-capitalize bg-arielle-smile text-white" style="background: #ffffff !important; color: #5c657d !important; font-size: 13px;"><i class="fa fa-filter"></i> Refine Results</li>
+                                </ul>
+                            </div>
+                            <ul class="nav flex-column" style="background: #ebebeb; ">
+                                <li class="nav-item">
+                                    @*ng-repeat="x in comm | unique:'CommBy' | filter:fname | orderBy:'SendByName'"*@
+                                    <div class="widget-content p-0">
+                                        <div class="widget-content-wrapper">
+                                            <div class="widget-content">
+                                                <div class="widget-heading text-bold">Hostel Name</div>
+                                                <div class="widget-subheading">
+                                                    <div ng-repeat="x in hlist |unique:'Hostel'" class="mt-1 hosFilter" style="cursor: pointer; padding: 3px 7px; background: aliceblue; border-radius: 5px; ">
+                                                        <div class="custom-control custom-checkbox">
+                                                            <input type="checkbox" id="id_{{$index}}" class="custom-control-input" ng-true-value="true" ng-false-value="false" ng-model="x.HostelF" ng-click="HostelChkClick('Hostel',x.Hostel,x.HostelF);">
+                                                            <label class="custom-control-label" for="id_{{$index}}">{{x.Hostel}}</label>                                                            
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <div class="widget-content p-0">
+                                        <div class="widget-content-wrapper">
+                                            <div class="widget-content">
+                                                <div class="widget-heading text-bold">Hostel Type</div>
+                                                <div class="widget-subheading">
+                                                    <div ng-repeat="x in hlist |filter:{HostelF:true} |unique:'HostelType'" class="mt-1">
+                                                        <div class="custom-control custom-checkbox">
+                                                            <input type="checkbox" id="id2_{{$index}}" class="custom-control-input" ng-model="x.HostelTypeF" ng-click="HostelChkClick('HostelType',x.HostelType,x.HostelTypeF);">
+                                                            <label class="custom-control-label" for="id2_{{$index}}">{{x.HostelType}}</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button type="button" tabindex="0" class="dropdown-item"></button>
+                                </li>
+
+                            </ul>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="card mb-2">
+                <div class="card-header">
+                    <i class="header-icon icon-gradient lnr-home bg-malibu-beach"></i> Hostel Booking
+                </div>
+                <div class="card-body">
+                     @if (ViewBag.AnyPending != "")
+                     {
+                         if (ViewBag.AnyPending.ToString().Contains("$"))
+                         {
+                            <div class="mbg-3 alert alert-info alert-dismissible fade show mt-1">
+                                <h6 class="text-bold">Recent Booking Activity</h6><hr />
+                                <b>Hostel Name : </b>@ViewBag.AnyPending.ToString().Split('$')[0]<br />
+                                <b>Floor : </b>@ViewBag.AnyPending.ToString().Split('$')[1] <span>( <b>Room Type </b>: @ViewBag.AnyPending.ToString().Split('$')[3] )</span><br />
+                                <b>Room No : </b>@ViewBag.AnyPending.ToString().Split('$')[2] <span>( <b>Seat/Bed No. </b>: @ViewBag.AnyPending.ToString().Split('$')[4] )</span><br />
+                                <b>Room Status : </b>@ViewBag.AnyPending.ToString().Split('$')[5] <span>( <b class="text-bold text-danger">Your Payment Status : Pending </b> )</span><br />
+                            </div>
+                            <hr />
+                            <a class="btn btn-wide btn-danger text-white btn-shadow-danger pull-right" style="cursor:pointer" ng-click="deletePendingTemp();">Ignore & Go For Another Booking </a>
+                         }
+                         else
+                         {
+                            <div class="alert alert-danger">
+                                @Html.Raw(ViewBag.AnyPending)
+                            </div>
+                         }
+
+                     }
+
+                </div>
+            </div>
+        }
+    }
+   
+</div>
+
+@section MyModal
+    {
+    <style>
+        #exampleModal{
+            padding-right:0px !important;
+        }
+        
+    </style>
+    <div ng-controller="bookingCtrlModal" ng-cloak>
+        
+        <div class="modal fade" id="exampleModal" data-backdrop="static" data-keyboard="false" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" style="padding-right:0px;">
+            <div class="modal-dialog modal-lg" style="max-width: 95%;">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel"> <i class="fa fa-hand-point-right"></i> Book My Hostel</h5>
+                        <button type="button" class="close" id="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body"> 
+                        <div style="position: relative; overflow: hidden; width: auto;" class="scrollbar-container">
+                            <div class="card mb-2 bg-malibu-beach text-white">
+                                <div class="p-2">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <span class="text-bold">Hostel :</span> <span>{{hostelM}} <span class="badge badge-light">{{seaterM}} </span></span>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <span class="text-bold">Floor :</span> <span>{{floorM}}  <span class="badge badge-light">Room No : {{roomnoM}} / Bed : {{bednoM}} )</span></span>
+                                        </div>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                            <div style="border:1px solid #4facfe; padding:5px;" ng-show="showAlert2=='No'" >
+                                <div class="widget-heading text-bold bg-malibu-beach p-1"><span class="text-white text-bold">Read All Rules Carefully & Mark (<i class="fa fa-check text-danger"></i>) Tick For Acceptance</span></div>
+                                <div class="widget-subheading" style="height:150px;overflow-x:auto;overflow-y:auto">
+                                    <div ng-repeat="x in lrule" class="mt-1">
+                                        @*<div class="custom-control custom-checkbox">
+                                            <input type="checkbox" id="rule_{{$index}}" class="custom-control-input" name="chk">
+                                            <label class="custom-control-label" for="rule_{{$index}}">{{x}}</label>
+                                        </div>*@
+                                        <span><b>{{$index+1}} .</b> {{x}}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="alert alert-danger" ng-show="showAlert2=='Yes'">
+                                <h6>Alert</h6><hr />
+                                {{alertMessage2}}
+                            </div>
+                            
+                            
+                            <div ng-show="showAlert2=='No'">
+                                <div class="mt-2">
+                                    <div class="custom-control custom-checkbox">
+                                        <input id="Checkbox1" ng-model="Checkbox1" ng-true-value="'YES'" ng-false-value="'NO'" type="checkbox" class="custom-control-input" name="chk">
+                                        <label class="custom-control-label text-bold text-primary" for="Checkbox1">I have read and agree with all rules and regulations mentioned above.</label>
+                                    </div>
+
+                                </div>
+                                <div class="card mb-2 mt-2 bg-malibu-beach text-white">
+                                    <div class="p-2">
+                                        <div class="row">
+                                            <div class="col-md-3">
+                                                <span class="text-bold">@(HttpContext.Current.Session["AddType"].ToString() == "Old" ? "Required Fee" : "Token Amount" ) </span><span class="badge badge-light">{{amt.split('$')[0]}} </span>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <span class="text-bold">Deposited </span> <span class="badge badge-light">{{amt.split('$')[1]}}</span>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <span class="text-bold"><span ng-class="{'text-danger':amt.split('$')[2].toString().indexOf('-')==-1}">{{amt.split('$')[2].toString().indexOf('-')!=-1?'Previous Balance':'Previous Dues'}}</span>  </span> <span><span class="badge" ng-class="{'text-white badge-danger':amt.split('$')[2].toString().indexOf('-')==-1,'badge-light':amt.split('$')[2].toString().indexOf('-')!=-1}">{{prevBalance}}</span></span>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <span class="text-bold">Min. Payable</span> <span><span class="badge badge-light">{{payble}}</span></span>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row text-center" ng-show="showAlert2=='No'">
+                                <div class="col-md-3 text-center"></div>
+                                    <div class="col-md-2 text-center">
+                                        <div style="margin-top: -5px;" id="captcha"></div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="input-group input-group-sm">
+                                                    <img src="~/Content/Image/Refresh-512.png" style="cursor:pointer" onclick="createCaptcha();" height="35px" width="35px" class="mr-2" />
+                                                    <input type="text" style="width:80%" class="form-control" autocomplete="off" placeholder="Enter Captcha" id="cpatchaTextBox" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3 text-center">
+                                        <button ng-click="pay();" ng-if="payble>0" class="btn btn-success btn-sm btn-shadow-success w-100 mt-1"> Pay {{amt.split('$')[3]}}</button>
+                                        <button ng-if="payble<=0" ng-click="booknow();" class="btn btn-success btn-sm btn-shadow-success w-100 mt-1"> Book Now</button>
+                                        
+                                        @*@if (Session["AllowOfflineBooking"].ToString().Equals("Yes"))
+                                            {
+                                                <button ng-click="booknow();" class="btn btn-success btn-sm btn-shadow-success w-100 mt-1"> Book Now</button>
+                                            }
+                                            else
+                                            {
+
+                                                <button ng-click="pay();" ng-if="amt!='0'" class="btn btn-success btn-sm btn-shadow-success w-100 mt-1"> Pay {{amt}}</button>
+                                            }*@
+                                    </div>
+                                </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer hide">
+                        <button type="button" class="btn btn-danger btn-sm" id="closeM" data-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="exampleModalWaiting" data-backdrop="static" data-keyboard="false" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg" >
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel"> <i class="fa fa-hand-point-right"></i>Preference Hostel</h5>
+                        <div class="spinner-border text-info" id="loadw"></div>
+                        <button type="button" class="close" id="close2" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div style="position: relative; overflow: hidden; width: auto;" class="scrollbar-container">
+
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <span class="text-danger">* We Allow Only 4 Preferences</span><br />
+                                    <span class="text-warning">* Read All Instructions Carefully</span>
+                                </div>
+                            </div>
+                            <div class="row" ng-show="waittbl=='No'">
+                                <div class="col-md-3">
+                                    <div class="input-group input-group-sm mt-1">
+                                        <select class="form-control" ng-model="hostelW" id="hostelW">
+                                            <option value="">Hostel</option>
+                                            <option ng-repeat="x in wlist |unique:'Hostel'" value="{{x.Hostel}}">{{x.Hostel}}</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <div class="input-group input-group-sm mt-1">
+                                        <select class="form-control" ng-model="typeW" id="typeW" ng-disabled="hostelW==undefined">
+                                            <option value="">Type</option>
+                                            <option ng-repeat="x in wlist |filter:{Hostel:hostelW} | unique:'HostelType'" value="{{x.HostelType}}">{{x.HostelType}}</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="input-group input-group-sm mt-1">
+                                        <select class="form-control" ng-model="floorW" id="floorW" ng-disabled="hostelW==undefined && floorW==undefined">
+                                            <option value="">Floor</option>
+                                            <option ng-repeat="x in wlist |filter:{Hostel:hostelW} |unique:'Floor'" value="{{x.Floor}}">{{x.Floor}}</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-2">
+                                    <div class="input-group input-group-sm mt-1">
+                                        <select class="form-control" ng-model="seaterW" id="seaterW" ng-disabled="hostelW==undefined && floorW==undefined && typeW==undefined">
+                                            <option value="">Seater</option>
+                                            <option ng-repeat="x in wlist |filter:{HostelType:typeW,Hostel:hostelW,Floor:floorW} |unique:'Seater'" value="{{x.Seater}}">{{x.Seater}}</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-2 mt-1">
+                                    <button class="btn btn-info btn-shadow-info btn-wide btn-sm w-100" ng-click="addlist();"><i class="fa fa-plus-circle"></i> Add</button>
+                                </div>
+                            </div>
+
+                            <div class="row mt-1">
+                                <div class="col-md-12">
+                                    <table class="table table-bordered w-100">
+                                        <thead class="bg-malibu-beach text-white">
+                                            <tr>
+                                                <th style="width:10px" class="text-center">#</th>
+                                                <th class="text-center">Hostel</th>
+                                                <th class="text-center">Type</th>
+                                                <th class="text-center">Floor</th>
+                                                <th class="text-center">Seater</th>
+                                                <th class="text-center">Price</th>
+                                                <th ng-if="waittbl=='No'"></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr ng-repeat="x in wait">
+                                                <td>{{$index+1}}</td>
+                                                <td>{{x.hostel}}</td>
+                                                <td align="center">{{x.type}}</td>
+                                                <td>{{x.floor}}</td>
+                                                <td align="center">{{x.seater}}</td>
+                                                <td align="center"><span class="badge badge-pill badge-primary">{{x.price}}</span> </td>
+                                                <td ng-if="waittbl=='No'" align="center"><span ng-click="deleteW($index);" ng-if="waittbl=='No'" title="Click here to delete"><i class="lnr-trash text-bold text-danger"></i></span></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <button ng-if="wait.length>0 && waittbl=='No'" style="min-width:150px" type="button" ng-click="paywait();" title="Click here to pay {{amtW}}" class="btn btn-success btn-shadow btn-sm btn-wide pull-right">Pay {{amtW}}</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-danger btn-sm" id="closeM" data-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+   
+
+    @*<script src="~/Scripts/MyAngularScript/HostelBook.js"></script>*@
+<script>
+    app.filter('unique', function () {
+        return function (items, filterOn) {
+            if (filterOn === false) {
+                return items;
+            }
+            if ((filterOn || angular.isUndefined(filterOn)) && angular.isArray(items)) {
+                var hashCheck = {}, newItems = [];
+
+                var extractValueToCompare = function (item) {
+                    if (angular.isObject(item) && angular.isString(filterOn)) {
+                        return item[filterOn];
+                    } else {
+                        return item;
+                    }
+                };
+
+                angular.forEach(items, function (item) {
+                    var valueToCheck, isDuplicate = false;
+
+                    for (var i = 0; i < newItems.length; i++) {
+                        if (angular.equals(extractValueToCompare(newItems[i]), extractValueToCompare(item))) {
+                            isDuplicate = true;
+                            break;
+                        }
+                    }
+                    if (!isDuplicate) {
+                        newItems.push(item);
+                    }
+                });
+                items = newItems;
+            }
+            return items;
+        };
+    });
+    app.directive('bsPopover', function () {
+        return function (scope, element, attrs) {
+            element.find("a[rel=popover]").popover({ placement: 'bottom', html: 'true' });
+        };
+    });
+    app.service("sampleService", function () {
+        this.user = { hostelM: '', roomnoM: '', bednoM: '', seaterM: '', floorM: '', hosteltypeM: '', hid: '' }
+        this.rule = [];
+        this.FeeAmount = "";
+        this.showAlert = "No";
+        this.alertMessage = "";
+        this.pIndex = 0;
+    });
+    app.controller("bookingCtrl", function ($scope, myService, sampleService, $rootScope) {
+
+        $scope.list = [];
+        $scope.hlist = [];
+        $scope.slist = [];
+        $scope.lrule = [];
+        $scope.seat = {};
+        $scope.call = -1;
+        //$scope.amt = "0";
+        $scope.b = "";
+        $scope.waittbl = "No"
+        $scope.wlist = [];
+        $scope.showPopover = false;
+        $scope.wait = [];
+        $scope.msg = "";
+        $scope.msgHeader = "";
+        $scope.refTime = 0;
+        $scope.refTimeTemp = 0;
+        var pageInterVal = "";
+        var timerInterval = "";
+        $scope.getB = function () {
+            var Path = "/Hostel/GetHostelBasic";
+            var noP = "";
+            var feeSp = myService.UserLogin(noP, Path);
+            feeSp.then(function success(d) {
+                if (d.data.toString() === "Logout") {
+                    location.reload(true);
+                }
+                $scope.list = d.data.list;
+                $scope.hlist = d.data.hlist;
+                $scope.originalHlist = d.data.hlist;
+                $scope.lrule = d.data.rule;
+                $scope.b = d.data.barred;
+                $scope.msg = d.data.MsgText;;
+                $scope.msgHeader = d.data.MsgCat;
+                $scope.refTime = d.data.time;
+                $scope.refTimeTemp = angular.copy($scope.refTime);
+                $("#load").hide();
+                if ($scope.msgHeader == 'Ok') {
+                    if ($scope.hlist.length == 0 && $scope.list.length == 0) {
+                        $("#bookAlert").show();
+                    }
+                    if ($scope.hlist.length > 0) {
+                        $("#mainw").show();
+                    }
+                }
+
+                //Refresh the page
+
+                if (parseInt($scope.refTime) > 0) {
+                    timerInterval = setInterval(function () {
+                        $scope.refTimeTemp = angular.copy(parseInt($scope.refTimeTemp) - 1);
+                        if (parseInt($scope.refTimeTemp) <= 0) {
+                            clearInterval(this);
+                            location.reload(true);
+                        }
+                        $("#sTime").text($scope.refTimeTemp);
+                    }, 1000);
+                }
+
+                //var today = new Date();
+                //var date = today.getFullYear() + '-' + (today.getMonth() + 1) + '-' + today.getDate();
+                //const second = 1000,
+                //      minute = second * 60,
+                //      hour = minute * 60,
+                //      day = hour * 24;
+                //let countDown = new Date('Sep 30, 2020 00:00:00').getTime(),
+                //    x = setInterval(function () {
+                //        let now = new Date().getTime(),
+                //            distance = countDown - now;
+                //        document.getElementById('days').innerText = Math.floor(distance / (day)),
+                //          document.getElementById('hours').innerText = Math.floor((distance % (day)) / (hour)),
+                //          document.getElementById('minutes').innerText = Math.floor((distance % (hour)) / (minute)),
+                //          document.getElementById('seconds').innerText = Math.floor((distance % (minute)) / second);
+                //    }, second)
+
+
+
+
+
+            }, function error(d) {
+                console.log("Error in HostelBooking -> loadB Function");
+            });
+        }
+
+        $scope.getB();
+        $rootScope.$on("LoadBasic", function () {
+            $scope.getB();
+        });
+        $scope.loaderTrial = false;
+        $scope.checkAvailable = function (indx, pindex, Hostel, RoomNo, Seater, SeatNo, Floor, HostelType, hid) {
+            $scope.loaderTrial = true;
+            hid = $scope.hid;
+            if (true) {
+                $scope.parentIndx = pindex;
+                //$("#load_" + indx).show();
+                $("#load_" + indx).css('display', 'inline-flex');
+                $scope.hlist[pindex].rm = "";
+                var Path = "/Hostel/GetHostelSeat";
+                var noP = {
+                    Hostel: $("#hostel_" + indx).text(),
+                    HostelType: $("#hosteltype_" + indx).val(),
+                    Seater: $("#seater_" + indx + " option:selected").val(),
+                };
+                var feeSp = myService.UserLogin(noP, Path);
+                feeSp.then(function success(d) {
+                    if (d.data.toString() === "Logout") {
+                        location.reload(true);
+                    }
+                    $scope.loaderTrial = false;
+                    $scope.seat[pindex] = d.data;
+                    $scope.booknowClk(Hostel,RoomNo,Seater,SeatNo, Floor, HostelType,hid);
+                    $("#load_" + indx).hide();
+                }, function error(d) {
+                    console.log("Error in HostelBooking -> checkAvailable Function");
+                });
+            }
+        }
+
+        $scope.HostelChkClick = function (type, hostel, vl) {
+            angular.forEach($scope.hlist, function (value, key) {
+                if (type === 'Hostel') {
+                    if (value.Hostel === hostel) {
+                        if (vl == true)
+                            value.HostelF = false;
+                        else
+                            value.HostelF = true;
+                    }
+                }
+                if (type === 'HostelType') {
+                    if (value.HostelType === hostel) {
+                        if (vl == true)
+                            value.HostelTypeF = false;
+                        else
+                            value.HostelTypeF = true;
+                    }
+                }
+            });
+        }
+
+        $scope.booknowClk = function (Hostel, RoomNo, Seater, BedNo, Floor, HostelType, Hidp) {
+
+            sampleService.user.hostelM = Hostel;
+            sampleService.user.roomnoM = RoomNo;
+            sampleService.user.bednoM = BedNo;
+            sampleService.user.seaterM = Seater;
+            sampleService.user.floorM = Floor;
+            sampleService.user.hosteltypeM = HostelType;
+            sampleService.user.hid = Hidp;
+            sampleService.rule = $scope.lrule;
+            sampleService.pIndex = $scope.parentIndx;
+
+            $("#cpatchaTextBox").val("");
+            createCaptcha();
+
+            var Path = "/Hostel/GetHostelFee";
+            var noP = {
+                HostelType: HostelType,
+                Seater: Seater,
+                hid: $scope.hid = Hidp,
+                Hostel: Hostel,
+            };
+            var feeSp = myService.UserLogin(noP, Path);
+            feeSp.then(function success(d) {
+                
+                //console.log("df=", $scope.requiredFees, d.data.split['$'][0])
+                if (d.data.toString().indexOf('Sorry') != -1) {
+                    sampleService.showAlert = "Yes";
+                    sampleService.alertMessage = d.data;
+                 
+                   
+                    //alert(sampleService.showAlert + "#" + d.data);
+                    $scope.$emit("MyFunction");
+                    $scope.getB();
+                }
+                else {
+                    sampleService.FeeAmount = d.data;
+                    $scope.$emit("MyFunction");
+                    sampleService.showAlert = "No";
+                    if (d.data && d.data.indexOf('$') != -1) {
+                        $scope.requiredFees = d.data.split('$')[0];
+                    } else {
+                        $scope.requiredFees = "";
+                    }
+                }
+            }, function error(d) {
+                console.log("Error in HostelBooking -> booknowClk Function");
+            });
+
+        }
+        $scope.getwait = function () {
+            $scope.$emit("LoadWaitList");
+
+        }
+        $scope.deletePendingTemp = function () {
+            if (confirm("Are You Sure To Proceed ?")) {
+                var Path = "/Hostel/deleteTempRecord";
+                var noP = {};
+                var feeSp = myService.UserLogin(noP, Path);
+                feeSp.then(function success(d) {
+                    if (d.data.toString() === "Logout") {
+                        location.reload(true);
+                        return false;
+                    }
+                    alert(d.data);
+                    location.reload(true);
+                }, function error(d) {
+                    console.log("Error in HostelBooking -> deletePendingTemp Function");
+                });
+            }
+        }
+
+        {
+
+        $scope.toggleSlide = function () {
+            if ($('.slideButton').hasClass('toggled')) {
+                $('.slideButton').removeClass('toggled');
+                $('.slideButton i').removeClass('fa-caret-right');
+                $('.slideButton i').addClass('fa-caret-left');
+                $('.app-inner-layout__sidebar').css('right', '-275px');
+                $('.slideButton i').css('right', '-275px');
+
+            } else {
+                $('.slideButton').addClass('toggled');
+                $('.slideButton i').addClass('fa-caret-right');
+                $('.slideButton i').removeClass('fa-caret-left');
+                $('.app-inner-layout__sidebar').css('right', '0');
+                $('.slideButton i').css('right', '0');
+            }
+        }
+        $scope.hlist = angular.copy($scope.originalHlist);
+        $scope.showSeater = function (seaterNumber) {
+            console.log(seaterNumber);
+
+            if (!seaterNumber) {               
+                $scope.hlist = angular.copy($scope.originalHlist);
+                return;
+            }
+
+            // Filter the list but keep selectedSeater intact
+            $scope.hlist = $scope.originalHlist.filter(function (item) {
+                var num = seaterNumber.toString();
+                var seaterNum = item.Seater.split('-')[0];                
+                return seaterNum === num;
+            });
+            };
+            $scope.getAvailableRooms = function (hostal, floor) {
+                let availableRooms = 0;
+                let flag = false;
+                let tempHostal = hostal || [];
+                const hasValidFloor = (floor !== undefined && floor !== null && floor !== '');
+                if (tempHostal.length > 0) {
+                    angular.forEach(tempHostal, function (room) {
+                        if (room.RoomDetails && Array.isArray(room.RoomDetails)) {
+                            room.RoomDetails.forEach(seat => {
+                                flag = true;
+                                if (seat.Status === "Vacant") {
+                                    if (!hasValidFloor) {
+                                        availableRooms++;
+                                    }
+                                    else if (room.Floor === floor) {
+                                        availableRooms++;
+                                    }
+                                }
+                            });
+                        }
+                    });
+                }
+
+                if (flag) {
+                    return availableRooms;
+                }
+                return "";
+
+            };
+
+            $(document).ready(function () {
+            $('.showSeater').on('click', function () {                
+                $('.showSeater').removeClass('active');                
+                $(this).addClass('active');
+            });
+        });
+
+        }
+    });
+
+    app.controller("bookingCtrlModal", function ($scope, myService, sampleService, $rootScope) {
+
+        $scope.lrule = [];
+        $scope.amt = "0";
+        $scope.b = "";
+        $scope.waittbl = "No"
+        $scope.wlist = [];
+        $scope.showPopover = false;
+        $scope.wait = [];
+        $scope.showAlert2 = "No";
+        $scope.payble = 0;
+        $scope.prevBalance = 0;
+
+        $rootScope.$on("MyFunction", function () {
+
+            $scope.hostelM = sampleService.user.hostelM;
+            $scope.roomnoM = sampleService.user.roomnoM;
+            $scope.bednoM = sampleService.user.bednoM;
+            $scope.seaterM = sampleService.user.seaterM;
+            $scope.floorM = sampleService.user.floorM;
+            $scope.hosteltypeM = sampleService.user.hosteltypeM;
+            $scope.hid = sampleService.user.hid;
+            $scope.lrule = sampleService.rule;
+            $scope.amt = sampleService.FeeAmount;
+            $scope.parentIndx = sampleService.pIndex;
+            $scope.showAlert2 = sampleService.showAlert;
+            $scope.alertMessage2 = sampleService.alertMessage;
+            if (parseInt($scope.amt.split('$')[3]) <= 0) {
+                $scope.payble = 0;
+            } else {
+                $scope.payble = parseInt($scope.amt.split('$')[3]);
+            }
+
+            if ($scope.amt.split('$')[2].toString().indexOf('-') != -1) {
+                $scope.prevBalance = -(parseInt($scope.amt.split('$')[2]));
+
+            } else {
+                $scope.prevBalance = parseInt($scope.amt.split('$')[2]);
+
+            }
+
+        });
+        $scope.pay = function () {
+
+            //var chk = 0;
+            //var items = document.getElementsByName('chk');
+            //var selectedItems = 0;
+            //for (var i = 0; i < items.length; i++) {
+            //    if (items[i].type == 'checkbox' && items[i].checked == true)
+            //        selectedItems = selectedItems + 1;
+            //}
+            //if ($scope.lrule.length != selectedItems) {
+            //    alert("Please Read All The Hostel Rules And Accept");
+            //    return false;
+            //}
+            if ($scope.Checkbox1 == "NO" || $scope.Checkbox1 == undefined) {
+                alert("Please Check In Agreement");
+                return false;
+            }
+            if (document.getElementById("cpatchaTextBox").value == "") {
+                alert("Please Enter Valid Captcha");
+                document.getElementById("cpatchaTextBox").focus();
+                return false;
+            }
+            if (validateCaptcha() === "success") {
+                if (confirm("Are You Sure To Pay For Booking Hostel ?")) {
+                    var Path = "/Hostel/PayNow";
+                    var noP = {
+                        HostelType: $scope.hosteltypeM,
+                        Seater: $scope.seaterM,
+                        hid: $scope.hid,
+                        Hostel: $scope.hostelM,
+                    };
+                    var feeSp = myService.UserLogin(noP, Path);
+                    feeSp.then(function success(d) {
+                        if (d.data.toString() === "Logout") {
+                            location.reload(true);
+                        }
+                        if (d.data.toString().indexOf('Ok:') != -1) {
+                            openMyPayPopUp(d.data.toString().replace("Ok:", ""), 0, 0);
+                            $("#close").click();
+                            window.location = "/FeeSubmit/RedirectRequest";
+                        }
+                        else {
+                            //$scope.seat[$scope.parentIndx] = "";
+                            $("#minus_" + $scope.parentIndx)[0].click();
+                            $("#close").click();
+                            $scope.$emit("LoadBasic");
+                            alert(d.data);
+                        }
+                    }, function error(d) {
+                        console.log("Error in HostelBooking -> PayNow Function");
+                    });
+                }
+            } else {
+                alert("Please Enter Valid Captcha");
+                createCaptcha();
+                document.getElementById("cpatchaTextBox").value = "";
+                document.getElementById("cpatchaTextBox").focus();
+                return false;
+            }
+
+        }
+        $scope.booknow = function () {
+
+            //var chk = 0;
+            //var items = document.getElementsByName('chk');
+            //var selectedItems = 0;
+            //for (var i = 0; i < items.length; i++) {
+            //    if (items[i].type == 'checkbox' && items[i].checked == true)
+            //        selectedItems = selectedItems + 1;
+            //}
+            //if ($scope.lrule.length != selectedItems) {
+            //    alert("Please Read All The Hostel Rules And Accept");
+            //    return false;
+            //}
+            if ($scope.Checkbox1 == "NO" || $scope.Checkbox1 == undefined) {
+                alert("Please Check In Agreement");
+                return false;
+            }
+            if (validateCaptcha() === "success") {
+                if (confirm("Are You Sure To Book This Hostel ?")) {
+                    var Path = "/Hostel/BookHostelOffline";
+                    var noP = {
+                        HostelType: $scope.hosteltypeM,
+                        Seater: $scope.seaterM,
+                        hid: $scope.hid,
+                        Hostel: $scope.hostelM,
+                    };
+                    var feeSp = myService.UserLogin(noP, Path);
+                    feeSp.then(function success(d) {
+                        if (d.data.toString() === "Logout") {
+                            location.reload(true);
+                            return;
+                        }
+                        if (d.data.toString().indexOf('Sorry') == -1) {
+                            $("#close").click();
+                            $scope.$emit("LoadBasic");
+                            alert(d.data);
+                        }
+                        else {
+                            $("#close").click();
+                            $scope.$emit("LoadBasic");
+                            alert(d.data);
+                        }
+                    }, function error(d) {
+                        console.log("Error in HostelBooking -> paywait Function");
+                    });
+                }
+            }
+            else {
+                alert("Please Enter Valid Captcha");
+                createCaptcha();
+                document.getElementById("cpatchaTextBox").value = "";
+                document.getElementById("cpatchaTextBox").focus();
+                return false;
+            }
+        }
+        $rootScope.$on("LoadWaitList", function () {
+            $scope.getwait();
+        });
+
+        $scope.getwait = function () {
+
+            var Path = "/Hostel/GetWait";
+            var noP = "";
+            var feeSp = myService.UserLogin(noP, Path);
+            feeSp.then(function success(d) {
+                $scope.wlist = d.data.list;
+                $scope.wait = d.data.waitlist;
+                if ($scope.wait.length > 0) {
+                    $scope.waittbl = "Yes";
+                }
+                $("#loadw").hide();
+
+            }, function error(d) {
+                console.log("Error in HostelBooking -> GetWait Function");
+            });
+        }
+        $scope.addlist = function () {
+            if ($scope.hostelW == undefined) {
+                alert("Please Select Hostel");
+                return false;
+            }
+            if ($scope.typeW == undefined) {
+                alert("Please Select Hostel Type");
+                return false;
+            }
+            if ($scope.floorW == undefined) {
+                alert("Please Select Floor");
+                return false;
+            }
+            if ($scope.seaterW == undefined) {
+                alert("Please Select Seater");
+                return false;
+            }
+            var ff = "No";
+            angular.forEach($scope.wait, function (cb, index) {
+                if (cb.hostel === $scope.hostelW && cb.type === $scope.typeW && cb.floor === $scope.floorW && cb.seater === $scope.seaterW) {
+                    ff = "Yes";
+                    return false;
+                }
+            });
+            if (ff == "Yes") {
+                alert("Duplicate Entry.Try Another");
+                return false;
+            }
+            if ($scope.wait.length == 4) {
+                alert("Sorry ! Maximum 4 Hostel Preference Allowed");
+                return false;
+            }
+            var Path = "/Hostel/GetHostelFee";
+            var noP = {
+                HostelType: $scope.typeW,
+                Seater: $scope.seaterW,
+            };
+            var feeSp = myService.UserLogin(noP, Path);
+            feeSp.then(function success(d) {
+                if (d.data.toString().indexOf('Sorry') != -1) {
+                    alert(d.data);
+                }
+                else {
+                    $scope.wait.push({ "hostel": $scope.hostelW, "type": $scope.typeW, "floor": $scope.floorW, "seater": $scope.seaterW, "price": d.data, "flag": 0 });
+                    $scope.amtW = Math.max.apply(Math, $scope.wait.map(function (item) { return item.price; }));
+                    $scope.hostelW = undefined;
+                    $scope.typeW = undefined;
+                    $scope.floorW = undefined;
+                    $scope.seaterW = undefined;
+
+                }
+            }, function error(d) {
+                console.log("Error in HostelBooking -> booknowClk Function");
+            });
+
+        }
+        $scope.deleteW = function (indx) {
+            $scope.wait.splice(indx, 1);
+        }
+        $scope.paywait = function () {
+            if (confirm("Are You Sure To Pay ?")) {
+                var Path = "/Hostel/PayWaitHostel";
+                var noP = $scope.wait;
+                var feeSp = myService.UserLogin(noP, Path);
+                feeSp.then(function success(d) {
+                    if (d.data.toString().indexOf('Ok:') != -1) {
+                        openMyPayPopUp(d.data.toString().replace("Ok:", ""), 0, 0);
+                        $("#close2").click();
+                        window.location = "/FeeSubmit/RedirectRequest";
+                    }
+                    else {
+                        alert(d.data);
+                    }
+                }, function error(d) {
+                    console.log("Error in HostelBooking -> paywait Function");
+                });
+            }
+        }
+    });
+
+    var code;
+    function createCaptcha() {
+        //clear the contents of captcha div first 
+        document.getElementById('captcha').innerHTML = "";
+        var charsArray = "01234ABCDEFGHIJKL56789MNOPQRSTUabcdefghVWXYZkmnpqrtu";
+        var lengthOtp = 5;
+        var captcha = [];
+        for (var i = 0; i < lengthOtp; i++) {
+            //below code will not allow Repetition of Characters
+            var index = Math.floor(Math.random() * charsArray.length + 1); //get the next character from the array
+            if (captcha.indexOf(charsArray[index]) == -1)
+                captcha.push(charsArray[index]);
+            else i--;
+        }
+        var canv = document.createElement("canvas");
+        canv.id = "captcha";
+        canv.width = 100;
+        canv.height = 50;
+        var ctx = canv.getContext("2d");
+        ctx.font = "25px Georgia";
+        ctx.strokeText(captcha.join(""), 0, 30);
+        code = captcha.join("");
+        document.getElementById("captcha").appendChild(canv);
+    }
+    function validateCaptcha() {
+        event.preventDefault();
+        if (document.getElementById("cpatchaTextBox").value == code) {
+            return "success"
+        } else {
+            return "fail";
+        }
+    }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    var name = urlParams.get('message');
+    console.log(name);
+    if (name != null && name != "" && name != undefined && name != "null") {
+        alert(name);
+    }
+</script>
+    <script src="~/Scripts/MyAngularScript/MyService.js"></script>
+    <script src="~/Scripts/MyAngularScript/MyPopup.js"></script>
+
+   

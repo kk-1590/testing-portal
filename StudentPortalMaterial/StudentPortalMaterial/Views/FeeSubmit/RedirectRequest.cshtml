@@ -1,0 +1,40 @@
+﻿
+@{
+    ViewBag.Title = "RedirectRequest";
+}
+
+<div class="card mb-2">
+    <div class="card-header text-capitalize">
+        <i class="header-icon icon-gradient bg-malibu-beach lnr-warning"></i> Request Status
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-2">
+                Request Activity
+            </div>
+            <div class="col-md-10">
+                <span class="text-bold text-success"> @ViewBag.Heading</span>
+                @*<p id="AppNo" style="display:none">@ViewBag.RollNo</p>*@
+            </div>
+        </div>
+        <div class="row mt-2">
+            <div class="col-md-2">
+                Click Here
+            </div>
+            <div class="col-md-10">
+                <span class="text-bold text-primary"><u> <a href="/@ViewBag.Controller/@ViewBag.Action?Roll=@StudentPortalMaterial.MyClass.Export.Encrypt(ViewBag.RollNo)">Click Here To Continue ...</a></u></span>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="~/assets/scripts/jquery.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $('.app-sidebar').hide();
+        $('.header__pane').hide();
+        $('.app-main__outer').css('padding', '0px');
+
+    })
+
+</script>
+

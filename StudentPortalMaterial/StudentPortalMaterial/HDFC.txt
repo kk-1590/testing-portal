@@ -1,0 +1,17 @@
+From Challlan : Thursday, March 7, 2024 Data : 
+ Message Padding is invalid and cannot be removed. Exception  Trace    at System.Security.Cryptography.CapiSymmetricAlgorithm.DepadBlock(Byte[] block, Int32 offset, Int32 count)
+   at System.Security.Cryptography.CapiSymmetricAlgorithm.TransformFinalBlock(Byte[] inputBuffer, Int32 inputOffset, Int32 inputCount)
+   at System.Security.Cryptography.CryptoStream.FlushFinalBlock()
+   at System.Security.Cryptography.CryptoStream.Dispose(Boolean disposing)
+   at System.IO.Stream.Close()
+   at StudentPortalMaterial.MyClass.Export.Decrypt(String cipherText) in E:\Azure Own\StudentCornerNew\StudentPortalMaterial\StudentPortalMaterial\MyClass\Export.cs:line 2161
+   at StudentPortalMaterial.Payment.Challan.Challan.btnSubmit_Click(Object sender, EventArgs e) in E:\Azure Own\StudentCornerNew\StudentPortalMaterial\StudentPortalMaterial\Payment\Challan\Challan.aspx.cs:line 982
+
+From Challlan : Thursday, April 18, 2024 Data : 
+ Message There is no row at position 0. Exception  Trace    at System.Data.RBTree`1.GetNodeByIndex(Int32 userIndex)
+   at System.Data.DataRowCollection.get_Item(Int32 index)
+   at StudentPortalMaterial.TransferMe.find_and_import(String glaid, String paytype, String transby) in E:\Azure Own\StudentCornerNew\StudentPortalMaterial\StudentPortalMaterial\TransferMe.cs:line 298
+   at StudentPortalMaterial.Payment.Challan.Challan.mytransfer(String id, String paytype) in E:\Azure Own\StudentCornerNew\StudentPortalMaterial\StudentPortalMaterial\Payment\Challan\Challan.aspx.cs:line 963
+   at StudentPortalMaterial.Payment.Challan.Challan.load_challan(String[] mydata, Dictionary`2 OtherData) in E:\Azure Own\StudentCornerNew\StudentPortalMaterial\StudentPortalMaterial\Payment\Challan\Challan.aspx.cs:line 739
+   at StudentPortalMaterial.Payment.Challan.Challan.btnSubmit_Click(Object sender, EventArgs e) in E:\Azure Own\StudentCornerNew\StudentPortalMaterial\StudentPortalMaterial\Payment\Challan\Challan.aspx.cs:line 1013
+

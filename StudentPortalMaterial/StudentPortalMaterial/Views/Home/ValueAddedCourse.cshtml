@@ -1,0 +1,465 @@
+﻿
+@{
+    ViewBag.Title = "ValueAddedCourse";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .odd {
+        background-color: #e9f2f2 !important;
+    }
+
+    .even {
+        background-color: white !important;
+    }
+</style>
+<div ng-controller="vac" ng-cloak>
+    <div class="card mb-3">
+        <div class="card-header">
+            <i class="header-icon icon-gradient bg-malibu-beach lnr-book"></i> Value Added Course
+            <div class="spinner-border text-info" role="status" id="load">
+            </div>
+            <div class="btn-actions-pane-right">
+                <div class="input-group input-sm">
+                    <select class="form-control" ng-model="st">
+                        <option value="">All</option>
+                        <option value="U">Upcoming</option>
+                        <option value="R">Running</option>
+                        <option value="E">Expired</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="row" ng-repeat="x in mainList|filter:{RegStatus:st}">
+                <div class="col-sm-12 col-md-12 col-xl-12">
+                    <div class="card mb-2">
+                        <div class="card-header bg-arielle-smile" >
+                            @*<i class="header-icon lnr-bubble"></i>*@<span class="text-capitalize text-white"><i class="fa fa-book"></i> {{x.Title}} ({{x.Department}})</span>
+                            <div class="btn-actions-pane-right">
+                                <span class="text-capitalize text-white badge" ng-show="(x.ExList|filter:{UsedFor:'Participants',Code:'@Session["Student_ID"]'}).length==0" ng-class="{'bg-success':x.RegStatus=='R','bg-danger':x.RegStatus=='E','bg-warning':x.RegStatus=='U'}">Registration : {{x.RegStart}} To {{x.RegEnd}}</span>
+                                <span class="text-capitalize text-white badge bg-success" ng-show="(x.ExList|filter:{UsedFor:'Participants',Code:'@Session["Student_ID"]'}).length>0">Already Registerd</span>
+                            </div>
+                        </div>
+                        <div class="card-body" ng-class-odd="'odd'" ng-class-even="'even'">
+                            {{x.Description}}
+
+                            <div class="row mt-2">
+                                <div class="col-md-12">
+                                    <b>Contact Person : {{x.RelName}}</b>
+                                </div>
+                            </div>
+                            @*<div ng-show="(x.ExList|filter:{UsedFor:'Participants',Code:'@Session["Student_ID"]'}).length>0" class="alert alert-success mt-2">
+                                You Are Successfully Registered On {{x.Title}}
+                            </div>*@
+                            <div class="row mt-2">
+                                <div class="col-md-5 text-alternate">
+                                    <b>Course Duration :</b> {{x.StartDate}} <b>To</b> {{x.EndDate}} <span class="badge bg-success text-white">{{x.TotalDays}} Days</span>
+                                </div>
+                                <div class="col-md-4">
+                                    <span ng-init="fee=(x.ExList|filter:{UsedFor:'Fee',MemberType:'Student'})[0].FeeApplicable" class="text-bold text-alternate">Registration Fees {{fee}} Rs./-</span>
+                                </div>
+                                <div class="col-md-3" ng-init="flag=false">
+                                    <a class="pointMe btn btn-flat btn-hover-shine pull-right text-white btn-success ml-1" ng-show="x.AllowFeedback=='Yes'" ng-click="LoadQuestion('2107280001',x.Title,x.ReferenceNo)">Feedback</a>
+                                    <a class="pointMe btn btn-flat btn-hover-shine pull-right text-white" ng-class="{'btn-primary':flag==false,'btn-danger':flag==true}" ng-click="flag=!flag"> <i class="fa" ng-class="{'fa-plus':flag==false,'fa-minus':flag==true}"></i> More Details</a>
+                                </div>
+
+                            </div>
+                            <div ng-show="flag==true">
+                                <hr />
+                                
+                                <b class="text-info">Course Highlights <i class="fa fa-file-pdf text-danger pointMe" ng-click="OpenPop(x.EID)"></i></b>
+                                <ul>
+                                    <li ng-repeat="y in x.CourseHighLights.split('#')">{{y}}</li>
+                                </ul>
+                                <hr />
+                                <b class="text-info">Applicable Course/Courses</b>
+                                <div class="row">
+                                    <div class="col-md-4" ng-repeat="y in x.ExList|filter:{UsedFor:'Student Course'}">{{y.Name}} ( <span class="text-primary text-bold">{{y.ForYear}} Year </span>) </div>
+                                </div>
+
+                                <div ng-show="x.HistList.length>0">
+                                    <hr />
+                                    <table class="mb-0 table table-bordered table-responsive-md">
+                                        <thead>
+                                            <tr class="bg-arielle-smile">
+                                                <th class="text-center text-white" style="width:80px">Session</th>
+                                                <th class="text-center text-white" style="width:80px">Ref. No</th>
+                                                <th class="text-center text-white">Fee Head</th>
+                                                <th class="text-center text-white" style="width:80px">Pay Mode</th>
+                                                <th class="text-center text-white" style="width:50px">Bank</th>
+
+                                                <th class="text-center text-white" style="width:50px">Total</th>
+                                                <th class="text-center text-white" style="width:150px">Transaction Date</th>
+                                                <th class="text-center text-white" style="width:100px">Approved On</th>
+                                                <th class="text-center text-white" style="width:60px">Status</th>
+                                                <th class="text-center text-white" style="width:50px">Print</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody ng-repeat="z in x.HistList">
+                                            <tr>
+                                                <td align="center">{{z.Paymode}}</td>
+                                                <td align="center">{{z.RefNo}}</td>
+                                                <td>{{z.FeeType}}</td>
+                                                <td align="center">{{z.FeeMode}}</td>
+
+                                                <td align="center">{{z.Category}}</td>
+
+                                                <td align="center">{{z.TotalAmount}}</td>
+                                                <td align="center">{{z.Settle}}</td>
+                                                <td align="center">{{z.FeeSession}}</td>
+                                                <td align="center">
+                                                    <span class="badge badge-pill" style="min-width:60px !important" ng-class="{'badge-success':z.Message=='Success','badge-danger':z.Message=='Reject' || z.Message=='Aborted' || z.Message=='Cancelled','badge-info':z.Message=='In-Proc.','badge-warning':z.Message=='Pending'}">{{z.Message}}</span>
+                                                </td>
+
+                                                <td align="center">
+                                                    <img src="~/Content/Image/Printer-Icon.png" height="25px" width="25px" ng-click="PrintTR(z.PrevBal)" alt="" />
+                                                </td>
+
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div ng-show="x.IsApplicable=='Yes'">
+                                    <hr />
+                                    <span ng-show="(x.HistList|filter:{Message:('In-Proc.' || 'Pending')}:true).length>0" class="text-danger text-bold pull-left">Your previous payment for this is still pending for approval/success would you like to countinue with other payment</span>
+                                    <a class="btn btn-flat btn-success btn-hover-shine text-white pull-right" ng-click="Operations(fee,x.ReferenceNo,x.Title)">{{fee>0?('Pay '+fee+'/- & Register'):'Registere Now'}}</a>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div ng-show="mainList.length==0" class="alert alert-danger mt-2">
+                Sorry !! No Record Found ....
+            </div>
+        </div>
+    </div>
+   
+    <div class="card mb-1" ng-init="val=false" ng-if="feedbackdata.length>0">
+        <div class="card-header-tab card-header">
+            <div class="card-header-title">
+                <i class="header-icon lnr-bookmark icon-gradient bg-love-kiss"> </i>
+                <span class="text-capitalize">{{head}}</span>
+            </div>
+        </div>
+
+        <div class="card-body" ng-cloak>
+            <div>
+                <div id="main">
+                    <div ng-repeat="x in feedbackdata|unique:'GroupName' as Group" ng-init="outerIndex=$index">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="main-card mb-3 card">
+                                    <div class="card-body ">
+
+                                        <div class="row">
+                                            <div class="col-md-9">
+                                                <span style="font-weight:bold" name="Grpname{{$index}}" id="Group_{{$index}}" ng-model="Group[x.GroupName]"><i class="fa fa-book"></i>&nbsp;{{x.GroupName}}</span>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label class="pull-right">
+                                                    <span class="badge badge-pill badge-success ml-0 mr-2" id="quescount_{{$index}}">{{(feedbackdata | filter: {GroupName:x.GroupName}).length}}</span><span ng-if="(feedbackdata | filter: {GroupName:x.GroupName}).length>1">Questions</span><span ng-if="(feedbackdata | filter: {GroupName:x.GroupName}).length<=1">Question</span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <hr class="bg-success " />
+                                        <div ng-repeat="y in feedbackdata|filter:{GroupName:x.GroupName}" ng-init="innerIndex=$index">
+                                            <div class="row">
+
+                                                <span style="display:none" id="control_{{$index}}">{{y.MyList.split(',').length}}</span>
+                                                <div class="col-md-9">
+                                                    <span style="font-weight:bold">{{$index+1}}</span>.&nbsp;{{y.Question}}
+                                                </div>
+                                                <div class="col-md-3" ng-if="y.AnswerType=='Radio'">
+                                                    <div class="custom-radio custom-control" ng-repeat="check in y.MyList.split(',')">
+
+                                                        <div class="position-relative form-check">
+                                                            <label class="form-check-label"><input type="radio" name="G{{outerIndex}}Q{{innerIndex}}" class="form-check-input" value="{{y.MyList.split(',')[$index]}}" id="G{{outerIndex}}Q{{innerIndex}}I{{$index}}" ng-model="radio[$index]" required>{{y.MyList.split(',')[$index]}}</label>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                                <div class="col-md-3" ng-if="y.AnswerType=='Check'">
+                                                    <div class="custom-radio custom-control" ng-repeat="check in y.MyList.split(',')">
+                                                        <div class="position-relative form-check">
+                                                            <label class="form-check-label"><input name="G{{outerIndex}}Q{{innerIndex}}" type="checkbox" id="G{{outerIndex}}Q{{innerIndex}}I{{$index}}" ng-model="Check[$index]" class="form-check-input" value="{{y.MyList.split(',')[$index]}}" required>{{y.MyList.split(',')[$index]}}</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3" ng-if="y.AnswerType=='Text'">
+                                                    <div class="position-relative form-group">
+                                                        <input id="G{{outerIndex}}Q{{innerIndex}}I0" ng-model="Text1" type="text" class="form-control font-size-md input-sm" />
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3" ng-if="y.AnswerType=='List'">
+                                                    <select id="G{{outerIndex}}Q{{innerIndex}}I0" ng-model="List[$index]" class="form-control" required>
+                                                        <option ng-repeat="check in y.MyList.split(',')">{{y.MyList.split(',')[$index]}}</option>
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-3" ng-if="y.AnswerType=='Rank'">
+                                                    <div star-rating rating-value="1" max="y.MaxPoint" on-rating-selected="getSelectedRating(outerIndex, innerIndex, rating)" @*on-rating-selected="getSelectedRating(rating, innerIndex)"*@></div>
+                                                    <input type="text" id="G{{outerIndex}}Q{{innerIndex}}R" style="display:none" />
+                                                </div>
+                                            </div>
+                                            <hr style="background-color:lightgray" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <center>
+                        <button id="btnMe" class="mb-2 mr-2 btn-icon-vertical btn-square btn-shadow btn btn-primary" style="position:fixed; margin-left:-4rem; opacity:.8;
+                                    bottom: 20%; border-radius:50% !important;" ng-click="FeedbackFill(Group.length)">
+                            <i class="fa fa-hand-point-up btn-icon-wrapper"></i>Save
+                        </button>
+                    </center>
+                </div>
+                <div class="alert alert-success" role="alert" id="ald" style="display:none">
+                    <i class="fa fa-arrow-right"></i>&nbsp;&nbsp;
+                    <span class="text-bold">Your Valuable Feedback Submitted Successfully</span>
+                </div>
+            </div>
+
+
+        </div>
+
+    </div>
+
+</div>
+<script type="text/javascript">
+    app.filter('unique', function () {
+        return function (items, filterOn) {
+            if (filterOn === false) {
+                return items;
+            }
+            if ((filterOn || angular.isUndefined(filterOn)) && angular.isArray(items)) {
+                var hashCheck = {}, newItems = [];
+
+                var extractValueToCompare = function (item) {
+                    if (angular.isObject(item) && angular.isString(filterOn)) {
+                        return item[filterOn];
+                    } else {
+                        return item;
+                    }
+                };
+
+                angular.forEach(items, function (item) {
+                    var valueToCheck, isDuplicate = false;
+
+                    for (var i = 0; i < newItems.length; i++) {
+                        if (angular.equals(extractValueToCompare(newItems[i]), extractValueToCompare(item))) {
+                            isDuplicate = true;
+                            break;
+                        }
+                    }
+                    if (!isDuplicate) {
+                        newItems.push(item);
+                    }
+                });
+                items = newItems;
+            }
+            return items;
+        };
+    });
+    app.controller('vac', function ($scope, myService)
+    {
+        $scope.getVAC = function ()
+        {
+            $('#load').show();
+            var Path = "/Home/GetVACBacic";
+            var P = "";
+            var getData = myService.UserLogin(P, Path);
+            getData.then(function success(d)
+            {
+                $scope.mainList = d.data.list;
+                $scope.URL = d.data.bUrl;
+                $('#load').hide();
+            }, function error(d)
+            {
+                $('#load').hide();
+                console.log(d.data);
+            });
+        }
+        $scope.getVAC();
+        $scope.Operations = function (RegAmt,RefNo,title)
+        {
+            if (confirm('Are You Sure To ' + (parseInt(RegAmt) > 0 ? 'Pay For ' : 'Registered On') + '`' + title + '` ?')) {
+                var Path = "/Home/VacRegistrationPayment";
+                var noP = {
+                    P1: "Miss",
+                    P3: "VAC Reg Fee",
+                    P2: "-1",
+                    P4: RegAmt,
+                    P5: RefNo
+                };
+                var feeSt = myService.UserLogin(noP, Path);
+                feeSt.then(function success(d) {
+                    if (d.data.toString().indexOf("Ok:") != -1) {
+                        if (parseInt(RegAmt) > 0) {
+                            openMyPayPopUp(d.data.toString().replace("Ok:", ""), 0, 0);
+                            window.location = "/FeeSubmit/RedirectRequest";
+                        }
+                        else {
+                            alert("You Are Successfully Registered On `" + title + "`");
+                            $scope.getVAC();
+                        }
+                    }
+                    else {
+                        alert(d.data);
+                    }
+                }, function error(d) {
+                    console.log("Error in Home -> Vac Payment/Registration Function");
+                });
+            }
+        }
+        $scope.OpenPop = function (eid) {
+            openMyPayPopUp($scope.URL + '/assets/office_docs/FDP/BroucherDoc/'+eid+'.pdf', 800, 400);
+        }
+        $scope.PrintTR = function (ref)
+        {
+            openMyPayPopUp("http://glauniversity.in/Payment/Response.aspx?RefID=" + ref, 0, 0);
+        };
+
+        //Feedback Section
+        {
+            $scope.val = true;
+            $scope.head = "";
+            $scope.feedId = "";
+            $scope.feedbackdata = [];
+            $scope.feeHead = [];
+            $scope.answerList = [];
+            $scope.rating = 0;
+            $scope.rat = [];
+            $scope.getSelectedRating = function (outerIndex, innerIndex, rating) {
+                $("#G" + outerIndex + "Q" + innerIndex + "R").val(rating);
+            }
+            $scope.range = function (n) {
+                return new Array(n);
+            };
+            var str = "";
+
+            $scope.LoadQuestion = function (feedbackId, headname,refNo) {
+                $scope.refNo=refNo;
+                $scope.head = headname +" Feedback";
+                $scope.feedId = feedbackId;
+
+                $('#load').show();
+                var Path = "/MyAccount/FeedbackStudent";
+                var P = { "str": feedbackId };
+                var getData = myService.UserLogin(P, Path);
+                getData.then(function success(d) {
+                    $scope.feedbackdata = d.data;
+                    $('#load').hide();
+                }, function error(d) {
+                    $('#load').hide();
+                    console.log(d.data);
+                });
+
+
+                $("#main").show();
+                $("#ald").hide();
+                $("#btn").show();
+            }
+            $scope.FeedbackFill = function (group) {
+
+                var cnt = 0;
+                var ans = "";
+                for (i = 0; i < group; i++) {
+                    for (j = 0; j < parseInt($('#quescount_' + i).text()) ; j++) {
+                        var id = $scope.feedbackdata[cnt].id;
+
+                        if ($scope.feedbackdata[cnt].AnswerType == "Radio") {
+                            ans = $("input[name='G" + i + "Q" + j + "']:checked").val();
+                            if (ans) {
+
+                            }
+                            else {
+                                alert('Please Provide Your Response For : Question No - ' + (j + 1) + ' in `' + $("#Group_" + i).text() + '`');
+                                var v = document.getElementsByName("G" + i + "Q" + j + "");
+                                if (v != null) {
+                                    v[0].focus();
+                                }
+                                return false;
+                            }
+                        }
+                        if ($scope.feedbackdata[cnt].AnswerType == "Check") {
+                            var CheckValue = [];
+                            $.each($("input[name='G" + i + "Q" + j + "']:checked"), function () {
+                                CheckValue.push($(this).val());
+                            });
+                            ans = CheckValue.join(",");
+                            if (ans == "") {
+                                alert('Please Provide Your Response For : Question No - ' + (j + 1) + ' in `' + $("#Group_" + i).text() + '`');
+                                var v = document.getElementsByName("G" + i + "Q" + j + "");
+                                if (v != null) {
+                                    v[0].focus();
+                                }
+                                return false;
+                            }
+
+                        }
+                        if ($scope.feedbackdata[cnt].AnswerType == "Text") {
+                            ans = ($("#G" + i + "Q" + j + "I" + 0).val())
+                            if (ans == "") {
+                                alert('Please Provide Your Response For : Question No - ' + (j + 1) + ' in `' + $("#Group_" + i).text() + '`');
+                                $("#G" + i + "Q" + j + "I" + 0).focus();
+                                return false;
+                            }
+                        }
+                        if ($scope.feedbackdata[cnt].AnswerType == "List") {
+
+                            ans = ($("#G" + i + "Q" + j + "I" + 0).val())
+                            if (ans == "? undefined:undefined ?") {
+                                alert('Please Provide Your Response For : Question No - ' + (j + 1) + ' in `' + $("#Group_" + i).text() + '`');
+                                $("#G" + i + "Q" + j + "I" + 0).focus();
+                                return false;
+                            }
+                        }
+                        if ($scope.feedbackdata[cnt].AnswerType == "Rank") {
+                            ans = $("#G" + i + "Q" + j + "R").val();
+                            if (ans == "") {
+                                alert('Please Provide Your Response For : Question No - ' + (j + 1) + ' in `' + $("#Group_" + i).text() + '`');
+                                $("#G" + i + "Q" + j + "R").focus();
+                                return false;
+                            }
+                        }
+                        
+                        $scope.feedbackdata[cnt].Answer = ans;
+                        $scope.feedbackdata[cnt].FeedbackName = $scope.head;
+                        $scope.feedbackdata[cnt].FeedbaclId = $scope.feedId;
+                        $scope.answerList.push($scope.feedbackdata[cnt]);
+
+                        cnt++;
+
+                    }
+                }
+                if (confirm('Are You Sure To Submit Your Valuable Feedback ?')) {
+                   
+                    var Path = "/Home/InsertAnswer";
+                    var P = { "str": $scope.feedbackdata, "refNo": $scope.refNo };
+                    var getData = myService.UserLogin(P, Path);
+                    getData.then(function success(d) {
+                        if (d.data.toString().indexOf('Sorry') != -1) {
+                            alert(d.data);
+                        } else {
+                            $scope.getVAC();
+
+                            alert(d.data);
+
+                            $("#main").hide();
+                            $("#ald").show();
+                            $("#btn").hide();
+                        }
+                        $('#load').hide();
+                    }, function error(d) {
+                        $('#load').hide();
+                        console.log(d.data);
+                    });
+
+                }
+            }
+        }
+    });
+</script>

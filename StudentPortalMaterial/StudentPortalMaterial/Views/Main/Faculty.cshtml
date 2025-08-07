@@ -1,0 +1,588 @@
+﻿
+@{
+    ViewBag.Title = "GLA University / Department / Faculty Profile";
+    Layout = "~/Views/Shared/_Home.cshtml";
+}
+
+<div ng-controller="Main_SetupFaculty" ng-cloak>
+    <!--SECTION START-->
+    <section>
+        <div class="pro-cover">
+        </div>
+        <div class="pro-menu">
+            <div class="container">
+                <div class="col-md-9 col-md-offset-3">
+                    <ul class="tab">                        
+                        <li class="tablinks" onclick="openTab(event, 'profile')" id="defaultOpen"><a data-toggle="tab" href="#profile">Profile</a></li>
+                        <li class="tablinks" onclick="openTab(event, 'research')"><a  data-toggle="tab" href="#research">Research &amp; Publications</a></li>                                                
+                        <li class="tablinks" onclick="openTab(event, 'project')"><a data-toggle="tab" href="#research">Project &amp; Consultancy</a></li>                                                
+                        <li class="tablinks" onclick="openTab(event, 'award')"><a data-toggle="tab" href="#research">Awards &amp; Recognition</a></li>                                                                                                                        
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="stu-db tab-content">
+            <div class="container pg-inn" >
+                <div class="col-md-3">
+                    <div class="pro-user">
+                        <img class="mask2" src="/assets/images/avatars/noPhotoAvailable.jpg" ng-src="{{(Profile[0].Photo!=''?Profile[0].Photo:'/assets/images/avatars/noPhotoAvailable.jpg')}}" onerror="this.onerror=null;this.src='/assets/images/avatars/noPhotoAvailable.jpg';" alt="Profile Photo">
+                    </div>
+                    <div class="pro-user-bio">
+                        <ul>
+                            <li>
+                                <h4>{{Profile[0].Name}}</h4>
+                            </li>                            
+                            <li>{{Profile[0].Desg}}</li>
+                            <li><a href="#!"><i class="fa fa-envelope"></i> {{Profile[0].Email}}</a></li>
+                            <li><a href="#!"><i class="fa fa-phone"></i> +91 - {{Profile[0].Contact}}</a></li>                            
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-9">
+                    <div class="tabcontent" id="profile">
+                        <div class="udb-sec udb-prof">
+                            <h4><img src="/Static/images/icon/db1.png" alt=""> Faculty Profile</h4>                            
+                            <div class="sdb-tabl-com sdb-pro-table" style="padding:0px 10px;">
+                                <div class="row" style="border-bottom:1px solid #d0d0d0;">
+                                    <div class="col-sm-3 no-padding"><label class="MyLabelDark">Name : </label></div>
+                                    <div class="col-sm-9 no-padding"><label class="MyLabelLight">{{Profile[0].Name}}</label></div>
+                                </div>
+                                <div class="row" style="border-bottom:1px solid #d0d0d0;">
+                                    <div class="col-sm-3 no-padding"><label class="MyLabelDark">Designation : </label></div>
+                                    <div class="col-sm-9 no-padding"><label class="MyLabelLight">{{Profile[0].Desg}}</label></div>
+                                </div>
+                                <div class="row" style="border-bottom:1px solid #d0d0d0;">
+                                    <div class="col-sm-3 no-padding"><label class="MyLabelDark">Department : </label></div>
+                                    <div class="col-sm-9 no-padding"><label class="MyLabelLight">{{Profile[0].Dep}}</label></div>
+                                </div>
+                                <div class="row" style="border-bottom:1px solid #d0d0d0;">
+                                    <div class="col-sm-3 no-padding"><label class="MyLabelDark">Email : </label></div>
+                                    <div class="col-sm-9 no-padding"><label class="MyLabelLight">{{Profile[0].Email}}</label></div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-3 no-padding"><label class="MyLabelDark">Contact No : </label></div>
+                                    <div class="col-sm-9 no-padding"><label class="MyLabelLight">+91 {{Profile[0].Contact}}</label></div>
+                                </div>                                                               
+                            </div>
+                        </div>
+                        <div class="udb-sec udb-time">
+                            <h4><img src="/Static/images/icon/db2.png" alt=""> Qualifications</h4>
+                            <div class="tour_head1 udb-time-line days">
+                                <ul ng-show="Profile[0].QualProfile.length>0">
+                                    <li class="l-info-pack-plac" ng-repeat="Q in Profile[0].QualProfile">
+                                        <i class="fa " ng-class="{'fa-clock-o':Q.Year=='Pursuing','fa-check label-success':Q.Year!='Pursuing'}" aria-hidden="true"></i>
+                                        <div class="sdb-cl-tim">
+                                            <div class="sdb-cl-day">
+                                                <h5>{{Q.Year}}</h5>                                                
+                                            </div>
+                                            <div class="sdb-cl-class">
+                                                <ul>
+                                                    <li>                                                        
+                                                        <div class="sdb-cl-class-name sdb-cl-class-name-new tooltipped" data-position="top" data-delay="50" data-tooltip="Qualification Details" data-tooltip-id="dfd74cea-9473-f6dc-8d4e-ca32a5adbb6d_qual_{{$index}}">
+                                                            <h5>{{Q.Degree}} <span>{{Q.Special}}</span></h5>
+                                                            <span class="sdn-hall-na">{{Q.Board}}</span>
+                                                        </div>
+                                                    </li>                                                    
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </li>
+                                </ul>
+                                <div ng-show="Profile[0].QualProfile.length<=0" class="alert alert-info alert-dismissible" role="alert">
+                                    <strong>Details</strong> would be coming soon.
+                                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="udb-sec udb-time">
+                            <h4><img src="/Static/images/icon/db2.png" alt=""> Experience</h4>
+                            <div class="tour_head1 udb-time-line days">
+                                <ul ng-show="Profile[0].TeachExp!='' || Profile[0].IndusExp!='' || Profile[0].OtherExp!='' " >
+                                    <li class="l-info-pack-plac" ng-show="Profile[0].TeachExp!=''">
+                                        <i class="fa fa-briefcase" aria-hidden="true"></i>
+                                        <div class="sdb-cl-tim">
+                                            <div class="sdb-cl-day">
+                                                <h5>{{Profile[0].TeachExp}} Years</h5>
+                                            </div>
+                                            <div class="sdb-cl-class">
+                                                <ul>
+                                                    <li>
+                                                        <div class="sdb-cl-class-name sdb-cl-class-name-new tooltipped" data-position="top" data-delay="50" data-tooltip="Experience Details" data-tooltip-id="dfd74cea-9473-f6dc-8d4e-ca32a5adbb6d_exp_0">
+                                                            <h5>Teaching &amp; Research Experience<span>University &amp; Other</span></h5>                                                            
+                                                        </div>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li class="l-info-pack-plac" ng-show="Profile[0].IndusExp!=''">
+                                        <i class="fa fa-briefcase" aria-hidden="true"></i>
+                                        <div class="sdb-cl-tim">
+                                            <div class="sdb-cl-day">
+                                                <h5>{{Profile[0].IndusExp}} Years</h5>
+                                            </div>
+                                            <div class="sdb-cl-class">
+                                                <ul>
+                                                    <li>
+                                                        <div class="sdb-cl-class-name sdb-cl-class-name-new tooltipped" data-position="top" data-delay="50" data-tooltip="Experience Details" data-tooltip-id="dfd74cea-9473-f6dc-8d4e-ca32a5adbb6d_exp_1">
+                                                            <h5>Corporate/Industrial Experience</h5>
+                                                        </div>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li class="l-info-pack-plac" ng-show="Profile[0].OtherExp!=''">
+                                        <i class="fa fa-briefcase" aria-hidden="true"></i>
+                                        <div class="sdb-cl-tim">
+                                            <div class="sdb-cl-day">
+                                                <h5>{{Profile[0].OtherExp}} Years</h5>
+                                            </div>
+                                            <div class="sdb-cl-class">
+                                                <ul>
+                                                    <li>
+                                                        <div class="sdb-cl-class-name sdb-cl-class-name-new tooltipped" data-position="top" data-delay="50" data-tooltip="Experience Details" data-tooltip-id="dfd74cea-9473-f6dc-8d4e-ca32a5adbb6d_exp_2">
+                                                            <h5>Other Experience</h5>
+                                                        </div>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </li>
+                                </ul>
+                                <div ng-show="Profile[0].TeachExp=='' && Profile[0].IndusExp=='' && Profile[0].OtherExp=='' " class="alert alert-info alert-dismissible" role="alert">
+                                    <strong>Details</strong> would be coming soon.
+                                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="udb-sec udb-time">
+                            <h4><img src="/Static/images/icon/db2.png" alt=""> Research Area</h4>
+                            <div class="tour_head1 udb-time-line days" ng-show="Profile[0].AwardMem.length<=0">                                
+                                <div class="alert alert-info alert-dismissible" role="alert">
+                                    <strong>Details</strong> would be coming soon.
+                                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <ul ng-show="Profile[0].AwardMem.length>0" class="Bullets">
+                                <li ng-repeat="R in Profile[0].AwardMem|filter:{Type:'Research Area'}:true"><i class="fa fa-check-circle"></i>&nbsp;{{R.MyArea}}</li>
+                            </ul>
+                        </div>
+                        <div class="udb-sec udb-time">
+                            <h4><img src="/Static/images/icon/db2.png" alt=""> Ph.D Thesis Supervised</h4>
+                            <div class="tour_head1 udb-time-line days">
+                                <ul >
+                                    <li class="l-info-pack-plac" >
+                                        <i class="fa fa-graduation-cap" aria-hidden="true"></i>
+                                        <div class="sdb-cl-tim">
+                                            <div class="sdb-cl-day">
+                                                <h5>-</h5>
+                                            </div>
+                                            <div class="sdb-cl-class">
+                                                <ul>
+                                                    <li>
+                                                        <div class="sdb-cl-class-name sdb-cl-class-name-new tooltipped" data-position="top" data-delay="50" data-tooltip="Ph.D Thesis Supervised" data-tooltip-id="dfd74cea-9473-f6dc-8d4e-ca32a5adbb6d_exp_0">
+                                                            <h5>Awarded/Completed<span>Coming Soon</span></h5>
+                                                        </div>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li class="l-info-pack-plac">
+                                        <i class="fa fa-graduation-cap" aria-hidden="true"></i>
+                                        <div class="sdb-cl-tim">
+                                            <div class="sdb-cl-day">
+                                                <h5>-</h5>
+                                            </div>
+                                            <div class="sdb-cl-class">
+                                                <ul>
+                                                    <li>
+                                                        <div class="sdb-cl-class-name sdb-cl-class-name-new tooltipped" data-position="top" data-delay="50" data-tooltip="Ph.D Thesis Supervised" data-tooltip-id="dfd74cea-9473-f6dc-8d4e-ca32a5adbb6d_exp_0">
+                                                            <h5>Working<span>Coming Soon</span></h5>
+                                                        </div>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </li>
+                                </ul>                                
+                            </div>
+                        </div>                        
+                        <div class="udb-sec udb-time">
+                            <h4><img src="/Static/images/icon/db2.png" alt=""> Postgraduate Thesis Supervised</h4>
+                            <div class="tour_head1 udb-time-line days">
+                                <ul>
+                                    <li class="l-info-pack-plac">
+                                        <i class="fa fa-graduation-cap" aria-hidden="true"></i>
+                                        <div class="sdb-cl-tim">
+                                            <div class="sdb-cl-day">
+                                                <h5>-</h5>
+                                            </div>
+                                            <div class="sdb-cl-class">
+                                                <ul>
+                                                    <li>
+                                                        <div class="sdb-cl-class-name sdb-cl-class-name-new tooltipped" data-position="top" data-delay="50" data-tooltip="Postgraduate Thesis Supervised" data-tooltip-id="dfd74cea-9473-f6dc-8d4e-ca32a5adbb6d_exp_0">
+                                                            <h5>Awarded/Completed<span>Coming Soon</span></h5>
+                                                        </div>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li class="l-info-pack-plac">
+                                        <i class="fa fa-graduation-cap" aria-hidden="true"></i>
+                                        <div class="sdb-cl-tim">
+                                            <div class="sdb-cl-day">
+                                                <h5>-</h5>
+                                            </div>
+                                            <div class="sdb-cl-class">
+                                                <ul>
+                                                    <li>
+                                                        <div class="sdb-cl-class-name sdb-cl-class-name-new tooltipped" data-position="top" data-delay="50" data-tooltip="Postgraduate Thesis Supervised" data-tooltip-id="dfd74cea-9473-f6dc-8d4e-ca32a5adbb6d_exp_0">
+                                                            <h5>Working<span>Coming Soon</span></h5>
+                                                        </div>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </li>
+                                </ul>                                
+                            </div>
+                        </div>
+                        <div class="udb-sec udb-time">
+                            <h4><img src="/Static/images/icon/db2.png" alt=""> Teaching Subject Specialization</h4>
+                            <div class="tour_head1 udb-time-line days">
+                                <div class="alert alert-info alert-dismissible" role="alert" ng-show="Profile[0].AwardMem.length<=0">
+                                    <strong>Details</strong> would be coming soon.
+                                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <ul ng-show="Profile[0].AwardMem.length>0" class="Bullets">
+                                <li ng-repeat="R in Profile[0].AwardMem|filter:{Type:'Subject Specialization'}:true"><i class="fa fa-check-circle"></i>&nbsp;{{R.SubSpecial}}</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="tabcontent" id="research">
+                        <div class="udb-sec udb-cour" ng-repeat="M in Profile[0].ResearchProfile|unique:'DocumentType'">
+                            <h4><img src="/Static/images/icon/db2.png" alt="" /> {{M.DocumentType}}</h4>
+                            <p>Research &amp; Publications / {{M.DocumentType}} / {{(Profile[0].ResearchProfile|filter:{DocumentType:M.DocumentType}:true).length}} Titles</p>
+                            <div class="s18-age-event l-info-pack-days">
+                                <ul>                                    
+                                    <li ng-repeat="Y in Profile[0].ResearchProfile|filter:{DocumentType:M.DocumentType}:true|unique:'Year'">
+                                        <div class="age-eve-com age-eve-1">
+                                            <img src="/Static/images/icon/awa/2.png" alt="">
+                                        </div>
+                                        <div class="s17-eve-time">
+                                            <div class="s17-eve-time-tim">
+                                                <span>{{Y.Year}}</span>
+                                            </div>
+                                            <div class="s17-eve-time-msg" style="padding-right:10px;" >
+                                                <div ng-repeat="S in Profile[0].ResearchProfile|filter:{DocumentType:M.DocumentType}:true|filter:{Year:Y.Year}:true|unique:'Source'">
+                                                    <h4>{{M.DocumentType}} / {{Y.Year}} / {{S.Source}} / {{(Profile[0].ResearchProfile|filter:{DocumentType:M.DocumentType}:true|filter:{Year:Y.Year}:true|filter:{Source:S.Source}:true).length}} Titles </h4>
+                                                    <div class="time-hide time-hide-1" style="display: block;">
+                                                        <div ng-repeat="T in Profile[0].ResearchProfile|filter:{DocumentType:M.DocumentType}:true|filter:{Year:Y.Year}:true|filter:{Source:S.Source}:true">
+                                                            <span class="authCount">{{$index+1}}.</span>
+                                                            <div style="padding-left:40px; border:none; margin-bottom:0px;">
+                                                                <h5 style="font-size:13px;">{{T.Authors}}</h5>
+                                                                <p style="font-size:12px;margin-bottom:0px;"><a style="font-size:12px;cursor:pointer;" class="titleLink" target="_New" href="{{T.Link}}">“{{T.Title}}” <i class="fa fa-link"></i></a>, {{T.ConferenceName!=''?T.ConferenceName:T.Publisher}}<span ng-show="T.Volume!=''">, Volume {{T.Volume}}</span><span ng-show="T.Issue!=''">, Issue {{T.Issue}}</span><span ng-show="T.PageStart!=''">, pp. {{T.PageStart}} {{(T.PageEnd!=''?' - '+T.PageEnd:'')}}</span><span ng-show="T.DOI!=''">, DOI: {{T.DOI.replace('DOI:','')}}</span></p>
+                                                            </div>
+                                                        </div>
+                                                    </div>                                                    
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div> 
+                        <div class="udb-sec udb-time" ng-show="Profile[0].ResearchProfile.length<=0">
+                            <h4><img src="/Static/images/icon/db2.png" alt=""> Research &amp; Publications</h4>
+                            <div class="tour_head1 udb-time-line days">                                
+                                <div  class="alert alert-info alert-dismissible" role="alert">
+                                    <strong>Details</strong> would be coming soon.
+                                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>                                             
+                    </div>
+                    <div class="tabcontent" id="project">                        
+                        <div class="udb-sec udb-time" >
+                            <h4><img src="/Static/images/icon/db2.png" alt=""> Project &amp; Consultancy</h4>
+                            <div class="tour_head1 udb-time-line days">
+                                <div class="alert alert-info alert-dismissible" role="alert">
+                                    <strong>Details</strong> would be coming soon.
+                                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tabcontent" id="award">
+                       
+                        <div class="udb-sec udb-cour" ng-show="(Profile[0].AwardMem|filter:{Type:'Award'}).length>0">
+                            <h4><img src="/Static/images/icon/db2.png" alt="" /> AWARDS & RECOGNITION   </h4>
+                            <p>Awards &amp; Recognition / {{(Profile[0].AwardMem|filter:{Type:'Award'}).length}} Titles</p>
+                            <div class="s18-age-event l-info-pack-days">
+                                <ul>
+                                    <li ng-repeat="M in Profile[0].AwardMem|filter:{Type:'Award'}|unique:'Year'">
+                                        <div class="age-eve-com age-eve-1">
+                                            <img src="/Static/images/icon/awa/2.png" alt="">
+                                        </div>
+                                        <div class="s17-eve-time">
+                                            <div class="s17-eve-time-tim">
+                                                <span>{{M.Year}}</span>
+                                            </div>
+                                            <div class="s17-eve-time-msg" style="padding-right:10px;">
+                                                <div ng-repeat="x in Profile[0].AwardMem|filter:{Type:'Award',Year:M.Year}:true|unique:'AwardLevel'">
+                                                    <h4>{{x.AwardLevel}}</h4>
+                                                    <div class="time-hide time-hide-1" style="display: block;">
+                                                        <div ng-repeat="y in Profile[0].AwardMem|filter:{Type:'Award',Year:M.Year,AwardLevel:x.AwardLevel}:true">
+                                                            <span class="authCount">{{$index+1}}</span>
+                                                            <div style="padding-left:40px; border:none; margin-bottom:0px;">
+                                                                <p style="font-size:12px;margin-bottom:0px;">{{y.AwardTitle}}</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="udb-sec udb-cour" ng-show="(Profile[0].AwardMem|filter:{Type:'Membership'}).length>0">
+                            <h4><img src="/Static/images/icon/db2.png" alt="" /> Member Of Professional Bodies  </h4>
+                            <div class="s18-age-event l-info-pack-days">
+                                <ul>
+                                    <li ng-repeat="M in Profile[0].AwardMem|filter:{Type:'Membership'}|unique:'MemDuration'">
+                                        <div class="age-eve-com age-eve-1">
+                                            <img src="/Static/images/icon/awa/2.png" alt="">
+                                        </div>
+                                        <div class="s17-eve-time">
+                                            <div class="s17-eve-time-tim">
+                                                <span>{{M.MemDuration}}</span>
+                                            </div>
+                                            <div class="s17-eve-time-msg" style="padding-right:10px;">
+                                                <div ng-repeat="x in Profile[0].AwardMem|filter:{Type:'Membership',MemDuration:M.MemDuration}">
+                                                    <h4>{{x.MemNumber}}</h4>
+                                                    <div class="time-hide time-hide-1" style="display: block;">
+                                                        <div>
+                                                            <span class="authCount">{{$index+1}}</span>
+                                                            <div style="padding-left:40px; border:none; margin-bottom:0px;">
+                                                                <p style="font-size:12px;margin-bottom:0px;">{{x.MemAgency}}</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="udb-sec udb-time" ng-show="Profile[0].AwardMem.length==0">
+                            <h4><img src="/Static/images/icon/db2.png" alt=""> AWARDS & RECOGNITION</h4>
+                            <div class="tour_head1 udb-time-line days">
+                                <div class="alert alert-info alert-dismissible" role="alert">
+                                    <strong>Details</strong> would be coming soon.
+                                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div> 
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script>
+    app.filter('to_trusted', ['$sce', function ($sce) {
+        return function (text) {
+            return $sce.trustAsHtml(text);
+        };
+    }]);
+    app.filter('unique', function () {
+        return function (items, filterOn) {
+            if (filterOn === false) {
+                return items;
+            }
+            if ((filterOn || angular.isUndefined(filterOn)) && angular.isArray(items)) {
+                var hashCheck = {}, newItems = [];
+                var extractValueToCompare = function (item) {
+                    if (angular.isObject(item) && angular.isString(filterOn)) {
+                        return item[filterOn];
+                    } else {
+                        return item;
+                    }
+                };
+                angular.forEach(items, function (item) {
+                    var valueToCheck, isDuplicate = false;
+
+                    for (var i = 0; i < newItems.length; i++) {
+                        if (angular.equals(extractValueToCompare(newItems[i]), extractValueToCompare(item))) {
+                            isDuplicate = true;
+                            break;
+                        }
+                    }
+                    if (!isDuplicate) {
+                        newItems.push(item);
+                    }
+                });
+                items = newItems;
+            }
+            return items;
+        };
+    });
+    app.controller("Main_SetupFaculty", function ($scope, myService) {
+
+
+        $scope.Setup = function () {
+            $("#MyLoader").show();
+            var User = '';
+            var Path = "/Main/SetupFaculty";
+
+            var getData = myService.UserLogin(User, Path);
+            getData.then(function (d) {
+                if (d.data.RStatus.toString() != "" && d.data.RStatus.toString() != "Error") {
+                    $scope.Profile = d.data.Profile;
+                    //console.log($scope.Profile[0].AwardMem);
+                    $scope.HideWait();
+                }
+                else {
+                    $scope.HideWait();
+                    CallSwal('Oops..', 'error', d.data.RMsg, '', ''); return false;
+
+
+                }
+            });
+        }
+        $scope.Setup();
+        $scope.HideWait = function () {
+            $("#MyLoader").hide();
+        }
+    });
+
+
+    function openTab(evt, tabName) {
+        // Declare all variables
+        var i, tabcontent, tablinks;
+
+        // Get all elements with class="tabcontent" and hide them
+        tabcontent = document.getElementsByClassName("tabcontent");
+        for (i = 0; i < tabcontent.length; i++) {
+            tabcontent[i].style.display = "none";
+        }
+
+        // Get all elements with class="tablinks" and remove the class "active"
+        tablinks = document.getElementsByClassName("tablinks");
+        for (i = 0; i < tablinks.length; i++) {
+            tablinks[i].className = tablinks[i].className.replace(" active pro-act", "");
+        }
+
+        // Show the current tab, and add an "active" class to the button that opened the tab
+        document.getElementById(tabName).style.display = "block";
+        evt.currentTarget.className += " active pro-act";
+    }
+    document.getElementById("defaultOpen").click();
+</script>
+<script src="/Scripts/MyAngularScript/MyService.js"></script>
+<style>
+.mask2 {
+  -webkit-mask-image: radial-gradient(circle at 50% 60%, black 50%, rgba(0, 0, 0, 0.9) 80%);
+  mask-image: radial-gradient(circle at 50% 60%, black 50%, rgba(0, 0, 0, 0.9) 80%);
+}
+.mask3 {
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 48% 78%, black 40%, transparent 50%);
+  mask-image: radial-gradient(ellipse 90% 80% at 48% 78%, black 40%, transparent 50%);
+}
+.pg-inn {
+    padding: 30px 15px;
+}
+.tabcontent {
+  animation: fadeEffect 1s; /* Fading effect takes 1 second */
+}
+
+/* Go from zero to full opacity */
+@@keyframes fadeEffect {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+    .MyLabelDark {
+        font-weight: 600;
+        color: black;
+        padding: 10px;
+        width: 100%;
+    }
+    .MyLabelLight {        
+        color: black;
+        padding: 10px;
+        width: 100%;
+    }
+
+    .time-hide div:nth-child(2n+1) {
+        border: 1px solid #ececec;
+        border-radius: 3px;
+        margin-bottom: 10px;
+        padding: 5px;
+        background: #ececec;
+    }
+    
+    .time-hide div:nth-child(2n) {
+        border: 1px solid #ececec;
+        border-radius: 3px;
+        margin-bottom: 10px;
+        padding: 5px;        
+    }
+    .titleLink i
+    {
+        display:none;
+    }
+
+    .titleLink:hover i
+    {
+        display:inline-block;
+    }
+
+    .time-hide > div > p > *,.time-hide > div > div > p > * {
+        font-size: 12px !important;
+        line-height: 20px;
+    }
+
+    .time-hide > div > div > p > a {
+        color:#2f4f73;
+        font-weight:bold;
+    }
+
+    .authCount {
+        background: linear-gradient(to right, #0178bc 0%, #00bdda 100%);
+        color: white;
+        padding: 0px !important;
+        border-radius: 50% !important;
+        width: 30px;
+        height: 30px;
+        text-align: center;
+        float: left;
+        line-height: 30px;
+        font-size:11px;
+        margin-top:10px;
+    }
+</style>
+

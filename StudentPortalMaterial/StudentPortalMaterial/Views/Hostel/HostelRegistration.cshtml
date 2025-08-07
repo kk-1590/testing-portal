@@ -1,0 +1,116 @@
+﻿
+@{
+    ViewBag.Title = "HostelRegistration";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div ng-controller="majorProject">
+
+    <div class="card mb-2" ng-cloak >
+        <div class="card-header">
+            <i class="header-icon icon-gradient bg-malibu-beach lnr-user"></i> Hostel Registration
+        </div>
+        <div class="card-body">
+@if (ViewBag.FLAG.ToString() == "No")
+{
+            <div ng-show="reg=='No'">
+                <div class="widget-heading text-bold bg-malibu-beach p-1"><span class="text-white text-bold"> Mark (<i class="fa fa-check text-primary"></i>) Thats Amenities and Equipments Which You Have Received</span></div>
+                <div class="mb-3 mt-3">
+                    <div ng-repeat="x in items" class="mt-1">
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" id="id_{{$index}}" class="custom-control-input" ng-true-value="true" ng-false-value="false" ng-model="x.Sel">
+                            <label class="custom-control-label" for="id_{{$index}}">{{x.Item}}</label>
+                        </div>
+                    </div>
+
+                </div>
+                <div style="border:1px solid #4facfe; padding:5px;">
+                    <div class="widget-heading text-bold bg-malibu-beach p-1"><span class="text-white text-bold">Read All Rules Carefully &amp; Mark (<i class="fa fa-check text-danger"></i>) Tick For Acceptance</span></div>
+                    <div class="widget-subheading" style="height:150px;overflow-x:auto;overflow-y:auto">
+                        <div ng-repeat="x in ruleList" class="mt-1">
+                            <span><b>{{$index+1}} .</b>{{x}}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-2">
+                    <div class="custom-control custom-checkbox">
+                        <input id="Checkbox1" ng-model="Checkbox1" ng-true-value="'YES'" ng-false-value="'NO'" type="checkbox" class="custom-control-input ng-pristine ng-untouched ng-valid ng-empty" name="chk">
+                        <label class="custom-control-label text-bold text-primary" for="Checkbox1">I have read and agree with all rules and regulations mentioned above.</label>
+                    </div>
+
+                </div>
+                <button ng-click="register();" class="btn btn-success btn-sm btn-shadow-success mt-2 pull-right"> Register Yourself</button>
+            </div>
+            <div ng-show="reg=='Yes'">
+                <div class="alert alert-alternate mt-3">
+                    You Are Registered In Hostel
+                </div>
+            </div>
+}
+else
+{
+    <div>
+        <div class="alert alert-alternate mt-3">
+            You Are Registered In Hostel
+        </div>
+    </div>
+}
+        </div>
+    </div>
+</div>
+
+<script>
+    app.controller("majorProject", function ($scope, myService)
+    {
+        $scope.reg = "No";
+        $scope.Load = function ()
+        {
+            var Path = "/Hostel/GetReceivedItems";
+            var P = "";
+            var getData = myService.UserLogin(P, Path);
+            getData.then(function success(d)
+            {
+                $scope.items = d.data.list;
+                $scope.ruleList = d.data.rule;
+            }, function error(d)
+            {
+                console.log(d);
+            });
+        }
+        $scope.Load();
+        $scope.register = function ()
+        {
+            if ($scope.Checkbox1 == "NO" || $scope.Checkbox1 == undefined)
+            {
+                alert("Please Check In Agreement");
+                return false;
+            }
+            var ss = $scope.items.filter(r=>r.Sel == true);
+            if (ss.length == 0)
+            {
+                alert('Please Select At Least One Amenities Or Equipments');
+                return;
+            }
+            if (confirm('Are You Sure To Register Yourself In Hostel ?'))
+            {
+                var Path = "/Hostel/RegisterInHostel";
+                var P ={ mat:$scope.items};
+                var getData = myService.UserLogin(P, Path);
+                getData.then(function success(d)
+                {
+                    if (d.data.indexOf('Sorry') != -1)
+                    {
+                        swal("Alert", d.data);
+                    } else
+                    {
+                        swal("Success", d.data, "success");
+                        $scope.reg = "Yes";
+                    }
+                }, function error(d)
+                {
+                    console.log(d);
+                });
+            }
+        }
+    });
+</script>

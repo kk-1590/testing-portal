@@ -1,0 +1,117 @@
+﻿
+@{
+    ViewBag.Title = "GLA University / Department";
+    Layout = "~/Views/Shared/_Home.cshtml";
+}
+<link href="/Static/css/slider/skin.css" rel="stylesheet" />
+<div ng-controller="Main_SetupDepartment" ng-cloak>
+    <section class="pop-cour">
+
+        <div class="container com-sp pad-bot-0 course-col-sp" ng-repeat="M in Department">
+            <div class="row" ng-if="$index==0">
+                <div class="con-title" style="border-bottom:1px solid #e0e0e0; padding-bottom:5px;">
+                    <h2>All <span>Department</span></h2>
+                    <p>Find the list of teaching faculties deputed in various departments of GLA University.</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="con-title course-con-title">
+                    <h2>Department of <span>{{M}}</span></h2>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-3" ng-repeat="C in Faculty|filter:{Dep:M}:true">
+                    <div class="our-team-main our-team-main-nohover" style="min-height:280px">
+
+                        <div class="team-front-nohover" ng-click="OpenProfile(C.EId)">
+                            <img src='/assets/images/avatars/noPhotoAvailable.jpg' ng-src="{{(C.Photo!=''?C.Photo:'/assets/images/avatars/noPhotoAvailable.jpg')}}" onerror="this.onerror=null;this.src='/assets/images/avatars/noPhotoAvailable.jpg';" class="img-fluid" />
+                            <h3>{{C.Title!=''?(C.Title+' '):""}}{{C.Name}}</h3>
+                            <p style="color:#0178bc; font-weight:bold;"><i class="fa fa-user"></i>&nbsp;{{C.Desg}}</p>
+                            <p><a href="mailto:{{C.Email}}"><i class="fa fa-envelope"></i>&nbsp;{{C.Email==''?'Not Available':C.Email}}</a></p>
+                        </div>
+
+                        
+
+                    </div>
+                    <div ng-if="$parent.$last && $last && HideWait()"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script>
+    app.filter('to_trusted', ['$sce', function ($sce) {
+        return function (text) {
+            return $sce.trustAsHtml(text);
+        };
+    }]);
+    app.filter('unique', function () {
+        return function (items, filterOn) {
+            if (filterOn === false) {
+                return items;
+            }
+            if ((filterOn || angular.isUndefined(filterOn)) && angular.isArray(items)) {
+                var hashCheck = {}, newItems = [];
+                var extractValueToCompare = function (item) {
+                    if (angular.isObject(item) && angular.isString(filterOn)) {
+                        return item[filterOn];
+                    } else {
+                        return item;
+                    }
+                };
+                angular.forEach(items, function (item) {
+                    var valueToCheck, isDuplicate = false;
+
+                    for (var i = 0; i < newItems.length; i++) {
+                        if (angular.equals(extractValueToCompare(newItems[i]), extractValueToCompare(item))) {
+                            isDuplicate = true;
+                            break;
+                        }
+                    }
+                    if (!isDuplicate) {
+                        newItems.push(item);
+                    }
+                });
+                items = newItems;
+            }
+            return items;
+        };
+    });
+    app.controller("Main_SetupDepartment", function ($scope, myService) {
+
+
+        $scope.Setup = function () {
+            $("#MyLoader").show();
+            var User = '';
+            var Path = "/Main/SetupDepartment";
+
+            var getData = myService.UserLogin(User, Path);
+            getData.then(function (d) {
+                if (d.data.RStatus.toString() != "" && d.data.RStatus.toString() != "Error") {
+                    $scope.Department = d.data.Department;
+                    $scope.Faculty = d.data.Faculty;
+                }
+                else {
+                    CallSwal('Oops..', 'error', d.data.RMsg, '', ''); return false;
+                }
+            });
+        }
+        $scope.Setup();
+        $scope.HideWait = function () {
+            $("#MyLoader").hide();
+        }
+
+        $scope.OpenProfile = function (Id) {
+            window.location = '/Main/Faculty?Key=' + Id;
+        }
+    });
+</script>
+<script src="/Scripts/MyAngularScript/MyService.js"></script>
+<style>
+    .our-team-main h3 {
+        white-space: nowrap;
+        overflow: hidden;
+    }
+</style>
+

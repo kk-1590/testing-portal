@@ -1,0 +1,2258 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>GLAMS - GLA University</title>
+    <!-- META TAGS -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="GLA University, Mathura">
+    <meta name="keyword" content="Education, GLA University, Clubs">
+    <!-- FAV ICON(BROWSER TAB ICON) -->
+    <link rel="shortcut icon" href="/Static/images/fav.ico" type="image/x-icon">
+    <!-- GOOGLE FONT -->
+    <link rel="stylesheet" href="/Static/css/font.css">
+    <!-- FONTAWESOME ICONS -->
+    <link rel="stylesheet" href="/Static/css/font-awesome.min.css">
+    <!-- ALL CSS FILES -->
+    <link href="/Static/css/materialize.css" rel="stylesheet">
+    <link href="/Static/css/bootstrap.css" rel="stylesheet" />
+    <link href="/Static/css/style.css" rel="stylesheet" />
+    <!-- RESPONSIVE.CSS ONLY FOR MOBILE AND TABLET VIEWS -->
+    <link href="/Static/css/style-mob.css" rel="stylesheet" />
+    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+
+    <script src="~/assets/scripts/DemoSec.js"></script>
+
+    <script src="~/Scripts/angular.js"></script>
+    <script src="~/Scripts/angular-sanitize.js"></script>
+    <script src="~/Scripts/angular-route.js"></script>
+    <script src="~/Scripts/ng-pattern-restrict.min.js"></script>
+    <script src="~/assets/scripts/ui-bootstrap-tpls-0.10.0.js"></script>
+
+    <script src="/Scripts/MyAngularScript/MyApp.js?p"></script>
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+    <style>
+        @@media only screen and (max-width: 600px) {
+            .mb-heading {
+                font-size: 15px !important;
+                text-align: center !important;
+            }
+
+            .mb-center {
+                text-align: center !important;
+                font-size: 10px;
+            }
+
+            .mobileHide {
+                display: none;
+            }
+        }
+
+        .toupper {
+            text-transform: uppercase;
+        }
+
+        .h-quote2:before {
+            content: '';
+            position: absolute;
+            /* background: #e4e7e9;*/
+            top: 0px;
+            bottom: 0px;
+            left: 0px;
+            width: 50%;
+            padding-top: 20px
+        }
+
+        .d-flex {
+            display: flex;
+        }
+
+        h3 {
+            line-height: 1px !important;
+        }
+
+        .pt-10 {
+            padding-top: 10px;
+        }
+
+        .redborder {
+            border: 1px solid red !important;
+        }
+
+        .grnborder {
+            border: 1px solid 1px green;
+        }
+
+        .n-form-com form input, select, textarea {
+            height: 35px !important;
+        }
+
+        .new-captcha {
+            font-size: 25px !important;
+            color: black !important;
+        }
+
+        .for-captcha {
+            height: 35px !important;
+        }
+    </style>
+</head>
+<body ng-app="myApp">
+    <div id="MyLoader" style="display:none">
+        <div style="width: 100%; height: 100%; top: 0px; left: 0px; position: fixed; z-index: 1051; text-align: center; background:black;  opacity:.8;"></div>
+        @*<div style="border-radius:50%; position: fixed;top: 50%;left: 50%;width: 90px;height: 90px;padding-top: 23px;margin-left: -45px;margin-top: -45px; text-align:center;z-index: 2;"><i class="fa fa-spin fa-hourglass fa-5x " style='color:#0178bc;'></i></div>*@
+        <div style="border-radius:50%; position: fixed;top: 50%;left: 50%;width: 90px;height: 90px;padding-top: 23px;margin-left: -45px;margin-top: -45px; text-align:center;z-index:1052;">
+            <div class="wait-container">
+                <div class="dot dot-1"></div>
+                <div class="dot dot-2"></div>
+                <div class="dot dot-3"></div>
+            </div>
+            <svg version="1.1">
+                <defs>
+                    <filter id="goo">
+                        <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
+                        <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 21 -7" />
+                    </filter>
+                </defs>
+            </svg>
+        </div>
+    </div>
+
+
+
+    <!-- MOBILE MENU -->
+    <!--HEADER SECTION-->
+    <!--END HEADER SECTION-->
+
+    <style>
+        .hero-banner {
+            position: relative;
+            max-height: 400px;
+        }
+
+            .hero-banner img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+        .hero-overlay {
+            background: linear-gradient(to bottom right, rgba(0,0,0,0.6), rgba(0, 0, 0, 0.3));
+            color: white;
+            padding: 40px;
+            border-radius: 10px;
+        }
+
+        .smallCardIcon {
+            /*background: #898886;*/
+            padding: 14px;
+            font-size: 34px;
+            display: inline-flex;
+            align-items: anchor-center;
+            border-top-left-radius: 6px;
+            border-bottom-left-radius: 6px;
+            border-bottom: 1px solid #f16635;
+            border-top: 1px solid #f16635;
+            border-left: 1px solid #f16635;
+            /*color: #CDDC39 !important;*/
+            color: #697306 !important;
+        }
+
+        .smallCard {
+            background-color: #ffffff17;
+            padding: 9px;
+            border-top-right-radius: 6px;
+            border-bottom-right-radius: 6px;
+            color: #067d06;
+            font-weight: 600;
+            font-size: 14px;
+            border-bottom: 1px solid #f16635;
+            border-top: 1px solid #f16635;
+            border-right: 1px solid #f16635;
+        }
+
+        .main_bg {
+            /*background: url('/assets/images/4.png') center left / cover no-repeat;*/
+        }
+
+        .mobileLogo {
+            display: none
+        }
+
+        @@media(max-width:993px) {
+
+            .leftSec {
+                display: none;
+            }
+
+            .hero-banner-Sec {
+                display: none;
+            }
+
+            .RightSec {
+                width: 100% !important;
+            }
+
+            .titleText {
+                font-size: 20px !important
+            }
+
+            .titleColor {
+                color: #15bd15 !important;
+            }
+
+            #SignupFormReg {
+                padding: 15px !important;
+            }
+
+            .container-fluid {
+                padding: 0
+            }
+
+            .mobileLogo {
+                width: 90px;
+                height: 90px;
+                margin-right: 10px;
+                background: #ffff;
+                border-radius: 50%;
+                padding: 4px;
+                display: block;
+                margin: 0 auto;
+            }
+
+            .customBg {
+                background: -webkit-linear-gradient(90deg, hsl(213deg 76.21% 70.84%) 0%, hsl(202deg 100% 16.61%) 100%) !important;
+            }
+
+            .cardNew {
+                background-color: #86b9ed38 !important;
+            }
+
+            .errorColor {
+                color: #f7b7b7 !important;
+                font-weight: 700;
+            }
+        }
+
+        @@media screen and (max-width: 992px) {
+            .admiss-form {
+                padding: 0px 0px;
+                margin-top: 50px;
+            }
+
+            .n-form-com form label {
+                color: #ffff !important
+            }
+        }
+
+        .n-form-com form label {
+            color: #424905;
+        }
+
+        .green-yellow-animated-text {
+            font-weight: bold;
+            font-size: 2rem;
+            background: linear-gradient(90deg, #28a745, #ffeb3b, #28a745);
+            background-size: 200% auto;
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            -webkit-text-fill-color: transparent;
+            animation: textShine 3s linear infinite;
+        }
+
+        @@keyframes textShine {
+            0% {
+                background-position: 200% center;
+            }
+
+            100% {
+                background-position: -200% center;
+            }
+        }
+
+        .smallCard {
+            cursor: pointer;
+        }
+
+            .smallCard:hover {
+                background: #ffffff2e;
+            }
+
+        .te12 {
+            display: inline-flex;
+            align-items: center;
+            margin: 0 auto;
+        }
+
+        .customBg {
+            background: hsla(213, 77%, 14%, 1);
+            background: linear-gradient(90deg, hsla(213, 77%, 14%, 1) 0%, hsla(202, 27%, 45%, 1) 100%);
+            /*background: -webkit-linear-gradient(90deg, hsla(213, 77%, 14%, 1) 0%, hsla(202, 27%, 45%, 1) 100%);*/
+            /*background: -webkit-linear-gradient(90deg, hsl(202.67deg 100% 22.51%) 0%, hsl(0deg 0% 100% / 19%) 100%);*/
+            background: -webkit-linear-gradient(90deg, hsl(213deg 76.21% 70.84%) 0%, hsl(202deg 100% 91.85%) 100%);
+        }
+
+        .img-left {
+            width: 40% !important;
+        }
+
+        .img-right {
+            width: 60% !important
+        }
+
+        .form-group {
+            margin-bottom: 15px !important;
+        }
+
+        .errorColor {
+            color: #a70000 !important;
+            font-weight: 700;
+        }
+
+        .modal {
+            background: #032d4e94;
+        }
+
+        .logo-container {
+            margin-top: 10px;
+        }
+
+            .logo-container::before {
+                content: "";
+                inset: 0;
+                border-radius: 10px;
+                z-index: 1;
+            }
+
+            .logo-container img {
+                filter: drop-shadow(-3px -29px 17px rgba(255, 255, 255, 0.7));
+            }
+
+        .n-form-com form input, select, textarea {
+            border: 1px solid #cecece;
+            height: 45px;
+            background: #fff;
+            border-radius: 5px;
+            margin-bottom: 4px;
+            padding: 0px 15px;
+            box-sizing: border-box;
+            font-size: 14px;
+            color: #000;
+        }
+    </style>
+    <div style="background-color: #f1f3f4; ">
+
+        <div ng-controller="Main_SetupAdmission" class="main_bg" ng-cloak>
+            <!--SECTION START-->
+            <section class="c-all h-quote2">
+                <div class="container-fluid customBg">
+                    <div class="col-md-7 col-sm-12 col-xs-12 p-0 leftSec" style="position: relative; height: 100vh;">
+                        <div class="mb-4 logo-container" style=" display: inline-flex; align-items: center;">
+                            <img src="~/assets/images/143.png" class="img-fluid" style="height: 100px">
+                        </div>
+                        <div class="banner-sec">
+                            <div class="img-left aos-init aos-animate" data-aos="fade-right" style="display:inline-flex;align-items:center">
+                                <img style="height: 600px; width: 600px;" class="img-fluid desktop" src="~/assets/images/banner-img.png" alt="GLA Online">
+                            </div>
+                            <div class="txt-right pb-1-20 aos-init aos-animate img-right" data-aos="fade-left">
+
+                                <!--<div class="close-soon"> ADMISSIONS CLOSING SOON </div>-->
+                                <div class="position-absolute top-0 start-0 w-100 h-100 hero-banner-Sec" style="padding: 0px 5px 10px 5px; color: white ">
+                                    <div style="padding: 10px; border-radius: 6px; text-align: center; ">
+                                        <!-- Hero Headline -->
+                                        <h1 class="" style=" font-size: 4rem; padding: 0 0rem 2rem 0;line-height:inherit">Begin Your Journey to Greatness</h1>
+
+                                        <p class="lead text-white font-weight-bold" style=" font-weight: 500; color:#535353 !important">Join one of the top universities and unlock endless possibilities.</p>
+                                        <!-- Stats Grid -->
+                                        <div class="row mt-5 text-white" style="margin-top: 2rem;">
+                                            <div class="col-lg-6 col-md-6 col-sm-12 mb-4 d-flex " style="margin-top: 5px;">
+                                                <div class="align-items-center te12">
+                                                    <i class="fa fa-users fa-2x text-success me-3 smallCardIcon"></i>
+                                                    <div class="smallCard">
+                                                        <h4 class="mb-0">20K+</h4>
+                                                        <small>Students</small>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6 col-md-6 col-sm-12 mb-4 d-flex align-items-center" style="margin-top: 5px;">
+                                                <div class="align-items-center te12">
+                                                    <i class="fa fa-home fa-2x text-success me-3 smallCardIcon"></i>
+                                                    <div class="smallCard">
+                                                        <h4 class="mb-0">6K+</h4>
+                                                        <small>Hostelers</small>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-12 col-md-12 col-sm-12 mb-4 d-flex align-items-center" style="margin-top: 20px;">
+                                                <div class="align-items-center te12">
+                                                    <i class="fa fa-book fa-2x text-success me-3 smallCardIcon"></i>
+                                                    <div class="smallCard">
+                                                        <h4 class="mb-0">108+</h4>
+                                                        <small>Courses</small>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            @*<div class="col-md-3 mb-4 d-flex align-items-center">
+                                                    <div class="align-items-center te12">
+                                                        <i class="fa fa-laptop fa-2x text-success me-3 smallCardIcon"></i>
+                                                        <div class="smallCard">
+                                                            <h4 class="mb-0">12</h4>
+                                                            <small>Clubs</small>
+                                                        </div>
+                                                    </div>
+                                                </div>*@
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-5 col-sm-12 col-xs-12 RightSec">
+
+                        <div ng-show="AllowSignUp=='Yes'">
+
+                            <div class="n-form-com admiss-form">
+                                <div class="card cardNew" style="box-shadow: unset; position: relative; margin: 3.5rem 0 1rem 0; background-color: #4669915e; transition: box-shadow .25s; border-radius: 11px; ">
+                                    <div class="card-body">
+                                        <form class="form-horizontal" name="SignupFormReg" id="SignupFormReg" autocomplete="off" style="padding:30px">
+                                            <div>
+                                                <div class="row" style="margin-top:-20px;margin-bottom:10px">
+                                                    <div class="col-md-12 text-center" style=" padding: 11px;">
+                                                        <h2 class="text-success titleText titleColor" style="color: #067d06; font-size: 25px; ">
+                                                            <img src="~/assets/images/143.png" class="mobileLogo" /><span style=" color: #f14103 !important; font-weight: 700 !important; font-size: 24px; " class="titleText">GLAET</span>&nbsp;Registration Form
+                                                        </h2>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="control-label col-sm-3">Select Campus:</label>
+                                                    <div class="col-sm-9">
+                                                        <select id="campus" ng-model="campus" ng-change="campusChange()" required name="campus" ng-class="{'redborder' : SignupFormReg.campus.$touched && SignupFormReg.campus.$invalid}">
+                                                            <option value="">-- Select Campus --</option>
+                                                            <option ng-repeat="x in CampusMain" value="{{x.CampusName}}#{{x.CampusCode}}">{{x.CampusName}}</option>
+                                                        </select>
+                                                        <span class="errorColor" style="font-size: 12px !important; color: red" ng-show="SignupFormReg.campus.$touched && SignupFormReg.campus.$invalid">Select Campus First.</span>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="control-label col-sm-3">Admission In:</label>
+                                                    <div class="col-sm-9">
+                                                        <select id="subSession" ng-model="subSession" name="subSession" ng-change="subSessionChange()" required ng-class="{'redborder' : SignupFormReg.subSession.$touched && SignupFormReg.subSession.$invalid}">
+                                                            <option value="">-- Select Admission In --</option>
+                                                            <option ng-repeat="x in SubSessionList.split(',')" value="{{x}}">{{x.split('#')[0]}}</option>
+                                                        </select>
+                                                        <small ng-if="subSession!=''" class="text-bold errorColor" style="color:red;text-decoration:underline">Note : Academic classes will be started from  {{subSession.indexOf('Summer')>-1?'August':'January'}}, {{subSession.split('#')[1].split('-')[0]}} onwards &nbsp;</small>
+                                                        <i ng-if="subSession!=''" class="fa fa-info-circle" title="Academic classes will be started from  {{subSession.indexOf('Summer')>-1?'August':'January'}}, {{subSession.split('#')[1].split('-')[0]}} onwards " style="cursor:pointer;color:red"></i>
+                                                        <span class="errorColor" style="font-size: 12px !important; color: red" ng-show="SignupFormReg.subSession.$touched && SignupFormReg.subSession.$invalid">Select Admission In.</span>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="control-label col-sm-3">Full Name:</label>
+                                                    <div class="col-sm-9">
+                                                        <input type="text" id="ForName" name="ForName" ng-model="ForName" maxlength="50" class="form-control input-sm alphaonly" placeholder="Enter student name" autocomplete="off" required ng-class="{'redborder' : SignupFormReg.ForName.$touched && SignupFormReg.ForName.$invalid}">
+                                                        <span style="font-size: 12px !important; color: red" class="errorColor" ng-if="SignupFormReg.ForName.$touched && SignupFormReg.ForName.$invalid">Mention Student Full Name.</span>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="control-label col-sm-3">Father's Name:</label>
+                                                    <div class="col-sm-9">
+                                                        <input type="text" id="ForFName" maxlength="50" class="form-control alphaonly" placeholder="Enter student father's name" autocomplete="off" name="ForFName" ng-model="ForFName" required ng-class="{'redborder' : SignupFormReg.ForFName.$touched && SignupFormReg.ForFName.$invalid}">
+                                                        <span style="font-size: 12px !important; color: red" class="errorColor" ng-show="SignupFormReg.ForFName.$touched && SignupFormReg.ForFName.$invalid">Mention Student Father's Name.</span>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="control-label col-sm-3">Phone:</label>
+                                                    <div class="col-sm-9">
+                                                        <input type="text" class="form-control numberonly" id="ForPhone" name="ForPhone" maxlength="10" placeholder="Enter student's phone number" autocomplete="off" required ng-model="ForPhone" ng-class="{'redborder' : SignupFormReg.ForPhone.$touched && SignupFormReg.ForPhone.$invalid}" ng-disabled="showOtpBtn">
+                                                        <span style="font-size: 12px !important; color: red" class="errorColor" ng-show="SignupFormReg.ForPhone.$touched && SignupFormReg.ForPhone.$invalid">Mention Student Phone No.</span>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="control-label col-sm-3">Email:</label>
+                                                    <div class="col-sm-9">
+                                                        <input type="email" class="form-control emailname" id="ForEmail" name="ForEmail" placeholder="Enter student email-id" autocomplete="off" required ng-model="ForEmail" ng-class="{'redborder' : (SignupFormReg.ForEmail.$touched && SignupFormReg.ForEmail.$error.required) || (SignupFormReg.ForEmail.$touched && SignupFormReg.ForEmail.$error.email)}">
+                                                        <span style="font-size: 12px !important; color: red" ng-show="SignupFormReg.ForEmail.$touched && SignupFormReg.ForEmail.$error.required" class="errorColor">Mention Student Email ID.</span>
+                                                        <span style="font-size: 12px !important; color: red" ng-show="SignupFormReg.ForEmail.$touched && SignupFormReg.ForEmail.$error.email" class="errorColor">Mention Valid Email ID.</span>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="control-label col-sm-3">Country:</label>
+                                                    <div class="col-sm-9">
+                                                        <select id="countryname" ng-model="countryname" name="countryname" required ng-class="{'redborder' : SignupFormReg.countryname.$touched && SignupFormReg.countryname.$invalid}">
+                                                            <option value="">-- Select Country --</option>
+                                                            <option ng-repeat="C in Country|unique:'Country'" value="{{C.Country}}">{{C.Country}}</option>
+                                                        </select>
+                                                        <span style="font-size: 12px !important; color: red" class="errorColor" ng-show="SignupFormReg.countryname.$touched && SignupFormReg.countryname.$invalid">Select Country First.</span>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="control-label col-sm-3">State:</label>
+                                                    <div class="col-sm-9">
+                                                        <select id="statename" ng-model="statename" name="statename" required ng-class="{'redborder' : SignupFormReg.statename.$touched && SignupFormReg.statename.$invalid}">
+                                                            <option value="">-- Select State --</option>
+                                                            <option ng-repeat="C in Country|filter:{Country:countryname}:true|unique:'State'|orderBy:'State'" ng-if="countryname!=''" value="{{C.State}}">{{C.State}}</option>
+                                                        </select>
+                                                        <span class="errorColor" style="font-size: 12px !important; color: red" ng-show="SignupFormReg.statename.$touched && SignupFormReg.statename.$invalid">Select State First.</span>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="control-label col-sm-3">District:</label>
+                                                    <div class="col-sm-9">
+                                                        <select id="districtname" ng-model="districtname" name="districtname" required ng-class="{'redborder' : SignupFormReg.districtname.$touched && SignupFormReg.districtname.$invalid}">
+                                                            <option value="">-- Select District --</option>
+                                                            <option ng-repeat="C in Country|filter:{Country:countryname}:true|filter:{State:statename}:true|unique:'District'|orderBy:'District'" ng-if="countryname!='' && statename!=''" value="{{C.District}}">{{C.District.split('#')[2]}}</option>
+                                                        </select>
+                                                        <span class="errorColor" style="font-size: 12px !important; color: red" ng-show="SignupFormReg.districtname.$touched && SignupFormReg.districtname.$invalid">Select District First.</span>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="control-label col-sm-3">Course:</label>
+                                                    <div class="col-sm-9">
+                                                        <select id="coursename" ng-model="coursename" ng-change="CourseChange('C')" required name="coursename" ng-class="{'redborder' : SignupFormReg.coursename.$touched && SignupFormReg.coursename.$invalid}">
+                                                            <option value="">-- Select Course --</option>
+                                                            <option ng-repeat="C in MyCourses" value="{{C}}">{{C}}</option>
+                                                        </select>
+                                                        <span class="errorColor" style="font-size: 12px !important; color: red" ng-show="SignupFormReg.coursename.$touched && SignupFormReg.coursename.$invalid">Select Course First.</span>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group" ng-show="MyBranches.length>0 && MyBranches[0]!='-1'">
+                                                    <label class="control-label col-sm-3">Branch:</label>
+                                                    <div class="col-sm-9">
+                                                        <select id="branchname" ng-model="branchname" name="branchname" ng-change="CourseChange('B')" required ng-class="{'redborder' : SignupFormReg.branchname.$touched && SignupFormReg.branchname.$invalid}">
+                                                            <option value="">-- Select Branch --</option>
+                                                            <option ng-repeat="B in MyBranches" value="{{B}}">{{B}}</option>
+                                                        </select>
+                                                        <span style="font-size: 12px !important; color: red" ng-show="SignupFormReg.branchname.$touched && SignupFormReg.branchname.$invalid" class="errorColor">Select Branch First.</span>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="control-label col-sm-3">Level &amp; Mode :</label>
+                                                    <div class="col-sm-3">
+                                                        <select id="modename" ng-model="modename" name="modename" ng-change="CourseChange('M')" required ng-class="{'redborder' : SignupFormReg.modename.$touched && SignupFormReg.modename.$invalid}">
+                                                            <option value="">-- Level --</option>
+                                                            <option ng-repeat="M in MyModes" value="{{M}}">{{M}}</option>
+                                                        </select>
+                                                        <span class="errorColor" style="font-size: 12px !important; color: red" ng-show="SignupFormReg.modename.$touched && SignupFormReg.modename.$invalid">Select Level First.</span>
+                                                    </div>
+                                                    <div class="col-sm-4">
+                                                        <select id="typename" ng-model="typename" name="typename" ng-change="CourseChange('L')" required ng-class="{'redborder' : SignupFormReg.typename.$touched && SignupFormReg.typename.$invalid}">
+                                                            <option value="">-- Mode --</option>
+                                                            <option ng-repeat="L in MyLevel" value="{{L}}">{{L.split('#')[3]}}</option>
+                                                        </select>
+                                                        <span class="errorColor" style="font-size: 12px !important; color: red" ng-show="SignupFormReg.typename.$touched && SignupFormReg.typename.$invalid">Select Mode First.</span>
+                                                    </div>
+                                                    <div class="col-sm-2" ng-show="typename!=''" style="display:none;">
+                                                        <div id="anim">
+                                                            <span class="tooltip" data-tooltip="{{elg}}">ε</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group" ng-show="campus!='Online Campus#103' && coursename.indexOf('Diploma')==-1">
+                                                    <label class="control-label col-sm-3">10<sup>th</sup> Percentage:</label>
+                                                    <div class="col-sm-9">
+                                                        <input type="text" class="form-control numberonlywithdot" id="tenthPer" name="tenthPer" ng-model="tenthPer" maxlength="4" placeholder="Enter 10th Percentage" autocomplete="off" ng-required="campus!=103 && coursename.indexOf('Diploma')==-1">
+                                                        <span style="font-size: 12px !important; color: red" ng-show="SignupFormReg.tenthPer.$touched && SignupFormReg.tenthPer.$invalid" class="errorColor">Mention 10th Percentage.</span>
+                                                    </div>
+
+                                                </div>
+
+                                                @*<div class="form-group mar-bot-0" ng-show="showOtpBtn==false">
+                                                        <div class="col-sm-offset-3 col-sm-9">
+                                                            <i class="waves-effect waves-light light-btn waves-input-wrapper" style="" ng-click="GetOtp()"><input type="button" value="Validate Student Contact No" class="waves-button-input text-white"></i>
+                                                            <div class="input-field s12"> <a href="#" data-dismiss="modal" data-toggle="modal" data-target="#modal1">Are you a already member ? Login</a> </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="form-group" ng-show="showOtpBtn">
+                                                        <label class="control-label col-sm-3">OTP :</label>
+                                                        <div class="col-sm-6">
+                                                            <input type="text" id="otp" class="form-control alphanumberonly" placeholder="Enter OTP" pattern="[0-9]{6}" maxlength="6" autocomplete="off">
+                                                        </div>
+                                                        <div class="col-sm-3">
+                                                            <div class="col-sm-offset-3 col-sm-9">
+                                                                <i class="waves-effect waves-light light-btn waves-input-wrapper" ng-show="refreshOtpBtn" style="" ng-click="GetOtp()"><input type="button" value="Resend OTP" class="waves-button-input text-white"></i>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="form-group mar-bot-0" ng-show="showOtpBtn">
+                                                        <div class="col-sm-offset-3 col-sm-9">
+                                                            <i class="waves-effect waves-light light-btn waves-input-wrapper" style="" ng-click="ValidateOtp()"><input type="button" value="Validate OTP" class="waves-button-input text-white"></i>
+                                                        </div>
+                                                    </div>*@
+
+
+                                                <div class="form-group">
+                                                    <label class="control-label col-sm-3">Captcha :</label>
+                                                    <div class="col-sm-6">
+                                                        <input type="text" id="NCaptcha" class="form-control alphanumberonly" placeholder="Enter Captcha" pattern="[A-Za-z0-9]{4}" maxlength="4" autocomplete="off" required>
+                                                        <i class="fa fa-refresh new-captcha" onclick="RefreshCaptcha('N')"></i>
+                                                    </div>
+                                                    <div class="col-sm-3">
+                                                        <div class="form-control for-captcha">
+                                                            <img id="NImgCaptcha" src="/Login/CreateCaptchaImage?Mode=N&New=1" title="Captcha" style="height: 31px !important;" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group mar-bot-0">
+                                                    <div class="col-sm-offset-3 col-sm-9">
+                                                        <i class="waves-effect waves-light light-btn waves-input-wrapper" style="" ng-click="ValidateSubmit()"><input type="button" value="APPLY NOW" class="waves-button-input text-white"></i>
+                                                        <a href="#" id="openModal" data-dismiss="modal" data-toggle="modal" data-target="#modal1" style="display:none">otp</a>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-center" style="margin-top:auto;" ng-show="AllowSignUp=='No'">
+                            <img src="/Static/images/soon1.png" />
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+            <!--SECTION END-->
+
+            <div id="modal1" class="modal fade" role="dialog">
+                <div class="log-in-pop">
+                    <div class="log-in-pop-left hideonmobile">
+                        <h1>OTP Verification ...</h1>
+                        <p>An OTP send to {{ForName}} contact number</p>
+                        <h4>Please verify it</h4>
+
+                    </div>
+                    <div class="log-in-pop-right">
+                        <a href="#" class="pop-close" data-dismiss="modal">
+                            <img src="/Static/images/cancel.png" alt="" />
+                        </a>
+                        <h4>OTP</h4>
+                        <form class="s12">
+                            <div>
+                                <div class="input-field s12">
+                                    <input type="text" id="otp" name="otp" autocomplete="off" data-ng-model="name" placeholder="Mention 6 digit OTP" maxlength="6" class="validate numberonly">
+                                    <span class="text-success">OTP is successfully send to {{ForName}} contact number</span>
+                                </div>
+                            </div>
+
+                            <div>
+
+                            </div>
+                            <div style="float: right;">
+                                <div class="input-field s4">
+                                    <a class="waves-effect waves-light log-in-btn text-white" ng-click="ValidateOtp()" style="padding: 10px 20px; border-radius:4px;">Validate Now</a>
+                                </div>
+                            </div>
+                            <div style="display:inline-block">
+                                <div>   </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <section class="wed-hom-footer">
+        <div class="container">
+            <div class="row wed-foot-link-1">
+                <div class="col-md-4 foot-tc-mar-t-o">
+                    <h4>Mathura Campus</h4>
+                    <p>Address: 17km Stone, NH-2,Mathura-Delhi Road, Mathura-281 406 (U.P.) INDIA</p>
+                    <p>Phone: <a href="#!">+91-5662-250900</a></p>
+                    <p>Email: <a href="#!">glausoftwaresupport@gla.ac.in</a></p>
+                </div>
+                <div class="col-md-4">
+                    <h4>Noida Campus</h4>
+                    <p>Address: 15 A, knowledge park - II, Greater Noida-201310 (U.P.) INDIA</p>
+                </div>
+                <div class="col-md-4">
+                    <h4>SOCIAL MEDIA</h4>
+                    <ul>
+                        <li>
+                            <a href="https://www.facebook.com/glauniv" target="_NEW"><i class="fa fa-facebook" aria-hidden="true"></i></a>
+                        </li>
+                        <li>
+                            <a href="https://twitter.com/gla_mathura" target="_NEW"><i class="fa fa-twitter" aria-hidden="true"></i></a>
+                        </li>
+                        <li>
+                            <a href="https://in.linkedin.com/school/gla-university" target="_NEW"><i class="fa fa-linkedin" aria-hidden="true"></i></a>
+                        </li>
+                        <li>
+                            <a href="https://www.youtube.com/channel/UCzv9lLHktV5HGuDHKvS_zyg" target="_NEW"><i class="fa fa-youtube" aria-hidden="true"></i></a>
+                        </li>
+                        <li>
+                            <a href="https://api.whatsapp.com/send?phone=916399020003" target="_NEW"><i class="fa fa-whatsapp" aria-hidden="true"></i></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!--Import jQuery before materialize.js-->
+    <script src="/Static/js/main.min.js"></script>
+    <script src="/Static/js/bootstrap.min.js"></script>
+    <script src="/Static/js/materialize.min.js"></script>
+    <script src="/Static/js/custom.js"></script>
+    <script src="/Scripts/swalalert.js"></script>
+
+
+
+    <script>
+
+        app.filter('unique', function () {
+            return function (items, filterOn) {
+                if (filterOn === false) {
+                    return items;
+                }
+                if ((filterOn || angular.isUndefined(filterOn)) && angular.isArray(items)) {
+                    var hashCheck = {}, newItems = [];
+                    var extractValueToCompare = function (item) {
+                        if (angular.isObject(item) && angular.isString(filterOn)) {
+                            return item[filterOn];
+                        } else {
+                            return item;
+                        }
+                    };
+                    angular.forEach(items, function (item) {
+                        var valueToCheck, isDuplicate = false;
+
+                        for (var i = 0; i < newItems.length; i++) {
+                            if (angular.equals(extractValueToCompare(newItems[i]), extractValueToCompare(item))) {
+                                isDuplicate = true;
+                                break;
+                            }
+                        }
+                        if (!isDuplicate) {
+                            newItems.push(item);
+                        }
+                    });
+                    items = newItems;
+                }
+                return items;
+            };
+        });
+        app.controller("Main_SetupAdmission", function ($scope, myService, $location) {
+
+
+            $scope.countryname = "";
+            $scope.statename = "";
+            $scope.districtname = "";
+
+            $scope.CurSes = "";
+            $scope.AllowSignUp = "";
+
+
+            $scope.coursename = "";
+            $scope.branchname = "";
+
+            $scope.modename = "";
+            $scope.typename = "";
+
+            $scope.elg = "";
+            $scope.tenthPer = "";
+            $scope.subSession = "";
+
+            $scope.MyCourses = [];
+            $scope.MyBranches = [];
+            $scope.MyModes = [];
+            $scope.MyLevel = [];
+            $scope.CampusMain = [];
+            $scope.Campus = [];
+            $scope.IsOtpRequired = "YES";
+
+            $scope.CheckSignupAllow = function () {
+                $("#MyLoader").show();
+                var User = '';
+                var Path = "/Main/CheckAllowSignUp";
+                var getData = myService.UserLogin(User, Path);
+                getData.then(function (d) {
+                    if (d.data.RStatus.toString() != "" && d.data.RStatus.toString() != "Error") {
+                        $scope.AllowSignUp = d.data.AllowSignUp;
+                        $scope.CampusMain = d.data.Campus;
+                        $scope.IsOtpRequired = d.data.IsOtpRequired;
+                        console.log($scope.IsOtpRequired);
+                        if ($scope.AllowSignUp == 'Yes') {
+                            $scope.SetExist();
+                        }
+                        $scope.HideWait();
+                    }
+                    else {
+
+                        $scope.HideWait();
+                        CallSwal('Oops..', 'error', d.data.RMsg, '', ''); return false;
+                    }
+                });
+            }
+            $scope.CheckSignupAllow();
+
+            $scope.ShowSign = function () {
+                $("#username").val('');
+                $("#userpass").val('');
+                $("#username").focus();
+                if ($scope.CurSes != "") {
+                    $("#username").val("GLA" + ($scope.SignupForm == 'Online' ? 'O' : '') + $scope.CurSes.toString().split('-')[0] + "-");
+                    $("#username").focus();
+                }
+            }
+
+            $scope.MinAge = function (yr) {
+                var today = new Date();
+                var dd = today.getDate();
+                var mm = today.getMonth() + 1;
+                var yyyy = today.getFullYear() - yr;
+                if (dd < 10) {
+                    dd = '0' + dd
+                }
+                if (mm < 10) {
+                    mm = '0' + mm
+                }
+                today = yyyy + '-' + mm + '-' + dd;
+                return today;
+            }
+
+            $scope.SetExist = function () {
+                if (!(localStorage.getItem("V_ForName") === null)) {
+                    $("#ForName").val(localStorage.getItem("V_ForName"));
+                    localStorage.removeItem("V_ForName");
+                }
+                if (!(localStorage.getItem("V_ForFName") === null)) {
+                    $("#ForFName").val(localStorage.getItem("V_ForFName"));
+                    localStorage.removeItem("V_ForFName");
+                }
+                if (!(localStorage.getItem("V_ForPhone") === null)) {
+                    $("#ForPhone").val(localStorage.getItem("V_ForPhone"));
+                    localStorage.removeItem("V_ForPhone");
+                }
+                if (!(localStorage.getItem("V_dob") === null)) {
+                    $("#dob").val(localStorage.getItem("V_dob"));
+                    localStorage.removeItem("V_dob");
+                    $("#gender").focus();
+                }
+            }
+
+            $scope.campusChange = function () {
+                $scope.Courses = [];
+
+                $scope.subSession = '';
+                if ($('#campus').val() != '') {
+                    $scope.SubSessionList = angular.copy($scope.CampusMain.filter(r => r.CampusName == $('#campus').val().split('#')[0])[0].SubSession);
+
+                    if ($scope.SubSessionList != undefined && $scope.SubSessionList.length > 0 && $scope.SubSessionList.indexOf(',') == -1) {
+
+                        $scope.subSession = $scope.SubSessionList.split(',')[0];
+                        $scope.Setup($('#campus').val().split('#')[1], $scope.subSession);
+                    }
+                }
+            }
+            $scope.subSessionChange = function () {
+                $scope.Courses = [];
+                if ($scope.subSession != '') {
+                    $scope.Setup($('#campus').val().split('#')[1], $scope.subSession.split(',')[0].split('#')[0]);
+                }
+            }
+            $scope.Setup = function (type, subSess) {
+                $("#MyLoader").show();
+                var User = { 'AdmitMode': type, 'SubSession': subSess };
+                var Path = "/Main/SetupAdmission";
+                var getData = myService.UserLogin(User, Path);
+                getData.then(function (d) {
+                    if (d.data.RStatus.toString() != "" && d.data.RStatus.toString() != "Error") {
+                        $scope.Courses = d.data.Courses;
+                        $scope.Country = d.data.Country;
+                        //$scope.CurSes = d.data.CurSes;
+                        $scope.AllowSignUp = d.data.AllowSignUp;
+                        if ($scope.Courses.length > 0) $scope.MyCourses = angular.copy([...new Set($scope.Courses.map(item => item.Course))]).sort();
+                        $scope.HideWait();
+
+                        if ($scope.AllowSignUp == 'Yes') {
+                            //document.getElementById("dob").setAttribute("max", $scope.MinAge(13));
+                            $scope.SetExist();
+                        }
+                    }
+                    else {
+
+                        $scope.HideWait();
+                        CallSwal('Oops..', 'error', d.data.RMsg, '', ''); return false;
+                    }
+                });
+            }
+
+            $scope.HideWait = function () {
+                $("#MyLoader").hide();
+            }
+
+            $scope.CourseChange = function (Mode) {
+                $scope.elg = "";
+                if (Mode == 'C') {
+                    $scope.MyBranches = [];
+                    $scope.MyModes = [];
+                    $scope.MyLevel = [];
+
+                    $scope.branchname = "";
+                    $scope.modename = "";
+                    $scope.typename = "";
+
+                    if ($scope.coursename != "") {
+                        if ($scope.Courses.filter(item => item.Course == $scope.coursename).length > 0) {
+                            $scope.MyBranches = angular.copy([...new Set($scope.Courses.filter(item => item.Course == $scope.coursename).map(item => item.Branch))]).sort();
+                            if ($scope.MyBranches.length == 1) {
+                                $scope.branchname = angular.copy($scope.MyBranches[0]);
+
+                                $scope.MyModes = angular.copy([...new Set($scope.Courses.filter(item => item.Course == $scope.coursename && item.Branch == $scope.branchname).map(item => item.Mode))]).sort();
+                                if ($scope.MyModes.length == 1) {
+                                    $scope.modename = angular.copy($scope.MyModes[0]);
+
+                                    $scope.MyLevel = angular.copy([...new Set($scope.Courses.filter(item => item.Course == $scope.coursename && item.Branch == $scope.branchname && item.Mode == $scope.modename).map(item => item.Value))]).sort();
+                                    if ($scope.MyLevel.length == 1) {
+                                        $scope.typename = angular.copy($scope.MyLevel[0]);
+                                        $scope.elg = $scope.GetElg($scope.Courses.filter(item => item.Course == $scope.coursename && item.Branch == $scope.branchname && item.Mode == $scope.modename)[0].Eligibility);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                if (Mode == 'B') {
+                    $scope.MyModes = [];
+                    $scope.MyLevel = [];
+
+                    $scope.modename = "";
+                    $scope.typename = "";
+
+                    if ($scope.branchname != "") {
+                        $scope.MyModes = angular.copy([...new Set($scope.Courses.filter(item => item.Course == $scope.coursename && item.Branch == $scope.branchname).map(item => item.Mode))]).sort();
+                        if ($scope.MyModes.length == 1) {
+                            $scope.modename = angular.copy($scope.MyModes[0]);
+
+                            $scope.MyLevel = angular.copy([...new Set($scope.Courses.filter(item => item.Course == $scope.coursename && item.Branch == $scope.branchname && item.Mode == $scope.modename).map(item => item.Value))]).sort();
+                            if ($scope.MyLevel.length == 1) {
+                                $scope.typename = angular.copy($scope.MyLevel[0]);
+                                $scope.elg = $scope.GetElg($scope.Courses.filter(item => item.Course == $scope.coursename && item.Branch == $scope.branchname && item.Mode == $scope.modename)[0].Eligibility);
+                            }
+                        }
+                    }
+                }
+
+                if (Mode == 'M') {
+                    $scope.MyLevel = [];
+                    $scope.typename = "";
+
+                    if ($scope.modename != "") {
+                        $scope.MyLevel = angular.copy([...new Set($scope.Courses.filter(item => item.Course == $scope.coursename && item.Branch == $scope.branchname && item.Mode == $scope.modename).map(item => item.Value))]).sort();
+                        if ($scope.MyLevel.length == 1) {
+                            $scope.typename = angular.copy($scope.MyLevel[0]);
+                            $scope.elg = $scope.GetElg($scope.Courses.filter(item => item.Course == $scope.coursename && item.Branch == $scope.branchname && item.Mode == $scope.modename)[0].Eligibility);
+                        }
+                    }
+                }
+
+                if (Mode == 'L') {
+                    $scope.elg = "Hello";
+                }
+            }
+
+
+            $scope.GetElg = function (ElgList) {
+                var List = "";
+                for (i = 0; i < ElgList.length; i++) {
+                    List = List + " Qualification - " + ElgList[i].MinQual + " \n";
+                    List = List + " Stream - " + ElgList[i].Qualification + " \n";
+                    if (parseFloat(ElgList[i].OverPer) > 0)
+                        List = List + " Overall % (Min.) - " + ElgList[i].OverPer + "% \n";
+                    if (parseFloat(ElgList[i].PCMPer) > 0)
+                        List = List + " PCM % (Min.) - " + ElgList[i].PCMPer + "% \n";
+                    if (parseFloat(ElgList[i].Relax) > 0)
+                        List = List + " Relaxation % (SC/ST) - " + ElgList[i].Relax + "% \n";
+                    if (parseFloat(ElgList[i].Age) > 0)
+                        List = List + " Age as On (Min.) - " + ElgList[i].Age + " \n";
+
+                    if (i < (ElgList.length - 1))
+                        List = List + "───────────── Or ────────────\n";
+                }
+                return List;
+            }
+
+            $scope.showOtpBtn = false;
+            $scope.refreshOtpBtn = false;
+            $scope.visiblesignupBtn = false;
+
+            $scope.GetOtp = function () {
+
+                if ($("#ForPhone").val().toString().trim().length < 10) {
+                    CallSwal('Oops..', 'error', 'Please Enter Valid Mobile No.', 'ForPhone', ''); return false;
+                }
+
+                $("#MyLoader").show();
+                var User = { 'ContactNo': $('#ForPhone').val(), 'OprType': 'GetOtp' };
+                var Path = "/Main/GetValidateDirectSignupOtp";
+                var getData = myService.UserLogin(User, Path);
+                getData.then(function (d) {
+                    if (d.data.RStatus.toString() != "" && d.data.RStatus.toString() != "Error") {
+
+
+                        $scope.HideWait();
+                    }
+                    else {
+                        $scope.HideWait();
+                        alert(d.data.RMsg);
+                        CallSwal('Oops..', 'error', d.data.RMsg, '', ''); return false;
+                    }
+                });
+            }
+
+            $scope.ValidateOtp = function () {
+                $("#MyLoader").show();
+                var User = { 'ContactNo': $('#otp').val(), 'OprType': 'Validate OTP' };
+                var Path = "/Main/GetValidateDirectSignupOtp";
+                var getData = myService.UserLogin(User, Path);
+                getData.then(function (d) {
+                    console.log(d.data);
+                    if (d.data.RStatus.toString() != "" && d.data.RStatus.toString() != "Error") {
+                        $scope.SubmitForm();
+                        $scope.HideWait();
+                    }
+                    else {
+
+                        $scope.HideWait();
+                        CallSwal('Oops..', 'error', d.data.RMsg, '', ''); return false;
+                    }
+                });
+            }
+
+            $scope.ValidateSubmit = function () {
+
+                if ($scope.SignupFormReg.$invalid) {
+                    angular.forEach($scope.SignupFormReg.$error, function (field) {
+                        angular.forEach(field, function (errorField) {
+                            errorField.$setTouched();
+                        })
+                    });
+                    return;
+                }
+
+                if ($("#campus").val().toString().trim() == "") {
+                    CallSwal('Oops..', 'error', 'Please Select University Campus', 'campus', ''); return false;
+                }
+                if ($("#subSession").val().toString().trim() == "") {
+                    CallSwal('Oops..', 'error', 'Please Select Admission In', 'subSession', ''); return false;
+                }
+                if ($("#ForName").val().trim().length < 2) {
+                    CallSwal('Oops..', 'error', 'Please Enter Your Name As Per 10th Marksheet', 'ForName', ''); return false;
+                }
+
+                if ($("#ForFName").val().trim().length < 2) {
+                    CallSwal('Oops..', 'error', 'Please Enter Your Father`s Name As Per 10th Marksheet', 'ForFName', ''); return false;
+                }
+
+                //if (document.getElementById("gender").value == "") {
+                //    CallSwal('Oops..', 'error', 'Please Select Your Gender', 'gender', ''); return false;
+                //}
+
+                //if (document.getElementById("dob").value.toString().trim() == "") {
+                //    CallSwal('Oops..', 'error', 'Please Enter Your Date of Birth As Per 10th Marksheet', 'dob', ''); return false;
+                //}
+                //else {
+                //    if ((new Date($("#dob").val())) > (new Date($scope.MinAge(13)))) {
+                //        CallSwal('Oops..', 'error', 'Please Enter Valid Date of Birth As Per 10th Marksheet From Calender', 'dob', ''); return false;
+                //    }
+                //}
+
+                if (document.getElementById("ForPhone").value.toString().trim().length < 10) {
+                    CallSwal('Oops..', 'error', 'Please Enter Valid Mobile No.', 'ForPhone', ''); return false;
+                }
+                if ($("#ForEmail").val().trim().length <= 0) {
+                    CallSwal('Oops..', 'error', 'Please Enter Your Email-ID', 'ForEmail', ''); return false;
+                }
+                else {
+                    if (isEmailAddress($("#ForEmail").val()) == false) {
+                        CallSwal('Oops..', 'error', 'Please Enter Valid Email-ID', 'ForEmail', ''); return false;
+                    }
+                }
+                if (document.getElementById("countryname").value.toString().trim() == "") {
+                    CallSwal('Oops..', 'error', 'Please Select Country', 'countryname', ''); return false;
+                }
+
+
+                if (document.getElementById("statename").value.toString().trim() == "") {
+                    CallSwal('Oops..', 'error', 'Please Select State', 'statename', ''); return false;
+                }
+
+                if (document.getElementById("districtname").value.toString().trim() == "") {
+                    CallSwal('Oops..', 'error', 'Please Select District', 'districtname', ''); return false;
+                }
+
+                if (document.getElementById("coursename").value.toString().trim() == "") {
+                    CallSwal('Oops..', 'error', 'Please Select Course Applied For', 'coursename', ''); return false;
+                }
+
+                if (document.getElementById("branchname").value.toString().trim() == "") {
+                    CallSwal('Oops..', 'error', 'Please Select Branch Applied For', 'branchname', ''); return false;
+                }
+
+                if (document.getElementById("modename").value.toString().trim() == "") {
+                    CallSwal('Oops..', 'error', 'Please Select Level Applied For', 'modename', ''); return false;
+                }
+
+                if (document.getElementById("typename").value.toString().trim() == "") {
+                    CallSwal('Oops..', 'error', 'Please Select Mode (Full Time / Part Time)', 'typename', ''); return false;
+                }
+
+
+                if (document.getElementById("NCaptcha").value.toString().trim().length < 4) {
+                    CallSwal('Oops..', 'error', 'Please Enter Valid Captcha', 'NCaptcha', ''); return false;
+                }
+                if ($scope.campus != 'Online Campus#103' && $scope.coursename.indexOf('Diploma') == -1) {
+                    if ($scope.tenthPer.toString().trim() == "" || parseInt($scope.tenthPer.toString().trim()) <= 0) {
+                        CallSwal('Oops..', 'error', 'Please Enter 10th Percentage', 'tenthPer', ''); return false;
+                    }
+                }
+                else {
+                    $scope.tenthPer = "";
+                }
+
+                swal({
+                    title: 'Confirmation ?',
+                    text: 'Are You Sure To Register `' + document.getElementById("ForName").value + '` ' + $scope.SignupForm + ' Course With Mobile. No. `' + document.getElementById("ForPhone").value + '`',
+                    icon: 'warning',
+                    buttons: true
+                }).then((isConfirmed) => {
+                    if (isConfirmed) {
+                        if ($scope.IsOtpRequired == "YES") {
+                            $scope.GetOtp();
+                            document.getElementById("otp").value = "";
+                            document.getElementById('openModal').click();
+                        }
+                        else {
+                            $scope.SubmitForm();
+                        }
+
+
+                    } else {
+                    }
+                });
+
+                /*
+                if (confirm('Are You Sure To Register `' + document.getElementById("ForName").value + '` With Mobile. No. `' + document.getElementById("ForPhone").value + '`')) {
+
+
+                }*/
+            }
+
+            $scope.SubmitForm = function () {
+                var NF = {};
+                NF.Session = $scope.CurSes;
+                NF.Type = 'Student';
+                NF.Name = $("#ForName").val();
+                NF.FName = $("#ForFName").val();
+                NF.Gender = $("#gender").val();
+                NF.DOB = formatDate(new Date($("#dob").val()));
+                NF.ContactNo = $("#ForPhone").val();
+
+                NF.Country = $("#countryname").val();
+                NF.State = $("#statename").val();
+                NF.District = $("#districtname").val();
+                NF.Course = $("#coursename").val();
+                NF.Branch = ($("#branchname").val() == '-1' ? '' : $("#branchname").val());
+
+                NF.Level = $("#modename").val();
+                NF.Mode = $("#typename").val();
+
+                NF.Value = $("#typename").val();
+                NF.Captcha = $("#NCaptcha").val();
+                NF.Email = document.getElementById("ForEmail").value.toString().trim();
+                NF.Campus = $("#campus").val();
+                NF.TenthPercantage = $scope.tenthPer;
+                NF.RedirectFrom = 'Web';
+                NF.SubSession = $("#subSession").val().split('#')[0];
+                $("#MyLoader").show();
+                var User = {
+                    NF: NF,
+                };
+                //console.log(NF);
+
+                var Path = "/Main/SignUpForm";
+                var getData = myService.UserLogin(User, Path);
+                getData.then(function (d) {
+                    if (d.data.RStatus.toString() != "" && d.data.RStatus.toString() != "Error") {
+
+
+                        var User = {
+                            Username: btoa(d.data.Direct.toString()),
+                            Password: "",
+                            LoginType: btoa("Login"),
+                            Image: "",
+                            UserType: btoa("New Admission"),
+                            RedirectFrom: btoa('Web')
+                        };
+
+                        $scope.Credential = d.data.RMsg;
+
+                        var Path = "/Login/NewLoginFunction";
+                        var getData = myService.UserLogin(User, Path);
+                        getData.then(function (d) {
+                            if (d.data.toString().indexOf("Ok:") != -1) {
+                                //$scope.HideWait();
+                                CallSwal('User Verified', 'success', 'Please Note Your Credentials. ' + $scope.Credential + '. Click Ok To Continue With Login', '', d.data.toString().replace("Ok:", "")); $scope.SignupFormReg.$setUntouched(); return false;
+                            }
+                            else {
+                                $scope.HideWait();
+                                $scope.ResetSubmit();
+                                CallSwal('Success', 'success', 'Please Note Your Credentials For Login. ' + $scope.Credential, '', '');
+                            }
+                        });
+                        return false;
+                    }
+                    else {
+                        $scope.HideWait();
+                        document.getElementById("otp").value = "";
+                        RefreshCaptcha('N');
+                        CallSwal('Error', 'error', d.data.RMsg, 'NCaptcha', ''); return false;
+                    }
+                });
+            }
+
+            $scope.ResetSubmit = function () {
+                $("#ForName").val('');
+                $("#ForFName").val('');
+                $("#gender").val('');
+                $("#dob").val('');
+                $("#ForPhone").val('');
+
+                $("#countryname").val('');
+                $scope.countryname = '';
+
+                $scope.coursename = '';
+                $("#coursename").val('');
+                $("#campus").val('');
+                $scope.campus = '';
+                $scope.CourseChange('C');
+                RefreshCaptcha('N');
+            }
+
+            $scope.SignupForm = '';
+            $scope.regDiv = function (type, camp) {
+                $scope.MyCourses = [];
+                $scope.MyBranches = [];
+                $scope.MyModes = [];
+                $scope.MyLevel = [];
+                $('#campus').val('');
+                $scope.campus = '';
+                $scope.SignupForm = type;
+
+                if ($scope.CampusMain.length > 0) {
+                    $scope.Campus = angular.copy($scope.CampusMain.filter(r => r.CampusMode == type));
+                }
+                //console.log($scope.CampusMain);
+                if (camp != '') {
+                    if (camp == 'Online') {
+                        $scope.campus = 'Online Campus#103';
+                        $('#campus').val('Online Campus#103');
+                        $scope.Setup('103');
+                    }
+                    if (camp == 'Mathura') {
+                        $scope.campus = "Mathura Campus#101";
+                        $('#campus').val('Mathura Campus#101');
+                    }
+                    if (camp == 'Noida') {
+                        $scope.campus = 'Noida Campus#102';
+                        $('#campus').val('Noida Campus#102');
+                    }
+                }
+            }
+            setTimeout(QueryStringCheck, 2000);
+            function QueryStringCheck() {
+                var ur = $location.$$absUrl.split('?');
+                console.log(ur);
+                if (ur.length > 0) {
+                    if (ur[1] != undefined) {
+                        //var qParam = ur[1].split('=')[1];
+                        if (ur[1].indexOf("103") != -1) {
+                            $scope.SignupForm = 'Online';
+                            $scope.campus = "Online Campus#103";
+                            $('#campus').val('Online Campus#103');
+                            $scope.Setup('103');
+                        }
+                        else if (ur[1].indexOf("101") != -1) {
+                            $scope.SignupForm = 'Mathura';
+                            $scope.campus = "Mathura Campus#101";
+                            $('#campus').val('Mathura Campus#101');
+                            $scope.Setup('101');
+                        }
+                        else if (ur[1].indexOf("102") != -1) {
+                            $scope.SignupForm = 'Noida';
+                            $scope.campus = "Noida Campus#102";
+                            $('#campus').val('Noida Campus#102');
+                            $scope.Setup('102');
+                        }
+                    }
+                }
+            }
+        });
+
+        $('.alphaonly').bind('keyup blur', function () {
+            var node = $(this);
+            node.val(node.val().replace(/[^A-Za-z_\s.]/, ''));
+        });
+
+        $('.alphanumberonly').bind('keyup blur', function () {
+            var node = $(this);
+            node.val(node.val().replace(/[^A-Za-z0-9]/, ''));
+        });
+
+        $('.alphaonlyusername').bind('keyup blur', function () {
+            var node = $(this);
+            node.val(node.val().replace(/[^glaGLAOoeE0-9-]/, ''));
+        });
+
+        $('.emailname').bind('keyup blur', function () {
+            var node = $(this);
+            node.val(node.val().replace(/[^A-Za-z0-9._@@-]/, ''));
+        });
+
+        // allow only  Number 0 to 9
+        $('.numberonly').bind('keyup blur', function () {
+            var node = $(this);
+            node.val(node.val().replace(/[^0-9]/, ''));
+        });
+
+        function RefreshCaptcha(Mode) {
+            if (Mode == "N" || Mode == "L" || Mode == "F") {
+                document.getElementById(Mode + "Captcha").value = "";
+                document.getElementById(Mode + "ImgCaptcha").src = "/Login/CreateCaptchaImage?Mode=" + Mode + "&New=" + Math.floor(Math.random() * Math.floor(1000));
+            }
+        }
+
+        function formatDate(date) {
+            var year = date.getFullYear().toString();
+            var month = (date.getMonth() + 101).toString().substring(1);
+            var day = (date.getDate() + 100).toString().substring(1);
+            return year + "-" + month + "-" + day;
+        }
+
+        function isEmailAddress(str) {
+            var pattern = /^\w+([\.-]?\w+)*@@[a-zA-Z0-9-._]+([\.-]?\w+)*(\.\w{2,10})+$/;
+            return pattern.test(str);  // returns a boolean
+        }
+
+        function CallSwal(Head, Type, Msg, FocusTo, RedirectTo) {
+            swal({
+                title: Head,
+                icon: Type,
+                text: Msg,
+                focusConfirm: true
+            }).then(result => {
+                if (FocusTo != '') {
+                    $("#" + FocusTo).focus();
+                }
+                else {
+                    if (RedirectTo != '') {
+                        window.location = RedirectTo;
+                    }
+                }
+            });
+        }
+
+    </script>
+    <script src="~/Scripts/MyAngularScript/MyService.js"></script>
+    <style>
+        .for-captcha {
+            border: 1px solid #cecece;
+            height: 35px;
+            background: #fff;
+            border-radius: 2px;
+            margin-bottom: 4px;
+            padding: 6px 0px;
+            box-sizing: border-box;
+            font-size: 14px;
+            color: #000;
+            text-align: center;
+        }
+    </style>
+
+    <style>
+        /* body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }*/
+
+        header .container-fluid {
+            padding-left: 60px;
+        }
+
+        p {
+            font-size: 16px;
+            color: #8e8e8e;
+            line-height: 22px;
+        }
+
+            p span {
+                color: #3e703f;
+                font-weight: 600;
+            }
+
+        @@font-face {
+            font-family: UniSansHeavyCAPS;
+            font-style: normal;
+            font-weight: 400;
+            src: local('Bebas Neue Regular'), url(../fonts/UniSansHeavyCAPS.woff) format('woff')
+        }
+
+        .foster {
+            padding: 60px 90px 0 60px;
+        }
+
+            .foster .heading {
+                margin-bottom: 40px;
+            }
+
+        .count-particles {
+            display: none;
+        }
+
+        .can ~ div {
+            display: none;
+        }
+
+        /* ---- reset ---- */
+        canvas {
+            display: block;
+            vertical-align: bottom;
+        }
+
+        /*form*/
+        .applybtn a {
+            position: fixed;
+            right: -50px;
+            transform: rotate(90deg);
+            background: #259609;
+            top: 50%;
+            color: #fff;
+            padding: 8px 20px 9px;
+            text-transform: uppercase;
+            font-size: 17px;
+            margin-top: -60px;
+            border: solid 1px #259609;
+            cursor: pointer;
+            z-index: 99;
+            text-decoration: none;
+            display: none;
+            border-radius: 0 0 13px 15px;
+            font-weight: 600;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .applybtn.sticky a {
+            display: block;
+        }
+
+        .form-sec {
+            position: fixed;
+            transition: all 0.5s;
+            width: 320px;
+            background: #FFF;
+            padding: 0px 17px 20px;
+            border-radius: 6px;
+            float: right !important;
+            z-index: 99;
+            top: 100px;
+            right: 45px;
+            box-shadow: 0 0 40px 0px #8e8e8e;
+        }
+
+            .form-sec.sticky {
+                right: -1450px;
+            }
+
+            .form-sec.slide {
+                right: 45px;
+            }
+
+            .form-sec::before {
+                content: '';
+                display: block;
+                width: 50%;
+                position: absolute;
+                top: -0.5rem !important;
+                left: 0;
+                border-top: 0.5em solid #259609;
+                margin: 0.5em auto 0;
+                border-radius: 6px;
+            }
+
+        .adm-txt {
+            font-size: 19px;
+            color: #259609;
+            text-align: left;
+            text-transform: uppercase;
+            margin: 23px auto 15px;
+            font-weight: 500;
+        }
+
+        .form-sec .form-group {
+            position: relative;
+        }
+
+        .form-sec .form-group {
+            position: relative;
+        }
+
+        label.checkbox-label {
+            position: relative;
+            width: 100%
+        }
+
+            label.checkbox-label > input[type=checkbox] {
+                left: 0px;
+            }
+
+        .form-sec .form-group::before {
+            position: absolute;
+            content: "";
+            background-image: url("../images/form-icon.png");
+            width: 30px;
+            height: 34px; /* background-position: -3px -11px; */
+            top: 7px;
+            left: -5px;
+            opacity: 0.3;
+        }
+
+        .Name::before {
+            background-position: -3px -12px !important;
+        }
+
+        .email::before {
+            background-position: -3px -58px !important;
+        }
+
+        .Mobile::before {
+            background-position: -3px -103px !important;
+        }
+
+        .Course::before {
+            background-position: -3px -150px !important;
+        }
+
+        .State::before {
+            background-position: -3px -243px !important;
+        }
+
+        .City::before {
+            background-position: -3px -195px !important;
+            top: 3px !important;
+        }
+
+        .Course::before {
+            background-position: -3px -146px !important;
+            top: 3px !important;
+        }
+
+        .mobile {
+            display: none !important
+        }
+
+        .input:focus {
+            outline: none;
+            box-shadow: none;
+            border-bottom: solid 2px #ece8e8;
+        }
+
+        .input {
+            padding: 0 11px 0 28px;
+            height: 36px;
+            width: 100%;
+            /* border-radius: 6px; */
+            font-size: 14px;
+            color: #585858;
+            border: none;
+            background: none;
+            font-weight: 300;
+            border-bottom: solid 2px #ece8e8;
+            border-radius: 5px;
+        }
+
+        .form-group {
+            margin-bottom: 5px;
+        }
+
+        input::-webkit-input-placeholder { /* Chrome/Opera/Safari */
+            color: #585858;
+            opacity: 1
+        }
+
+        input::-moz-placeholder { /* Firefox 19+ */
+            color: #585858;
+            opacity: 1
+        }
+
+        input:-ms-input-placeholder { /* IE 10+ */
+            color: #585858;
+            opacity: 1
+        }
+
+        input:-moz-placeholder { /* Firefox 18- */
+            color: #585858;
+            opacity: 1
+        }
+
+        .term {
+            font-size: 0.8rem !important;
+        }
+
+        .sbt {
+            border: 0;
+            border-radius: 2px;
+            background: #259609;
+            color: #fff;
+            font-size: 17px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin: 15px auto 5px;
+            width: 100%;
+            display: inherit;
+            cursor: pointer;
+            padding: 8px 20px;
+        }
+
+        .mobile {
+            display: none !important
+        }
+
+        .form select > option {
+            position: 100px;
+        }
+
+        .desktop {
+        }
+
+        @@keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+
+            40% {
+                transform: translateY(-30px);
+            }
+
+            60% {
+                transform: translateY(-15px);
+            }
+        }
+
+
+
+        .mobile {
+            display: none !important
+        }
+
+        .form-group.Branches:before {
+            background-position: -3px -6px !important;
+            top: 1px !important;
+        }
+
+
+
+        .relative {
+            position: reletive;
+        }
+
+        .board-name {
+            color: #3f703f;
+            font-size: 22px;
+            text-align: center;
+            font-weight: bold;
+            padding-top: 20px;
+        }
+
+        .board-pos {
+            color: #000;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .board-count {
+            color: #000;
+            font-size: 16px;
+            padding-top: 0px;
+            text-align: center;
+        }
+
+        .imgb {
+            width: 200px;
+            margin: 0 auto;
+        }
+
+        .ft {
+            font-size: 40px;
+        }
+
+        .sub-heading {
+            font-size: 20px;
+            color: #000;
+        }
+
+        .board {
+            padding-top: 0px;
+            border-bottom: #cbcbcb solid 2px;
+        }
+
+            .board .owl-carousel {
+                margin-bottom: 150px;
+            }
+
+                .board .owl-carousel .owl-dots.disabled, .owl-carousel .owl-nav.disabled {
+                    display: block;
+                }
+
+            .board .owl-nav span {
+                font-size: 35px;
+                width: 32px;
+                height: 32px;
+                margin: 0px 0 20px 9px;
+                display: inline-block;
+                text-align: center;
+                line-height: 20px;
+                background: transparent;
+                border: solid 2px #000;
+                color: #000;
+            }
+
+                .board .owl-nav span:hover {
+                    background: #e31138;
+                    border: solid 2px #e31138;
+                    color: #fff;
+                }
+
+            .board .owl-carousel .owl-nav button.owl-next,
+            .board .owl-carousel .owl-nav button.owl-prev,
+            .board .owl-carousel button.owl-dot {
+                background: 0 0;
+                color: inherit;
+                border: none;
+                padding: 0 !important;
+                font: inherit;
+            }
+
+
+
+            .board .owl-nav {
+                position: absolute;
+                left: 46%;
+                top: 270px;
+            }
+
+
+        /*\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\ exp slider\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*/
+
+        .exp .owl-carousel {
+            margin-bottom: 70px;
+        }
+
+            .exp .owl-carousel .owl-dots.disabled, .owl-carousel .owl-nav.disabled {
+                display: block;
+            }
+
+        .exp .owl-nav span {
+            font-size: 35px;
+            width: 32px;
+            height: 32px;
+            margin: 0px 0 20px 9px;
+            display: inline-block;
+            text-align: center;
+            line-height: 20px;
+            background: transparent;
+            border: solid 2px #000;
+            color: #000;
+        }
+
+            .exp .owl-nav span:hover {
+                background: #e31138;
+                border: solid 2px #e31138;
+                color: #fff;
+            }
+
+        .exp .owl-carousel .owl-nav button.owl-next,
+        .exp .owl-carousel .owl-nav button.owl-prev,
+        .exp .owl-carousel button.owl-dot {
+            background: 0 0;
+            color: inherit;
+            border: none;
+            padding: 0 !important;
+            font: inherit;
+        }
+
+
+
+        .exp .owl-nav {
+            position: absolute;
+            left: 46%;
+            bottom: -90px;
+        }
+
+        button:focus {
+            outline: 0
+        }
+
+
+
+        .tab {
+            overflow: hidden;
+        }
+
+        .pb-1-20 {
+            padding: 60px 0px 30px 0px;
+        }
+
+        .main-banner {
+            background: #ffe2cb;
+            padding: 40px 0px;
+        }
+
+        .sec-padding {
+            padding: 70px 0px;
+        }
+
+        .sec-padding-no {
+            padding: 0px 0px 70px 0px;
+        }
+
+        .logo {
+            width: 250px;
+        }
+
+        .heading {
+            padding: 0px 0px 30px 0px;
+        }
+
+            .heading p {
+                font-size: 16px;
+                font-weight: 600;
+                padding: 10px 0px;
+                margin: 0px;
+            }
+
+        h1 {
+            font-size: 32px;
+            margin: 0px;
+            padding: 30px 0px 0px 0px;
+            /*color: #1b3401;*/
+            color: #1c651d;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            font-size: 30px;
+            margin: 0px;
+            padding: 0px 0px 0px 0px;
+            color: #1b3401;
+            font-weight: bold;
+        }
+
+        .banner-sec {
+            display: flex;
+        }
+
+        .img-left {
+            width: 240px;
+        }
+
+        .txt-right {
+            width: 630px;
+            padding-left: 40px;
+        }
+
+        .pb-20 {
+            padding-bottom: 20px;
+        }
+
+        .spcial {
+            width: 100%;
+        }
+
+        .icon-sec-left {
+            width: 50%;
+            float: left;
+        }
+
+        .icon-sec-right {
+            width: 50%;
+            float: left;
+        }
+
+        .icon-image {
+            width: 60px;
+            height: 90px;
+            float: left;
+        }
+
+        .icon-cont {
+            float: left;
+            font-size: 16px;
+            line-height: 20px;
+            color: #353535;
+            padding: 0px 10px;
+            width: 230px;
+        }
+
+        .clr {
+            clear: both;
+        }
+
+        .close-soon {
+            color: #ff3d02;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .bdr {
+            box-shadow: 0px 1px 7px 0px rgb(167 162 162 / 75%);
+        }
+
+        .info-sec {
+            padding: 20px;
+        }
+
+        .info-img {
+            width: 80px;
+            margin-bottom: 20px;
+        }
+
+        .info-heading {
+            color: #ff3d02;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .info-cont {
+            color: #373636;
+            font-size: 16px;
+            line-height: 27px;
+            text-align: justify;
+            padding-top: 10px;
+            min-height: 320px;
+        }
+
+        .ex-info {
+            font-size: 16px;
+            padding: 30px 0px 0px 0px;
+            margin: 0px;
+        }
+
+        .bg-color {
+            background: #fef3c9;
+        }
+
+        .exp-icon {
+            width: 90px;
+            float: left;
+        }
+
+        .exp-cont {
+            float: left;
+            font-size: 25px;
+            color: #ff3d02;
+            line-height: 32px;
+            font-weight: 500;
+            padding: 10px 0px 20px 20px;
+        }
+
+        .exp-sec {
+            border: #88b58b solid 2px;
+            padding: 40px;
+            margin: 0 20px;
+            background: #fff;
+            min-height: 470px;
+        }
+
+            .exp-sec p {
+                font-size: 18px;
+                line-height: 28px;
+                padding: 30px 0px 20px 0px;
+                min-height: 250px;
+            }
+
+        .bt-point {
+            background: url(../images/bt-point.png) no-repeat 5px 14px;
+            padding: 5px 0px 5px 45px;
+            color: #122301;
+            font-weight: 500;
+            font-size: 18px;
+            line-height: 40px;
+            background-size: 2%;
+        }
+
+        .icon-image-a {
+            width: 160px;
+            height: 200px;
+            float: left;
+            margin-top: -35px;
+        }
+
+        .blue-sec {
+            background: #031c78;
+        }
+
+        .blue-img {
+            width: 100px;
+            margin: 0 auto;
+        }
+
+        .blue-head {
+            padding: 20px 0px;
+            text-align: center;
+            font-size: 25px;
+            color: #ffcb05;
+            font-weight: 500;
+            line-height: 20px;
+        }
+
+        .blue-cont {
+            text-align: center;
+            font-size: 16px;
+            color: #fff;
+            line-height: 23px;
+        }
+
+        .table-bg {
+            background: #efefef;
+            padding: 10px;
+        }
+
+        .main-head {
+            background: #ff3d02;
+            font-size: 20px;
+            color: #fff;
+            text-transform: uppercase;
+            padding: 20px;
+            font-weight: 500;
+        }
+
+        .wht-row {
+            background: #fff;
+            font-size: 17px;
+            color: #000;
+            text-transform: uppercase;
+            padding: 15px;
+            font-weight: 500;
+        }
+
+        .gry-row {
+            background: #efefef;
+            font-size: 17px;
+            color: #000;
+            text-transform: uppercase;
+            padding: 15px;
+            font-weight: 500;
+        }
+
+        .tick {
+            background: url(../images/tick.png) no-repeat 5px 14px;
+            padding: 5px 0px 5px 45px;
+            color: #122301;
+            font-weight: 500;
+            font-size: 18px;
+            line-height: 40px;
+            background-size: 5%;
+        }
+
+        .pdf {
+            background: #fff;
+            border-radius: 20px;
+            width: 200px;
+            padding: 20px 10px;
+        }
+
+        .pdf-img {
+            width: 60px;
+            margin: 0 auto;
+        }
+
+        .semester {
+            border-radius: 10px;
+            color: #505050;
+            padding: 3px;
+            text-align: center;
+            margin: 10px 0px;
+            line-height: 21px;
+            width: 100%;
+        }
+
+        .downpdf {
+            font-size: 16px;
+            font-weight: bold;
+            color: #000;
+            text-align: center;
+        }
+
+        .red {
+            color: #ff2d11;
+        }
+
+        .bottom-bdr p {
+            font-weight: 600;
+            margin: 30px 0;
+            font-size: 16px;
+            text-transform: uppercase;
+            color: #1a6e05;
+            text-align: center;
+        }
+
+        .key {
+            background: #f1ffde;
+        }
+
+        .wht-row ol {
+            margin: 0px;
+            padding: 0px 0px 0px 10px;
+        }
+
+            .wht-row ol li {
+                margin: 0px;
+                padding: 5px 0px 5px 0px;
+            }
+
+        .hand-point {
+            background: url(../images/hand.png) no-repeat 0px 10px;
+            padding: 5px 0px 5px 42px;
+            color: #122301;
+            font-weight: 500;
+            font-size: 18px;
+            line-height: 23px;
+            background-size: 3%;
+        }
+
+        .edge {
+            background: #ffc800;
+            position: relative
+        }
+
+
+            .edge ul {
+                list-style: none;
+                padding: 0;
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: space-between;
+                position: relative;
+                z-index: 1;
+            }
+
+                .edge ul p {
+                    color: #000;
+                    padding-left: 60px;
+                    max-width: 100%;
+                    line-height: 19px;
+                    padding-top: 5px;
+                    min-height: 43px;
+                    transition: all 0.6s;
+                    margin: 0;
+                }
+
+                .edge ul li {
+                    position: relative;
+                    margin-bottom: 28px;
+                    transition: all 0.6s;
+                    background-color: rgb(255 255 255 / 77%);
+                    padding: 10px;
+                    border: #fff solid 1px;
+                    width: 100%;
+                }
+
+                    .edge ul li:hover p {
+                        color: #de3c3b;
+                    }
+
+                    .edge ul li span {
+                        /*  background: rgba(255, 255, 255, 0.8);*/
+                        width: 44px;
+                        height: 47px;
+                        display: inline-block;
+                        border-radius: 6px;
+                        padding: 8px;
+                        position: absolute;
+                        top: 10px;
+                        left: 10px;
+                    }
+
+        h3 {
+            margin-bottom: 20px;
+        }
+
+        .mobileview {
+            display: none;
+        }
+
+        .yl {
+            background: #1c3621;
+            padding: 40px 0px;
+            margin: 30px 0px 30px 0px;
+        }
+
+        .gr {
+            background: #59390a;
+            padding: 40px 0px;
+            margin: 30px 0px 30px 0px;
+        }
+
+        .diff-head {
+            padding: 10px 10px 10px 30px;
+            font-size: 24px;
+            font-weight: 800;
+            background: #fff;
+            margin: 0px 70px 0px 0px;
+            color: #114a03;
+        }
+
+        .ul-li-cs ul {
+            margin: 0px 0px 0px 50px;
+            padding: 0px;
+        }
+
+            .ul-li-cs ul li {
+                padding: 10px 0px;
+                color: #fff;
+            }
+
+        .diffrentors {
+            background: #efefef;
+        }
+    </style>
+    <script src="~/Content/assets/js/jquery.min.js"></script>
+    <script>
+        //function adjustCardHeight() {
+        //    $('.cardNew').height($('.customBg').outerHeight() - 70);
+        //}
+
+        //$(document).ready(adjustCardHeight);
+        //$(window).resize(adjustCardHeight);
+
+
+
+    </script>
+</body>
+
+</html>

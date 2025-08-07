@@ -1,0 +1,4015 @@
+﻿@{
+    ViewBag.Title = "Home Page";
+}
+<style>
+    .dropdown-menu-hover-primary .dropdown-item:hover {
+        color: white !important;
+    }
+
+    .ml-8 {
+        margin-left: 8px !important;
+    }
+
+    .pad-15 {
+        padding: 15px !important;
+    }
+
+    .padbtn-10onw {
+        padding: 10px 13px 11px 11px;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        text-align: center;
+        margin: 2px 5px;
+        align-content: center;
+        display: flex;
+        align-content: center;
+    }
+
+    #notificationBox .tab-content > .active {
+        display: block;
+        padding: 0 0 5px 0;
+    }
+</style>
+<style>
+    .apexcharts-toolbar {
+        display: none;
+    }
+
+    .modal-backdrop {
+        display: none;
+    }
+
+    /*@@media only screen and (max-width: 500px) {
+        #gg {
+            display:none
+        }
+    }*/
+    .player {
+        height: 120px;
+        padding: 3px;
+        border: 1px solid #16aaff;
+        border-radius: 10px;
+        box-shadow: 0 0 25px rgba(0, 0, 0, 0.1), 0 3px 3px rgba(0, 0, 0, 0.1);
+        position: relative;
+        overflow: hidden;
+        box-shadow: 5px 2px 5px 2px;
+        cursor: pointer;
+    }
+
+    .captionstyle {
+        padding: 0px;
+        position: absolute;
+        left: 0;
+        background: #16aaff;
+        color: white;
+        width: 100%;
+        text-align: center;
+        overflow: hidden;
+        line-height: 27px;
+    }
+</style>
+<script src="~/Scripts/jqueryLive.min.js"></script>
+<script src="~/assets/scripts/jquery.min.js"></script>
+<link href="~/Content/MycssF/font-awesome-animation.min.css" rel="stylesheet" />
+@*<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />*@
+<link href="~/Static/js/tailwind.min.css" rel="stylesheet" />
+
+@*Begin forum css*@
+<style>
+    ul.mainPostList {
+        margin: 0;
+        padding: 0;
+    }
+
+    ul li {
+        list-style-type: none;
+    }
+
+    .textDecoration {
+        text-decoration: underline
+    }
+
+    body {
+        background: #fff;
+    }
+
+    .commentImage {
+        border-radius: 50%;
+    }
+
+    .borderC {
+        padding: 5px 10px;
+        border-top: 1px solid #8080803b;
+    }
+
+    .bodyC {
+        padding: 10px;
+    }
+
+    .headerC {
+        border-bottom: 1px solid #8080803b !important;
+    }
+
+    .boxC {
+        /*border: 1px solid #8080803b;*/
+        padding: 0px;
+        border-radius: 10px;
+    }
+
+    .box {
+        border-top: unset;
+    }
+
+    .headC {
+        padding: 0 10px;
+    }
+
+    .transitionEffect {
+        transition: ease-in 0.3s all;
+        height: auto;
+    }
+
+    .check, .checkTopic {
+        display: none
+    }
+
+    .content, .postEditor {
+        opacity: 1;
+        visibility: hidden;
+        max-height: 0;
+        transition: max-height 0.4s;
+        box-shadow: unset;
+        overflow: hidden;
+    }
+
+    .check:checked + .content {
+        max-height: 300px;
+        opacity: 1;
+        visibility: visible;
+        overflow: hidden;
+    }
+
+    .check:checked ~ .postEditor {
+        max-height: 300px;
+        opacity: 1;
+        visibility: visible;
+        overflow: hidden;
+    }
+
+    .checkTopic:checked ~ .TopicContent {
+        max-height: 300px;
+        opacity: 1;
+        visibility: visible;
+        overflow: hidden;
+    }
+
+    .font15 {
+        font-size: 15px;
+    }
+
+    .titleCheck {
+        cursor: pointer;
+    }
+
+    .tableRow {
+        background: #f9fbff
+    }
+
+    .discussionTable {
+        margin-bottom: 0
+    }
+
+        .discussionTable tbody tr td:first-child {
+            background: linear-gradient( to right, #285F7C 0px, #285F7C 2px, transparent 3px )
+        }
+
+    .table > thead > tr > th, .table > tbody > tr > th, .table > tfoot > tr > th, .table > thead > tr > td, .table > tbody > tr > td, .table > tfoot > tr > td {
+        padding: 8px;
+    }
+
+    .table > thead > tr > th {
+        border-bottom: 1px solid #ddd;
+    }
+
+    .table > thead > tr > th, .table > tbody > tr > th, .table > tfoot > tr > th, .table > thead > tr > td, .table > tbody > tr > td, .table > tfoot > tr > td {
+        border-top: unset;
+    }
+
+
+    /*modal modified css*/
+    .modal .modal-lg {
+        width: 95%;
+        margin: 30px 2.5%;
+    }
+
+    #modal2 .modal-header {
+        padding: 10px 0px;
+        display: flex;
+    }
+    /*modal modified css*/
+
+    .remarkComment:focus-visible {
+        border: unset !important;
+    }
+
+    input:focus, select:focus, textarea:focus, button:focus {
+        outline: none;
+    }
+
+    .postClass {
+        background: #fff;
+        border: 1px solid #cbcbcb73;
+        /*border:1px solid #3c8dbc;*/
+        /*padding: 25px;*/
+        padding: 15px 15px;
+        margin-bottom: 15px;
+    }
+
+    [
+
+    .badge-warning {
+        background: darkorange;
+    }
+
+    .qu-bg--blue {
+        background-color: #3c8dbc !important;
+    }
+
+    .commentDateTime {
+        /* background: #8080803d;
+            padding: 1px 10px;
+            border-radius: 10px;*/
+        color: #3c8dbc;
+        /*font-size: 75%;*/
+        font-size: 85%;
+    }
+
+    .bg-info {
+        background: #3c8dbc;
+    }
+
+    .moreLess {
+        padding: 2px 16px;
+        background: #2f6b8921;
+        color: #3c8dbc;
+        border-radius: 10px;
+    }
+
+    .bg-white {
+        background: #fff;
+    }
+
+    div.mainTopicListDiv {
+        position: sticky;
+        top: 5px;
+        overflow: hidden;
+    }
+
+    .mainTopicList, .mainQuestionList {
+        padding: 0;
+        margin: 0;
+        height: 80vh;
+        background: #fff;
+        /* position: sticky; */
+        overflow: auto;
+    }
+
+        .mainTopicList li, .mainQuestionList li, .mainTopicList div, .mainQuestionList div {
+            background: #fff;
+            margin-bottom: 15px;
+            border: unset;
+            padding: 9px;
+            margin: 0;
+            border-bottom: 1px solid #cbcbcb33;
+            text-align: left;
+        }
+
+            .mainTopicList li:hover, .mainQuestionList li:hover {
+                background: #3c8dbc0d;
+            }
+
+            .mainTopicList li:hover, .mainQuestionList li:hover, .mainTopicList div:hover, .mainQuestionList div:hover {
+                text-decoration: underline;
+                text-decoration-color: darkblue;
+            }
+
+    /*    .TopicContent, .TopicQuestion {
+        display: none;
+    }*/
+
+    #TopicContent_0, #TopicQuestion_0 {
+        display: block;
+    }
+
+    .mainTopicList li label {
+        font-size: 15px;
+    }
+
+        .mainTopicList li label:hover {
+            text-decoration: underline;
+        }
+
+    small, .small {
+        font-size: 100%;
+    }
+</style>
+<style type="text/css">
+    .elips {
+        display: none;
+    }
+
+    .elipsCol {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .mobileElipse {
+        display: none;
+    }
+
+    .mobileOnly {
+        display: block;
+    }
+
+    @@media (min-width: 320px) and (max-width: 991px) {
+        div.mobileElipse {
+            display: none;
+        }
+
+        div.mainTopicListDiv {
+            display: none;
+        }
+
+        .elips {
+            display: block;
+        }
+
+        div.mobileElipse {
+            position: fixed;
+            bottom: 0;
+            margin: 0 auto;
+            /* width: 100%; */
+            background: #7f8081;
+            z-index: 9999999;
+            /* inset: 22px 0px 0 45%; */
+            border-radius: 29px 2px 29px 29px;
+            overflow: hidden;
+            /*box-shadow: rgba(32, 33, 36, 0.28) 0px -2px 6px;*/
+            box-shadow: rgba(32, 33, 36, 0.28) -2px 0px 6px;
+            background-color: rgb(255, 255, 255);
+            padding-bottom: 0px;
+            min-height: 33vh;
+            right: 13px;
+            touch-action: pan-y;
+            bottom: unset;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 5px 0;
+            z-index: 1;
+            top: 30px;
+            border: 1px solid #00bcd400;
+        }
+
+        .mobileOnly {
+            display: block;
+        }
+
+        .NomobileOnly {
+            display: none;
+        }
+
+        .modal-body {
+            padding: 5px;
+        }
+    }
+
+    .mobileElipse::before {
+        content: "";
+        position: fixed;
+        top: 20px;
+        right: 15px;
+        margin-left: -5px;
+        border-width: 5px;
+        border-style: solid;
+        border-color: transparent transparent #808d8f transparent;
+    }
+
+
+    input.expandedCheckBox {
+        opacity: 0;
+        position: absolute;
+        pointer-events: none;
+    }
+
+    p.postDiscription {
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    input:focus ~ label.readMore {
+        /*outline: -webkit-focus-ring-color auto 5px;*/
+        color: blue;
+        text-transform: capitalize;
+    }
+
+    label.readMore {
+        color: #03A9F4;
+        text-transform: capitalize;
+        font-weight: 400;
+        text-decoration: underline;
+        font-size: small;
+        cursor: pointer;
+    }
+
+    input:checked + p.postDiscription {
+        -webkit-line-clamp: unset;
+    }
+
+    input:checked ~ label.readMore {
+        /*display: none;*/
+    }
+
+    .text-yellow {
+        color: #f39c12 !important;
+    }
+</style>
+<style type="text/css">
+
+    .subject-action-buttons {
+        display: inline-block;
+        width: 100%;
+    }
+
+        .subject-action-buttons a {
+            display: block !important;
+        }
+
+    .nav-wrapper {
+        width: 100%;
+        display: inline-flex;
+        height: 500px;
+    }
+
+    .nav-max-height {
+        max-height: 473px;
+        overflow-y: auto;
+        height: 473px;
+    }
+
+    .nav-left-portion {
+        /*width: 15%;*/
+        width: 270px;
+        margin: 5px 0px 5px 0px;
+        border-right: 1px solid #80808040;
+    }
+
+    .nav-right-portion {
+        width: 85%;
+    }
+
+        .nav-right-portion .card-header .header-icon {
+            font-size: 15px;
+            margin-left: 5px;
+        }
+
+        .nav-right-portion .card-header {
+            width: 100%;
+            height: 3rem;
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+
+        .nav-right-portion .spinner-border {
+            width: 1rem;
+            height: 1rem;
+            margin-left: 10px;
+        }
+
+        .nav-right-portion .attendanceTable thead {
+            position: sticky;
+            top: 21px;
+        }
+
+        .nav-right-portion .scrollbar-container {
+            overflow-y: scroll !important;
+        }
+
+    .nav-left-portion {
+        display: block;
+    }
+
+    .subject-action-buttons a.btn {
+        border-top: 1px solid #80808024;
+        text-align: left;
+        padding: 10px;
+        color: rgb(83 78 78 / 78%);
+        font-weight: 400;
+    }
+
+        .subject-action-buttons a.btn:first-child {
+            border: unset !important;
+        }
+
+        .subject-action-buttons a.btn:hover {
+            background: #80808024;
+        }
+
+    .innerhamburger-menu {
+        display: none;
+    }
+
+    /*Begin scrollbar css available*/
+    /* width */
+    ::-webkit-scrollbar {
+        width: 0px !important;
+        height: 5px !important;
+    }
+
+    /* Track */
+    ::-webkit-scrollbar-track {
+        box-shadow: inset 0 0 5px grey;
+        border-radius: 10px;
+    }
+
+    /* Handle */
+    ::-webkit-scrollbar-thumb {
+        background: #16aaff;
+        border-radius: 10px;
+    }
+
+        /* Handle on hover */
+        ::-webkit-scrollbar-thumb:hover {
+            background: #16aaff;
+        }
+
+    .nav-max-height::-webkit-scrollbar-thumb {
+        background: rgb(54 55 57 / 30%);
+    }
+
+    /*End scrollbar css available*/
+    .onlyMobile {
+        display: none;
+    }
+
+    .onlyMobileFlex {
+        display: none;
+    }
+
+    .onlyDesktop {
+        display: block;
+    }
+
+    .onlyDesktopFlex {
+        display: flex;
+    }
+
+
+    /*Begin of mobile view*/
+    @@media only screen and (max-width: 966px) {
+        .nav-right-portion {
+            width: 100%;
+        }
+
+        .innerhamburger-menu {
+            display: block;
+        }
+
+        .innerhamburger-menu {
+            display: inline-block;
+            padding: unset;
+            height: auto;
+            width: 25px;
+        }
+
+        .tab-title {
+            margin-left: 15px;
+        }
+
+        .nav-left-portion {
+            margin-top: 47px !important;
+            position: absolute;
+            z-index: 9;
+            background: #fff;
+            box-shadow: 14px 5px 26px -23px black;
+            /*width: 35%;*/
+            width: 65%;
+            display: none;
+        }
+
+        .showClass {
+            display: block;
+        }
+
+        .hideClass {
+            display: none;
+        }
+
+        .onlyDesktop {
+            display: none;
+        }
+
+        .onlyDesktopFlex {
+            display: none;
+        }
+
+        .onlyMobile {
+            display: block;
+        }
+
+        .onlyMobileFlex {
+            display: flex;
+        }
+    }
+
+    @@media (max-width: 767.98px) {
+        .nav-wrapper .card-header {
+            display: flex;
+        }
+    }
+    /*End of mobile view*/
+
+    @@media only screen and (min-width: 966px) {
+    }
+
+    .font-weight-custom {
+        font-weight: 500 !important;
+    }
+
+    .mainTabsDiv .tab-pane .mainBody {
+        max-height: 500px;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    .mainTabsDiv .tab-pane {
+        max-height: 500px;
+        overflow: hidden;
+    }
+
+    /*Discription Block formatted*/
+    .postDiscription p {
+        margin: 0;
+        padding: 0;
+    }
+
+    .postDiscription .language-markup {
+        background: #f4f5f7;
+        padding: 10px;
+    }
+
+        .postDiscription .language-markup code {
+            color: #e83e8c
+        }
+    /*Discription Block formatted*/
+
+
+    /*Begin fileUpload CSS*/
+    .file-upload {
+        background-color: #ffffff;
+        /*width: 600px;*/
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    .file-upload-btn {
+        width: 100%;
+        margin: 0;
+        color: #fff;
+        background: #1FB264;
+        border: none;
+        padding: 10px;
+        border-radius: 4px;
+        border-bottom: 1px solid #15824B;
+        transition: all .2s ease;
+        outline: none;
+        text-transform: uppercase;
+        /*font-weight: 700;*/
+    }
+
+        .file-upload-btn:hover {
+            background: #1AA059;
+            color: #ffffff;
+            transition: all .2s ease;
+            cursor: pointer;
+        }
+
+        .file-upload-btn:active {
+            border: 0;
+            transition: all .2s ease;
+        }
+
+    .file-upload-content {
+        display: none;
+        text-align: center;
+    }
+
+    .file-upload-input {
+        position: absolute;
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        outline: none;
+        opacity: 0;
+        cursor: pointer;
+        left: 0
+    }
+
+    .image-upload-wrap {
+        margin-top: 20px;
+        border: 4px dashed #1FB264;
+        position: relative;
+    }
+
+        .image-dropping,
+        .image-upload-wrap:hover {
+            background-color: #1FB264;
+            border: 4px dashed #ffffff;
+        }
+
+    .image-title-wrap {
+        padding: 0 15px 15px 15px;
+        color: #222;
+    }
+
+    .drag-text {
+        text-align: center;
+    }
+
+        .drag-text h3 {
+            font-weight: 100;
+            text-transform: uppercase;
+            color: #15824B;
+            padding: 60px 0;
+        }
+
+    .file-upload-image {
+        /*  max-height: 200px;
+        max-width: 200px;*/
+        margin: auto;
+        padding: 20px;
+        border: 1px solid #80808038;
+    }
+
+    .remove-image {
+        /*width: 200px;*/
+        margin: 0;
+        color: #fff;
+        background: #cd4535;
+        /*border: none;*/
+        /*padding: 10px;*/
+        border-radius: 4px;
+        /*border-bottom: 4px solid #b02818;*/
+        transition: all .2s ease;
+        outline: none;
+        /*text-transform: uppercase;*/
+        /*font-weight: 700;*/
+    }
+
+        .remove-image:hover {
+            background: #c13b2a;
+            color: #ffffff;
+            transition: all .2s ease;
+            cursor: pointer;
+        }
+
+        .remove-image:active {
+            border: 0;
+            transition: all .2s ease;
+        }
+    /*End of fileUpload CSS*/
+    .fileUploaderReply {
+        display: none;
+    }
+</style>
+<style>
+    /*
+        component: Boxes
+    -------------------------
+    */
+    .box {
+        position: relative;
+        background: #ffffff;
+        border-top: 2px solid #c1c1c1;
+        margin-bottom: 20px;
+        -webkit-border-radius: 3px;
+        -moz-border-radius: 3px;
+        border-radius: 3px;
+        width: 100%;
+        box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+        .box.box-primary {
+            border-top-color: #3c8dbc;
+        }
+
+        .box.box-info {
+            border-top-color: #00c0ef;
+        }
+
+        .box.box-danger {
+            border-top-color: #f56954;
+        }
+
+        .box.box-warning {
+            border-top-color: #f39c12;
+        }
+
+        .box.box-success {
+            border-top-color: #00a65a;
+        }
+
+        .box.height-control .box-body {
+            max-height: 300px;
+            overflow: auto;
+        }
+
+        .box .box-header {
+            position: relative;
+            -webkit-border-top-left-radius: 3px;
+            -webkit-border-top-right-radius: 3px;
+            -webkit-border-bottom-right-radius: 0;
+            -webkit-border-bottom-left-radius: 0;
+            -moz-border-radius-topleft: 3px;
+            -moz-border-radius-topright: 3px;
+            -moz-border-radius-bottomright: 0;
+            -moz-border-radius-bottomleft: 0;
+            border-top-left-radius: 3px;
+            border-top-right-radius: 3px;
+            border-bottom-right-radius: 0;
+            border-bottom-left-radius: 0;
+            border-bottom: 0px solid #f4f4f4;
+            color: #444;
+        }
+
+            .box .box-header:before,
+            .box .box-header:after {
+                display: table;
+                content: " ";
+            }
+
+            .box .box-header:after {
+                clear: both;
+            }
+
+            .box .box-header > .fa,
+            .box .box-header > .glyphicon,
+            .box .box-header > .ion,
+            .box .box-header .box-title {
+                display: inline-block;
+                padding: 7px;
+                margin: 0;
+                font-size: 14px;
+                font-weight: 400;
+                float: left;
+                cursor: default;
+            }
+
+            .box .box-header a {
+                color: #444;
+            }
+
+            .box .box-header > .box-tools {
+                padding: 4px 5px;
+            }
+
+        .box .box-body {
+            padding: 10px;
+            -webkit-border-top-left-radius: 0;
+            -webkit-border-top-right-radius: 0;
+            -webkit-border-bottom-right-radius: 3px;
+            -webkit-border-bottom-left-radius: 3px;
+            -moz-border-radius-topleft: 0;
+            -moz-border-radius-topright: 0;
+            -moz-border-radius-bottomright: 3px;
+            -moz-border-radius-bottomleft: 3px;
+            border-top-left-radius: 0;
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 3px;
+            border-bottom-left-radius: 3px;
+        }
+
+            .box .box-body > table,
+            .box .box-body > .table {
+                margin-bottom: 0;
+            }
+
+            .box .box-body.chart-responsive {
+                width: 100%;
+                overflow: hidden;
+            }
+
+            .box .box-body > .chart {
+                position: relative;
+                overflow: hidden;
+                width: 100%;
+            }
+
+                .box .box-body > .chart svg,
+                .box .box-body > .chart canvas {
+                    width: 100% !important;
+                }
+
+            .box .box-body .fc {
+                margin-top: 5px;
+            }
+
+            .box .box-body .fc-header-title h2 {
+                font-size: 15px;
+                line-height: 1.6em;
+                color: #666;
+                margin-left: 10px;
+            }
+
+            .box .box-body .fc-header-right {
+                padding-right: 10px;
+            }
+
+            .box .box-body .fc-header-left {
+                padding-left: 10px;
+            }
+
+            .box .box-body .fc-widget-header {
+                background: #fafafa;
+                box-shadow: inset 0px -3px 1px rgba(0, 0, 0, 0.02);
+            }
+
+            .box .box-body .fc-grid {
+                width: 100%;
+                border: 0;
+            }
+
+            .box .box-body .fc-widget-header:first-of-type,
+            .box .box-body .fc-widget-content:first-of-type {
+                border-left: 0;
+                border-right: 0;
+            }
+
+            .box .box-body .fc-widget-header:last-of-type,
+            .box .box-body .fc-widget-content:last-of-type {
+                border-right: 0;
+            }
+
+            .box .box-body .table {
+                margin-bottom: 0;
+            }
+
+            .box .box-body .full-width-chart {
+                margin: -19px;
+            }
+
+            .box .box-body.no-padding .full-width-chart {
+                margin: -9px;
+            }
+
+        .box .box-footer {
+            border-top: 1px solid #f4f4f4;
+            -webkit-border-top-left-radius: 0;
+            -webkit-border-top-right-radius: 0;
+            -webkit-border-bottom-right-radius: 3px;
+            -webkit-border-bottom-left-radius: 3px;
+            -moz-border-radius-topleft: 0;
+            -moz-border-radius-topright: 0;
+            -moz-border-radius-bottomright: 3px;
+            -moz-border-radius-bottomleft: 3px;
+            border-top-left-radius: 0;
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 3px;
+            border-bottom-left-radius: 3px;
+            padding: 10px;
+            background-color: #ffffff;
+        }
+
+        .box.box-solid {
+            border-top: 0px;
+        }
+
+            .box.box-solid > .box-header {
+                padding-bottom: 0px !important;
+            }
+
+                .box.box-solid > .box-header .btn.btn-default {
+                    background: transparent;
+                }
+
+            .box.box-solid.box-primary > .box-header {
+                color: #fff;
+                background: #3c8dbc;
+                background-color: #3c8dbc;
+            }
+
+                .box.box-solid.box-primary > .box-header a {
+                    color: #444;
+                }
+
+            .box.box-solid.box-info > .box-header {
+                color: #fff;
+                background: #00c0ef;
+                background-color: #00c0ef;
+            }
+
+                .box.box-solid.box-info > .box-header a {
+                    color: #444;
+                }
+
+            .box.box-solid.box-danger > .box-header {
+                color: #fff;
+                background: #f56954;
+                background-color: #f56954;
+            }
+
+                .box.box-solid.box-danger > .box-header a {
+                    color: #444;
+                }
+
+            .box.box-solid.box-warning > .box-header {
+                color: #fff;
+                background: #f39c12;
+                background-color: #f39c12;
+            }
+
+                .box.box-solid.box-warning > .box-header a {
+                    color: #444;
+                }
+
+            .box.box-solid.box-success > .box-header {
+                color: #fff;
+                background: #00a65a;
+                background-color: #00a65a;
+            }
+
+                .box.box-solid.box-success > .box-header a {
+                    color: #444;
+                }
+
+            .box.box-solid > .box-header > .box-tools .btn {
+                border: 0;
+                box-shadow: none;
+            }
+
+            .box.box-solid.collapsed-box .box-header {
+                -webkit-border-radius: 3px;
+                -moz-border-radius: 3px;
+                border-radius: 3px;
+            }
+
+            .box.box-solid[class*='bg'] > .box-header {
+                color: #fff;
+            }
+
+        .box .box-group > .box {
+            margin-bottom: 5px;
+        }
+
+        .box .knob-label {
+            text-align: center;
+            color: #333;
+            font-weight: 100;
+            font-size: 12px;
+            margin-bottom: 0.3em;
+        }
+
+        .box .todo-list {
+            margin: 0;
+            padding: 0px 0px;
+            list-style: none;
+        }
+
+            .box .todo-list > li {
+                -webkit-border-radius: 2px;
+                -moz-border-radius: 2px;
+                border-radius: 2px;
+                padding: 10px;
+                background: #f3f4f5;
+                margin-bottom: 2px;
+                border-left: 2px solid #e6e7e8;
+                color: #444;
+            }
+
+                .box .todo-list > li:last-of-type {
+                    margin-bottom: 0;
+                }
+
+                .box .todo-list > li.danger {
+                    border-left-color: #f56954;
+                }
+
+                .box .todo-list > li.warning {
+                    border-left-color: #f39c12;
+                }
+
+                .box .todo-list > li.info {
+                    border-left-color: #00c0ef;
+                }
+
+                .box .todo-list > li.success {
+                    border-left-color: #00a65a;
+                }
+
+                .box .todo-list > li.primary {
+                    border-left-color: #3c8dbc;
+                }
+
+                .box .todo-list > li > input[type='checkbox'] {
+                    margin: 0 10px 0 5px;
+                }
+
+                .box .todo-list > li .text {
+                    display: inline-block;
+                    margin-left: 5px;
+                    font-weight: 600;
+                }
+
+                .box .todo-list > li .label {
+                    margin-left: 10px;
+                    font-size: 9px;
+                }
+
+                .box .todo-list > li .tools {
+                    display: none;
+                    float: right;
+                    color: #f56954;
+                }
+
+                    .box .todo-list > li .tools > .fa,
+                    .box .todo-list > li .tools > .glyphicon,
+                    .box .todo-list > li .tools > .ion {
+                        margin-right: 5px;
+                        cursor: pointer;
+                    }
+
+                .box .todo-list > li:hover .tools {
+                    display: inline-block;
+                }
+
+                .box .todo-list > li.done {
+                    color: #999;
+                }
+
+                    .box .todo-list > li.done .text {
+                        text-decoration: line-through;
+                        font-weight: 500;
+                    }
+
+                    .box .todo-list > li.done .label {
+                        background: #eaeaec !important;
+                    }
+
+            .box .todo-list .handle {
+                display: inline-block;
+                cursor: move;
+                margin: 0 5px;
+            }
+
+        .box .chat {
+            padding: 5px 20px 5px 10px;
+        }
+
+            .box .chat .item {
+                margin-bottom: 10px;
+            }
+
+                .box .chat .item:before,
+                .box .chat .item:after {
+                    display: table;
+                    content: " ";
+                }
+
+                .box .chat .item:after {
+                    clear: both;
+                }
+
+                .box .chat .item > img {
+                    width: 40px;
+                    height: 40px;
+                    border: 2px solid transparent;
+                    -webkit-border-radius: 50% !important;
+                    -moz-border-radius: 50% !important;
+                    border-radius: 50% !important;
+                }
+
+                    .box .chat .item > img.online {
+                        border: 2px solid #00a65a;
+                    }
+
+                    .box .chat .item > img.offline {
+                        border: 2px solid #f56954;
+                    }
+
+                .box .chat .item > .message {
+                    margin-left: 55px;
+                    margin-top: -40px;
+                }
+
+                    .box .chat .item > .message > .name {
+                        display: block;
+                        font-weight: 600;
+                    }
+
+                .box .chat .item > .attachment {
+                    -webkit-border-radius: 3px;
+                    -moz-border-radius: 3px;
+                    border-radius: 3px;
+                    background: #f0f0f0;
+                    margin-left: 65px;
+                    margin-right: 15px;
+                    padding: 10px;
+                }
+
+                    .box .chat .item > .attachment > h4 {
+                        margin: 0 0 5px 0;
+                        font-weight: 600;
+                        font-size: 14px;
+                    }
+
+                    .box .chat .item > .attachment > p,
+                    .box .chat .item > .attachment > .filename {
+                        font-weight: 600;
+                        font-size: 13px;
+                        font-style: italic;
+                        margin: 0;
+                    }
+
+                    .box .chat .item > .attachment:before,
+                    .box .chat .item > .attachment:after {
+                        display: table;
+                        content: " ";
+                    }
+
+                    .box .chat .item > .attachment:after {
+                        clear: both;
+                    }
+
+        .box > .overlay,
+        .box > .loading-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .box > .overlay {
+            z-index: 1010;
+            background: rgba(255, 255, 255, 0.7);
+        }
+
+            .box > .overlay.dark {
+                background: rgba(0, 0, 0, 0.5);
+            }
+
+        .box > .loading-img {
+            z-index: 1020;
+            background: transparent url('../img/ajax-loader1.gif') 50% 50% no-repeat;
+        }
+
+    .cursorPointer {
+        cursor: pointer;
+    }
+    /*
+    Component: timeline
+    --------------------
+    */
+</style>
+<style>
+    .sliderRowSlider {
+        transition: all 1s ease-in-out;
+        animation: scroll .5s ease-out;
+        left: 0;
+        position: relative;
+    }
+
+    .moduleBoxOnMobile {
+        position: absolute;
+        right: 14px;
+        top: auto;
+        margin-top: -15px;
+    }
+
+    .sliderWrapper {
+        margin-top: 25px;
+    }
+</style>
+
+<style>
+    .sliderWrapper .slide {
+        animation: scroll .5s ease-out;
+        width: 100%;
+        max-width: unset;
+        height: unset;
+        position: unset;
+        border: unset;
+        background-color: unset;
+        text-align: unset;
+        border-radius: unset;
+        box-shadow: unset;
+        overflow: unset;
+        transform: unset;
+        /*/*flex: 0 0 16% !important;
+      max-width: 16% !important;*/
+    }
+
+    .sliderWrapper {
+        overflow: hidden;
+    }
+
+    #sliderRow {
+        transition: all 1s ease-in-out;
+        animation: scroll .5s ease-out;
+        left: 0;
+        position: relative;
+    }
+
+    .prev {
+        /*left: 0;*/
+        /*left:283px;*/
+        margin-left: 5px;
+    }
+
+    .next {
+        right: 0;
+        margin-right: 5px;
+    }
+
+    .prev, .next {
+        /*border-radius: 50%;
+      padding: 20px;
+      width: 0px;
+      height: 0px;*/
+        border-radius: 50%;
+        position: absolute;
+        font-weight: 900;
+        top: 50%;
+        padding: 5px;
+        line-height: 0;
+        font-size: 24px;
+        text-align: center;
+        cursor: pointer;
+        background-image: radial-gradient(circle 248px at center, #21d1e7 0%, #46aef7 7%, #46aef7 100%);
+    }
+
+    @@media only screen and (max-width: 500px) {
+        .prev, .next {
+            margin-top: 45%;
+        }
+    }
+
+    @@media only screen and (min-width: 967px) {
+        .prev {
+            /*left:257px;*/
+        }
+    }
+
+    @@keyframes scroll {
+        from {
+            transform: translateX(100%);
+        }
+
+        to {
+            transform: translate(0);
+        }
+    }
+</style>
+<style>
+    .topSec {
+        /*width: 190px;*/
+        height: 135px;
+        /*background: linear-gradient(133deg, #30c3ed, #18d8e4a6);*/
+        /*background: #3d4c53;*/
+        background-image: url('../../assets/images/noteimage/851712_fc61_614.jpg');
+    }
+
+        .topSec p {
+            position: absolute;
+            right: 0;
+            top: 17%;
+            /*background: #bfb807;*/
+            background: #46aef7;
+            color: #fff;
+            font-weight: 600;
+            padding: 7px;
+            border-radius: 40px 0 0 40px
+        }
+</style>
+<style>
+    @@media only screen and (max-width: 600px) {
+        #sliderRow > div:first-child {
+            /*padding-left:0;
+            margin-left:-10px;*/
+        }
+    }
+</style>
+<style>
+    .modal .modal-lg {
+        width: 95%;
+        margin: 1.75rem auto;
+    }
+
+    #modal1 .modal-body .tox-menubar {
+        display: none !important;
+    }
+
+    #modal1 .tox .tox-toolbar__group:nth-child(5) {
+        display: none !important;
+    }
+
+    #modal1 .modal-header .modal-title, #ViewAttach .modal-header h5 {
+        width: 100%;
+    }
+
+    #modal .modal-header, #ViewAttach .modal-header {
+        display: flex;
+    }
+
+    @@media (max-width:1723px) {
+    }
+</style>
+<style>
+    
+    .onlyDesktop.tab {
+        display: block;
+    }
+
+    .rightTab {
+        display: none
+    }
+
+    @@media (max-width:1723px) {
+        .rightTab {
+            display: block
+        }
+
+        .onlyDesktop.tab {
+            display: none;
+        }
+
+        .alertDropdowm {
+            display: none;
+        }
+    }
+
+    .rightTab .dropbtn {
+        border: none;
+        margin-right: 10px;
+    }
+
+    .rightTab .dropdown {
+        position: relative;
+        display: block;
+    }
+
+    .rightTab .dropdown-content {
+        display: none;
+        position: absolute;
+        background-color: #f1f1f1;
+        box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+        z-index: 1;
+    }
+
+        .rightTab .dropdown-content a {
+            color: black;
+            /*padding: 12px 16px;*/
+            text-decoration: none;
+            display: block;
+        }
+
+            .rightTab .dropdown-content a:hover {
+                background-color: #ddd;
+            }
+
+    .rightTab .dropdown:hover .dropdown-content {
+        display: grid;
+        text-align: center;
+        width: 111px;
+        right: 10px;
+        z-index: 999;
+    }
+
+    .rightTab .dropdown:hover .dropbtn {
+        /*background-color: #3e8e41;*/
+    }
+
+    .dropdown-content .tablinks {
+        border: 0;
+        /*    padding: 5px;
+        margin: 5px;*/
+        width: 100%;
+    }
+
+    .rightTab .tablinks:hover {
+        background: #3c8dbc57;
+    }
+
+    .tabs-animated-shadow.tabs-shadow-bordered .tablinks .nav-link {
+        font-size: small;
+        margin: 0;
+    }
+
+    .commnetInput::-webkit-input-placeholder {
+        font-size: small;
+    }
+
+    .noteSliderWrapper .nav-link::before {
+        background: unset !important;
+    }
+
+    #progress {
+        display: block !important;
+    }
+</style>
+<link href="https://qsbr.cf2.quoracdn.net/-4-ans_frontend-relay-main.css-28-5cf6a3e5274bdb4b.webpack" rel="Stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+
+
+@*End Forum CSs*@
+@*Dashboard New CSS*@
+<style>
+    .subjectCard {
+        border: 1px solid #8080804f;
+        border-radius: 10px;
+        transition: transform 0.5s;
+    }
+
+        .subjectCard:hover {
+            transform: scale(1.04);
+            transition: transform 0.5s;
+        }
+
+    .customImg-danger {
+        background: #ff00001a;
+    }
+
+    .customImg-success {
+        background: #00b9182b;
+    }
+
+    .customImg-info {
+        background: #16aaff47;
+    }
+
+    .customImg {
+        width: 66px;
+        height: 80px;
+        padding: 0px;
+        display: inline-grid;
+        border-radius: 7px;
+        vertical-align: middle;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .mobileCompet.col-sm-3 {
+        width: 25%;
+    }
+
+    .mobileCompet.col-sm-9 {
+        width: 75%;
+    }
+</style>
+<style>
+        .new-card {
+            box-shadow: none;
+            border: 1px solid #80808024;
+            padding: 8px;
+            background: #f9f9f9;
+        }
+
+        .no-box-shadow {
+            box-shadow: none;
+        }
+
+        .new-card .card-body {
+            padding: 0 0 10px 0 !important;
+        }
+
+        .new-padding {
+            padding: 0 0 10px 0 !important;
+        }
+
+        .new-bg-primary {
+            background-color: #46aef72b !important;
+            border-radius: 3px;
+        }
+
+        .app-main .app-main__inner {
+            background: #fff;
+        }
+
+        .card {
+            box-shadow: 0px 0px 0px 1px #e2e6ef !important;
+        }
+
+        #activityPanel {
+            z-index: 9999;
+            box-shadow: -4px 0px 18px -5px #8080808c;
+            width: 421px;
+            right: 0;
+            transition: all 0.5s ease-in-out;
+            top: 54px;
+        }
+
+            #activityPanel.close1 {
+                right: -421px;
+                transition: all 0.5s ease-in-out;
+            }
+
+        #togglePanelBtn {
+            margin-left: -37px;
+            box-shadow: -20px -1px 39px 5px #80808054;
+            border-bottom: 1px solid #d1d5db;
+            border-top: 1px solid #d1d5db;
+            border-left: 1px solid #d1d5db;
+        }
+
+        .app-sidebar {
+            margin-top: 0 !important;
+            padding-top: 0 !important;
+        }
+
+        .close {
+            float: right;
+            font-size: inherit;
+            font-weight: 700;
+            line-height: 1;
+            color: #000;
+            text-shadow: 0 1px 0 #fff;
+            opacity: 1
+        }
+
+        .space-y-8 > :not([hidden]) ~ :not([hidden]) {
+            --tw-space-y-reverse: 0;
+            margin-top: calc(1rem * calc(1 - var(--tw-space-y-reverse)));
+            margin-bottom: calc(2rem * var(--tw-space-y-reverse));
+        }
+
+        .text-base {
+            font-size: 13px !important;
+            line-height: 1rem !important;
+        }
+
+        #activityPanel .text-sm {
+            font-size: .775rem !important;
+            line-height: 1.1 !important;
+        }
+
+        #activityPanel h3 {
+            font-size: 0.875rem !important;
+            /*color: rgb(31 154 215);*/
+            color: purple;
+        }
+        /* #togglePanelBtn {
+        position: relative;
+        overflow: hidden;
+        z-index: 10000;
+        border: 2px solid transparent;
+    }*/
+
+        #togglePanelBtn {
+            /*position: relative;*/
+            z-index: 10;
+            background-color: #e5e7eb; /* bg-gray-200 */
+            color: #1f2937; /* text-gray-800 */
+            border-radius: 0.5rem;
+        }
+
+            #togglePanelBtn::before {
+                content: "";
+                position: absolute;
+                top: -2px;
+                left: -2px;
+                bottom: -2px;
+                right: 0;
+                border-top-left-radius: 0.5rem;
+                border-bottom-left-radius: 0.5rem;
+                width: calc(100% - 0px);
+                background: linear-gradient(270deg, #00f, #0ff, #00f);
+                z-index: -1;
+                background-size: 200% 200%;
+                animation: borderFlow 3s linear infinite;
+                mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+                -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+                mask-composite: exclude;
+                -webkit-mask-composite: destination-out;
+                padding: 2px; /* this gives you the visible border */
+            }
+
+        @@keyframes borderFlow {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            100% {
+                background-position: 200% 50%;
+            }
+        }
+
+
+        .text-danger1 {
+            background: #7f03031f;
+            padding: 0 5px;
+            border-radius: 3px;
+            color: #800000 !important;
+        }
+
+        .text-success1 {
+            background: #0080001f;
+            padding: 0 5px;
+            border-radius: 3px;
+            color: green !important;
+        }
+
+        .text-primary1 {
+            background: #19159f1f;
+            padding: 0 5px;
+            border-radius: 3px;
+            color: #090080 !important;
+        }
+
+        @@media(max-width:1200px) {
+            .attendanceGraph {
+                display: none;
+            }
+
+            .timetableGraph {
+                width: 66.6667%;
+                max-width: 66.666%;
+                flex: 0 0 67.666% !important;
+            }
+        }
+
+        .closeButton {
+            display: none;
+        }
+
+        @@media(max-width:767px) {
+            .attendanceGraph {
+                display: none;
+            }
+
+            .timetableGraph {
+                width: 100%;
+                max-width: 100%;
+                flex: 0 0 100% !important;
+            }
+
+            #notificationBox {
+                margin-top: 15px;
+            }
+
+            .closeButton {
+                background: #000000;
+                color: #ffffff;
+                border-radius: 50%;
+                border: 1px solid red;
+                width: 30px;
+                height: 30px;
+                display: inline-flex;
+                justify-content: center;
+                align-items: center;
+                right: 11px;
+                position: absolute;
+                z-index: 99999999;
+            }
+
+            .pingpongMarquee1 {
+                position: fixed;
+                top: 85%;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                height: 250px;
+                width: 316px;
+                margin: 0 auto;
+                z-index: 999999;
+                border: 1px solid red;
+                border-radius: 5px;
+                text-align: center;
+                display: block;
+                box-shadow: 0px 8px 450px 26px #ff41414a;
+            }
+
+            .pingpongMarqueeOuter {
+                animation: unset !important;
+                display: inline-flex;
+                height: 100%;
+                align-items: center;
+            }
+
+            .pingpongMarquee1 .whitespace-nowrap {
+                white-space: normal !important;
+            }
+
+            #pingpongMarquee {
+                animation: unset !important
+            }
+
+            .topMainCardHeightCalc ul.nav {
+                display: block;
+            }
+            .pingpongMarquee1 {
+                top: 25%;
+            }
+        }
+
+
+        @@keyframes pingpong-marquee {
+            0% {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            25% {
+                left: 0%;
+                transform: translateX(0);
+            }
+
+            75% {
+                left: 100%;
+                transform: translateX(-100%);
+            }
+
+            100% {
+                left: 0%;
+                transform: translateX(0);
+            }
+        }
+
+        #pingpongMarquee {
+            position: absolute;
+            animation: pingpong-marquee 40s ease-in-out infinite;
+            white-space: nowrap;
+        }
+
+        @@media (max-width: 768px) {
+            #pingpongMarquee {
+                font-size: 0.75rem; /* smaller text for mobile */
+                padding-left: 1rem;
+                padding-right: 1rem;
+                animation-duration: 60s; /* slower scroll on small screens */
+            }
+        }
+
+
+        /* Mobile Styles (max-width: 768px) */
+        @@media (max-width: 768px) {
+            #activityPanel {
+                width: 75%;
+                right: 0;
+            }
+
+                #activityPanel.close1 {
+                    right: -75%;
+                }
+        }
+    .header-btn-lg img, video {
+        height:42px !important
+    }
+    .header-btn-lg audio, canvas, embed, iframe, img, object, svg, video{
+        display:inline-flex !important;
+    }
+    #activityPanel {
+        padding-bottom: 70px;
+    }
+
+    
+</style>
+@*Dashboard New CSS*@
+<center class="manualLoader">
+    <div class="spinner-border text-info" role="status" id="load">
+        <span class="sr-only">Loading...</span>
+    </div>
+</center>
+<div ng-controller="homeIndexCntrl" ng-cloak class="calcWidth">
+
+    <div class="row">
+        @if (Session["Details"].ToString().Split('#')[2] == "PO")
+        {
+            <div class="col-md-6 text-bold">
+                <div class="alert alert-info">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="pull-left">University Roll Number </div>
+
+                        </div>
+                        <div class="col-md-4">
+                            <div class="pull-left text-primary">@Session["Student_RNO"]</div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="pull-left">Enrollment Number  </div>
+
+                        </div>
+                        <div class="col-md-4">
+                            <div class="pull-left text-primary">@Session["Student_ID"]</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+        @if (Session["Details"].ToString().Split('#')[2] == "PO")
+        {
+            <div class="col-md-4 text-bold">
+                <div class="alert alert-info">
+                    <div class="row">
+                        <div class="col-md-5">
+                            <div class="pull-left">Fortigate ID </div>
+                        </div>
+                        <div class="col-md-7">
+                            <div class="pull-left" ng-class="{'text-danger':hlist[0].FID=='Not Found','text-primary':hlist[0].FID!='Not Found'}">
+                                <i class="fa fa-barcode"></i> {{hlist[0].FID}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-5">
+                            <div class="pull-left">Password  </div>
+                        </div>
+                        <div class="col-md-7">
+                            <div class="pull-left" ng-class="{'text-danger':hlist[0].FPASS=='Not Found','text-primary':hlist[0].FPASS!='Not Found'}">
+                                <i class="fa fa-lock"></i> {{hlist[0].FPASS}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 text-bold">
+                <div class="alert alert-info">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="pull-left">Email</div>
+                        </div>
+                        <div class="col-md-9">
+                            <div class="pull-left" ng-class="{'text-danger':hlist[0].Email=='Not Found','text-primary':hlist[0].Email!='Not Found'}">{{hlist[0].Email}}</div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="pull-left">Password  </div>
+                        </div>
+                        <div class="col-md-9">
+                            <div class="pull-left" ng-class="{'text-danger':hlist[0].EmailPass=='Not Found','text-primary':hlist[0].EmailPass!='Not Found'}">
+                                <i class="fa fa-lock"></i> {{hlist[0].EmailPass}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 text-bold">
+                <div class="alert alert-info">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="pull-left">Result Percentage </div>
+                            <div class="pull-left text-primary">{{hlist[0].CPI=='NA'?'NA' :(hlist[0].CPI | number : 2)}} %</div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        }
+        else
+        {
+            @*<div class="col-md-6 text-bold">
+                    <div class="alert alert-info">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="pull-left">Result Percentage </div>
+                                <div class="pull-left text-primary">{{hlist[0].CPI=='NA'?'NA' :(hlist[0].CPI | number : 2)}} %</div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>*@
+        }
+    </div>
+
+
+    <div class="row" ng-if="users.isValid">
+        @if (Session["Details"].ToString().Split('#')[2] != "PO")
+        {
+            @*<div class="col-md-6 col-lg-3">
+                    <div class="card-shadow-primary mb-3 widget-chart widget-chart2 text-left card">
+                        <div class="widget-content p-0 w-100">
+                            <div class="widget-content-outer">
+                                <div class="widget-content-wrapper">
+                                    <div class="widget-content-left pr-2 fsize-1">
+                                        <div class="widget-numbers mt-0 fsize-3" ng-class="{'text-danger':list[0].OverAllP<75,'text-success':list[0].OverAllP>=80,'text-primary':list[0].OverAllP>=75 && list[0].OverAllP<80}">{{overAllAP}}%</div>
+                                    </div>
+                                    <div class="widget-content-right w-100">
+                                        <div class="progress-bar-xs progress">
+                                            <div class="progress-bar" ng-class="{'bg-danger':list[0].OverAllP<75,'bg-success':list[0].OverAllP>=80,'bg-primary':list[0].OverAllP>=75 && list[0].OverAllP<80}" role="progressbar" aria-valuenow="32" aria-valuemin="0" aria-valuemax="100" style="width:{{list[0].OverAllP}}%;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="widget-content-left fsize-1">
+                                    <div class="text-muted opacity-6">Attendance Percentage</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="card-shadow-primary mb-2 widget-chart widget-chart2 text-left card">
+                        <div class="widget-content p-0 w-100">
+                            <div class="widget-content-outer">
+                                <div class="widget-content-wrapper">
+                                    <div class="widget-content-left pr-2 fsize-1 mt-1">
+                                        <div class="widget-numbers mt-0 fsize-3" ng-class="{'text-danger':hlist[0].AssignmentPer<75,'text-success':hlist[0].AssignmentPer>=80,'text-primary':hlist[0].AssignmentPer>=75 && hlist[0].AssignmentPer<80}">{{hlist[0].AssignmentPer}}%</div>
+                                    </div>
+                                    <div class="widget-content-right w-100">
+                                        <div class="progress-bar-xs progress">
+                                            <div class="progress-bar" ng-class="{'bg-danger':hlist[0].AssignmentPer<75,'bg-success':hlist[0].AssignmentPer>=80,'bg-primary':hlist[0].AssignmentPer>=75 && hlist[0].AssignmentPer<80}" role="progressbar" aria-valuenow="32" aria-valuemin="0" aria-valuemax="100" style="width: {{hlist[0].AssignmentPer}}%;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="widget-content-left fsize-1">
+                                    <div class="text-muted opacity-6">Assignment : {{hlist[0].AssignmentSubmited}} / {{hlist[0].AssignmentTotal}}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card-shadow-primary mb-2 widget-chart widget-chart2 text-left card">
+                        <div class="widget-content p-0 w-100">
+                            <div class="widget-content-outer">
+                                <div class="widget-content-wrapper">
+                                    <div class="widget-content-left pr-2 fsize-1">
+                                        <div class="widget-numbers mt-0 fsize-3" ng-class="{'text-danger':hlist[0].ExperimentsPer<75,'text-success':hlist[0].ExperimentsPer>=80,'text-primary':hlist[0].ExperimentsPer>=75 && hlist[0].ExperimentsPer<80}">{{hlist[0].ExperimentsPer}}%</div>
+                                    </div>
+                                    <div class="widget-content-right w-100">
+                                        <div class="progress-bar-xs progress">
+                                            <div class="progress-bar" ng-class="{'bg-danger':hlist[0].ExperimentsPer<75,'bg-success':hlist[0].ExperimentsPer>=80,'bg-primary':hlist[0].ExperimentsPer>=75 && hlist[0].ExperimentsPer<80}" role="progressbar" aria-valuenow="32" aria-valuemin="0" aria-valuemax="100" style="width: {{hlist[0].ExperimentsPer}}%;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="widget-content-left fsize-1">
+                                    <div class="text-muted opacity-6">Experiments : {{hlist[0].ExperimentsSubmited}} / {{hlist[0].ExperimentsToatl}}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card-shadow-primary mb-2 widget-chart widget-chart2 text-left card">
+                        <div class="widget-content p-0 w-100">
+                            <div class="widget-content-outer">
+                                <div class="widget-content-wrapper">
+                                    <div class="widget-content-left pr-2 fsize-1 mt-1">
+                                        <div class="widget-numbers mt-0 fsize-3" ng-class="{'text-danger':hlist[0].CPI<40,'text-success':hlist[0].CPI>=65,'text-primary':hlist[0].CPI>=40 && hlist[0].CPI<65}">{{hlist[0].CPI=='NA'?'NA' :(hlist[0].CPI | number : 2)}}%</div>
+                                    </div>
+                                    <div class="widget-content-right w-100">
+                                        <div class="progress-bar-xs progress">
+                                            <div class="progress-bar" ng-class="{'bg-danger':hlist[0].CPI<40,'bg-success':hlist[0].CPI>=65,'bg-primary':hlist[0].CPI>=40 && hlist[0].CPI<65}" role="progressbar" aria-valuenow="32" aria-valuemin="0" aria-valuemax="100" style="width: {{hlist[0].CPI | number : 2}}%;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="widget-content-left fsize-1">
+                                    <div class="text-muted opacity-6">Result Percentage</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>*@
+
+
+        }
+
+
+    </div>
+
+
+    @if (Session["Details"].ToString().Split('#')[2] != "PO")
+    {
+        <div class="row">
+            <div class="col-sm-12 col-md-2 col-lg-2 text-center attendanceGraph" ng-show="list.length>0">
+                <div class="bg-white rounded-xl border border-gray-200 p-2 w-full max-w-3xl mx-auto" id="replicaNoti1" style="min-height: 300px;overflow-y:scroll;max-height:320px">
+                    <!-- Header -->
+                    <div class="flex items-center justify-between mb-6 pr-6 pl-6 pt-6">
+                        <h3 class="text-lg font-semibold text-gray-900">Attendance</h3>
+                    </div>
+
+                    <!-- Dynamic Subject Attendance Rows -->
+                    <div class="space-y-4">
+                        <div id="perChart"></div>
+                    </div>
+                    <div class="mb-1" style=" bottom: 0; position: absolute; left: 0; right: 0;display:none">
+                        <a href="#" ng-click="openDetail()">View More</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-12 col-md-6 col-lg-6 timetableGraph">
+                <div class="bg-white rounded-xl border border-gray-200 p-6 w-full max-w-3xl mx-auto topMainCardHeightCalc" style="min-height: 300px;overflow-y:scroll;max-height:320px">
+                    <!-- Header -->
+                    <div class="flex items-center justify-between mb-6" id="gg">
+                        <h3 class="text-lg font-semibold text-gray-900">Time Table</h3>
+                        <div class="flex items-center justify-between">
+                            <ul class="nav">
+                                <li class="nav-item">
+                                    <a data-toggle="tab" href="#tab-eg1" class="text-sm text-gray-500 nav-item active nav-link">Academic</a>
+                                </li>
+                                @if (Session["AddType"].ToString() != "New")
+                                {
+                                    <li class="nav-item">
+                                        <a data-toggle="tab" href="#tab-eg2" class="text-sm text-gray-500 nav-item nav-link" ng-click="GetPrepTimeTable()">Emersion</a>
+                                    </li>
+                                }
+                            </ul>
+                        </div>
+
+                    </div>
+
+                    <!-- Dynamic Subject Attendance Rows -->
+                    <div class="space-y-4">
+                        <div class="tab-content">
+                            <div class="tab-pane active show" id="tab-eg1" role="tabpanel">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        @*<div style="vertical-align:middle" id="overAllG"></div>*@
+                                        <div class="mt-1 scroll-area-md" ng-cloak ng-if="users.isValid">
+                                            <div class="scrollbar-container ps--active-y">
+                                                <div class="card no-box-shadow">
+                                                    @*<div class="card-header text-capitalize" style="height:auto;border:0">
+                                                            <h6 style="font-size:14px;padding:5px 0 0 0 "><strong>Today's Timetable</strong></h6>
+                                                        </div>*@
+                                                    <div class="card-body p-0">
+                                                        <!-- Add this in your <head> section if not already present -->
+                                                        <!-- Timetable Cards -->
+                                                        <div class="space-y-3">
+                                                            <div class="card new-card bg-gray-100 rounded-xl p-2"
+                                                                 ng-repeat="x in timetable"
+                                                                 ng-class="{'border-red-200 animate-pulse': x.InLec == 'Yes', 'border-gray-200': x.InLec != 'Yes'}">
+
+                                                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                                                                    <!-- Left: Icon + Subject Info -->
+                                                                    <div class="flex items-center gap-4">
+                                                                        <div class="flex items-center justify-center w-12 h-12 text-info rounded-full new-bg-primary">
+                                                                            <i class="icon ion-clock text-xl"></i>
+                                                                        </div>
+                                                                        <div>
+                                                                            <div class="font-semibold text-gray-800 truncate hide">
+                                                                                {{x.SuName | TitleCase}}
+                                                                            </div>
+                                                                            <div class="text-sm text-gray-600" data-toggle="tooltip" title="{{x.SuName | TitleCase}}" data-placement="bottom">
+                                                                                <span class="text-blue-600 font-medium">{{x.SuCode}}</span>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <!-- Middle: Time & Faculty -->
+                                                                    <div class="text-left lg:text-center">
+                                                                        <div class="text-indigo-600 font-semibold text-sm" data-toggle="tooltip" title="{{x.EmpName | TitleCase}}" data-placement="bottom">
+                                                                            {{x.LecTime}}
+                                                                        </div>
+                                                                        <div class="text-xs text-gray-500 truncate">
+                                                                            {{x.EmpName | TitleCase}}
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <!-- Right: Location -->
+                                                                    <div class="text-center lg:text-center" title="Mode : {{x.Mode}}">
+                                                                        <div class="font-medium text-sm text-gray-700">{{x.Building}}</div>
+                                                                        <div class="text-xs text-gray-500">{{x.RoomNo}}</div>
+                                                                    </div>
+
+                                                                    <!-- LecType Badge -->
+                                                                    <div class="text-right lg:text-center mt-1 sm:mt-0">
+                                                                        <span class="inline-block bg-blue-100 text-blue-800 text-xs font-medium px-3 py-1 rounded-full">
+                                                                            {{x.LecType == 'Lec' ? 'Lecture' : x.LecType}}
+                                                                        </span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="mbg-3 alert alert-info alert-dismissible fade show mt-1 text-center" role="alert" ng-if="timetable.length==0">
+                                                            Sorry !! No Timetable Found
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tab-pane" id="tab-eg2" role="tabpanel">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        @*<div style="vertical-align:middle" id="overAllG"></div>*@
+                                        <div class="mt-1 mr-2 mr-2 scroll-area-md" ng-cloak ng-if="users.isValid">
+                                            <div class="scrollbar-container ps--active-y">
+                                                <div class="card no-box-shadow">
+                                                    @*<div class="card-header text-capitalize">
+                                                            Today's Timetable
+                                                        </div>*@
+                                                    <div class="card-body">
+                                                        <div class="main-card mb-2 card" ng-repeat="x in PrepAttendance">
+                                                            <div class="no-gutters row" ng-class="{'blink':x.InLec=='Yes'}">
+                                                                <div class="col-md-4 col-sm-4 col-xl-4">
+                                                                    <div class="widget-content" style="padding: 10px !important;">
+                                                                        <div class="widget-content-wrapper" style="font-size: smaller !important;">
+                                                                            <div class="widget-content-right ml-0 mr-3">
+                                                                                <div class="widget-numbers text-primary">{{x.LecNo}}</div>
+                                                                            </div>
+                                                                            <div class="widget-content-left">
+
+                                                                                <div class="widget-subheading" data-toggle="tooltip" data-placement="bottom">
+                                                                                    <span class="text-info">{{x.Building.split("/")[0]}}</span> | {{x.Building.split("/")[1] }}
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-md-4 col-sm-4 col-xl-3">
+                                                                    <div class="widget-content">
+                                                                        <div class="widget-content-wrapper">
+                                                                            <div class="widget-content-left">
+                                                                                <div class="widget-heading text-primary" data-toggle="tooltip" data-placement="bottom">{{x.LecTime}}</div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+
+                                                                </div>
+                                                                <div class="col-md-4 col-sm-4 col-xl-5 mt-1">
+                                                                    <div class="widget-content">
+                                                                        <div class="widget-content-wrapper">
+                                                                            <div class="widget-content-left">
+                                                                                <span class="widget-heading">{{x.Building.split("/")[2]}}</span>
+                                                                                <span class="widget-subheading">{{x.Building.split("/")[3]}} </span>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="mbg-3 alert alert-info alert-dismissible fade show mt-1 text-center" role="alert" ng-if="PrepAttendance.length==0">
+                                                            Sorry !! No Timetable Found
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-12 col-md-4 col-lg-4">
+                @*<div class="attendancePerc" id="attandancePer1"></div>*@
+                <div class="bg-white rounded-xl border border-gray-200 p-6 w-full max-w-3xl mx-auto" id="notificationBox" style="min-height: 300px;overflow-y:scroll;max-height:320px">
+                    <!-- Header -->
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-semibold text-gray-900">Attendance Overview</h3>
+                        <span class="text-sm text-gray-500" style="display:none">This Semester</span>
+                    </div>
+
+                    <!-- Dynamic Subject Attendance Rows -->
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between" ng-repeat="subject in list">
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-sm font-medium text-gray-700">{{ subject.SuName }}</span>
+                                    <span class="text-sm font-semibold text-gray-900" ng-class="{'text-danger1':subject.AttPer<75,'text-success1':subject.AttPer>=80,'text-primary1':subject.AttPer>=75 && subject.AttPer<80}"> {{ subject.AttPer }}%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="h-2 rounded-full transition-all duration-300"
+                                         ng-class="{'bg-green-600' : subject.AttPer == 100,'bg-indigo-500' : (subject.AttPer >= 90 && subject.AttPer < 100),'bg-blue-500': subject.AttPer >= 85 && subject.AttPer < 90,'bg-purple-500': subject.AttPer >= 80 && subject.AttPer < 85,'bg-red-500': subject.AttPer < 75}" ng-style="{'width': subject.AttPer + '%'}">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Overall Summary -->
+                    <div class="mt-6 p-4 bg-blue-50 rounded-lg" style="display:none;">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-blue-900">Overall Attendance</span>
+                            <span class="text-2xl font-bold text-blue-900">
+                                @*{{ getAverage(list) | number:1 }}%*@{{overAllAP}}%
+                            </span>
+                        </div>
+                        <p class="text-xs text-blue-700 mt-1" ng-if="getAverage(list) >= 75">
+                            Above minimum requirement (75%)
+                        </p>
+                        <p class="text-xs text-red-700 mt-1" ng-if="getAverage(list) < 75">
+                            Below minimum requirement!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <style>
+            .threeDots {
+                font-size: large;
+                margin: 0 auto;
+                position: absolute;
+                right: 3px;
+                cursor: pointer;
+            }
+        </style>
+        <center style="margin:33px 0px 18px">
+            <h5 ng-show="list.length>0">
+                <span class="text-center text-bold text-primary mt-3">Academic Details</span>
+            </h5>
+        </center>
+        <div class="mainTabsDiv" ng-cloak ng-if="users.isValid">
+            <div class="mb-4 pb-4 mainAcedemicCardsrow " @*style="overflow:hidden;flex-wrap:nowrap;"*@>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+
+                    <div class="rounded-xl border border-gray-200 shadow-sm p-4 bg-gray-50 hover:shadow-md transition"
+                         ng-class="{
+         'bg-gray-100': $index % 4 === 0,
+         'bg-white': $index % 4 === 1,
+         'bg-gray-50': $index % 4 === 2,
+         'bg-gray-200': $index % 4 === 3
+       }" ng-repeat="x in list"
+                         ng-init="pIndex = $index; openSubjectDetails($index, x, pIndex)">
+
+                        <div class="flex items-start gap-4">
+                            <!-- Icon Badge -->
+                            <div class="flex-shrink-0">
+                                <div @*ng-class="{'bg-red-100 text-red-600' : x.AttPer < 75,'bg-green-100 text-green-600': x.AttPer >= 80,'bg-blue-100 text-blue-600': x.AttPer >= 75 && x.AttPer < 80}"*@ class="w-10 h-10 flex items-center justify-center rounded-full text-lg font-bold" style=" width: 100px; height: 100%;">
+                                    @*<i class="lnr-book"></i>*@
+                                    <img class="ri-rounded-corner" ng-src="{{x.ImgUrl}}" onerror="this.src = '../assets/images/avatars/noPhotoAvailable.jpg';" alt="" style="border-radius: 5px; height: 112px;">
+                                </div>
+                            </div>
+
+                            <!-- Subject Info -->
+                            <div class="flex-1">
+                                <h4 class="text-base font-semibold text-gray-800">
+                                    {{ x.SuCode }} <span class="text-sm text-gray-500">({{ x.SuType }})</span>
+                                </h4>
+                                <p class="text-sm text-gray-700 mt-1">
+                                    {{ x.SuName }}
+                                </p>
+                                <p class="text-sm text-gray-600 mt-1 flex items-center">
+                                    <i class="lnr-user mr-1 text-gray-500"></i> {{ x.EmpName }}
+                                </p>
+                                <div class="mt-3 text-right">
+                                    <a href=""
+                                       ng-click="openSubjectDetails($index, x, pIndex)"
+                                       class="text-sm text-blue-600 hover:text-blue-800 font-medium transition" id="query_{{$index}}">
+                                        More Details →
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+        <center ng-show="lprep.length>0">
+            <h5>
+                <span class="text-center text-bold text-primary mt-1">Emersion Details</span>
+            </h5>
+        </center>
+        <div class="m-2 spinner-border text-info" id="loadPrep" style="display:none"></div>
+
+        <div class="mt-2">
+            <div class="col-md-12  p-0" ng-repeat="x in lprep" ng-init="prIndex=$index">
+                <div class="card-shadow-primary mb-2 card card-body card-border border-secondary" style="border-color: #6c757d54 !important;">
+
+                    <div class="widget-content p-0">
+                        <div class="">
+                            <div class="widget-content-left">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="row">
+                                            <div class="col-md-2">
+                                                <div class="widget-content-left mr-3">
+                                                    <img width="42" height="42" class="" ng-src="{{x.ImgUrl}}" onerror="this.src = '../assets/images/avatars/noPhotoAvailable.jpg';" alt="">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-10">
+                                                <div class="widget">
+                                                    <span class="pull-left"><span class="lnr-book icon-gradient bg-plum-plate"></span> {{x.SuCode}} </span>
+                                                    <span class="small pull-right"> <span class="text-bold">Credit : {{x.Credit}}</span></span>
+                                                </div>
+                                                <br />
+                                                <div class="widget-subheading">
+                                                    <i class="lnr-sun icon-gradient bg-plum-plate"></i> {{x.SubName}}
+                                                </div>
+                                                <div class="widget-subheading">
+                                                    <span class="text-bold"><i class="lnr-user icon-gradient bg-plum-plate"></i> </span> {{x.EmpName}}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <span style="font-size:larger !important;font-weight:bold" ng-class="{'text-danger':x.Per<75,'text-success':x.Per>=80,'text-primary':x.Per>=75 && x.Per<80}">{{x.Per}}%</span>
+                                            </div>
+                                            <div class="col-md-12 mb-2">
+                                                <div class="progress-bar-xs progress-bar-animated-alt progress">
+                                                    <div class="progress-bar" ng-class="{'bg-danger':x.Per<75,'bg-success':x.Per>=80,'bg-primary':x.Per>=75 && x.Per<80}" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" style="width: {{x.Per}}%;"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-1">
+                                        <div class="widget">
+                                            Held :
+                                            <span class="badge badge-pill badge-focus btn-shadow-danger">{{x.Held}}</span> Attend :
+                                            <span class="badge badge-pill badge-success btn-shadow-danger">{{x.Attend}}</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2 mt-2" ng-init="tog=true">
+                                        <button type="button" data-toggle="collapse" ng-class="{'btn-danger':tog==false}" href="#collapseExample123{{$index}}" ng-click="tog=!tog;LoadPrepAttendance(x.Register,prIndex)" class="btn btn-info collapsed pull-right mb-1" aria-expanded="false"><i ng-class="{'lnr-plus-circle':tog==true, 'lnr-circle-minus':tog==false}"></i> {{tog==true?'Attendance':'Hide'}}</button>
+
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div ng-show="tog==false">
+                        <table class="table table-bordered table-hover mt-2" width="100%">
+                            <tr class="bg-arielle-smile text-white">
+                                <td style="width:20px">Sno</td>
+                                <td>Date</td>
+                                <td style="width:60px">Status</td>
+                            </tr>
+                            <tr ng-repeat="x in prepAtt[prIndex]">
+                                <td align="center">{{$index+1}}</td>
+                                <td>{{x.date}}</td>
+                                <td align="center">
+                                    <span class="badge" ng-class="{'badge-success':x.status!='0','badge-danger':x.status=='0'}">{{x.weight=='1'?'':x.status}}&nbsp;{{x.status=='0'?'A':'P'}}</span>
+                                    <span class="badge" ng-class="{'badge-success':x.status=='1','badge-danger':x.status=='0','badge-warning':x.status=='L'}">{{x.weight=='1'?'':x.status}}&nbsp;{{x.status=='1'?'P':(x.status=='L'?'L':'A')}}</span>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    }
+
+    @if (Session["Details"].ToString().Split('#')[2] == "PO")
+    {
+        <div class="mb-2" ng-cloak id="progress">
+            <div class="row">
+                <div class="col-md-6 mt-1">
+                    <div class="main-card card">
+                        <div class="card-header">
+                            <i class="header-icon pe-7s-graph1 icon-gradient btn-gradient-success"> </i>Progress
+                            <div class="btn-actions-pane-right">
+                                <div class="btn-group-sm nav btn-group" role="group">
+                                    <a data-toggle="tab" href="#tab-eg2-0" class="btn-shadow active btn btn-alternate ">CPI Progress</a>
+                                    <a data-toggle="tab" href="#tab-eg2-1" class="btn-shadow btn btn-alternate " ng-click="SPIprogress();">SPI Progress</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="tab-content">
+                                <div class="tab-pane show active" id="tab-eg2-0" role="tabpanel">
+                                    <table class="table table-striped table-bordered table-hover">
+                                        <thead>
+                                            <tr class="bg-success text-white">
+                                                <th style="width:25px" align="center">#</th>
+                                                <th align="center">Semester</th>
+                                                <th align="center" style="width:50px">CPI</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr ng-repeat="x in cpiProgress">
+                                                <td align="center">{{$index+1}}</td>
+                                                <td align="center">
+                                                    {{x.Sem}} &nbsp;
+                                                    <i class="fa" ng-class="{'fa-arrow-down text-danger':x.Up=='down','fa-arrow-up text-success':x.Up=='up'}"></i>
+                                                </td>
+                                                <td align="center">
+                                                    <span class="badge badge-pill badge-primary">{{x.CPI}}</span>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="tab-pane show" id="tab-eg2-1" role="tabpanel">
+                                    <table class="table table-striped table-bordered table-hover">
+                                        <thead>
+                                            <tr class="bg-success text-white">
+                                                <th style="width:25px" align="center">#</th>
+                                                <th align="center">Semester</th>
+                                                <th align="center" style="width:50px">SPI</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr ng-repeat="x in spiProgress">
+                                                <td align="center">{{$index+1}}</td>
+                                                <td align="center">
+                                                    {{x.Sem}} &nbsp;
+                                                    <i class="fa" ng-class="{'fa-arrow-down text-danger':x.Up=='down','fa-arrow-up text-success':x.Up=='up'}"></i>
+                                                </td>
+                                                <td align="center">
+                                                    <span class="badge badge-pill badge-primary">{{x.CPI}}</span>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="main-card card mt-1">
+                        <div class="card-header">
+                            <i class="header-icon pe-7s-graph3 icon-gradient btn-gradient-success"> </i>Rank
+                            <div class="btn-actions-pane-right">
+                                <div class="btn-group-sm nav btn-group" role="group">
+                                    <a data-toggle="tab" href="#tab-eg3-0" ng-click="GetRank('Branch');" class="btn-shadow active btn btn-alternate ">Branch</a>
+                                    <a data-toggle="tab" href="#tab-eg3-1" ng-click="GetRank('Course');" class="btn-shadow btn btn-alternate">Course</a>
+                                    <a data-toggle="tab" href="#tab-eg3-2" ng-click="GetRank('University');" class="btn-shadow btn btn-alternate">University</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="tab-content">
+                                <div class="tab-pane show active" id="tab-eg3-0" role="tabpanel">
+                                    <table class="table table-striped table-bordered table-hover">
+                                        <thead>
+                                            <tr class="bg-success text-white">
+                                                <th style="width:25px" align="center">#</th>
+                                                <th align="center">Semester</th>
+                                                <th align="center" style="width:80px">Total Stu.</th>
+                                                <th align="center" style="width:60px">Rank(Branch)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr ng-repeat="x in RankList">
+                                                <td align="center">{{$index+1}}</td>
+                                                <td align="center">
+                                                    {{x.Sem}} &nbsp;
+                                                    <i class="fa" ng-class="{'fa-arrow-down text-danger':x.Up=='down','fa-arrow-up text-success':x.Up=='up'}"></i>
+                                                </td>
+                                                <td align="center">
+                                                    <span class="badge badge-pill badge-warning">{{x.TotalStu}}</span>
+                                                </td>
+                                                <td align="center">
+                                                    <span class="badge badge-pill badge-success">{{x.Rank}}</span>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="tab-pane show" id="tab-eg3-1" role="tabpanel">
+                                    <table class="table table-striped table-bordered table-hover">
+                                        <thead>
+                                            <tr class="bg-success text-white">
+                                                <th align="center" style="width:25px">#</th>
+                                                <th align="center">Semester</th>
+                                                <th align="center" style="width:80px">Total Stu.</th>
+                                                <th align="center" style="width:60px">Rank(Course)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr ng-repeat="x in RankList">
+                                                <td align="center">{{$index+1}}</td>
+                                                <td align="center">
+                                                    {{x.Sem}} &nbsp;
+                                                    <i class="fa" ng-class="{'fa-arrow-down text-danger':x.Up=='down','fa-arrow-up text-success':x.Up=='up'}"></i>
+                                                </td>
+                                                <td align="center">
+                                                    <span class="badge badge-pill badge-warning">{{x.TotalStu}}</span>
+                                                </td>
+                                                <td align="center">
+                                                    <span class="badge badge-pill badge-success">{{x.Rank}}</span>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="tab-pane show" id="tab-eg3-2" role="tabpanel">
+                                    <table class="table table-striped table-bordered table-hover">
+                                        <thead>
+                                            <tr class="bg-success text-white">
+                                                <th align="center" style="width:25px">#</th>
+                                                <th align="center">Semester</th>
+                                                <th align="center" style="width:80px">Total Stu.</th>
+                                                <th align="center" style="width:60px">Rank(Univ.)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr ng-repeat="x in RankList">
+                                                <td align="center">{{$index+1}}</td>
+                                                <td align="center">
+                                                    {{x.Sem}} &nbsp;
+                                                    <i class="fa" ng-class="{'fa-arrow-down text-danger':x.Up=='down','fa-arrow-up text-success':x.Up=='up'}"></i>
+                                                </td>
+                                                <td align="center">
+                                                    <span class="badge badge-pill badge-warning">{{x.TotalStu}}</span>
+                                                </td>
+                                                <td align="center">
+                                                    <span class="badge badge-pill badge-success">{{x.Rank}}</span>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    }
+
+
+    <style>
+        .modal .modal-lg {
+            width: 95%;
+            margin: 1.75rem auto;
+        }
+        /*.progress-container {
+                    flex-grow: 1;*/ /* Allow it to take available space */
+        /*align-items: center;
+                    display: flex;
+                }
+
+                .progress {
+                    width: 20%;*/ /* Ensure the progress bar takes the full width of the container */
+        /*}*/
+    </style>
+
+
+
+    <div id="modal1" class="modal fadeInUp" role="dialog" data-backdrop="static" data-keyboard="false" aria-labelledby="exampleModalLabel" aria-hidden="true" style="background: #000000c4;">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title">
+                        <i class="fa fa-user-edit iconColor"></i>&nbsp;&nbsp;Description
+                    </h6>
+                    <div class="">
+                        <button type="button" class="close" data-dismiss="modal" ng-click="closeModal(EditorIndex)">&times;</button>
+                    </div>
+                </div>
+                <div class="modal-body">
+                    <div class="">
+                        <textarea cols="10" name="Discription" ng-model="Discription" style="color:black" id="Discription" rows="10"></textarea>
+                        <script src="/Content/Js/htmeditor.min.js" htmeditor_textarea="Discription" full_screen="no" editor_height="480" run_local="no" type="text/javascript"></script>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    @*changes by Jay*@
+
+                    <div class="row" style="width:100%;">
+                        <div class="col-md-6 text-left pull-left" style="width: 50%;">
+                            <div class="progress-container progressBarContainer" ng-show="showProgressBar" style="margin:5px">
+                                <div id="progressBarDiscription" class="progress position-relative mr-2" style="width:100%">
+                                    <div id="progress-bar" class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" style="width: 100%"></div>
+                                </div>
+                                <div style="text-align:center; align-items: center;">
+                                    <span ng-show="loading" class="spinner-border spinner-border-sm text-primary mr-1" role="status" style="display:inline-flex;">
+                                        <span class="sr-only">Loading...</span>
+                                    </span>
+                                    <p id="calculating" style="font-weight: bold; margin: 0; padding: 0; display: inline-flex;"></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 text-right" style="width:50%">
+                            <button type="button" class="btn btn-info btn-sm" style="background-color: #3c8dbc" ng-show="showProceedButton" ng-click="proceedDescription(EditorIndex)">Proceed</button>
+                            <button type="button" id="saveButtonId" class="btn btn-success btn-sm" data-dismiss="modal" style="background-color: #3c8dbc" ng-show="showSaveButton" ng-click="saveDiscription(EditorIndex)">Save</button>
+                            <button type="button" class="btn btn-danger btn-sm" @*style="background-color: #3c8dbc"*@ ng-click="ClearDiscription(EditorIndex)">Clear</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="ContentModal" class="modal fadeInUp" role="dialog" data-backdrop="static" data-keyboard="false" aria-labelledby="exampleModalLabel" aria-hidden="true" style="background: #000000c4;">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title">
+                        <i class="fa fa-user-edit iconColor"></i>&nbsp;&nbsp;Disciption
+                    </h6>
+                    <div class="">
+                        <button type="button" class="close" data-dismiss="modal" ng-click="ClearDiscription()">&times;</button>
+                    </div>
+                </div>
+                <div class="modal-body">
+                    <div class="">
+                        <textarea cols="10" name="Discription" ng-model="Discription" style="color:black" id="Discription" rows="10"></textarea>
+                        <script src="/Content/Js/htmeditor.min.js" htmeditor_textarea="Discription" full_screen="no" editor_height="480" run_local="no" type="text/javascript"></script>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-info btn-sm" data-dismiss="modal" style="background-color: #3c8dbc" ng-click="saveDiscription(EditorIndex)">Save</button>
+                    <button type="button" class="btn btn-danger btn-sm" @*style="background-color: #3c8dbc"*@ ng-click="ClearDiscription()">Clear</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="viewReply" class="modal fadeInUp" role="dialog" data-backdrop="static" data-keyboard="false" aria-labelledby="exampleModalLabel" aria-hidden="true" style="background: #000000c4;">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title">
+                        <i class="fa fa-user-edit iconColor"></i>&nbsp;&nbsp;Reply Details
+                    </h6>
+                    <div class="">
+                        <button type="button" class="close" data-dismiss="modal" ng-click="closeViewReply()">&times;</button>
+                    </div>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center" id="viewReplyMessage"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger btn-sm" data-dismiss="modal" ng-click="closeViewReply()">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modalSolution" class="modal fadeInUp" role="dialog" data-backdrop="static" data-keyboard="false" aria-labelledby="exampleModalLabel" aria-hidden="true" style="background: #000000c4;">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title">
+                        <i class="fa fa-user-edit iconColor"></i>&nbsp;&nbsp;Assignment Solution Preview
+                    </h6>
+                    <div class="">
+                        <button type="button" class="close" data-dismiss="modal" ng-click="CloseModalSolution()">&times;</button>
+                    </div>
+                </div>
+                <div class="modal-body">
+                    <div class="" id="">
+                        <iframe src="" id="solutionIframe" width="100%" height="500px"></iframe>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger btn-sm" data-dismiss="modal" ng-click="CloseModalSolution()">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="AttandanceSolution" class="modal fadeInUp" role="dialog" style="background: #000000c4;">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title">
+                        <i class="fa fa-user-edit iconColor"></i>&nbsp;&nbsp;Attendance Details (Subject Wise)
+                    </h6>
+                    <div class="">
+                        <button type="button" class="close" data-dismiss="modal" ng-click="CloseModalGeneric('AttandanceSolution')">&times;</button>
+                    </div>
+                </div>
+                <div class="modal-body" style="width:100%">
+                    <div class="row">
+                        <div class="col-sm-12 col-md-9 col-lg-9 col-xl-9" id="attandancePer" style="width:100%;margin:0 auto;"></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger btn-sm" data-dismiss="modal" ng-click="CloseModalGeneric('AttandanceSolution')">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    @if (Session["Details"].ToString().Split('#')[2] != "PO")
+    {
+        <!-- Right Sidebar Panel -->
+        <div id="activityPanel"
+             class="fixed top-0 right-0 h-full bg-white border-l border-gray-300 w-[350px] transition-all duration-300 z-[9999] overflow-y-auto open">
+            <!-- Toggle Button -->
+            <button id="togglePanelBtn"
+                    class="translate-x-full1 fixed top-1/2 right-[350px] transform -translate-y-1/2 bg-gray-200 text-gray-800 px-2 py-2 rounded-l hover:bg-gray-300 transition-all z-[10000] text-info font-weight-bold"
+                    style="writing-mode: vertical-rl; text-orientation: mixed;">
+                <span id="toggleIcon">Notification</span>
+            </button>
+
+            <!-- Panel Content -->
+            <div class="p-4 space-y-4">
+
+                <!-- 🔔 Notifications -->
+                <div class="Notificaton-sec" ng-init="isNotificationOpen=true">
+                    <div class="flex justify-between items-center">
+                        <h3 class="font-semibold text-blue-700 mb-2">
+                            <span class="badge bg-blue-50 p-2"><i class="fa fa-bell"></i></span>
+                            Notifications&nbsp;&nbsp;
+                            <span style=" color: purple; font-weight: 600; background: #eff6ff;" ng-show="mList != undefined && mList != null" class="badge">
+                                {{mList.length}}
+                            </span>
+                        </h3>
+                        <button class="text-sm hover:underline"
+                                ng-class="isNotificationOpen ? 'text-red-600' : 'text-green-600'"
+                                ng-click="isNotificationOpen = !isNotificationOpen">
+                            {{ isNotificationOpen ? 'Collapse' : 'Expand' }}
+                        </button>
+
+                    </div>
+
+                    <div ng-show="isNotificationOpen" id="notificationTimeline"
+                         class="relative space-y-4 transition-all duration-300"
+                         style="max-height: 500px; overflow-y: auto; padding: 5px;">
+                        <div class="relative" ng-repeat="x in mList">
+                            <span class="absolute -left-[10px] top-1">
+                                <span class="w-4 h-4 rounded-full block"
+                                      ng-class="{'bg-green-500': $index % 2 == 0, 'bg-red-500': $index % 2 != 0}"></span>
+                            </span>
+                            <div class="ml-2 bg-white p-3 rounded-lg border border-gray-100">
+                                <h4 class="text-base font-semibold text-gray-800 capitalize">{{x.Caption}}</h4>
+                                <p class="text-sm text-gray-600 mt-1" dd-text-collapse dd-text-collapse-max-length="100"
+                                   dd-text-collapse-text="{{x.Message}}"></p>
+                                <p class="text-xs text-gray-400 mt-2 font-medium">
+                                    Update On
+                                    <span class="text-green-600">{{x.Start}}</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 📅 Events -->
+                <div class="Events-sec" ng-init="isEventsOpen=false">
+                    <div class="flex justify-between items-center">
+                        <h3 class="font-semibold text-blue-700 mb-2">
+                            <span class="badge bg-blue-50 p-2"><i class="fa fa-calendar"></i></span> Events
+                            <span style=" color: purple; font-weight: 600; background: #eff6ff;" ng-show="eList != undefined && eList != null" class="badge">
+                                {{eList.length}}
+                            </span>
+                        </h3>
+                        <button class="text-sm hover:underline"
+                                ng-class="isEventsOpen ? 'text-red-600' : 'text-green-600'"
+                                ng-click="isEventsOpen = !isEventsOpen">
+                            {{ isEventsOpen ? 'Collapse' : 'Expand' }}
+                        </button>
+
+                    </div>
+
+                    <div ng-show="isEventsOpen"
+                         class="relative space-y-4 transition-all duration-300"
+                         style="max-height: 500px; overflow-y: auto; padding: 5px;">
+                        <div class="relative" ng-repeat="x in eList" ng-init="show=false">
+                            <span class="absolute -left-[10px] top-2">
+                                <span class="w-4 h-4 rounded-full block"
+                                      ng-class="{'bg-blue-500': $index % 2 == 0, 'bg-yellow-400': $index % 2 != 0}"></span>
+                            </span>
+                            <div class="ml-2 bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
+                                <h4 class="text-base font-semibold text-gray-800 capitalize mb-1">{{x.Caption}}</h4>
+                                <p class="text-sm text-gray-600 mb-1">
+                                    <span class="font-medium">Department:</span> {{x.Department}}
+                                </p>
+                                <p class="text-sm text-gray-600 mb-2">
+                                    {{x.EventType}}:
+                                    <span class="text-green-600">
+                                        <i class="fa fa-calendar-check mr-1"></i> {{x.Start}}
+                                        <span class="text-black font-medium"> to </span>
+                                        <i class="fa fa-calendar-check text-red-500 ml-1"></i> <span class="text-red-500">{{x.End}}</span>
+                                    </span>
+                                    <a href="" class="ml-2 text-sm font-medium text-blue-600 hover:underline" ng-click="show = !show">
+                                        {{show ? '...Less' : '...Read More'}}
+                                    </a>
+                                </p>
+                                <div ng-if="show">
+                                    <p class="text-sm text-gray-700">
+                                        <span class="font-semibold">Message:</span>
+                                        <div class="mt-1 text-gray-600" ng-bind-html="x.Message"></div>
+                                    </p>
+                                    <p class="text-sm mt-2 text-gray-700">
+                                        <span class="font-semibold">Venue:</span> {{x.Venue}}
+                                    </p>
+                                    <p class="text-sm mt-1 text-gray-700 flex items-center">
+                                        <i class="fa fa-user mr-2 text-green-500"></i> {{x.RelatedPN}}
+                                    </p>
+                                    <p class="text-sm mt-1 text-gray-700 flex items-center">
+                                        <i class="fa fa-envelope mr-2 text-yellow-500"></i> {{x.RelatedPE}}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div ng-show="eList.length == 0"
+                             class="w-full text-center text-blue-700 bg-blue-50 border border-blue-200 p-4 rounded">
+                            <i class="fa fa-info-circle mr-2"></i> No Events For You
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 🎯 Extra Curricular -->
+                <div class="Extra-sec" ng-init="isExtraOpen=false">
+                    <div class="flex justify-between items-center">
+                        <h3 class="font-semibold text-blue-700 mb-2">
+                            <span class="badge bg-blue-50 p-2"><i class="fa fa-archway"></i></span> Extra Curricular
+                            <span style=" color: purple; font-weight: 600; background: #eff6ff;" ng-show="pList != undefined && pList != null" class="badge">
+                                {{pList.length}}
+                            </span>
+                        </h3>
+                        <button class="text-sm hover:underline"
+                                ng-class="isExtraOpen ? 'text-red-600' : 'text-green-600'"
+                                ng-click="isExtraOpen = !isExtraOpen">
+                            {{ isExtraOpen ? 'Collapse' : 'Expand' }}
+                        </button>
+
+                    </div>
+                    <div ng-show="isExtraOpen"
+                         class="p-4 rounded bg-blue-50 transition-all duration-300"
+                         style="max-height: 500px; overflow-y: auto; padding: 5px;">
+                        <div class="vertical-without-time vertical-timeline vertical-timeline--animate vertical-timeline--one-column">
+
+                            <div class="vertical-timeline-item vertical-timeline-element">
+                                <div>
+                                    <span class="vertical-timeline-element-icon bounce-in"><i class="badge badge-dot badge-dot-xl badge-info"> </i></span>
+                                    <div class="vertical-timeline-element-content bounce-in">
+                                        <div>
+                                            <h4 class="timeline-title text-capitalize">
+                                                Backlogs Subject
+                                                <span class="badge badge-danger ml-2" ng-class="{'badge-success':pList[0].BackLock==0,'badge-danger':pList[0].BackLock!=0}">{{pList[0].BackLock}}</span>
+                                            </h4>
+                                            <span class="vertical-timeline-element-date"></span>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="vertical-timeline-item vertical-timeline-element">
+                                <div>
+                                    <span class="vertical-timeline-element-icon bounce-in"><i class="badge badge-dot badge-dot-xl badge-primary"> </i></span>
+                                    <div class="vertical-timeline-element-content bounce-in">
+                                        <div>
+                                            <h4 class="timeline-title text-capitalize">
+                                                Summer Subject
+                                                <span class="badge badge-danger ml-2" ng-class="{'badge-success':pList[0].Summer==0,'badge-danger':pList[0].Summer!=0}">{{pList[0].Summer}}</span>
+                                            </h4>
+                                            <span class="vertical-timeline-element-date"></span>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="vertical-timeline-item vertical-timeline-element">
+                                <div>
+                                    <span class="vertical-timeline-element-icon bounce-in"><i class="badge badge-dot badge-dot-xl badge-danger"> </i></span>
+                                    <div class="vertical-timeline-element-content bounce-in">
+                                        <div>
+                                            <h4 class="timeline-title text-capitalize">
+                                                UFM Subject
+                                                <span class="badge ml-2" ng-class="{'badge-success':pList[0].UFM==0,'badge-danger':pList[0].UFM!=0}">{{pList[0].UFM}}</span>
+                                            </h4>
+                                            <span class="vertical-timeline-element-date"></span>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="vertical-timeline-item vertical-timeline-element">
+                                <div>
+                                    <span class="vertical-timeline-element-icon bounce-in"><i class="badge badge-dot badge-dot-xl badge-dark"> </i></span>
+                                    <div class="vertical-timeline-element-content bounce-in">
+                                        <div>
+                                            <h4 class="timeline-title text-capitalize">
+                                                Proctorial Board (PB)
+                                                <span class="badge badge-danger ml-2" ng-class="{'badge-success':pList[0].PB==0,'badge-danger':pList[0].PB!=0}">{{pList[0].PB}}</span>
+                                            </h4>
+                                            <span class="vertical-timeline-element-date"></span>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 💼 Placement Alerts -->
+                <div class="placement-sec" ng-init="isPlacementOpen=false">
+                    <div class="flex justify-between items-center">
+                        <h3 class="font-semibold text-purple-700 mb-2">
+                            <span class="badge bg-blue-50 p-2"><i class="fa fa-suitcase"></i></span> Placement Alerts
+                            <span style=" color: purple; font-weight: 600; background: #eff6ff;" ng-show="pctList != undefined && pctList != null" class="badge">
+                                {{pctList.length}}
+                            </span>
+                        </h3>
+                        <button class="text-sm hover:underline"
+                                ng-class="isPlacementOpen ? 'text-red-600' : 'text-green-600'"
+                                ng-click="isPlacementOpen = !isPlacementOpen">
+                            {{ isPlacementOpen ? 'Collapse' : 'Expand' }}
+                        </button>
+
+                    </div>
+                    <div ng-show="isPlacementOpen"
+                         class="transition-all duration-300 max-h-[500px] overflow-y-auto p-2 space-y-4" style="max-height: 500px; overflow-y: auto; padding: 5px;">
+
+                        <!-- Each Placement Card -->
+                        <div class="bg-white border border-gray-200 rounded-lg shadow-sm p-4" ng-repeat="xp in pctList">
+                            <!-- Title -->
+                            <div class="text-base font-semibold text-gray-800 capitalize mb-2">
+                                {{ xp.Caption }}
+                            </div>
+
+                            <!-- Info Row Fixed -->
+                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-sm text-gray-700">
+                                <!-- Type & Date -->
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span>Type:</span>
+                                    <span class="bg-red-100 text-red-700 px-2 py-0.5 rounded text-xs font-medium max-w-[120px] truncate">
+                                        {{ xp.NotiType }}
+                                    </span>
+                                    <span class="text-gray-400">|</span><span class="text-xs text-gray-500 italic">On</span>
+                                    <span class="bg-blue-100 text-blue-700 px-2 py-0.5 rounded text-xs font-medium">
+                                        {{ xp.MessageOn }}
+                                    </span>
+                                </div>
+                                <!-- Right aligned 'On' -->
+
+                            </div>
+                        </div>
+
+                        <!-- Empty State -->
+                        <div ng-show="pctList.length == 0"
+                             class="text-center text-red-600 bg-red-50 border border-red-200 p-3 rounded">
+                            <i class="fa fa-exclamation-circle mr-2"></i>No Placement Record Found
+                        </div>
+                    </div>
+
+
+
+                </div>
+
+                <!-- 📝 Assignments -->
+                <div class="Assignment-sec" ng-init="isAssignmentOpen=false">
+                    <div class="flex justify-between items-center">
+                        <h3 class="font-semibold text-blue-700 mb-2">
+                            <span class="badge bg-blue-50 p-2"><i class="fa fa-file"></i></span> Assignments
+                            <span style=" color: purple; font-weight: 600; background: #eff6ff;" ng-show="listForum != undefined && listForum != null" class="badge">
+                                {{listForum.lenth}}
+                            </span>
+                        </h3>
+                        <button class="text-sm hover:underline"
+                                ng-class="isAssignmentOpen ? 'text-red-600' : 'text-green-600'"
+                                ng-click="isAssignmentOpen = !isAssignmentOpen">
+                            {{ isAssignmentOpen ? 'Collapse' : 'Expand' }}
+                        </button>
+
+                    </div>
+
+                    <div ng-show="isAssignmentOpen"
+                         class="transition-all duration-300"
+                         style="max-height: 500px; overflow-y: auto; padding: 5px;">
+                        <div class="vertical-timeline-item vertical-timeline-element" ng-repeat="x in listForum">
+                            <div>
+                                <span class="vertical-timeline-element-icon bounce-in">
+                                    <i class="badge badge-dot badge-dot-xl" ng-class="{'badge-success':$index % 2 ==0,'badge-danger':$index % 2 !=0}"></i>
+                                </span>
+                                <div class="vertical-timeline-element-content bounce-in">
+                                    <h4 class="timeline-title text-capitalize">Title: {{x.title}}</h4>
+                                    <p dd-text-collapse dd-text-collapse-max-length="100" dd-text-collapse-text="{{x.discription}}"></p>
+                                    <p class="text-bold">
+                                        Ending On
+                                        <span class="text-success">{{x.endDate}} | <span class="badge badge-success">{{x.status1}}</span></span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-4 text-center" ng-show="listForum.length==0">
+                            <span class="alert alert-danger">No Assignment For You</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+        <div class="fixed bottom-0 left-0 right-0 z-[999] bg-red-100 border-t border-red-300 py-2 overflow-hidden pingpongMarquee1" ng-show="isRegistered">
+            <span class="closeButton"><i class="fa fa-times text-white"></i></span>
+            <div class="relative w-full h-6 pingpongMarqueeOuter">
+
+                <div id="pingpongMarquee"
+                     class="absolute whitespace-nowrap text-red-700 font-semibold text-sm">
+
+                    🚨 You have not registered yet, please complete the registration first to avoid any kind of discrepancy!
+                </div>
+            </div>
+        </div>
+
+
+
+    }
+</div>
+@section MyModal
+    {
+    <div ng-controller="playVideo">
+        <div id="myModalVideo" class="modal fade" role="dialog" data-backdrop="static" data-keyboard="false" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+
+                <!-- Modal content-->
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title">
+                            <i class="fa fa-video"></i> Video Notes
+                        </h4>
+                        <button type="button" class="close" data-dismiss="modal" ng-click="closeVideo()">&times;</button>
+                    </div>
+                    <div class="modal-body" ng-if="play==true">
+                        <video controls autoplay style="width:100%;height:400px" onerror="failed(event)">
+                            <source src="{{vl}}" type="video/mp4" />
+                        </video>
+
+                        @*<iframe width="100%" height="400px"
+                            src="{{vl}}" frameborder="1" allow="accelerometer; autoplay *; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>*@
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-danger btn-sm" data-dismiss="modal" ng-click="closeVideo()">Close</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+}
+
+@section NotesPDF{
+
+    <div class="pdf" ng-controller="NotesPdf">
+        <div id="pdf-container1" style="display:none">
+            <nav class="navbar navbar-dark bg-dark " style="background-color: #16dbff3b !important;">
+                <div id="zoom-controls" style=" position:sticky;">
+                    <button class="btn btn-outline-primary me-2 pdfButton" ng-click="zoomIn()">
+                        <i class="fas fa-search-plus"></i>
+                    </button>
+                    <button class="btn btn-outline-primary me-2 pdfButton" ng-click="zoomOut()">
+                        <i class="fas fa-search-minus"></i>
+                    </button>
+                    <button class="carousel-button prev-button btn btn-outline-primary me-2 pdfButton" ng-click="onPrevPage()">
+                        <i class="fas fa-chevron-left"></i> Previous
+                    </button>
+                    <button class="carousel-button next-button btn btn-outline-primary me-2 pdfButton" ng-click="onNextPage()">
+                        <i class="fas fa-chevron-right"></i> Next
+                    </button>
+                    <button class="carousel-button next-button btn btn-outline-primary me-2 pdfButton" id="fullscreen" ng-click="toggleFullscreen('exit')">
+                        <i class="fas fa-times-circle"></i> Exit
+                    </button>
+                </div>
+            </nav>
+        </div>
+
+    </div>
+    <script>
+
+
+    </script>
+}
+
+
+
+@section NotesVideosPopUp{
+
+    <style>
+        .videoDiv {
+            border: 1px solid gray;
+        }
+
+        .play-button-outer {
+            width: 50px;
+            height: 50px;
+            /*background-color: #00affec9;*/
+            background-color: #0b9a8d;
+            cursor: pointer;
+            border-radius: 50%;
+            position: relative;
+            position: absolute;
+            top: 44%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .play-button {
+            margin: 0 auto;
+            top: 30%;
+            position: relative;
+            width: 0;
+            left: 6%;
+            height: 0;
+            border-style: solid;
+            border-width: 9px 0px 11px 17px;
+            border-color: transparent transparent transparent #FFF;
+            opacity: .75;
+        }
+
+        .play-button-outer:hover .play-button {
+            opacity: 1;
+        }
+
+        #WrapperVid {
+            width: 300px;
+            border: 2px solid #0b9a8d;
+            height: auto;
+            cursor: pointer;
+            border-radius: 7px;
+        }
+
+            #WrapperVid:hover {
+                background: #ffffff5e;
+                opacity: 0.85;
+            }
+    </style>
+    <div ng-controller="NotesVideosPopUpCont">
+        <div id="NotesVideosPopUp" class="modal fade" role="dialog" data-backdrop="static" data-keyboard="false" aria-labelledby="exampleModalLabel" aria-hidden="true" style=" background: #000000c4;">
+            <div class="modal-dialog modal-lg" style="max-width:1170px;">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h6 class="modal-title">
+                            <i class="fa fa-video"></i>&nbsp;&nbsp;Videos
+                        </h6>
+                        <button type="button" class="close" data-dismiss="modal" ng-click="closeNotesVideoPopUp()">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row videosWrapper" style="margin:0 auto;" ng-if="videos.length>0">
+                            <div ng-repeat="v in videos" class="col-lg-4" style="width: 300px; height: auto;text-align:center;">
+                                <a href="" data-target="#NotesVideo" data-toggle="modal" ng-click="playVideo(v.url, v.id)">
+                                    <video id="WrapperVid">
+                                        @*<source src="~/Notes/video/test.mp4" type="video/mp4">*@
+                                        <source ng-src="{{v.url}}" type="video/mp4">
+                                    </video>
+                                    <div class="play-button-outer">
+                                        <div class="play-button"></div>
+                                    </div>
+                                </a>
+                                <div class="text-center">{{v.Topic_Name}}</div>@*<div class="col-lg-6 text-center">On : {{v.on}}</div>*@
+                            </div>
+                        </div>
+                        <div class="row" ng-if="videos.length<=0">
+                            <div class="mbg-3 alert alert-info alert-dismissible fade show text-center" role="alert" style="margin: 0 auto; text-align: center; ">
+                                Sorry !! No Video Found
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        @* <button type="button" class="btn btn-gradient-warning btn-sm" onclick="expandNotesModal()"><i class="fa fa-expand"></i></button>*@
+                        @*<button type="button" class="btn btn-danger btn-sm" data-dismiss="modal" onclick="closeNotesVideo()">Close</button>*@
+                    </div>
+                </div>
+                <style>
+                    .fullscreenModal {
+                        height: 75vh;
+                        max-width: 98%;
+                    }
+                </style>
+            </div>
+        </div>
+    </div>
+}
+
+@section NotesPDFPopUp{
+
+    <style>
+        .videoDiv {
+            border: 1px solid gray;
+        }
+
+        #zoom-controls {
+            margin: 0 auto;
+        }
+    </style>
+    <div ng-controller="NotesPDFPopUpCont">
+        <div id="NotesPDFPopUpCont" class="modal fade" role="dialog" data-backdrop="static" data-keyboard="false" aria-labelledby="exampleModalLabel" aria-hidden="true" style=" background: #000000c4;">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h6 class="modal-title">
+                            <i class="fa fa-video"></i>&nbsp;&nbsp;PDF
+                        </h6>
+                        <button type="button" class="close" data-dismiss="modal" ng-click="closeNotesVideoPopUp()">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row videosWrapper responsive-table" style="margin:0 auto; max-height:80vh;overflow:auto;" ng-if="pdfs.length>0">
+                            <table class="table table-striped table-bordered table-hover">
+                                <thead>
+                                    <tr class="bg-info text-white text-center">
+                                        <th style="width:25px;" align="center">#</th>
+                                        <th style="width:200px">Added By</th>
+                                        <th style="width:200px">Added On</th>
+                                        <th style="width:50px;" align="center">File</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr ng-repeat="v in pdfs" class="text-center">
+                                        <td style="width:25px;" align="center">{{$index+1}}</td>
+                                        <td class="text-center">{{v.AddedBy}}</td>
+                                        <td style="width:200px">{{v.AddedOn}}</td>
+                                        <td style="width:50px;" align="center">
+                                            <a href="" data-target="#pdf-container" data-toggle="modal" ng-click="playPDF(v.url,v.id)"><i class="fa fa-file-pdf" style="color: #f9587e; font-size: 15px;"></i></a>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="row" ng-if="pdfs.length <= 0">
+                            <div class="mbg-3 alert alert-info alert-dismissible fade show text-center" role="alert" style="margin: 0 auto;text-align: center;">
+                                Sorry !! No PDF Found
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                    </div>
+                </div>
+            </div>
+            <style>
+                .fullscreenModal {
+                    height: 75vh;
+                    max-width: 98%;
+                }
+
+                #pdf-container1 {
+                    text-align: center;
+                }
+            </style>
+        </div>
+    </div>
+
+}
+
+
+
+@section NotesPPTPopUp{
+
+    <style>
+        .videoDiv {
+            border: 1px solid gray;
+        }
+    </style>
+    <div ng-controller="NotesPPTPopUpCont">
+        <div id="NotesPPTPopUpCont" class="modal fade" role="dialog" data-backdrop="static" data-keyboard="false" aria-labelledby="exampleModalLabel" aria-hidden="true" style=" background: #000000c4;">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h6 class="modal-title">
+                            <i class="fa fa-video"></i>&nbsp;&nbsp;Powerpoint Presentation
+                        </h6>
+                        <button type="button" class="close" data-dismiss="modal" ng-click="closeNotesVideoPopUp()">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row videosWrapper responsive-table" style="margin:0 auto; max-height:75vh;overflow:auto;" ng-if="pptx.length > 0">
+                            <table class="table table-striped table-bordered table-hover">
+                                <thead>
+                                    <tr class="bg-info text-white text-center">
+                                        <th style="width:25px;" align="center">#</th>
+                                        <th class="text-center">Added By</th>
+                                        <th style="width:200px">Added On</th>
+                                        <th style="width:50px;" align="center">File</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr ng-repeat="v in pptx" class="text-center">
+                                        <td style="width:25px;" align="center">{{$index+1}}</td>
+                                        <td class="text-center">{{v.AddedBy}}</td>
+                                        <td style="width:200px">{{v.AddedOn}}</td>
+                                        <td style="width:50px;" align="center">
+                                            <a href="" data-target="#NotesPPT" data-toggle="modal" ng-click="playPPT(v.url,v.id)"><i class="fa fa-file-powerpoint" style="color: green; font-size: 15px;"></i></a>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="row" ng-if="pptx.length<=0">
+                            <div class="mbg-3 alert alert-info alert-dismissible fade show text-center" role="alert" style="margin: 0 auto; text-align: center;">
+                                Sorry !! No Presentation Found
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        @*<button type="button" class="btn btn-danger btn-sm" data-dismiss="modal" onclick="closeNotesVideo()">Close</button>*@
+                    </div>
+                </div>
+                <style>
+                    .fullscreenModal {
+                        height: 75vh;
+                        max-width: 98%;
+                    }
+                </style>
+            </div>
+        </div>
+    </div>
+}
+
+@section NotesPPT{
+    <style>
+        html > body {
+            overflow: auto;
+        }
+
+        iframe {
+            width: 100%;
+            border: none;
+        }
+
+        #ChromelessStatusBar.RightDock {
+            display: none;
+        }
+
+        #pptFrame {
+            /*height: 70vh;*/
+        }
+
+        .iconColor {
+            color: #16dbff;
+        }
+
+        .headerGreenGradient {
+            background: #34a853;
+            /*background: linear-gradient(173deg, #008000, transparent);*/
+            color: #fff;
+            font-size: x-large;
+            text-align: right;
+        }
+
+        .headerRedGradient {
+            color: #fff;
+            background: #fbbc05;
+            /*background: linear-gradient(168deg, pink, transparent);*/
+            font-size: x-large;
+            text-align: right;
+        }
+
+        .headerRed {
+            color: #fff;
+            background: #4285f4;
+            /*background: linear-gradient(45deg, #0093cb, transparent);*/
+            text-align: right;
+        }
+
+        .headerGreenGradient, .headerGreenGradient.headerRed {
+            height: 2.5rem;
+            padding: 3px 8px 8px 8px;
+            text-align: left;
+        }
+
+        #NotesReport .card-header {
+            height: 2.5rem;
+        }
+
+        div[aria-label="Pop-out"] {
+            display: none;
+        }
+
+        div[aria-label="toolbar"] {
+            width: 52px;
+        }
+
+        #NotesPPT .modal-dialog {
+            top: -30px;
+            position: relative;
+        }
+
+            #NotesPPT .modal-dialog .modal-body {
+                z-index: -3;
+                top: -107px;
+            }
+
+            #NotesPPT .modal-dialog .modal-content {
+                z-index: 0;
+            }
+    </style>
+    <div ng-controller="playNotesPPT">
+        <div id="NotesPPT" class="modal fade" role="dialog" data-backdrop="static" data-keyboard="false" aria-labelledby="exampleModalLabel" aria-hidden="true" style=" background: #000000c4;">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h6 class="modal-title">
+                            <i class="fa fa-file-powerpoint"></i> PPT Notes
+                        </h6>
+                        <button type="button" class="close" data-dismiss="modal" ng-click="closePPTVIewer()">&times;</button>
+                    </div>
+                    <div class="modal-body" style="display:none">
+                        <iframe width="0" height="0" frameborder="0" id="pptFrame"></iframe>
+                        @*<iframe width="640" height="390" src="https://view.officeapps.live.com/op/view.aspx?src=//glalmsbucket.s3.amazonaws.com/courses/DMSS1U1PPT1.pptx" frameborder="0" id="pptFrame" allowfullscreen></iframe>*@
+                    </div>
+                    <div class="modal-footer" style="display:block;">
+                        <div class="alert alert-success text-center">File Successfully Downloaded.....</div>
+                        @*<button type="button" class="btn btn-gradient-warning btn-sm" onclick="expandPPTNotesModal()"><i class="fa fa-expand"></i></button>*@
+                        @*<button type="button" class="btn btn-danger btn-sm" data-dismiss="modal" onclick="closeNotesVideo()">Close</button>*@
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        var fullScreenFlag = false;
+        var oldMaxWidth = 0;
+        function expandPPTNotesModal() {
+            var container_1 = document.querySelector('.container');
+            var NoteVideoModal = parseInt(document.querySelector('body').clientWidth);
+            if (!fullScreenFlag) {
+                document.querySelector('#NotesPPT .modal-dialog').style.maxWidth = NoteVideoModal + 'px';
+                fullScreenFlag = true;
+            }
+            else {
+                document.querySelector('#NotesPPT .modal-dialog').style.removeProperty('max-width');
+                fullScreenFlag = false;
+            }
+            container_1.classList.toggle('fullscreenModal');
+        }
+
+
+
+    </script>
+}
+
+
+@section NotesVideos{
+    <div ng-controller="playNotesVideo">
+        <div id="NotesVideo" class="modal fade" role="dialog" data-backdrop="static" data-keyboard="false" aria-labelledby="exampleModalLabel" aria-hidden="true" style=" background: #000000c4;">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h6 class="modal-title">
+                            <i class="fa fa-video"></i>&nbsp;&nbsp;Video Notes
+                        </h6>
+                        <button type="button" class="close" data-dismiss="modal" ng-click="closeNotesVideo()">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="container show-controls">
+                            <div class="wrapper">
+                                <div class="video-timeline">
+                                    <div class="progress-area">
+                                        <span>00:00</span>
+                                        <div class="progress-bar"></div>
+                                    </div>
+                                </div>
+                                <ul class="video-controls">
+                                    <li class="options left">
+                                        <button class="volume"><i class="fa-solid fa-volume-high"></i></button>
+                                        <input type="range" min="0" max="1" step="any">
+                                        <div class="video-timer">
+                                            <p class="current-time">00:00</p>
+                                            <p class="separator"> / </p>
+                                            <p class="video-duration">00:00</p>
+                                        </div>
+                                    </li>
+                                    <li class="options center">
+                                        @* <button class="skip-backward"><i class="fas fa-backward"></i></button>*@
+                                        <button class="play-pause"><i class="fas fa-play"></i></button>
+                                        @*<button class="skip-forward"><i class="fas fa-forward"></i></button>*@
+                                    </li>
+                                    <li class="options right">
+                                        <div class="playback-content">
+                                            <button class="playback-speed"><span class="material-symbols-rounded">slow_motion_video</span></button>
+                                            <ul class="speed-options">
+                                                @*<li data-speed="2">2x</li>*@
+                                                <li data-speed="1.5">1.5x</li>
+                                                <li data-speed="1" class="active">Normal</li>
+                                                @*<li data-speed="0.75">0.75x</li>*@
+                                                @*<li data-speed="0.5">0.5x</li>*@
+                                            </ul>
+                                        </div>
+                                        <button class="pic-in-pic"><span class="material-icons">picture_in_picture_alt</span></button>
+                                        <button class="fullscreenX"><i class="fa-solid fa-expand"></i></button>
+                                    </li>
+                                </ul>
+                            </div>
+                            <video ng-src="{{VideoURL}}" id="notesVideoPlayer"></video>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <input type="hidden" id="storedPauseTime" />
+                        <button type="button" class="btn btn-gradient-warning btn-sm" onclick="expandNotesModal()"><i class="fa fa-expand"></i></button>
+                        @*<button type="button" class="btn btn-danger btn-sm" data-dismiss="modal" onclick="closeNotesVideo()">Close</button>*@
+                    </div>
+                </div>
+                @*<script src="~/Notes/js/videoScript.js?pf3ff"></script>*@
+                <style>
+                    .fullscreenModal {
+                        height: 75vh;
+                        max-width: 98%;
+                    }
+                </style>
+                <script>
+                    var fullScreenFlag = false;
+                    var oldMaxWidth = 0;
+                    function expandNotesModal() {
+                        var container_two = document.querySelector('.container');
+                        var NoteVideoModal = parseInt(document.querySelector('body').clientWidth);
+                        if (!fullScreenFlag) {
+                            document.querySelector('#NotesVideo .modal-dialog').style.maxWidth = NoteVideoModal + 'px';
+                            fullScreenFlag = true;
+                        }
+                        else {
+                            document.querySelector('#NotesVideo .modal-dialog').style.removeProperty('max-width');
+                            fullScreenFlag = false;
+                        }
+                        container_two.classList.toggle('fullscreenModal');
+                    }
+                </script>
+            </div>
+        </div>
+    </div>
+}
+
+
+@section NotesReport{
+    <div ng-controller="NotesReport">
+        <div class="tooltip" id="toolTip">
+            Tooltip is active now
+        </div>
+
+        <div id="NotesReport" class="modal fade" role="dialog" data-backdrop="static" data-keyboard="false" aria-labelledby="exampleModalLabel" aria-hidden="true" style=" background: #000000c4;">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h6 class="modal-title">
+                            <i class="fa fa-chart-line iconColor"></i>&nbsp;&nbsp;Notes Report
+                        </h6>
+                        <div class="">
+                            <button type="button" class="close" data-dismiss="modal" ng-click="closeProgressReport(CourseReport.OverallPercentage)">&times;</button>
+                        </div>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="chart col-lg-8" style="margin:0 auto">
+                                <canvas id="myChart" style="width:100%;max-width:700px"></canvas>
+                                <div class="notesCompletionPercentage text-center">
+                                    <label for="file" class="text-center">Overall Topic Progress</label>
+                                    <div class="progress">
+                                        <div class="progress-bar" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"
+                                             ng-class="{'bg-danger':CourseReport.OverallPercentage<50,'bg-success':CourseReport.OverallPercentage==100,'bg-warning':CourseReport.OverallPercentage>50 && CourseReport.OverallPercentage <100}" style="width: {{CourseReport.OverallPercentage}}%; background-color: #0093cb">
+                                            <span class="">{{CourseReport.OverallPercentage}}&nbsp;% Complete</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row text-center">
+                            <ul style="display:inline-flex;margin:0 auto; padding:0 5px 0 5px;list-style-type:none;">
+                                <li style=" padding: 0 7px 0 7px; font-size: small;">
+                                    <i class="fa fa-square text-danger"></i>&nbsp;Incomplete
+                                </li>
+                                <li style=" padding: 0 7px 0 7px; font-size: small;">
+                                    <i class="fa fa-square text-info"></i>&nbsp;Attempted ALl
+                                </li>
+                                <li style=" padding: 0 7px 0 7px; font-size: small;">
+                                    <i class="fa fa-square text-success"></i>&nbsp;Overall Complete
+                                </li>
+                            </ul>
+
+                            @*<div class="col-lg-4"><i class="fa fa-square bg-danger"></i>&nbsp;Incomplete</div>
+                                <div class="col-lg-4"><i class="fa fa-square bg-info"></i>&nbsp;Attempted All</div>
+                                <div class="col-lg-4"><i class="fa fa-square bg-happy-green"></i>&nbsp;Overall Complete</div>*@
+                        </div>
+                        <div class="separator" style="height:40px;"></div>
+                        <div class="row">
+                            <div class="col-lg-4">
+                                <div class="card" style="font-size:11px;">
+                                    <div class="card-header headerGreenGradient">
+                                        <i class="fa fa-file-powerpoint"></i>
+                                    </div>
+                                    <div class="card-body">
+                                        <p>Attempted Presentation Read: {{CourseReport.pptPercentage}}%</p>
+                                        <p ng-if="CourseReport.pptProgress>0">PPT Download:{{CourseReport.pptProgress}}</p>
+                                        <p ng-if="CourseReport.pptProgress==0">Slide Watched:0</p>
+                                        @*<p>PPT Download:{{CourseReport.pptProgress}}</p>*@
+                                        <p>Total PPT: {{CourseReport.TotalPpt}}</p>
+                                        <div class="progress-bar" ng-class="{'bg-danger':CourseReport.pptProgress<CourseReport.TotalPpt,'bg-success':CourseReport.pptProgress==CourseReport.TotalPpt }" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"
+                                             style="width:{{ (CourseReport.pptProgress*100)/CourseReport.TotalPpt }}%; height: 4px;bottom: 0;position: absolute;left: 0;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="card" style="font-size:11px;">
+                                    <div class="card-header headerRedGradient">
+                                        <i class="fa fa-file-pdf"></i>
+                                    </div>
+                                    <div class="card-body">
+                                        <p>Attempted PDF Read: {{CourseReport.pdfPercentage}} %</p>
+                                        <p ng-if="CourseReport.pdfAttempted>0">Pdf Attempted: {{CourseReport.pdfAttempted}}</p>
+                                        <p ng-if="CourseReport.pdfAttempted==0">Pdf Attempted: 0</p>
+                                        <p>Total PDF: {{CourseReport.TotalPDF}}</p>
+                                        <div class="progress-bar" ng-class="{'bg-danger':CourseReport.pdfAttempted<CourseReport.TotalPDF,'bg-success':CourseReport.pdfAttempted==CourseReport.TotalPDF && CourseReport.pdfPercentage==100}" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"
+                                             style="width:{{ (CourseReport.pdfAttempted*100)/CourseReport.TotalPDF }}%; height: 4px;bottom: 0;position: absolute;left: 0;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="card" style="font-size:11px;">
+                                    <div class="card-header headerRed">
+                                        <i class="fa fa-video"></i>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="card-text">
+                                            <p>Overall Percentage: {{CourseReport.VideoPercentage}} %</p>
+                                            <p>Video Attemped: {{CourseReport.watchedTime}} </p>
+                                            <p>Total Video: {{CourseReport.TotalVideo}}</p>
+                                            <div class="progress-bar" ng-class="{'bg-danger':CourseReport.watchedTime<CourseReport.TotalVideo,'bg-success':CourseReport.watchedTime==CourseReport.TotalVideo && CourseReport.VideoPercentage==100}" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"
+                                                 ng-style="CourseReport.watchedTime > 0 ? {width: (CourseReport.watchedTime*100)/CourseReport.TotalVideo+'%'}:{width:0}" style="height: 4px;bottom: 0;position: absolute;left: 0;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+}
+
+
+
+
+<script src="~/Scripts/Chart/js/chart-2.9.4.js"></script>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+@*<link href="~/Notes/css/VideoStyle.css?p" rel="stylesheet" />*@
+<script src="~/Notes/js/pdf.js"></script>
+<script src="~/Notes/js/pdf.worker.js"></script>
+<script src="~/Scripts/ApexChartLib/mainlib.js"></script>
+<script src="~/Scripts/ApexChartLib/mainlib.js"></script>
+<script src="~/Scripts/MyAngularScript/HomeIndexj.js?v4"></script>
+<script>
+
+    app.controller("playVideo", function ($scope, $sce, myService, videoService, $rootScope) {
+
+        $scope.trustSrc = function (src) {
+            return $sce.trustAsResourceUrl(src);
+        }
+        $scope.vl = "";
+        $scope.ext = "";
+        $scope.play = false;
+        $rootScope.$on("MyFunction", function () {
+            $scope.vl = $scope.trustSrc(videoService.link);
+            $scope.ext = $scope.trustSrc(videoService.extension);
+            $scope.play = true;
+        });
+        $scope.closeVideo = function () {
+            $scope.play = false;
+            $scope.vl = "";
+            $scope.ext = "";
+        }
+    });
+    function failed(e) {
+        // video playback failed - show a message saying why
+        switch (e.target.error.code) {
+            case e.target.error.MEDIA_ERR_ABORTED:
+                alert('You aborted the video playback.');
+                break;
+            case e.target.error.MEDIA_ERR_NETWORK:
+                alert('A network error caused the video download to fail part-way.');
+                break;
+            case e.target.error.MEDIA_ERR_DECODE:
+                alert('The video playback was aborted due to a corruption problem or because the video used features your browser did not support.');
+                break;
+            case e.target.error.MEDIA_ERR_SRC_NOT_SUPPORTED:
+                alert('The video could not be loaded, either because the server or network failed or because the format is not supported.');
+                break;
+            default:
+                alert('An unknown error occurred.');
+                break;
+        }
+    }
+
+
+</script>
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>
+<script src="~/Scripts/MyAngularScript/MyPopup.js"></script>
+@*<script src="https://cdnjs.cloudflare.com/ajax/libs/cuttr/1.3.2/cuttr.min.js"></script>*@
+
+
+<script>
+    //$('.selector').Cuttr({
+    //    length: 15,
+    //    ending: '...'
+    //});
+
+    function equalizeHeights() {
+        let maxHeight = 0;
+        const elements = $('.topMainCardHeightCalc, #notificationBox, #replicaNoti1');
+
+        // Reset heights
+        elements.css('height', 'auto');
+
+        // Find max height
+        elements.each(function () {
+            const h = $(this).outerHeight();
+            if (h > maxHeight) maxHeight = h;
+        });
+
+        // Apply max height
+        elements.css('height', maxHeight + 'px');
+    }
+
+    function myFunction(x) {
+        console.log(x, x.matches);
+        if (x.matches) {
+            $('.close-sidebar-btn').addClass('is-active');
+            $('.app-container').addClass('closed-sidebar');
+        } else {
+            $('.close-sidebar-btn').removeClass('is-active');
+            $('.app-container').removeClass('closed-sidebar');
+        }
+    }
+
+    function myFunction1(x) {
+        console.log(x, x.matches);
+        if (x.matches) {
+            const topMainCardHeightCalc = document.querySelector('.topMainCardHeightCalc');
+            const calcWidth = document.querySelector('.calcWidth');
+
+            const resizeObserver = new ResizeObserver(() => {
+                $('.mainAcedemicCardsrow').css('width', $('.calcWidth').width());
+                equalizeHeights();
+            });
+
+            if (topMainCardHeightCalc) resizeObserver.observe(topMainCardHeightCalc);
+            if (calcWidth) resizeObserver.observe(calcWidth);
+
+            // Also run once on load
+            equalizeHeights();
+        }
+    }
+
+    var x = window.matchMedia("(max-width: 1723px)");
+    var y = window.matchMedia("(min-width: 767px)");
+
+    setTimeout(function () {
+        myFunction1(y);
+        myFunction(x);
+    }, 1000);
+
+    x.addEventListener("change", function () {
+        myFunction(x);
+    });
+
+    // Equalize height on window resize as well
+    $(window).on('resize', function () {
+        equalizeHeights();
+    });
+
+    function ValidateSize(file) {
+
+        var fileName = document.getElementById(file.id).value.toLowerCase();
+        if (!fileName.endsWith('.pdf')) {
+            alert('Please upload pdf file only.');
+            $(file).val('');
+            return false;
+        }
+        var FileSize = file.files[0].size / 1024 / 1024; // in MB
+        if (FileSize > 10) {
+            alert('Your File Should Not Larger Than 10 MB');
+            $(file).val('');
+            return false;
+        }
+    }
+    app.filter('rawHtml', ['$sce', function ($sce) {
+        return function (val) {
+            console.log(val, "==33");
+            return $sce.trustAsHtml(val);
+        };
+    }]);
+
+    function readURL(input) {
+
+
+        var scope = angular.element(document.querySelector('[ng-controller="homeIndexCntrl"]')).scope();
+
+        $('.progressBarDivContainer').addClass('hidePlag');
+
+        const maxFileSize = 5 * 1024 * 1024;
+
+        if (input.files && input.files[0]) {
+            if (input.files[0].size > maxFileSize) {
+                console.log('size ' + input.files[0].size);
+                alert("File should not be greater than 5MB");
+                scope.removeUpload1();
+                return;
+            }
+            var reader = new FileReader();
+            reader.onload = function (e) {
+
+                $('#image-upload-wrap_' + $(input).attr('id')).hide();
+                const objectUrl = URL.createObjectURL(input.files[0]);
+                const iframe = $('#iframe_' + $(input).attr('id'));
+                iframe.attr('src', objectUrl + '#toolbar=0&navpanes=0');
+                iframe.on('load', function () {
+                    console.log("Iframe loaded successfully.");
+                    URL.revokeObjectURL(objectUrl);
+                }).on('error', function () {
+                    console.log("Error loading iframe.");
+                });
+
+                $('#file-upload-content_' + $(input).attr('id')).show();
+                $('#image-title_' + $(input).attr('id')).html(input.files[0].name);
+
+            };
+            reader.readAsDataURL(input.files[0]);
+
+        } else {
+            scope.removeUpload1();
+
+        }
+    }
+
+    $('.image-upload-wrap').bind('dragover', function () {
+        $('.image-upload-wrap').addClass('image-dropping');
+    });
+    $('.image-upload-wrap').bind('dragleave', function () {
+        $('.image-upload-wrap').removeClass('image-dropping');
+    });
+
+    app.controller("playVideo", function ($scope, $sce, myService, videoService, $rootScope) {
+
+        $scope.trustSrc = function (src) {
+            return $sce.trustAsResourceUrl(src);
+        }
+        $scope.vl = "";
+        $scope.ext = "";
+        $scope.play = false;
+        $rootScope.$on("MyFunction", function () {
+            $scope.vl = $scope.trustSrc(videoService.link);
+            $scope.ext = $scope.trustSrc(videoService.extension);
+            $scope.play = true;
+        });
+        $scope.closeVideo = function () {
+            $scope.play = false;
+            $scope.vl = "";
+            $scope.ext = "";
+        }
+    });
+    function failed(e) {
+        // video playback failed - show a message saying why
+        switch (e.target.error.code) {
+            case e.target.error.MEDIA_ERR_ABORTED:
+                alert('You aborted the video playback.');
+                break;
+            case e.target.error.MEDIA_ERR_NETWORK:
+                alert('A network error caused the video download to fail part-way.');
+                break;
+            case e.target.error.MEDIA_ERR_DECODE:
+                alert('The video playback was aborted due to a corruption problem or because the video used features your browser did not support.');
+                break;
+            case e.target.error.MEDIA_ERR_SRC_NOT_SUPPORTED:
+                alert('The video could not be loaded, either because the server or network failed or because the format is not supported.');
+                break;
+            default:
+                alert('An unknown error occurred.');
+                break;
+        }
+    }
+</script>
+<script>
+    function resetModalsetting() {
+        $('.app-main .app-sidebar').css('z-index', '11');
+        $('.fixed-header .app-header').css({ 'z-index': '' });
+    }
+    function setModalSetting() {
+        $('.fixed-header .app-header').css('z-index', '9')
+        $('.app-main .app-sidebar').css('z-index', '9');
+    }
+    $(document).ready(function () {
+        //setModalSetting();
+        const panel = document.getElementById("activityPanel");
+        const btn = document.getElementById("togglePanelBtn");
+        const icon = document.getElementById("toggleIcon");
+        const iconClose = document.getElementsByClassName('closeButton')[0];
+        let isOpen = true;
+        btn.addEventListener("click", () => {
+            panel.classList.toggle("open");
+            panel.classList.toggle("close1");
+            if (!$('#activityPanel').hasClass('open')) {
+                //resetModalsetting();
+            } else {
+                //setModalSetting();
+            }
+        });
+        setTimeout(function () {
+            console.log("df");
+            btn.click();
+        }, 10000);
+        iconClose.addEventListener("click", () => {
+            $('.pingpongMarquee1').hide();
+        })
+    })
+</script>

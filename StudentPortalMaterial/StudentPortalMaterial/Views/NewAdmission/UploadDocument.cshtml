@@ -1,0 +1,877 @@
+﻿
+@{
+    ViewBag.Title = "UploadDocument";
+    Layout = "/Views/Shared/_Layout.cshtml";
+}
+<style>
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    /* Firefox */
+    input[type=number] {
+        -moz-appearance: textfield;
+    }
+
+    .patternError {
+        background: #ffdcdc;
+        padding: 2px;
+        font-size: 12px;
+        border-radius: 5px;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .drag-text {
+        text-align: center;
+    }
+
+        .drag-text h3 {
+            font-weight: 100;
+            text-transform: uppercase;
+            color: #15824B;
+            padding: 60px 0;
+        }
+
+    .file-upload-input {
+        position: absolute;
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        outline: none;
+        opacity: 0;
+        cursor: pointer;
+        left: 0
+    }
+
+    .image-upload-wrap {
+        margin-top: 20px;
+        border: 4px dashed #1FB264;
+        position: relative;
+    }
+
+        .image-dropping,
+        .image-upload-wrap:hover {
+            background-color: #1FB264;
+            border: 4px dashed #ffffff;
+        }
+
+    .image-title-wrap {
+        padding: 0 15px 15px 15px;
+        color: #222;
+    }
+
+    .crop-container {
+        width: 100%;
+        max-width: 500px;
+        max-height: 400px;
+        height: 400px;
+
+     
+
+
+        overflow: hidden;
+        position: relative;
+        background: #7f7f7f !important;
+    }
+
+    #image-to-crop {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        width: 170px;
+        height: 200px;
+        margin: 0 auto;
+    }
+
+    .cropperPreviewSection {
+        position: fixed;
+        left: 0;
+        right: 0;
+        top: 0;
+        background: #000000d4;
+        bottom: 0;
+        z-index: 9999;
+    }
+
+    .cropper-bg {
+        background: #fff;
+    }
+
+
+    .cropper-drag-box {
+        /* background-color: #fff !important;
+        opacity: 0 !important;*/
+    }
+
+    .crop-container + .justify-content-between {
+        justify-content: center !important;
+        width: 500px;
+        background: #fff;
+        padding: 10px;
+        border-bottom-left-radius: 10px;
+        border-bottom-right-radius: 10px;
+    }
+
+    .cropper-canvas, .cropper-wrap-box {
+        overflow: hidden;
+        /*background: #fff !important;*/
+    }
+
+    .align-items-center {
+        top: 15%;
+        position: relative;
+    }
+
+    .crop-container {
+        width: 100%;
+        max-width: 500px;
+        max-height: 400px;
+        height: 400px;
+        overflow: hidden;
+        position: relative;
+        background: #fff;
+        display: inline-flex;
+        align-items: center;
+        border-top-left-radius: 10px;
+        border-top-right-radius: 10px;
+    }
+</style>
+
+<link href="~/Content/cropper.min.css" rel="stylesheet" />
+<script src="~/Content/Js/cropper.min.js"></script>
+<div ng-controller="doc" ng-cloak>
+    <div class="card mb-3">
+        <div class="card-header">
+            <div class="card-title">
+                <i class="lnr-upload header-icon icon-gradient bg-malibu-beach"></i> Upload Documents
+                &nbsp; <div class="spinner spinner-border text-info" id="load"></div>
+            </div>
+        </div>
+        <div class="card-body">
+            <center>
+                <img src="~/Content/Image/uploadprocess.png" height="100" />
+            </center>
+
+            <div class="row">
+                <div class="col-md-9">
+                    <table class="table table-bordered table-responsive-sm" style="width:100%" id="docListTable">
+                        <tr class="bg-malibu-beach text-white text-center">
+                            <th style="width:20px">SNo</th>
+                            <th>Document Name</th>
+                            <th style="width:110px">Doc.Category</th>
+                            <th style="width:150px">Download/Upload</th>
+                            @*<th style="width:80px">Upload On</th>*@
+                            <th style="width:70px">Approved</th>
+                            <th style="width:110px">Status</th>
+                            <th style="width:30px"><i class="fa fa-trash"></i></th>
+                        </tr>
+                        <tr ng-repeat="x in docList" ng-class="{'blink':getHighlight(x.DOCNAME)!=0}">
+                            <td align="center">{{$index+1}}</td>
+                            <td>{{x.DOCNAME}}</td>
+                            <td align="center">
+                                <div class="input-group input-group-sm" ng-show="x.ID=='-1'">
+                                    <select id="type_{{$index}}">
+                                        <option value=""></option>
+                                        <option value="Photo State" ng-disabled="x.NoOption==1">Photo State</option>
+                                        <option value="Internet Copy" ng-disabled="x.NoOption==1">Internet Copy</option>
+                                        <option value="Original">Original</option>
+                                    </select>
+                                </div>
+                                <span ng-show="x.ID!='-1'" ng-class="{'text-danger':x.DOC!='Original','text-success':x.DOC=='Original'}">{{x.DOC}}</span>
+                            </td>
+                            <td>
+                                <div class="row" ng-show="x.ID=='-1'">
+                                    <div class="col-md-8">
+                                        <input ng-if="x.DOCTYPE!='PHOTO'" id="file_{{$index}}" type="file" accept="application/pdf" onchange="ValidateSize(this,'Other');" />
+                                        @*<input ng-if="x.DOCTYPE=='PHOTO'" id="file_{{$index}}" type="file" accept=".jpg" onchange="ValidateSize(this,'PHOTO');" />*@
+                                        <input data-index="{{$index}}" ng-if="x.DOCTYPE=='PHOTO'" id="file_{{$index}}" type="file" accept=".jpg" onchange="angular.element(this).scope().previewImage(this)" />
+                                    </div>
+                                    <div class="col-md-4">
+                                        <a class="badge bg-info text-white text-capitalize" style="cursor:pointer" ng-click="FileUploadToServer($index,x.DOCTYPE,x.DOCNAME,'original')" value="Upload">Upload</a>
+                                    </div>
+                                </div>                                
+                                <span ng-show="x.ID!='-1'" class="text-primary" style="cursor:pointer" ng-click="openP(x.DOCTYPE)"><u>Download </u> ({{x.UPLOADON}})</span>
+                            </td>
+                            @*<td align="center">{{x.UPLOADON}}</td>*@
+                            <td align="center">{{x.APPON}}</td>
+                            <td align="center"><span class="badge text-white text-capitalize" style="min-width:63px" ng-class="{'bg-warning':x.STATUS=='Not Approved','bg-success':x.STATUS=='Approved','bg-danger':x.STATUS=='Rejected','bg-primary':x.STATUS=='Pending','bg-info':x.STATUS=='Passed'}">{{x.STATUS}}</span></td>
+                            <td align="center">
+                                <i ng-show="x.STATUS=='Not Approved' && x.TYPE.split('#')[1]=='0'" class="fa fa-trash text-bold text-danger" style="cursor:pointer" ng-click="deleteDoc(x.DOCNAME,x.DOCTYPE,x.ID)"></i>
+                            </td>
+                        </tr>
+                    </table>
+                    <br />
+                    <center class="text-info text-bold">
+                        Required Re-Upload {{docListRe.length>1?'Documents':'Document'}}  List (Previous Type : Internet Copy/Photo State)
+                    </center>
+                    <table class="table table-bordered table-responsive-sm" style="width:100%">
+                        <tr class="bg-malibu-beach text-white text-center">
+                            <th style="width:20px">SNo</th>
+                            <th>Document Type</th>
+                            <th style="width:110px">Prev.Category</th>
+                            <th style="width:110px">Doc.Category</th>
+                            <th style="width:150px">Download/Upload</th>
+                            <th style="width:110px">Status</th>
+                        </tr>
+                        <tr ng-repeat="x in docListRe">
+                            <td align="center">{{$index+1}}</td>
+                            <td>{{x.DOCNAME}}</td>
+                            <td align="center" class="text-danger">{{x.DOC}}</td>
+                            <td align="center">
+                                <div class="input-group input-group-sm" ng-show="x.ID=='-1'">
+                                    <select id="type1_{{$index}}" ng-disabled="true">
+                                        <option value="Original" ng-selected="true">Original</option>
+                                    </select>
+                                </div>
+                                <span ng-show="x.ID!='-1'">{{x.DOC}}</span>
+                            </td>
+                            <td>
+                                <div class="row" ng-show="x.ID=='-1'">
+                                    <div class="col-md-8">
+                                        <input ng-if="x.DOCTYPE!='PHOTO'" id="file1_{{$index}}" type="file" accept="application/pdf" onchange="ValidateSize(this,'Other');" />
+                                        @*<input ng-if="x.DOCTYPE=='PHOTO'" id="file1_{{$index}}" type="file" accept=".jpg" onchange="ValidateSize(this,'PHOTO');" />*@
+                                        <input ng-if="x.DOCTYPE=='PHOTO'" id="file_{{$index}}" type="file" accept=".jpg" onchange="angular.element(this).scope().previewImage(this)" />
+                                    </div>
+                                    <div class="col-md-4">
+                                        <a class="badge bg-info text-white text-capitalize" style="cursor:pointer" ng-click="FileUploadToServerReUload($index,x.DOCTYPE,x.DOCNAME,'re-upload')" value="Upload">Upload</a>
+                                    </div>
+                                </div>
+                                <span ng-show="x.ID!='-1'" class="text-primary" style="cursor:pointer" ng-click="openP(x.DOCTYPE)"><u>Download </u> ({{x.UPLOADON}})</span>
+                            </td>
+                            <td align="center"><span class="badge text-white text-capitalize" style="min-width:63px" ng-class="{'bg-warning':x.STATUS=='Not Approved','bg-success':x.STATUS=='Approved','bg-danger':x.STATUS=='Rejected','bg-primary':x.STATUS=='Pending','bg-info':x.STATUS=='Passed'}">{{x.STATUS}}</span></td>
+
+                        </tr>
+                    </table>
+                    <br />
+                    <center class="text-danger text-bold">
+                        Rejected Document List
+                    </center>
+                    <table class="table table-bordered" style="width:100%">
+
+                        <tr class="bg-malibu-beach text-white text-center">
+                            <th style="width:30px">SNo</th>
+                            <th>Document Type</th>
+                            <th style="width:135px">Uploaded On</th>
+                            <th style="width:135px">Rejected On</th>
+                            <th>Reason</th>
+                        </tr>
+
+                        <tr ng-repeat="x in docRej">
+                            <td align="center">{{$index+1}}</td>
+                            <td>{{x.Name}}</td>
+                            <td align="center">{{x.Uon}}</td>
+                            <td align="center">{{x.Ron}}</td>
+                            <td>{{x.Comment}}</td>
+                        </tr>
+                    </table>
+
+                </div>
+                <div class="col-md-3">
+                    <div class="alert alert-danger" role="alert" style="text-justify:auto">
+                        <span class="text-bold text-primary">1.</span> <strong> 10th Certificate is not applicable</strong>
+                        in your case <strong>
+                            upload your scanned 10th marksheet in place of certificate
+                            as well
+                        </strong><br class="style1" /> <span class="style1">
+                            <span class="text-bold text-primary">2.</span> <strong>
+                                Do
+                                not upload any internet copy of marksheet
+                            </strong> (It would not be counted and
+                            get rejected).
+                        </span><br class="style1" /> <span class="style1">
+                            <span class="text-bold text-primary">3.</span> In case of
+                            Graduation/Post Graduation&nbsp; you have to upload your
+                        </span><strong>
+                            <span class="style1">
+                                All Semester Marksheets (By Merging in One File) / Final
+                                Semester
+                            </span>
+                        </strong><span class="style1">
+                            marksheet.<br /> <span class="text-bold text-primary">4.</span> Semester/Year
+                            wise marksheet need to be uploaded in the Given Section.<br /> <span class="text-bold text-primary">5.</span> Uploaded
+                            <strong>photograph </strong>should be <strong>passport size</strong> as well as
+                            <strong>properly caputred</strong>.<br />
+                            <span class="text-bold text-primary">6.</span> <span class="style3">
+                                Uploaded <strong>photograph </strong>should be <strong>
+                                    in formal dress.
+                                </strong>.<br /> <span class="text-bold text-primary">7.</span> <span class="text-bold">Not Approved</span>
+                                status denote <strong>document is waiting</strong> for <span class="text-bold">First Approval</span>.<br /> <span class="text-bold text-primary">8.</span> <span class="text-bold">Passed</span>
+                                status denote <strong>document is waiting</strong> for <span class="text-bold">Final Approval</span>.
+                            </span>
+                    </div>
+                </div>
+            </div>
+            <!-- PDF preview -->
+            <style>
+                .iframPreviewWrapper {
+                    position: fixed;
+                    top: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: #000000c9;
+                    left: 0;
+                    display: none;
+                    z-index: 9998;
+                }
+
+                    .iframPreviewWrapper #pdf-preview {
+                        display: block;
+                        width: 80% !important;
+                        height: 80% !important;
+                        margin: 0 auto;
+                        top: 3%;
+                        bottom: 0;
+                        position: absolute;
+                        left: 0;
+                        right: 0;
+                        box-shadow: 0px 0px 0px 0px #fff;
+                        padding: 15px;
+                        border-radius: 10px;
+                        background: #FFF;
+                    }
+
+                .closeFrame {
+                    position: absolute;
+                    top: 0px;
+                    right: calc(9% + 15px);
+                    color: red;
+                    z-index: 9999;
+                    font-size: 24px;
+                    cursor: pointer;
+                }
+                #docListTable select {
+                    border: 1px solid #bfbfbf;
+                    border-radius: 5px;
+                }
+            </style>
+
+            <div class="iframPreviewWrapper">
+                <span class="closeFrame" ng-click="closeFrameModal()"><i class="fa fa-times"></i></span>
+                <iframe id="pdf-preview" style="width: 100%; height: 400px;" frameborder="0"></iframe>
+            </div>
+            <!-- Image preview and crop section -->
+            <div ng-if="previewSrc" class="cropperPreviewSection">
+                <div class="d-flex flex-column justify-content-center align-items-center">
+                    <div class="crop-container">
+                        <img name="photograph" ng-src="{{previewSrc}}" alt="Image Preview" id="image-to-crop" class="img-thumbnail mb-3" />
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <button type="button" class="btn btn-danger mt-2" ng-click="removeImage($index)">Remove</button>
+                        <button type="button" class="btn btn-success mt-2 ml-2" ng-click="cropImage()" ng-show="cropImageButton">&nbsp;Done&nbsp;</button>
+                        <button type="button" class="btn btn-success mt-2 ml-2" ng-click="closeCropperModal()" ng-show="imagCroped">&nbsp;Proceed&nbsp;</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <input type="text" id="rno" value="@Session["Student_RNO"].ToString().Replace("-","_")" style="display:none" />
+    <input type="text" id="refno" value="@Session["Doc_ID"].ToString()" style="display:none" />
+</div>
+<script>
+    app.controller("doc", function ($scope, myService) {
+        $scope.docList = [];
+        $scope.baseurl = "";
+
+        $scope.deleteDoc = function (name, type, id) {
+            swal({
+                title: "Are You Sure To Delete " + name + " Document ?",
+                text: "",
+                icon: "warning",
+                buttons: true,
+                dangerMode: true,
+            })
+                .then((willDelete) => {
+                    if (willDelete) {
+                        var P3 = { P1: type, P2: id, P3: name };
+                        var Path = "/NewAdmission/DeleteDocument";
+                        var getData3 = myService.UserLogin(P3, Path);
+                        getData3.then(function success(d) {
+                            if (d.data.toString().indexOf("Successfully") != -1) {
+                                swal("Success", d.data, "success");
+                                $scope.LoadDoc();
+                            } else {
+                                swal("Alert", d.data);
+
+                            }
+                        }, function error(d) {
+                            console.log(d.data);
+                        });
+                    }
+                });
+        }
+        $scope.openP = function (type) {
+            var rno = document.getElementById("rno").value;
+            var refno = document.getElementById("refno").value;
+            var docs_title = ["HIGHM", "HIGHC", "INTERM", "INTERC", "GRAD", "POST_GRAD", "TC", "CHAR_CERT", "AFF_A", "AFF_B", "UNDERTAKING", "MED_CERT", "GAP_CERT", "CAST_CERT", "OTHER", "PHOTO", "FORM", "UUID"];
+            var docs_inside = ["HIGHSCHOOL/MARKSHEET", "HIGHSCHOOL/CERTIFICATE", "INTERMEDIATE/MARKSHEET", "INTERMEDIATE/CERTIFICATE", "GRADUATION", "POST_GRADUATION", "TC", "CHARACTER_CERTIFICATE", "AFF_A", "AFF_B", "AFF_C", "AFF_D", "AFF_E", "CASTE_CERT", "OTHER", "PHOTOS", "ADD_FORM", "UUID"];
+
+            if (type.indexOf("SEM_") == -1) {
+                var index = docs_title.indexOf(type);
+                type = docs_inside[index];
+            } else {
+                type = "GRADUATION/" + type;
+            }
+
+            if (type != "PHOTOS") {
+                url = $scope.baseurl + "/Students/office_docs/" + type + "/" + refno + ".pdf";
+            } else {
+                url = $scope.baseurl + "/Students/office_docs/" + type + "/" + refno + ".jpg";
+            }
+            openMyPayPopUp(url, 800, 400);
+        }
+        $scope.docRej = [];
+        $scope.LoadRejectedDoc = function () {
+            $('#load').show();
+            var Path = "/NewAdmission/GetRejectedDocument";
+            var noP = "";
+            var feeSt = myService.UserLogin(noP, Path);
+            feeSt.then(function success(d) {
+                $scope.docRej = d.data;
+                $('#load').hide();
+            }, function error(d) {
+                console.log(d.data);
+            });
+        }
+        $scope.LoadReUploaddDoc = function () {
+            $('#load').show();
+            var Path = "/NewAdmission/GetReUploadDocument";
+            var noP = "";
+            var feeSt = myService.UserLogin(noP, Path);
+            feeSt.then(function success(d) {
+                $scope.docListRe = d.data;
+                $('#load').hide();
+                $scope.LoadRejectedDoc();
+            }, function error(d) {
+                console.log(d.data);
+            });
+        }
+        $scope.LoadDoc = function () {
+            $scope.docList = [];
+            $('#load').show();
+            var Path = "/NewAdmission/GetAllDocument";
+            var noP = "";
+            var feeSt = myService.UserLogin(noP, Path);
+            feeSt.then(function success(d) {
+                $scope.docList = d.data.list;
+                $scope.baseurl = d.data.baseurl;
+                $scope.highlight = d.data.highlight;
+                $('#load').hide();
+                $scope.LoadReUploaddDoc();
+            }, function error(d) {
+                console.log(d.data);
+            });
+        }
+        $scope.LoadDoc();
+        //$scope.FileUploadToServer = function (id, type, name, cat) {
+        //    if ($('#type_' + id).val() == '') {
+        //        swal("Alert", "Please Select " + name + " Type")
+        //        $('#type_' + id).focus();
+        //        return;
+        //    }
+        //    if ($('#file_' + id).val() == '') {
+        //        swal("Alert", "Please Upload " + name + "")
+        //        $('#file_' + id).focus();
+        //        return;
+        //    }
+
+        //    swal({
+        //        title: "Are You Sure To Upload " + name + "?",
+        //        text: "",
+        //        icon: "warning",
+        //        buttons: true,
+        //        dangerMode: true,
+        //    })
+        //        .then((willDelete) => {
+        //            if (willDelete) {
+        //                var fileUpload = $("#file_" + id).get(0);
+        //                var files = fileUpload.files;
+        //                var test = new FormData();
+        //                for (var i = 0; i < files.length; i++) {
+        //                    test.append(files[i].name, files[i]);
+        //                }
+        //                $.ajax({
+        //                    url: "/ImageUpload.ashx?type=NewAdDoc$" + type + "$" + name + "$" + $('#type_' + id).val() + "$" + cat,
+        //                    type: 'POST',
+        //                    data: test,
+        //                    cache: false,
+        //                    contentType: false,
+        //                    processData: false,
+        //                    success: function (file) {
+        //                        $('#file_' + id).val("");
+        //                        swal("Success", name + " Uploaded Successfully", "success");
+        //                        $scope.LoadDoc();
+        //                    }
+        //                });
+        //            }
+        //        });
+
+        //}
+        $scope.FileUploadToServer = function (id, type, name, cat) {
+            if ($('#type_' + id).val() == '') {
+                swal("Alert", "Please Select " + name + " Type")
+                $('#type_' + id).focus();
+                return;
+            }
+            if ($('#file_' + id).val() == '') {
+                swal("Alert", "Please Upload " + name + "")
+                $('#file_' + id).focus();
+                return;
+            }
+            //var res = $scope.previewSrc == null ? "" : base64ToFile($scope.previewSrc.split(",")[1], "abv.png", "image/png");
+            var res = (!$scope.previewSrc || $scope.previewSrc.trim() === "")? "": base64ToFile($scope.previewSrc.split(",")[1], "abv.jpg", "image/jpeg");
+            console.log(res);
+            swal({
+                title: "Are You Sure To Upload " + name + "?",
+                text: "",
+                icon: "warning",
+                buttons: true,
+                dangerMode: true,
+            })
+                .then((willDelete) => {
+                    if (willDelete) {
+                        var fileUpload = $("#file_" + id).get(0);
+                        //var files = fileUpload.files;
+                        //var files = ($scope.previewSrc != null && ($('#type_' + id).val() == "Photograph")) ? res : fileUpload.files;
+                        var files = ($scope.previewSrc != null && (type == "PHOTO")) ? res : fileUpload.files;
+                        var test = new FormData();
+                        if ($scope.previewSrc != null && type == "PHOTO") {
+                            test.append(files.name, files);
+                        }
+                        else {
+                            for (var i = 0; i < files.length; i++) {
+                                test.append(files[i].name, files[i]);
+                            }
+                        }
+                        $.ajax({
+                            url: "/ImageUpload.ashx?type=NewAdDoc$" + type + "$" + name + "$" + $('#type_' + id).val() + "$" + cat,
+                            type: 'POST',
+                            data: test,
+                            cache: false,
+                            contentType: false,
+                            processData: false,
+                            success: function (file) {
+                                $('#file_' + id).val("");
+                                swal("Success", name + " Uploaded Successfully", "success");
+                                $scope.LoadDoc();
+                                $scope.previewSrc = "";
+                            }
+                        });
+                    }
+                });
+        }
+
+        $scope.FileUploadToServerReUload = function (id, type, name, cat) {
+            if ($('#type1_' + id).val() == '') {
+                swal("Alert", "Please Select " + name + " Type")
+                $('#type1_' + id).focus();
+                return;
+            }
+            if ($('#file1_' + id).val() == '') {
+                swal("Alert", "Please Upload " + name + "")
+                $('#file1_' + id).focus();
+                return;
+            }
+            //var res = $scope.previewSrc == null ? "" : base64ToFile($scope.previewSrc.split(",")[1], "abv.png", "image/png");
+            var res = (!$scope.previewSrc || $scope.previewSrc.trim() === "")? "": base64ToFile($scope.previewSrc.split(",")[1], "abv.jpg", "image/jpeg");
+            swal({
+                title: "Are You Sure To Upload " + name + "?",
+                text: "",
+                icon: "warning",
+                buttons: true,
+                dangerMode: true,
+            })
+                .then((willDelete) => {
+                    if (willDelete) {
+                        var fileUpload = $("#file1_" + id).get(0);
+                        //var files = fileUpload.files;
+                        var files = ($scope.previewSrc != null && (type == "PHOTO")) ? res : fileUpload.files;
+                        var test = new FormData();
+                        if ($scope.previewSrc != null && type == "PHOTO") {
+                            test.append(files.name, files);
+                        }
+                        else {
+                            for (var i = 0; i < files.length; i++) {
+                                test.append(files[i].name, files[i]);
+                            }
+                        }
+                        $.ajax({
+                            url: "/ImageUpload.ashx?type=NewAdDoc$" + type + "$" + name + "$" + $('#type1_' + id).val() + "$" + cat,
+                            type: 'POST',
+                            data: test,
+                            cache: false,
+                            contentType: false,
+                            processData: false,
+                            success: function (file) {
+                                $('#file1_' + id).val("");
+                                swal("Success", name + ' Uploaded Successfully', "success");
+                                $scope.LoadDoc();
+                                $scope.previewSrc = "";
+                            }
+                        });
+                    }
+                });
+
+        }
+        $scope.getHighlight = function (docName) {
+            return $scope.highlight.filter(r => r == docName).length;
+        }
+        $scope.resetModalsetting = function () {
+            $('.app-main .app-sidebar').css('z-index', '11');
+            $('.fixed-header .app-header').css({ 'z-index': '' });
+        }
+        $scope.setModalSetting = function () {
+            $('.fixed-header .app-header').css('z-index', '8')
+            $('.app-main .app-sidebar').css('z-index', '9');
+        }
+        
+
+        $scope.previewSrc = null;
+        let cropper = null;
+
+        $scope.previewImage = function (input) {    
+            $scope.currentIndex = input.getAttribute("data-index");
+            console.log($scope.currentIndex);
+            $(".cropperPreviewSection").show();
+            // Destroy previous cropper instance if it exists
+            if (typeof cropper !== 'undefined' && cropper) {
+                cropper.destroy();
+                cropper = null;
+            }
+
+            // Also remove previous image element if dynamically added (optional)
+            var cropImageElement = document.getElementById('image-to-crop');
+            if (cropImageElement) {
+                cropImageElement.src = '';
+            }
+
+            // Open the modal or UI where cropping happens
+            $scope.setModalSetting();
+            var maxSizeInMB = 2; // Set the maximum file size in MB
+            var maxSizeInBytes = maxSizeInMB * 1024 * 1024; // Convert to bytes
+            if (input.files && input.files[0]) {
+                var file = input.files[0];
+                var fileName = file.name;
+                var fileExtension = fileName.split('.').pop().toLowerCase(); // Get the file extension
+
+                // Check if the file size exceeds the maximum allowed size
+                if (file.size > maxSizeInBytes) {
+                    alert("File should not be greater than 2 mb");
+                    document.getElementById('txt_photograph').value = ''; // Clear the file input
+                    return;
+                }
+
+                // Check if the file is a jpg
+                if (fileExtension !== 'jpg' && fileExtension !== 'jpeg') {
+                    alert("Only JPG files are allowed.");
+                    document.getElementById('txt_photograph').value = ''; // Clear the file input
+                    return;
+                }
+
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                    $scope.$apply(function () {
+                        $scope.previewSrc = e.target.result; // Set the preview image source
+                        // Initialize the cropper (as mentioned in previous implementations)
+                        if (typeof cropper !== 'undefined' && cropper) {
+                            cropper.destroy();
+                            cropper = null;
+                        }
+                        setTimeout(function () {
+                            var image = document.getElementById('image-to-crop');
+                            cropper = new Cropper(image, {
+                                aspectRatio: 1,
+                                viewMode: 1,
+                                autoCropArea: 1,
+                            });
+                        }, 10);
+                    });
+                };
+                reader.readAsDataURL(file);
+            }
+        };
+        $scope.cropImageButton = true;
+
+        $scope.cropImage = function () {
+            if (cropper) {
+                var croppedCanvas = cropper.getCroppedCanvas({
+                    width: 300,
+                    height: 300,
+                });
+                var croppedImageDataURL = croppedCanvas.toDataURL('image/png');
+                if (!$scope.$$phase) {
+                    $scope.$apply(function () {
+                        $scope.previewSrc = croppedImageDataURL;
+                    });
+                } else {
+                    $scope.previewSrc = croppedImageDataURL;
+                }
+                cropper.destroy();
+                cropper = null;
+                $scope.cropImageButton = false;
+                $scope.imagCroped = true;
+            }
+        };
+        $scope.closeCropperModal = function () {
+            if (typeof cropper !== 'undefined' && cropper) {
+                cropper.destroy();
+                cropper = null;
+            }
+            $(".cropperPreviewSection").hide();
+            $scope.resetModalsetting();
+            $scope.cropImageButton = true;
+            $scope.imagCroped = false;
+        }
+        $scope.removeImage = function (index) {        
+            var fileInput = document.getElementById('file_' + $scope.currentIndex);
+            if (fileInput) {
+                fileInput.value = '';
+            }
+            if (typeof cropper !== 'undefined' && cropper) {
+                cropper.destroy();
+                cropper = null;
+            }
+            $scope.resetModalsetting();
+            $scope.currentIndex = "";
+            $scope.cropImageButton = true;
+            $scope.previewSrc = null;
+            $scope.imagCroped = false; 
+        };
+        $scope.closeFrameModal = function () {
+            $(".iframPreviewWrapper").hide();
+            var previewPdf = document.getElementById("pdf-preview");
+            previewPdf.src = "";
+            previewPdf.style.display = 'none';
+            $scope.resetModalsetting();
+
+        }
+    });
+    //function ValidateSize(file, type) {
+    //    var fileName = document.getElementById(file.id).value.toLowerCase();
+
+    //    if (type == "PHOTO") {
+    //        if ((fileName.endsWith('.JPG') || fileName.endsWith('.jpg'))) {
+    //        } else {
+    //            swal("Alert", 'Please upload Image(.jpg) file only.');
+    //            $(file).val('');
+    //            return false;
+    //        }
+    //    } else {
+    //        if (!fileName.endsWith('.pdf')) {
+    //            swal("Alert", 'Accept Only .pdf file.');
+    //        }
+    //    }
+    //    var FileSize = file.files[0].size / 1024 / 1024; // in MB
+    //    if (FileSize > 3) {
+    //        swal("Alert", 'Your file should not larger than 3 MB');
+    //        $(file).val(''); //for clearing with Jquery
+    //        return false;
+    //    }
+    //}
+    function resetModalsetting() {
+        $('.app-main .app-sidebar').css('z-index', '11');
+        $('.fixed-header .app-header').css({ 'z-index': '' });
+    }
+    function setModalSetting() {
+        $('.fixed-header .app-header').css('z-index', '8')
+        $('.app-main .app-sidebar').css('z-index', '9');
+    }
+    function ValidateSize(file, type) {
+        var fileName = file.value.toLowerCase();
+        var fileExtension = fileName.split('.').pop();
+
+        // File existence check
+        if (!file.files || !file.files[0]) {
+            return false;
+        }
+
+        var selectedFile = file.files[0];
+        var fileSizeMB = selectedFile.size / 1024 / 1024; // in MB
+
+        // Type validation
+        if (type === "PHOTO") {
+            if (!(fileExtension === 'jpg' || fileExtension === 'jpeg')) {
+                swal("Alert", "Please upload an image (.jpg) file only.");
+                $(file).val('');
+                return false;
+            }
+        } else {
+            if (fileExtension !== 'pdf') {
+                swal("Alert", "Only .pdf files are allowed.");
+                $(file).val('');
+                return false;
+            } else {
+                setModalSetting();
+                $(".iframPreviewWrapper").show();
+            }
+        }
+
+        // Size validation
+        if (fileSizeMB > 3) {
+            swal("Alert", "Your file should not be larger than 3 MB.");
+            $(file).val('');
+            return false;
+        }
+
+        // Show preview
+        var previewImg = document.getElementById("image-preview");
+        var previewPdf = document.getElementById("pdf-preview");
+
+        if (type === "PHOTO") {
+            if (previewPdf) previewPdf.style.display = 'none'; // hide PDF if shown
+            var reader = new FileReader();
+            reader.onload = function (e) {
+                if (previewImg) {
+                    previewImg.src = e.target.result;
+                    previewImg.style.display = 'block';
+                }
+            };
+            reader.readAsDataURL(selectedFile);
+        } else if (type === "Other") {
+            //if (previewImg) previewImg.style.display = 'none'; // hide image if shown
+            var fileURL = URL.createObjectURL(selectedFile);
+            if (previewPdf) {
+                previewPdf.src = fileURL;
+                previewPdf.style.display = 'block';
+            }
+        }
+
+        return true;
+    }
+    function base64ToFile(base64String, fileName, contentType) {
+        // Remove the data URL prefix if it exists
+        base64String = base64String.replace(/^data:[a-z]+\/[a-z]+;base64,/, '');
+        base64String = base64String.replace(/\s/g, '');
+
+        // Decode the base64 string
+        var byteCharacters = atob(base64String);
+        var byteArrays = [];
+
+        for (var offset = 0; offset < byteCharacters.length; offset += 512) {
+            var slice = byteCharacters.slice(offset, offset + 512);
+            var byteNumbers = new Array(slice.length);
+            for (var i = 0; i < slice.length; i++) {
+                byteNumbers[i] = slice.charCodeAt(i);
+            }
+            var byteArray = new Uint8Array(byteNumbers);
+            byteArrays.push(byteArray);
+        }
+
+        // Convert to File object
+        return new File(byteArrays, fileName, { type: contentType });
+    }
+</script>
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>
+
+<div class="sticky-container">
+    <ul class="sticky">
+        <li>
+            <img src="~/Content/Image/help.png" width="32" height="32" />
+            <p><b>Technical Help</b> <br><div style="font-size:11px; line-height:13px; font-weight:bold;"> +91 7617595613<br /></div></p>
+        </li>
+
+    </ul>
+</div>

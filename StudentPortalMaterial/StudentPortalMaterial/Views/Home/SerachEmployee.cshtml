@@ -1,0 +1,99 @@
+﻿
+@{
+    ViewBag.Title = "SerachEmployee";
+}
+
+
+<div class="mb-3 card" ng-controller="searchEmpCntrl" >
+    <div class="card-header-tab card-header-tab-animation card-header">
+        <div class="card-header-title">
+            <i class="header-icon lnr-apartment icon-gradient bg-love-kiss"> </i> Search Employee
+        </div>
+    </div>
+    <div class="card-body" ng-cloak >
+        <div class="row" ng-show="valid==true">
+            <div class="col-sm-12 col-md-6 col-xl-4 mb-1">
+                <label>Employee Name</label>
+                <input type="text" class="form-control" ng-model="Name" placeholder="Employee Name (At Least 3 Char)" />
+            </div>
+            <div class="col-sm-12 col-md-6 col-xl-5 mb-1">
+                <label>Department</label>
+                <select class="form-control" ng-model="Department">
+                    <option value=""></option>
+                    <option ng-repeat="x in Dept" value="{{x}}">{{x}}</option>
+                </select>
+            </div>
+            <div class="col-sm-12 col-md-6 col-xl-3 mt-1">
+                <br />
+                <button class="ladda-button btn-wide btn-shadow btn btn-success pull-right" data-style="expand-right" ng-click="SearchEmp()">
+                    <span class="ladda-label">
+                        Search Employee
+                    </span>
+                    <span class="ladda-spinner">
+                    </span><div class="ladda-progress" style="width: 0px;"></div>
+                </button>
+            </div>
+        </div>
+        <br />
+        <div class="row">
+            <div class="col-md-12">
+                <div class="mbg-3 alert alert-dismissible fade show" ng-class="{'alert-success':Emp.length>0,'alert-info':Emp.length==0}" role="alert">
+                    <span class="pr-2" ng-show="Emp.length==0">
+                        <i class="fa fa-question-circle"></i> Sorry !! No Record Found This Search
+                    </span>
+                    <span class="pr-2" ng-show="Emp.length>0">
+                        <i class="fa fa-hand-point-right"></i> {{Emp.length}} Staff / Staffs Found This Search .....
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12 col-md-6 col-xl-4" ng-repeat="x in Emp">
+                <div class="card-shadow-primary card-border mb-3 profile-responsive card">
+                    <div class="dropdown-menu-header">
+                        <div class="dropdown-menu-header-inner bg-alternate">
+                            <div class="menu-header-image opacity-2" style="background-image: url('assets/images/dropdown-header/abstract1.jpg');"></div>
+                            <div class="menu-header-content btn-pane-right">
+                                <div class="avatar-icon-wrapper mr-3 avatar-icon-xl btn-hover-shine">
+                                    <div class="avatar-icon rounded">
+                                    <img ng-src="{{x.EmpCode}}" onerror="this.src = '../assets/images/avatars/noPhotoAvailable.jpg';" alt="Avatar 5">
+                                    </div>
+                                </div>
+                                <div><h5 class="menu-header-title">{{x.Name}}</h5><h6 class="menu-header-subtitle">{{x.Designation}}</h6></div>
+                                @*<div class="menu-header-btn-pane">
+                                    <button type="button" class="btn-wide btn-hover-shine btn-pill btn btn-warning">Messages</button>
+                                </div>*@
+                            </div>
+                        </div>
+                    </div>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">
+                            <div class="widget-content pt-2 pl-0 pb-2 pr-0">
+                                <div class="text-center"><h5 class="widget-heading mb-0">{{x.Department}}</h5></div>
+                            </div>
+                        </li>
+                        <li class="p-0 list-group-item">
+                            <div class="grid-menu grid-menu-2col">
+                                <div class="no-gutters row">
+                                    <div class="col-sm-8">
+                                        <button class="btn-icon-vertical btn-transition btn-transition-alt pt-2 pb-2 btn btn-outline-warning"><i class="lnr-envelope btn-icon-wrapper btn-icon-md mb-3"> </i>{{x.Email==''?'Not Found':x.Email}}</button>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <button class="btn-icon-vertical btn-transition btn-transition-alt pt-2 pb-2 btn btn-outline-success"><i class="lnr-apartment btn-icon-wrapper btn-icon-md mb-3"> </i>{{x.RommNo==''?'Not Found':x.RommNo}}</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+</div>
+
+
+<script src="~/Scripts/MyAngularScript/SearchEmployee.js"></script>
+  
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>          
+

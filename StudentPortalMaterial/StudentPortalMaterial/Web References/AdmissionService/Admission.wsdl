@@ -1,0 +1,858 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="Login_Status">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="type" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="rgno" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="comkey" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="comseq" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="servicekey" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="servicetype" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Login_StatusResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Login_StatusResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Fee_Status">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="type" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="rgno" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="servicekey" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="servicetype" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Fee_StatusResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Fee_StatusResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DetailsForRegistration">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="type" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="rgno" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="servicekey" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="servicetype" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DetailsForRegistrationResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DetailsForRegistrationResult" type="tns:ArrayOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfString">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="string" nillable="true" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="MyFeeTransactions">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="aptechno" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="servicekey" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="servicetype" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="MyFeeTransactionsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="MyFeeTransactionsResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetNewRegistration">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="fstName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="middleName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="lastName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="email" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="phoneNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="mobileNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="dateofBirth" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="fathersName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="fatherNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="gender" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="category" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="address" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="district" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="state" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="pinCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="High_Stream" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="High_Board" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="High_Year" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="High_Subjects" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="High_Max_Marks" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="High_Marks_Obt" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="High_Per" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Inter_Stream" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Inter_Board" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Inter_Year" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Inter_Subjects" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Inter_Max_Marks" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Inter_Marks_Obt" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Inter_Per" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Grad_Stream" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Grad_Board" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Grad_Year" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Grad_Subjects" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Grad_Max_Marks" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Grad_Marks_obt" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Grad_Per" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PG_Stream" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PG_Board" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PG_Year" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PG_Subjects" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PG_Max_Marks" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PG_Marks_Obt" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PG_Per" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="For_Btech_Physics_Marks" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="For_Btech_Chemistry_Marks" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="For_Btech_Maths_Marks" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="For_Btech_English_Marks" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="For_Btech_Other_Marks" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="For_Btech_PCM_Per" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="course" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="branch" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="aptechRegistrationNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="score" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="physicsObtScore" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="mathObtScore" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="englishObtScore" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="chemistryObtScore" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="status" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Admission_Office" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="mypass" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="servicekey" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="servicetype" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetNewRegistrationResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetNewRegistrationResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="OfflineFeeUpdate">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="aptechno" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="amountreceived" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="receiveByStaffCod" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="receiveOnDate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="receiveAtOffice" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="receiveByName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="payMode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="servicekey" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="servicetype" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="OfflineFeeUpdateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="OfflineFeeUpdateResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCoupon">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="aptechno" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="servicekey" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="servicetype" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCouponResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetCouponResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="string" nillable="true" type="s:string" />
+      <s:element name="ArrayOfString" nillable="true" type="tns:ArrayOfString" />
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="Login_StatusSoapIn">
+    <wsdl:part name="parameters" element="tns:Login_Status" />
+  </wsdl:message>
+  <wsdl:message name="Login_StatusSoapOut">
+    <wsdl:part name="parameters" element="tns:Login_StatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="Fee_StatusSoapIn">
+    <wsdl:part name="parameters" element="tns:Fee_Status" />
+  </wsdl:message>
+  <wsdl:message name="Fee_StatusSoapOut">
+    <wsdl:part name="parameters" element="tns:Fee_StatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="DetailsForRegistrationSoapIn">
+    <wsdl:part name="parameters" element="tns:DetailsForRegistration" />
+  </wsdl:message>
+  <wsdl:message name="DetailsForRegistrationSoapOut">
+    <wsdl:part name="parameters" element="tns:DetailsForRegistrationResponse" />
+  </wsdl:message>
+  <wsdl:message name="MyFeeTransactionsSoapIn">
+    <wsdl:part name="parameters" element="tns:MyFeeTransactions" />
+  </wsdl:message>
+  <wsdl:message name="MyFeeTransactionsSoapOut">
+    <wsdl:part name="parameters" element="tns:MyFeeTransactionsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetNewRegistrationSoapIn">
+    <wsdl:part name="parameters" element="tns:GetNewRegistration" />
+  </wsdl:message>
+  <wsdl:message name="GetNewRegistrationSoapOut">
+    <wsdl:part name="parameters" element="tns:GetNewRegistrationResponse" />
+  </wsdl:message>
+  <wsdl:message name="OfflineFeeUpdateSoapIn">
+    <wsdl:part name="parameters" element="tns:OfflineFeeUpdate" />
+  </wsdl:message>
+  <wsdl:message name="OfflineFeeUpdateSoapOut">
+    <wsdl:part name="parameters" element="tns:OfflineFeeUpdateResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCouponSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCoupon" />
+  </wsdl:message>
+  <wsdl:message name="GetCouponSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCouponResponse" />
+  </wsdl:message>
+  <wsdl:message name="Login_StatusHttpGetIn">
+    <wsdl:part name="type" type="s:string" />
+    <wsdl:part name="rgno" type="s:string" />
+    <wsdl:part name="comkey" type="s:string" />
+    <wsdl:part name="comseq" type="s:string" />
+    <wsdl:part name="servicekey" type="s:string" />
+    <wsdl:part name="servicetype" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="Login_StatusHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="Fee_StatusHttpGetIn">
+    <wsdl:part name="type" type="s:string" />
+    <wsdl:part name="rgno" type="s:string" />
+    <wsdl:part name="servicekey" type="s:string" />
+    <wsdl:part name="servicetype" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="Fee_StatusHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="DetailsForRegistrationHttpGetIn">
+    <wsdl:part name="type" type="s:string" />
+    <wsdl:part name="rgno" type="s:string" />
+    <wsdl:part name="servicekey" type="s:string" />
+    <wsdl:part name="servicetype" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="DetailsForRegistrationHttpGetOut">
+    <wsdl:part name="Body" element="tns:ArrayOfString" />
+  </wsdl:message>
+  <wsdl:message name="MyFeeTransactionsHttpGetIn">
+    <wsdl:part name="aptechno" type="s:string" />
+    <wsdl:part name="servicekey" type="s:string" />
+    <wsdl:part name="servicetype" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="MyFeeTransactionsHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="GetNewRegistrationHttpGetIn">
+    <wsdl:part name="fstName" type="s:string" />
+    <wsdl:part name="middleName" type="s:string" />
+    <wsdl:part name="lastName" type="s:string" />
+    <wsdl:part name="email" type="s:string" />
+    <wsdl:part name="phoneNumber" type="s:string" />
+    <wsdl:part name="mobileNumber" type="s:string" />
+    <wsdl:part name="dateofBirth" type="s:string" />
+    <wsdl:part name="fathersName" type="s:string" />
+    <wsdl:part name="fatherNumber" type="s:string" />
+    <wsdl:part name="gender" type="s:string" />
+    <wsdl:part name="category" type="s:string" />
+    <wsdl:part name="address" type="s:string" />
+    <wsdl:part name="district" type="s:string" />
+    <wsdl:part name="state" type="s:string" />
+    <wsdl:part name="pinCode" type="s:string" />
+    <wsdl:part name="High_Stream" type="s:string" />
+    <wsdl:part name="High_Board" type="s:string" />
+    <wsdl:part name="High_Year" type="s:string" />
+    <wsdl:part name="High_Subjects" type="s:string" />
+    <wsdl:part name="High_Max_Marks" type="s:string" />
+    <wsdl:part name="High_Marks_Obt" type="s:string" />
+    <wsdl:part name="High_Per" type="s:string" />
+    <wsdl:part name="Inter_Stream" type="s:string" />
+    <wsdl:part name="Inter_Board" type="s:string" />
+    <wsdl:part name="Inter_Year" type="s:string" />
+    <wsdl:part name="Inter_Subjects" type="s:string" />
+    <wsdl:part name="Inter_Max_Marks" type="s:string" />
+    <wsdl:part name="Inter_Marks_Obt" type="s:string" />
+    <wsdl:part name="Inter_Per" type="s:string" />
+    <wsdl:part name="Grad_Stream" type="s:string" />
+    <wsdl:part name="Grad_Board" type="s:string" />
+    <wsdl:part name="Grad_Year" type="s:string" />
+    <wsdl:part name="Grad_Subjects" type="s:string" />
+    <wsdl:part name="Grad_Max_Marks" type="s:string" />
+    <wsdl:part name="Grad_Marks_obt" type="s:string" />
+    <wsdl:part name="Grad_Per" type="s:string" />
+    <wsdl:part name="PG_Stream" type="s:string" />
+    <wsdl:part name="PG_Board" type="s:string" />
+    <wsdl:part name="PG_Year" type="s:string" />
+    <wsdl:part name="PG_Subjects" type="s:string" />
+    <wsdl:part name="PG_Max_Marks" type="s:string" />
+    <wsdl:part name="PG_Marks_Obt" type="s:string" />
+    <wsdl:part name="PG_Per" type="s:string" />
+    <wsdl:part name="For_Btech_Physics_Marks" type="s:string" />
+    <wsdl:part name="For_Btech_Chemistry_Marks" type="s:string" />
+    <wsdl:part name="For_Btech_Maths_Marks" type="s:string" />
+    <wsdl:part name="For_Btech_English_Marks" type="s:string" />
+    <wsdl:part name="For_Btech_Other_Marks" type="s:string" />
+    <wsdl:part name="For_Btech_PCM_Per" type="s:string" />
+    <wsdl:part name="course" type="s:string" />
+    <wsdl:part name="branch" type="s:string" />
+    <wsdl:part name="aptechRegistrationNumber" type="s:string" />
+    <wsdl:part name="score" type="s:string" />
+    <wsdl:part name="physicsObtScore" type="s:string" />
+    <wsdl:part name="mathObtScore" type="s:string" />
+    <wsdl:part name="englishObtScore" type="s:string" />
+    <wsdl:part name="chemistryObtScore" type="s:string" />
+    <wsdl:part name="status" type="s:string" />
+    <wsdl:part name="Admission_Office" type="s:string" />
+    <wsdl:part name="mypass" type="s:string" />
+    <wsdl:part name="servicekey" type="s:string" />
+    <wsdl:part name="servicetype" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetNewRegistrationHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="OfflineFeeUpdateHttpGetIn">
+    <wsdl:part name="aptechno" type="s:string" />
+    <wsdl:part name="amountreceived" type="s:string" />
+    <wsdl:part name="receiveByStaffCod" type="s:string" />
+    <wsdl:part name="receiveOnDate" type="s:string" />
+    <wsdl:part name="receiveAtOffice" type="s:string" />
+    <wsdl:part name="receiveByName" type="s:string" />
+    <wsdl:part name="payMode" type="s:string" />
+    <wsdl:part name="servicekey" type="s:string" />
+    <wsdl:part name="servicetype" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="OfflineFeeUpdateHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="GetCouponHttpGetIn">
+    <wsdl:part name="aptechno" type="s:string" />
+    <wsdl:part name="servicekey" type="s:string" />
+    <wsdl:part name="servicetype" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetCouponHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="Login_StatusHttpPostIn">
+    <wsdl:part name="type" type="s:string" />
+    <wsdl:part name="rgno" type="s:string" />
+    <wsdl:part name="comkey" type="s:string" />
+    <wsdl:part name="comseq" type="s:string" />
+    <wsdl:part name="servicekey" type="s:string" />
+    <wsdl:part name="servicetype" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="Login_StatusHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="Fee_StatusHttpPostIn">
+    <wsdl:part name="type" type="s:string" />
+    <wsdl:part name="rgno" type="s:string" />
+    <wsdl:part name="servicekey" type="s:string" />
+    <wsdl:part name="servicetype" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="Fee_StatusHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="DetailsForRegistrationHttpPostIn">
+    <wsdl:part name="type" type="s:string" />
+    <wsdl:part name="rgno" type="s:string" />
+    <wsdl:part name="servicekey" type="s:string" />
+    <wsdl:part name="servicetype" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="DetailsForRegistrationHttpPostOut">
+    <wsdl:part name="Body" element="tns:ArrayOfString" />
+  </wsdl:message>
+  <wsdl:message name="MyFeeTransactionsHttpPostIn">
+    <wsdl:part name="aptechno" type="s:string" />
+    <wsdl:part name="servicekey" type="s:string" />
+    <wsdl:part name="servicetype" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="MyFeeTransactionsHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="GetNewRegistrationHttpPostIn">
+    <wsdl:part name="fstName" type="s:string" />
+    <wsdl:part name="middleName" type="s:string" />
+    <wsdl:part name="lastName" type="s:string" />
+    <wsdl:part name="email" type="s:string" />
+    <wsdl:part name="phoneNumber" type="s:string" />
+    <wsdl:part name="mobileNumber" type="s:string" />
+    <wsdl:part name="dateofBirth" type="s:string" />
+    <wsdl:part name="fathersName" type="s:string" />
+    <wsdl:part name="fatherNumber" type="s:string" />
+    <wsdl:part name="gender" type="s:string" />
+    <wsdl:part name="category" type="s:string" />
+    <wsdl:part name="address" type="s:string" />
+    <wsdl:part name="district" type="s:string" />
+    <wsdl:part name="state" type="s:string" />
+    <wsdl:part name="pinCode" type="s:string" />
+    <wsdl:part name="High_Stream" type="s:string" />
+    <wsdl:part name="High_Board" type="s:string" />
+    <wsdl:part name="High_Year" type="s:string" />
+    <wsdl:part name="High_Subjects" type="s:string" />
+    <wsdl:part name="High_Max_Marks" type="s:string" />
+    <wsdl:part name="High_Marks_Obt" type="s:string" />
+    <wsdl:part name="High_Per" type="s:string" />
+    <wsdl:part name="Inter_Stream" type="s:string" />
+    <wsdl:part name="Inter_Board" type="s:string" />
+    <wsdl:part name="Inter_Year" type="s:string" />
+    <wsdl:part name="Inter_Subjects" type="s:string" />
+    <wsdl:part name="Inter_Max_Marks" type="s:string" />
+    <wsdl:part name="Inter_Marks_Obt" type="s:string" />
+    <wsdl:part name="Inter_Per" type="s:string" />
+    <wsdl:part name="Grad_Stream" type="s:string" />
+    <wsdl:part name="Grad_Board" type="s:string" />
+    <wsdl:part name="Grad_Year" type="s:string" />
+    <wsdl:part name="Grad_Subjects" type="s:string" />
+    <wsdl:part name="Grad_Max_Marks" type="s:string" />
+    <wsdl:part name="Grad_Marks_obt" type="s:string" />
+    <wsdl:part name="Grad_Per" type="s:string" />
+    <wsdl:part name="PG_Stream" type="s:string" />
+    <wsdl:part name="PG_Board" type="s:string" />
+    <wsdl:part name="PG_Year" type="s:string" />
+    <wsdl:part name="PG_Subjects" type="s:string" />
+    <wsdl:part name="PG_Max_Marks" type="s:string" />
+    <wsdl:part name="PG_Marks_Obt" type="s:string" />
+    <wsdl:part name="PG_Per" type="s:string" />
+    <wsdl:part name="For_Btech_Physics_Marks" type="s:string" />
+    <wsdl:part name="For_Btech_Chemistry_Marks" type="s:string" />
+    <wsdl:part name="For_Btech_Maths_Marks" type="s:string" />
+    <wsdl:part name="For_Btech_English_Marks" type="s:string" />
+    <wsdl:part name="For_Btech_Other_Marks" type="s:string" />
+    <wsdl:part name="For_Btech_PCM_Per" type="s:string" />
+    <wsdl:part name="course" type="s:string" />
+    <wsdl:part name="branch" type="s:string" />
+    <wsdl:part name="aptechRegistrationNumber" type="s:string" />
+    <wsdl:part name="score" type="s:string" />
+    <wsdl:part name="physicsObtScore" type="s:string" />
+    <wsdl:part name="mathObtScore" type="s:string" />
+    <wsdl:part name="englishObtScore" type="s:string" />
+    <wsdl:part name="chemistryObtScore" type="s:string" />
+    <wsdl:part name="status" type="s:string" />
+    <wsdl:part name="Admission_Office" type="s:string" />
+    <wsdl:part name="mypass" type="s:string" />
+    <wsdl:part name="servicekey" type="s:string" />
+    <wsdl:part name="servicetype" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetNewRegistrationHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="OfflineFeeUpdateHttpPostIn">
+    <wsdl:part name="aptechno" type="s:string" />
+    <wsdl:part name="amountreceived" type="s:string" />
+    <wsdl:part name="receiveByStaffCod" type="s:string" />
+    <wsdl:part name="receiveOnDate" type="s:string" />
+    <wsdl:part name="receiveAtOffice" type="s:string" />
+    <wsdl:part name="receiveByName" type="s:string" />
+    <wsdl:part name="payMode" type="s:string" />
+    <wsdl:part name="servicekey" type="s:string" />
+    <wsdl:part name="servicetype" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="OfflineFeeUpdateHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="GetCouponHttpPostIn">
+    <wsdl:part name="aptechno" type="s:string" />
+    <wsdl:part name="servicekey" type="s:string" />
+    <wsdl:part name="servicetype" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetCouponHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:portType name="AdmissionSoap">
+    <wsdl:operation name="Login_Status">
+      <wsdl:input message="tns:Login_StatusSoapIn" />
+      <wsdl:output message="tns:Login_StatusSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Fee_Status">
+      <wsdl:input message="tns:Fee_StatusSoapIn" />
+      <wsdl:output message="tns:Fee_StatusSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DetailsForRegistration">
+      <wsdl:input message="tns:DetailsForRegistrationSoapIn" />
+      <wsdl:output message="tns:DetailsForRegistrationSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="MyFeeTransactions">
+      <wsdl:input message="tns:MyFeeTransactionsSoapIn" />
+      <wsdl:output message="tns:MyFeeTransactionsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetNewRegistration">
+      <wsdl:input message="tns:GetNewRegistrationSoapIn" />
+      <wsdl:output message="tns:GetNewRegistrationSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="OfflineFeeUpdate">
+      <wsdl:input message="tns:OfflineFeeUpdateSoapIn" />
+      <wsdl:output message="tns:OfflineFeeUpdateSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCoupon">
+      <wsdl:input message="tns:GetCouponSoapIn" />
+      <wsdl:output message="tns:GetCouponSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="AdmissionHttpGet">
+    <wsdl:operation name="Login_Status">
+      <wsdl:input message="tns:Login_StatusHttpGetIn" />
+      <wsdl:output message="tns:Login_StatusHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Fee_Status">
+      <wsdl:input message="tns:Fee_StatusHttpGetIn" />
+      <wsdl:output message="tns:Fee_StatusHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DetailsForRegistration">
+      <wsdl:input message="tns:DetailsForRegistrationHttpGetIn" />
+      <wsdl:output message="tns:DetailsForRegistrationHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="MyFeeTransactions">
+      <wsdl:input message="tns:MyFeeTransactionsHttpGetIn" />
+      <wsdl:output message="tns:MyFeeTransactionsHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetNewRegistration">
+      <wsdl:input message="tns:GetNewRegistrationHttpGetIn" />
+      <wsdl:output message="tns:GetNewRegistrationHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="OfflineFeeUpdate">
+      <wsdl:input message="tns:OfflineFeeUpdateHttpGetIn" />
+      <wsdl:output message="tns:OfflineFeeUpdateHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCoupon">
+      <wsdl:input message="tns:GetCouponHttpGetIn" />
+      <wsdl:output message="tns:GetCouponHttpGetOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="AdmissionHttpPost">
+    <wsdl:operation name="Login_Status">
+      <wsdl:input message="tns:Login_StatusHttpPostIn" />
+      <wsdl:output message="tns:Login_StatusHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Fee_Status">
+      <wsdl:input message="tns:Fee_StatusHttpPostIn" />
+      <wsdl:output message="tns:Fee_StatusHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DetailsForRegistration">
+      <wsdl:input message="tns:DetailsForRegistrationHttpPostIn" />
+      <wsdl:output message="tns:DetailsForRegistrationHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="MyFeeTransactions">
+      <wsdl:input message="tns:MyFeeTransactionsHttpPostIn" />
+      <wsdl:output message="tns:MyFeeTransactionsHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetNewRegistration">
+      <wsdl:input message="tns:GetNewRegistrationHttpPostIn" />
+      <wsdl:output message="tns:GetNewRegistrationHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="OfflineFeeUpdate">
+      <wsdl:input message="tns:OfflineFeeUpdateHttpPostIn" />
+      <wsdl:output message="tns:OfflineFeeUpdateHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCoupon">
+      <wsdl:input message="tns:GetCouponHttpPostIn" />
+      <wsdl:output message="tns:GetCouponHttpPostOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="AdmissionSoap" type="tns:AdmissionSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="Login_Status">
+      <soap:operation soapAction="http://tempuri.org/Login_Status" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Fee_Status">
+      <soap:operation soapAction="http://tempuri.org/Fee_Status" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DetailsForRegistration">
+      <soap:operation soapAction="http://tempuri.org/DetailsForRegistration" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MyFeeTransactions">
+      <soap:operation soapAction="http://tempuri.org/MyFeeTransactions" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetNewRegistration">
+      <soap:operation soapAction="http://tempuri.org/GetNewRegistration" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OfflineFeeUpdate">
+      <soap:operation soapAction="http://tempuri.org/OfflineFeeUpdate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCoupon">
+      <soap:operation soapAction="http://tempuri.org/GetCoupon" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="AdmissionSoap12" type="tns:AdmissionSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="Login_Status">
+      <soap12:operation soapAction="http://tempuri.org/Login_Status" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Fee_Status">
+      <soap12:operation soapAction="http://tempuri.org/Fee_Status" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DetailsForRegistration">
+      <soap12:operation soapAction="http://tempuri.org/DetailsForRegistration" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MyFeeTransactions">
+      <soap12:operation soapAction="http://tempuri.org/MyFeeTransactions" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetNewRegistration">
+      <soap12:operation soapAction="http://tempuri.org/GetNewRegistration" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OfflineFeeUpdate">
+      <soap12:operation soapAction="http://tempuri.org/OfflineFeeUpdate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCoupon">
+      <soap12:operation soapAction="http://tempuri.org/GetCoupon" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="AdmissionHttpGet" type="tns:AdmissionHttpGet">
+    <http:binding verb="GET" />
+    <wsdl:operation name="Login_Status">
+      <http:operation location="/Login_Status" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Fee_Status">
+      <http:operation location="/Fee_Status" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DetailsForRegistration">
+      <http:operation location="/DetailsForRegistration" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MyFeeTransactions">
+      <http:operation location="/MyFeeTransactions" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetNewRegistration">
+      <http:operation location="/GetNewRegistration" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OfflineFeeUpdate">
+      <http:operation location="/OfflineFeeUpdate" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCoupon">
+      <http:operation location="/GetCoupon" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="AdmissionHttpPost" type="tns:AdmissionHttpPost">
+    <http:binding verb="POST" />
+    <wsdl:operation name="Login_Status">
+      <http:operation location="/Login_Status" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Fee_Status">
+      <http:operation location="/Fee_Status" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DetailsForRegistration">
+      <http:operation location="/DetailsForRegistration" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MyFeeTransactions">
+      <http:operation location="/MyFeeTransactions" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetNewRegistration">
+      <http:operation location="/GetNewRegistration" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OfflineFeeUpdate">
+      <http:operation location="/OfflineFeeUpdate" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCoupon">
+      <http:operation location="/GetCoupon" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="Admission">
+    <wsdl:port name="AdmissionSoap" binding="tns:AdmissionSoap">
+      <soap:address location="http://glauniversity.in/Admission.asmx" />
+    </wsdl:port>
+    <wsdl:port name="AdmissionSoap12" binding="tns:AdmissionSoap12">
+      <soap12:address location="http://glauniversity.in/Admission.asmx" />
+    </wsdl:port>
+    <wsdl:port name="AdmissionHttpGet" binding="tns:AdmissionHttpGet">
+      <http:address location="http://glauniversity.in/Admission.asmx" />
+    </wsdl:port>
+    <wsdl:port name="AdmissionHttpPost" binding="tns:AdmissionHttpPost">
+      <http:address location="http://glauniversity.in/Admission.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

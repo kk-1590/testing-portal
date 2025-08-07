@@ -1,0 +1,685 @@
+﻿
+@{
+    Layout = null;
+    var basic = Model.StudentBasicDetails.FirstOrDefault();
+    var github = Model.OnlineProfiles.FirstOrDefault(p => p.ProfileType?.ToLower() == "github");
+    var linkedin = Model.OnlineProfiles.FirstOrDefault(p => p.ProfileType?.ToLower() == "linkedin");
+}
+@model StudentPortalMaterial.Models.StudentProfile
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@basic.Name - Resume</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.4;
+            background: #fff;
+            color: #222;
+            padding: 10px;
+            /*max-width: 800px;*/
+            margin: 0 auto;
+            padding: 6px 0;
+            margin:0 auto !important;
+        }
+
+        a {
+            color: #114488;
+            text-decoration: none;
+        }
+
+            a:hover {
+                text-decoration: underline;
+            }
+
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+            header h1 {
+                font-size: 2.1rem;
+                margin-bottom: 0.2rem;
+                letter-spacing: 0.5px;
+            }
+
+        .contact-info {
+            font-size: 1rem;
+            color: #555;
+            margin-bottom: 0.6rem;
+        }
+
+        section > h5 {
+            border-bottom: 1px solid #11448829;
+            padding-bottom: 0.5rem;
+            margin-top: 1.6rem;
+            margin-bottom: 0.7rem;
+            color: #114488;
+            font-size: 17px;
+        }
+            section > h5 > i {
+                font-size: 14px;
+            }
+
+        .entry {
+            margin-bottom: 1rem;
+        }
+
+            .entry h3 {
+                margin: 0;
+                font-size: 1.1rem;
+                color: #222;
+                font-weight: bold;
+            }
+
+        .subheading {
+            font-weight: 600;
+            color: #444;
+        }
+
+        .date-location {
+            font-size: 0.92rem;
+            color: #666;
+            margin-bottom: 0.3rem;
+        }
+
+        .entry ul {
+            margin: 0.3rem 0 0.4rem 1.1rem;
+        }
+
+        
+
+        .project-link {
+            font-size: 0.98rem;
+            margin-bottom: 0.1rem;
+        }
+
+        .tech-list {
+            list-style: none;
+            margin: 0.3rem 0 1rem 0;
+            padding: 0;
+        }
+
+            .tech-list li {
+                display: inline-block;
+                background: #e9f0fa;
+                color: #114488;
+                margin: 0 0.22rem 0.22rem 0;
+                padding: 0.20rem 0.55rem;
+                border-radius: 4px;
+                font-size: 0.99rem;
+            }
+
+        /* Responsive Design */
+        @@media (max-width: 600px) {
+            body {
+                padding: 6px;
+            }
+
+            header h1 {
+                font-size: 1.3rem;
+            }
+
+            .contact-info, section > h2 {
+                font-size: 1.05rem;
+            }
+
+            .entry h3 {
+                font-size: 1.04rem;
+            }
+
+            .tech-list li {
+                font-size: 0.93rem;
+                padding: 0.15rem 0.4rem;
+            }
+        }
+
+        /* Print Styles (for PDF export) */
+        @@media print {
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            body {
+                background: #fff;
+                color: #111;
+            }
+
+            a {
+                color: #222;
+                text-decoration: underline;
+            }
+
+            section > h2 {
+                color: #000;
+                border-bottom: 1.5px solid #444;
+            }
+
+            .tech-list li {
+                background: #f1f1f1;
+                color: #000;
+            }
+
+            header, section {
+                page-break-inside: auto;
+            }
+
+            .entry{
+                page-break-inside: auto;
+            }
+            .entryBlock {
+                page-break-inside: avoid !important;
+            }
+
+            .project-link a::after {
+                content: " (" attr(href) ")";
+                font-size: 0.92em;
+            }
+        }
+    </style>
+    <style>
+
+
+        /* A4 Print Setup */
+        @@media print {
+            @@page {
+                size: A4;
+            }
+            /* Increase the font size for print */
+            body {
+                font-size: calc(100% + 5px); /* Increase the default font size by 5px */
+            }
+        }
+
+
+        /* Resume Container */
+        .resume-container {
+            padding-top:10px;
+            width: 100%;
+            /*max-width: 800px;*/
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px 40px;
+            box-sizing: border-box;
+            /*            box-shadow: 0 0 10px rgba(0,0,0,0.1);*/
+        }
+
+        /* Header */
+        header {
+            border-bottom: 2px solid #000;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+            header h1 {
+                margin: 0;
+                font-size: 28px;
+            }
+
+        .contact-info {
+            font-size: 11pt;
+            color: #555;
+        }
+
+            .contact-info a {
+                color: #0066cc;
+                text-decoration: none;
+            }
+
+        /* Section Titles */
+        section h3 {
+            margin: 30px 0 10px;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 5px;
+        }
+
+        /* Entries (Jobs, Education, Projects) */
+        .entry {
+            margin-bottom: 25px;
+        }
+
+            .entry h3 {
+                font-size: 13pt;
+                margin: 0 0 5px;
+            }
+
+        .subheading {
+            font-size: 12pt;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .date-location {
+            font-size: 11pt;
+            color: #888;
+            /*            margin-bottom: 10px;*/
+        }
+
+        ul {
+            margin: 0;
+            padding-left: 20px;
+            list-style-type: disc;
+        }
+
+            ul li {
+                margin-bottom: 5px;
+            }
+
+        /* Projects Links */
+        .project-link a {
+            font-weight: bold;
+            color: #0056b3;
+            text-decoration: none;
+        }
+
+        /* Technology Lists */
+        .tech-list {
+            display: inline-block;
+            /*            width: 45%;*/
+            vertical-align: top;
+            /*margin: 0 0 10px;*/
+            /*padding-left: 20px;*/
+            list-style-type: disc;
+        }
+
+        /* Remove unnecessary print UI */
+        .no-print {
+            display: none !important;
+        }
+        section {
+            margin-bottom: 38px;
+        }
+        .table td, .table th{
+            padding:0.5rem !important
+        }
+
+        @@media print {
+    .entry {
+        page-break-inside: auto;
+        break-inside: auto;
+    }
+
+    /* Allow smaller blocks like <ul> and <li> to break if needed */
+    ul, li {
+        page-break-inside: auto;
+        break-inside: auto;
+    }
+
+    /* Prevent large blocks from causing overflow */
+    .entry * {
+        max-width: 100%;
+        overflow-wrap: break-word;
+    }
+}
+    </style>
+    <link href="~/assets/Boostrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/ResourceFolder/Resource/assets/css/font-awesome.min.css" rel="stylesheet" />
+    <link href="~/ResourceFolder/Resource/assets/css/font-awesome-6-5-2.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="resume-container">
+        <header class="text-right">
+            <div class="" style=" display: flex; align-items: center; justify-content: space-between;">
+                <div class="text-left">
+                    <img src="https://glauniversity.in:8111/0EaNzdvsJsKd1Z5IOkGCa5PHD8iURa1JX9F8YxlLqE=.jpg" style=" width: 100px; height: 107px; border-radius: 5px; width: 100px; height: 107px; border: 1px solid #276dae;"/>
+                </div>
+                <div class=" text-right">
+                    <h1>@basic.Name</h1>
+                    <div class="contact-info">
+                        <i class="fa fa-location-dot"></i> @basic.CDistrict | <a href="mailto:youremail@yourdomain.com" style="text-decoration:none;"> <i class="fa fa-envelope"></i> @basic.Email</a> | <i class="fa fa-phone"></i> +91<span>@basic.SMobile</span> <br />
+                        @if (linkedin != null || github != null)
+                        {
+                            <p>
+                                @if (linkedin != null)
+                                {
+                                    <svg class="icon" style="width:12px;height:12px;" xmlns="http://www.w3.org/2000/svg" fill="#0A66C2" viewBox="0 0 24 24">
+                                        <path d="M20.447 20.452h-3.554v-5.569c0-1.327-.027-3.037-1.85-3.037-1.853 0-2.136 1.445-2.136 2.938v5.668H9.354V9h3.414v1.561h.049c.476-.9 1.637-1.848 3.368-1.848 3.6 0 4.265 2.369 4.265 5.452v6.287zM5.337 7.433a2.062 2.062 0 11-.001-4.125 2.062 2.062 0 01.001 4.125zM6.856 20.452H3.818V9h3.038v11.452zM22.225 0H1.771C.792 0 0 .771 0 1.723v20.554C0 23.23.792 24 1.771 24h20.451C23.2 24 24 23.229 24 22.277V1.723C24 .771 23.2 0 22.222 0z" />
+                                    </svg> <a href="@linkedin.ProfileUrl" target="_blank" rel="noopener noreferrer">
+                                        @linkedin.ProfileUrl.Replace("https://", "").Replace("http://", "")
+                                    </a>
+                                }
+
+                                @if (linkedin != null && github != null)
+                                {
+                                    @: |
+                                }
+
+                                @if (github != null)
+                                {
+                                    <svg class="icon" style="width: 12px; height: 12px; top: 2px; position: relative;" xmlns="http://www.w3.org/2000/svg" fill="#181717" viewBox="0 0 24 24">
+                                        <path d="M12 0C5.37 0 0 5.373 0 12c0 5.303 3.438 9.8 8.207 11.387.6.113.793-.258.793-.577v-2.256c-3.338.726-4.033-1.61-4.033-1.61-.546-1.387-1.333-1.757-1.333-1.757-1.09-.745.082-.729.082-.729 1.205.084 1.838 1.237 1.838 1.237 1.07 1.835 2.809 1.305 3.495.998.107-.776.42-1.305.763-1.605-2.665-.306-5.466-1.334-5.466-5.932 0-1.31.467-2.381 1.235-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.3 1.23a11.5 11.5 0 013.003-.404c1.02.005 2.047.138 3.003.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.119 3.176.77.84 1.233 1.911 1.233 3.221 0 4.61-2.804 5.624-5.475 5.922.43.372.823 1.103.823 2.222v3.293c0 .321.192.694.8.576C20.565 21.796 24 17.301 24 12c0-6.627-5.373-12-12-12z" />
+                                    </svg> <a href="@github.ProfileUrl" target="_blank" rel="noopener noreferrer">
+                                        @github.ProfileUrl.Replace("https://", "").Replace("http://", "")
+                                    </a>
+                                }
+                            </p>
+                        }
+                    </div>
+                </div>
+            </div>
+           
+        </header>
+        <section>
+            <h5><i class="fas fa-bullseye"></i>&nbsp;Career Objective</h5>         
+            <div style=" text-align: justify;">
+                Aspiring and results-driven Software Developer with a strong foundation in programming principles, problem-solving, and modern software development practices. Passionate about building scalable, user-centric, and efficient solutions across web, mobile, and backend platforms. Seeking a challenging opportunity to contribute technical expertise, creativity, and dedication to continuous learning in a forward-thinking organization.
+            </div>
+        </section>
+        <section>
+            <h5 style="border-bottom:0"><i class="fa-solid fa-graduation-cap"></i> Education</h5>
+            @*<div class="entry">
+            <h3>University of Pennsylvania</h3>
+            <div class="subheading">BS in Computer Science</div>
+            <div class="date-location">Sept 2000 – May 2005</div>
+            <ul>
+                <li>GPA: 3.9/4.0 (<a href="#">a link to somewhere</a>)</li>
+                <li>Coursework: Computer Architecture, Comparison of Learning Algorithms, Computational Theory</li>
+            </ul>
+        </div>*@
+       
+
+
+            @if (Model.EducationPrint != null && Model.EducationPrint.Any())
+            {
+                var edu = Model.EducationPrint[0];
+
+                <table class="table table-hover table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Education</th>
+                            <th>Board/University</th>
+                            <th class="text-center">Year</th>
+                            <th class="text-center">Result</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (!string.IsNullOrWhiteSpace(edu.Stream14))
+                        {
+                            <tr>
+                                <td>Post Graduation</td>
+                                <td>@edu.Board14</td>
+                                <td class="text-center">@edu.PassingYear14</td>
+                                <td class="text-center">@edu.Percentage14</td>
+                            </tr>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(edu.Stream13))
+                        {
+                            <tr>
+                                <td>Graduation</td>
+                                <td>@edu.Board13</td>
+                                <td class="text-center">@edu.PassingYear13</td>
+                                <td class="text-center">@edu.Percentage13</td>
+                            </tr>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(edu.Stream12))
+                        {
+                            <tr>
+                                <td>Intermediate</td>
+                                <td>@edu.Board12</td>
+                                <td class="text-center">@edu.PassingYear12</td>
+                                <td class="text-center">@edu.Percentage12</td>
+                            </tr>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(edu.StreamTen))
+                        {
+                            <tr>
+                                <td>High School</td>
+                                <td>@edu.Board10</td>
+                                <td class="text-center">@edu.PassingYear10</td>
+                                <td class="text-center">@edu.Percentage10</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+                if (!string.IsNullOrWhiteSpace(edu.Stream14) && false)
+                {
+                    <div class="entry">
+                        <div style="display: flex; justify-content: space-between; align-items: center; line-height: 0px;">
+                            <h5>Post Graduation | @edu.Board14 | @edu.Percentage14</h5>
+                            <div class="date-location">Passing Year: @edu.PassingYear14</div>
+                        </div>
+                        <div class="subheading">@edu.PG_School </div>
+                        <!--<ul>-->
+                            @*<li>Percentage/CGPA: @edu.Percentage14</li>*@
+                            @*<li>Stream: @edu.Stream14</li>*@
+                            @*<li>Board: @edu.Board14</li>*@
+                        <!--</ul>-->
+                    </div>
+                }
+
+                if (!string.IsNullOrWhiteSpace(edu.Stream13) && false)
+                {
+                    <div class="entry">
+                        <div style="display: flex; justify-content: space-between; align-items: center; line-height: 0px;">
+                            <h5>Graduation | @edu.Stream13 | @edu.Board13 | @edu.Percentage13</h5>
+                            <div class="date-location">Passing Year: @edu.PassingYear13</div>
+                        </div>
+
+                        <div class="subheading">@edu.Grad_School</div>
+
+                        <!--<ul>
+                            <li>Percentage/CGPA: @edu.Percentage13</li>-->
+                            @*<li>Stream: @edu.Stream13</li>*@
+                            @*<li>Board: @edu.Board13</li>*@
+                        <!--</ul>-->
+                    </div>
+                }
+
+                if (!string.IsNullOrWhiteSpace(edu.Stream12) && false)
+                {
+                    <div class="entry">
+                        <div style="display: flex; justify-content: space-between; align-items: center;line-height:0px;">
+                            <h5>Intermediate | @edu.Stream12 | @edu.Board12</h5>
+                            <div class="date-location">Passing Year: @edu.PassingYear12</div>
+                        </div>
+
+                        <div class="subheading">@edu.Inter_School</div>
+                        <ul>
+                            <li>Percentage/CGPA: @edu.Percentage12</li>
+                            @*<li>Stream: @edu.Stream12</li>*@
+                            @*<li>Board: @edu.Board12</li>*@
+                        </ul>
+                    </div>
+                }
+
+                if (!string.IsNullOrWhiteSpace(edu.StreamTen) && false) 
+                {
+                    <div class="entry">
+                        <div style="display: flex; justify-content: space-between; align-items: center;line-height:0px;">
+                            <h5>High School |  @edu.StreamTen | @edu.Board10</h5>
+                            <div class="date-location">Passing Year: @edu.PassingYear10</div>
+                        </div>
+                        <div class="subheading">@edu.High_School</div>
+                        <ul>
+                            <li>Percentage/CGPA: @edu.Percentage10</li>
+                            @*<li>Stream: @edu.StreamTen</li>*@
+                            @*<li>Board: @edu.Board10</li>*@
+                        </ul>
+                    </div>
+                }
+            }
+        </section>
+
+        <section>
+            <h5><i class="fa-solid fa-briefcase"></i>&nbsp;Internship/Experience</h5>
+            @{
+                var sortedExperienceDetails = Model.ExperienceDetails
+                    .OrderByDescending(e => e.ExperienceType?.ToLower() == "internship")
+                    .ThenBy(e => e.WorkedFromYear) // Optional secondary sort
+                    .ToList();
+            }
+
+            @if (sortedExperienceDetails != null && sortedExperienceDetails.Count > 0)
+            {
+                foreach (var x in sortedExperienceDetails)
+                {
+                    <div class="entry entryBlock">
+                        <div style="display:flex;justify-content:space-between;align-items:center;">
+                            <h6>@x.ExperienceType | @x.Position</h6>
+                            <div class="date-location">
+                                @x.WorkedFromMonth @x.WorkedFromYear – @x.WorkedTillMonth @x.WorkedTillYear
+                            </div>
+                        </div>
+                        <div class="subheading">@x.Organization – @x.Location</div>
+                        <ul style="list-style: none; padding-left: 0;">
+                            <li style="display: flex; align-items: center; gap: 8px;">
+                                <svg style="width: 29px;" width="16" height="16" viewBox="0 0 24 24" fill="#1a2a4a" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M8 5v14l11-7z" />
+                                </svg>
+                                <i style="text-align:justify">@x.Responsibilities</i>
+                            </li>
+                        </ul>
+                    </div>
+                }
+            }
+
+
+
+            @*<div class="entry">
+            <h3>Software Engineer</h3>
+            <div class="subheading">Apple – Cupertino, CA</div>
+            <div class="date-location">June 2005 – Aug 2007</div>
+            <ul>
+                <li>Reduced time to render user buddy lists by 75% by implementing a prediction algorithm</li>
+                <li>Integrated iChat with Spotlight Search by creating a tool to extract metadata from saved chat transcripts and provide metadata to a system-wide search database</li>
+                <li>Redesigned chat file format and implemented backward compatibility for search</li>
+            </ul>
+        </div>
+        <div class="entry">
+            <h3>Software Engineer Intern</h3>
+            <div class="subheading">Microsoft – Redmond, WA</div>
+            <div class="date-location">June 2003 – Aug 2003</div>
+            <ul>
+                <li>Designed a UI for the VS open file switcher (Ctrl-Tab) and extended it to tool windows</li>
+                <li>Created a service to provide gradient across VS and VS add-ins, optimizing its performance via caching</li>
+                <li>Built an app to compute the similarity of all methods in a codebase, reducing the time from O(n²) to O(n log n)</li>
+                <li>Created a test case generation tool that creates random XML docs from XML Schema</li>
+                <li>Automated extraction and processing of large datasets from legacy systems using SQL and Perl scripts</li>
+            </ul>
+        </div>*@
+        </section>
+
+        @*<section>
+                <h2>Publications</h2>
+                <div class="entry">
+                    <h3>3D Finite Element Analysis of No-Insulation Coils</h3>
+                    <div class="date-location">Jan 2004</div>
+                    <div class="publication-authors">Frodo Baggins, John Doe, Samwise Gamgee</div>
+                    <div class="publication-journal">DOI: <a href="https://doi.org/10.1109/TASC.2023.3340648" target="_blank" rel="noopener noreferrer">10.1109/TASC.2023.3340648</a></div>
+                </div>
+            </section>*@
+
+        <section>
+            <h5><i class="fa-solid fa-folder-open"></i>&nbsp;Projects</h5>
+            @if (Model.Projects != null && Model.Projects.Count > 0)
+            {
+                foreach (var x in Model.Projects)
+                {
+                    <div class="entry entryBlock">
+                        <div style="display:flex;justify-content:space-between;align-items:center;">
+                            <h6>@x.Title</h6>
+                            <div class="date-location">@x.WorkedFromMonth @x.WorkedFromYear – @x.WorkedTillMonth @x.WorkedTillYear</div>
+                        </div>
+                        @*<strong>@x.Title</strong>*@
+                        @*<p>Client : @x.ClientName | @x.ProjectStatus</p>
+        <p><strong>Duration :</strong> @x.Duration Months</p>
+        <p><strong>Details :</strong> @x.Detail</p>*@
+                        @* You can conditionally show delete logic only if editing is allowed *@
+                        @* <small class="pull-right deleteHover text-danger" style="cursor:pointer">Delete</small> *@
+                        <ul style="list-style: none; padding-left: 0;">
+                            <li style="display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px;">
+                                <div style="flex-shrink: 0; padding-top: 4px;">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#1a2a4a" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M8 5v14l11-7z" />
+                                    </svg>
+                                </div>
+                                <div style="flex: 1;text-align:justify">
+                                    <i>@x.Detail</i>
+                                </div>
+                            </li>
+                            <li style="display: flex; align-items: flex-start; gap: 8px;">
+                                <div style="flex-shrink: 0; padding-top: 4px;">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#1a2a4a" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M8 5v14l11-7z" />
+                                    </svg>
+                                </div>
+                                <div style="flex: 1;">
+                                    <strong>Tools/Tech. Used:</strong> @x.ToolsTech
+                                </div>
+                            </li>
+                        </ul>
+
+
+
+
+                    </div>
+                }
+            }
+
+
+            @*<div class="entry">
+                    <div class="project-link"><a href="https://github.com/name/repo" target="_blank" rel="noopener noreferrer">Multi-User Drawing Tool</a></div>
+                    <ul>
+                        <li>Developed an electronic classroom where multiple users can simultaneously view and draw on a "chalkboard" with each person’s edits synchronized</li>
+                        <li><strong>Tools Used:</strong> C++, MFC</li>
+                    </ul>
+                </div>
+                <div class="entry">
+                    <div class="project-link"><a href="https://github.com/name/repo" target="_blank" rel="noopener noreferrer">Synchronized Desktop Calendar</a></div>
+                    <ul>
+                        <li>Developed a desktop calendar with globally shared and synchronized calendars, allowing users to schedule meetings with other users</li>
+                        <li><strong>Tools Used:</strong> C#, .NET, SQL, XML</li>
+                    </ul>
+                </div>
+                <div class="entry">
+                    <h3>Custom Operating System</h3>
+                    <div class="date-location">2002</div>
+                    <ul>
+                        <li>Built a UNIX-style OS with a scheduler, file system, text editor, and calculator</li>
+                        <li><strong>Tools Used:</strong> C</li>
+                    </ul>
+                </div>*@
+        </section>
+
+        <section>
+            <h5><i class="fa-solid fa-star"></i>&nbsp;Key Skills</h5>
+            <ul class="tech-list">
+                @if (Model.KeySkills != null && Model.KeySkills.Count > 0)
+                {
+                    foreach (var x in Model.KeySkills)
+                    {
+                        <li>
+                            @x
+                        </li>
+                    }
+                }
+                @*<li>C++</li>
+                    <li>C</li>
+                    <li>Java</li>
+                    <li>Objective-C</li>
+                    <li>C#</li>
+                    <li>SQL</li>
+                    <li>JavaScript</li>*@
+            </ul>
+            @*<ul class="tech-list">
+                    <li>.NET</li>
+                    <li>Microsoft SQL Server</li>
+                    <li>XCode</li>
+                    <li>Interface Builder</li>
+                </ul>*@
+        </section>
+        <section style="margin-top:60px" class="entryBlock">
+            <div class="" style="display:flex;justify-content:space-between;align-items:center">
+                <div class=" text-left"><strong>@basic.Name</strong></div>
+                <div class=" text-right">
+                    <strong>Date:</strong> @DateTime.Now.ToString("dd-MM-yyyy")
+                </div>
+            </div>
+        </section>
+        </div>
+</body>
+</html>

@@ -1,0 +1,240 @@
+﻿
+@{
+    ViewBag.Title = "AdvisorCommunication";
+}
+
+<div ng-controller="commCtrl">
+    <div ng-cloak>
+        <div class="card mb-2">
+            <div class="card-header text-capitalize">
+                <i class="header-icon lnr-users icon-gradient bg-malibu-beach"></i> Communication
+                &nbsp;
+                <div class="spinner-border text-info" role="status" id="load">
+
+                </div>
+            </div>
+            <div class="card-body">
+                
+                @{
+                    if (ViewBag.Code == "")
+                    {
+                        <div class="mbg-3 alert alert-danger alert-dismissible fade show mt-2 ml-1 mr-1" role="alert">
+                            <span class="text-bold"> Sorry! Faculty Advisor Not Mapped In Your Account</span>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="app-main__inner p-0">
+                            <div class="app-inner-layout chat-layout">
+                                <div class="app-inner-layout__wrapper">
+                                    <div class="app-inner-layout__content card">
+                                        <div class="table-responsive">
+                                            <div class="app-inner-layout__top-pane">
+                                                <div class="pane-left">
+                                                    <div class="mobile-app-menu-btn">
+                                                        <button type="button" class="hamburger hamburger--elastic">
+                                                            <span class="hamburger-box">
+                                                                <span class="hamburger-inner"></span>
+                                                            </span>
+                                                        </button>
+                                                    </div>
+
+                                                    <h4 class="mb-0 nav-item-header nav-item">
+                                                        <i class="header-icon lnr-envelope icon-gradient bg-malibu-beach"></i> <small> Messages</small>
+                                                    </h4>
+                                                </div>
+
+                                            </div>
+
+
+                                            <div class="chat-wrapper">
+
+                                                <div class="chat-box-wrapper" ng-repeat="x in comm">
+                                                    <div ng-if="x.MsgFlag=='left'">
+                                                        <div class="avatar-icon-wrapper mr-1">
+                                                            <div class="badge badge-bottom btn-shine badge-success badge-dot badge-dot-lg"></div>
+                                                            <div class="avatar-icon avatar-icon-lg rounded">
+                                                                <img ng-src="https://glauniversity.in:8088/assets/profiles/{{x.CommBy}}.jpg" onerror="this.src = '../assets/images/avatars/noPhotoAvailable.jpg';" alt="">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div ng-if="x.MsgFlag=='left'">
+                                                        <div class="chat-box">
+                                                            @*Comm. With : {{x.CommWith}} <br />*@
+                                                            @*Comm. Type : {{x.CommType}} <br />Message :*@
+                                                            {{x.Message}}
+                                                        </div>
+                                                        <small class="opacity-6">
+                                                            <i class="fa fa-calendar-alt mr-1"></i>
+                                                            {{x.SendOn}} | Semester : {{x.Sem}} | Section : {{x.Sec}}
+                                                        </small>
+                                                    </div>
+
+
+
+                                                    <div ng-if="x.MsgFlag=='right'" style="margin:-25px !important;">
+                                                        <div class="float-right">
+                                                            <div class="chat-box-wrapper chat-box-wrapper-right">
+                                                                <div class="chat-box-wrapper-right">
+                                                                    <div class="chat-box">{{x.Message}}</div>
+                                                                    <small class="opacity-6">
+                                                                        <i class="fa fa-calendar-alt mr-1"></i>
+                                                                        {{x.SendOn}} | Semester : {{x.Sem}} | Section : {{x.Sec}}
+                                                                    </small>
+                                                                </div>
+                                                                <div>
+                                                                    <div class="avatar-icon-wrapper ml-1">
+                                                                        <div class="badge badge-bottom btn-shine badge-success badge-dot badge-dot-lg"></div>
+                                                                        <div class="avatar-icon avatar-icon-lg rounded">
+                                                                            <img ng-src="http://glauniversity.in/Registration_Photos/{{x.CommBy}}.jpg" onerror="this.src = '../assets/images/avatars/noPhotoAvailable.jpg';" alt="">
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="app-inner-layout__bottom-pane d-block text-center">
+                                                <div class="mb-0 position-relative row form-group">
+                                                    <div class="col-sm-12">
+                                                        <input placeholder="Write here and hit enter to send..." ng-keydown="$event.keyCode === 13 && send()" type="text" id="txt_msg" class="form-control-lg form-control">
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <div class="app-inner-layout__sidebar card">
+                                        <div class="app-inner-layout__sidebar-header">
+                                            <ul class="nav flex-column">
+                                                @*<li class="pt-4 pl-3 pr-3 pb-3 nav-item">
+                                                        <div class="input-group">
+                                                            <div class="input-group-prepend">
+                                                                <div class="input-group-text">
+                                                                    <i class="fa fa-search"></i>
+                                                                </div>
+                                                            </div>
+                                                            <input placeholder="Search..." type="text" ng-model="fname" class="form-control">
+                                                        </div>
+                                                    </li>*@
+                                                <li class="nav-item-header nav-item">My Faculty Advisor</li>
+                                            </ul>
+                                        </div>
+                                        <ul class="nav flex-column">
+                                            <li class="nav-item">
+                                                @*ng-repeat="x in comm | unique:'CommBy' | filter:fname | orderBy:'SendByName'"*@
+                                                <button type="button" tabindex="0" class="dropdown-item active">
+                                                    <div class="widget-content p-0">
+                                                        <div class="widget-content-wrapper">
+                                                            <div class="widget-content-left mr-3">
+                                                                <div class="avatar-icon-wrapper">
+                                                                    <div class="badge badge-bottom badge-success badge-dot badge-dot-lg"></div>
+                                                                    <div class="avatar-icon">
+                                                                        <img src="@ViewBag.Code" onerror="this.src = '../assets/images/avatars/noPhotoAvailable.jpg';" alt="">
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="widget-content-left">
+                                                                <div class="widget-heading">@ViewBag.advison</div>
+                                                                <div class="widget-subheading">Faculty Advisor</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </button>
+                                            </li>
+
+                                        </ul>
+
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="mbg-3 alert alert-info alert-dismissible fade show mt-1" role="alert" ng-if="comm.length==0">
+                            Sorry !! No Communication Details Found
+                        </div>
+                    }
+                }
+
+               
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    app.filter('unique', function () {
+        return function (items, filterOn) {
+            if (filterOn === false) {
+                return items;
+            }
+            if ((filterOn || angular.isUndefined(filterOn)) && angular.isArray(items)) {
+                var hashCheck = {}, newItems = [];
+
+                var extractValueToCompare = function (item) {
+                    if (angular.isObject(item) && angular.isString(filterOn)) {
+                        return item[filterOn];
+                    } else {
+                        return item;
+                    }
+                };
+
+                angular.forEach(items, function (item) {
+                    var valueToCheck, isDuplicate = false;
+
+                    for (var i = 0; i < newItems.length; i++) {
+                        if (angular.equals(extractValueToCompare(newItems[i]), extractValueToCompare(item))) {
+                            isDuplicate = true;
+                            break;
+                        }
+                    }
+                    if (!isDuplicate) {
+                        newItems.push(item);
+                    }
+                });
+                items = newItems;
+            }
+            return items;
+        };
+    });
+    app.controller("commCtrl", function ($scope, myService) {
+
+        $scope.comm = [];
+        $scope.Load = function () {
+            var Path = "/MyAccount/Communication";
+            var noP = "";
+            var getData = myService.UserLogin(noP, Path);
+            getData.then(function success(d) {
+                $scope.comm = d.data;
+            }, function error(d) {
+                console.log("Error in AdvisorCommunication -> Load Function");
+            });
+
+            $("#load").hide();
+        }
+        $scope.Load();
+
+        $scope.send = function () {
+            if ($("#txt_msg").val() != "" && $("#txt_msg").val() != " ") {
+                var Path = "/MyAccount/SendMessage";
+                var noP = { text: $("#txt_msg").val() };
+                var getData = myService.UserLogin(noP, Path);
+                getData.then(function success(d) {
+                    $scope.comm = d.data;
+                    if (d.data === "ok") {
+                        $("#txt_msg").val("");
+                        $scope.Load();
+                    }
+                }, function error(d) {
+                    console.log("Error in AdvisorCommunication -> send Function");
+                });
+            }
+        }
+    })
+</script>
+
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>

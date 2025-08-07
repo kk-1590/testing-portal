@@ -1,0 +1,1481 @@
+﻿
+@{
+    ViewBag.Title = "MyProfile";
+}
+
+<link href="~/Content/mycss.css" rel="stylesheet" />
+<link href="~/assets/bootstrap-datepicker/bootstrap-datepicker.min.css" rel="stylesheet" />
+<link href="~/assets/bootstrap-daterangepicker/daterangepicker.css" rel="stylesheet" />
+<div ng-controller="ProfileCtrl" ng-cloak>
+    <ul class="body-tabs body-tabs-layout tabs-animated body-tabs-animated nav" ng-init="isVisible=false">
+        
+        <li class="nav-item">
+            <a role="tab" class="nav-link active" id="tab-1" data-toggle="tab" href="#tab-content-1">
+                <span>Personal Details</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a role="tab" class="nav-link" id="tab-2" data-toggle="tab" href="#tab-content-2">
+                <span>Communication Details</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a role="tab" class="nav-link" id="tab-3" data-toggle="tab" ng-click="LoadEducation()" href="#tab-content-3">
+                <span>Educational Details</span>
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a role="tab" class="nav-link" id="tab-5" data-toggle="tab" ng-click="LoadSibling()" href="#tab-content-4">
+                <span>Sibling Details</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a role="tab" class="nav-link" id="tab-6" data-toggle="tab" ng-click="LoadDocument()" href="#tab-content-5">
+                <span>My Documents</span>
+               
+            </a>
+        </li>
+    </ul>
+    <div class="tab-content">
+        
+        <div class="tab-pane tabs-animation active" id="tab-content-1" role="tabpanel">
+            <div class="row hide">
+                <div class="col-md-12">
+                    <div class="main-card mb-3 card">
+                        <div class="card-body">
+
+                            <div class="row">
+                                <div class="col-md-6 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <label for="exampleEmail" class="">Course Details</label>
+                                        <input name="email" id="txt_course" ng-model="ngcourse" ng-value="blist[0].Course" placeholder="Course Details" type="text" class="form-control disable">
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <label for="exampleEmail" class="">University Roll No.</label>
+                                        <input name="RollNo" id="txt_rollno" ng-model="ngrollno" placeholder="Roll-Number" ng-value="blist[0].RollNo" type="text" class="form-control disable">
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <label for="exampleEmail" class="">Name</label>
+                                        <input name="name" id="txt_name" ng-model="ngname" ng-value="blist[0].Name" placeholder="Name" type="text" class="form-control disable">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <label for="dob" class="">Date Of Birth</label>
+                                        <input name="dob" id="txt_dob" ng-model="ngcourse" ng-value="blist[0].DOB" placeholder="Date Of Birth" type="text" class="form-control disable">
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <label for="Gender" class="">Gender</label>
+                                        <div class="row ml-1">
+                                            <div class="col-md-6">
+                                                <div class="custom-control custom-radio">
+                                                    <input type="radio" class="custom-control-input" ng-disabled="true" id="Male" ng-checked="blist[0].Gender=='MALE'" name="gender">
+                                                    <label class="custom-control-label" for="Male">Male</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="custom-control custom-radio">
+                                                    <input type="radio" class="custom-control-input disable" id="Female" ng-disabled="true" name="gender" ng-checked="blist[0].Gender=='FEMALE'">
+                                                    <label class="custom-control-label" for="Female">Female</label>
+                                                </div>
+                                                
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-sm-12 col-xl-4">
+                                    <div class="position-relative form-group">
+                                        <label for="exampleEmail" class="">Mobile( <span class="text-success">Student</span> )</label>
+                                        <input name="mobile" id="txt_mobiles" ng-model="ngmobiles" ng-value="blist[0].SMobile" placeholder="Mobile" type="text" class="form-control disable">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="position-relative form-group">
+                                        <label for="exampleEmail" class="">Adhar Number</label>
+                                        <input name="email" id="txt_course" ng-model="ngcourse" ng-value="blist[0].Adhar" placeholder="Course Details" type="text" class="form-control disable">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="position-relative form-group">
+                                        <label for="exampleEmail" class="">Official Email</label>
+                                        <input name="RollNo" id="txt_offemail" ng-model="ngoEmail" ng-value="blist[0].SOemail" placeholder="Official Email" type="text" class="form-control disable">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="position-relative form-group">
+                                        <label for="exampleEmail" class="">Personal Email</label>
+                                        <input name="name" id="txt_peremail" ng-model="ngPerEmail" ng-value="blist[0].SPemail" placeholder="Personal Email" type="text" class="form-control disable">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="position-relative form-group">
+                                        <label for="exampleEmail" class="">Category</label>
+                                        <input name="email" id="txt_Category" ng-model="ngCategory" ng-value="blist[0].Category" placeholder="Category" type="text" class="form-control disable">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="position-relative form-group">
+                                        <label for="exampleEmail" class="">Library Code</label>
+                                        <input name="RollNo" id="txt_rollno" ng-model="ngrollno"  ng-value="blist[0].Other" type="text" class="form-control disable">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="position-relative form-group">
+                                        <label for="exampleEmail" class="">Father Name</label>
+                                        <input name="name" id="txt_Fname" ng-model="ngFname" placeholder="Father's Name" ng-value="blist[0].FName" type="text" class="form-control disable">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="position-relative form-group">
+                                        <label for="exampleEmail" class="">Father's Occupation</label>
+                                        <input name="email" id="txt_FOccupation" ng-model="ngFOccupation" ng-value="blist[0].FOccupation" placeholder="Father's Occupation" type="text" class="form-control disable">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="position-relative form-group">
+                                        <label for="exampleEmail" class="">Father's Qualifation</label>
+                                        <input name="RollNo" id="txt_FQua" ng-model="ngFQual" ng-value="blist[0].FQualifation" placeholder="Father's Qualifation" type="text" class="form-control disable">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="position-relative form-group">
+                                        <label for="exampleEmail" class="">Father's Email</label>
+                                        <input name="name" id="txt_Femail" ng-model="ngFemail" ng-value="blist[0].FEmail" placeholder="Father's Email" type="text" class="form-control disable">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="position-relative form-group">
+                                        <label for="exampleEmail" class="">Contact No ( <span class="text-success">Father</span>  )</label>
+                                        <input name="name" id="txt_Father" ng-model="ngMFather" ng-value="blist[0].FMobile" placeholder="Father's Contact No" type="text" class="form-control disable">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="position-relative form-group">
+                                        <label for="exampleEmail" class="">Mother's Name</label>
+                                        <input name="email" id="txt_MName" ng-model="ngMName" ng-value="blist[0].MName" placeholder="Mother's Occupation" type="text" class="form-control disable">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="position-relative form-group">
+                                        <label for="exampleEmail" class="">Mother's Qualifation</label>
+                                        <input name="RollNo" id="txt_MQua" ng-model="ngMQual" ng-value="blist[0].MQualifation" placeholder="Mother's Qualifation" type="text" class="form-control disable">
+                                    </div>
+                                </div>
+                               
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="position-relative form-group">
+                                        <label for="exampleEmail" class="">Mother's Occupation</label>
+                                        <input name="name" id="txt_MOccupation" ng-model="ngMOccupation" ng-value="blist[0].MOccupation" placeholder="Mother's Email" type="text" class="form-control disable">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="position-relative form-group">
+                                        <label for="exampleEmail" class="">Mother's Email</label>
+                                        <input name="name" id="txt_MEmail" ng-model="ngMemail" ng-value="blist[0].MEmail" placeholder="Mother's Email" type="text" class="form-control disable">
+                                    </div>
+                                </div>
+                               @* <div class="col-md-4">
+                                <div class="position-relative form-group">
+                                    <label for="exampleEmail" class="">Letter Communication</label>
+                                    <div class="row ml-1">
+                                        <div class="col-md-3">
+                                            <div class="custom-control custom-radio">
+                                                <input type="radio" class="custom-control-input" id="courier" name="customRadio1">
+                                                <label class="custom-control-label" for="courier">Courier</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="custom-control custom-radio">
+                                                <input type="radio" class="custom-control-input" id="Ordinary" name="customRadio1">
+                                                <label class="custom-control-label" for="Ordinary">Ordinary</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="custom-control custom-radio">
+                                                <input type="radio" class="custom-control-input" id="Both" name="customRadio1">
+                                                <label class="custom-control-label" for="Both">Both</label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>*@
+                            </div>
+                            <div class="row">
+                                
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-2">
+                <div class="card-header">
+                    <i class="header-icon lnr-user icon-gradient bg-malibu-beach"></i> Personal Details
+                </div>
+                <div class="card-body">
+
+                    <div class="row">
+
+                        <div class="col-md-4 text-bold">
+                            <div class="alert alert-info">
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <div class="pull-left">University Roll Number </div>
+
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="pull-left text-primary">@Session["Student_RNO"]</div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <div class="pull-left">Enrollment Number  </div>
+
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="pull-left text-primary">@Session["Student_ID"]</div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+                        @if (Session["Details"].ToString().Split('#')[2] != "PO")
+                        {
+                            <div class="col-md-4 text-bold">
+                                <div class="alert alert-info">
+                                    <div class="row">
+                                        <div class="col-md-5">
+                                            <div class="pull-left">Fortigate ID </div>
+                                        </div>
+                                        <div class="col-md-7">
+                                            <div class="pull-left" ng-class="{'text-danger':blist[0].FortigateId=='Not Found','text-primary':blist[0].FortigateId!='Not Found'}"><i class="fa fa-barcode"></i> {{blist[0].FortigateId}}</div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-5">
+                                            <div class="pull-left">Password  </div>
+                                        </div>
+                                        <div class="col-md-7">
+                                            <div class="pull-left" ng-class="{'text-danger':blist[0].FortigatePass=='Not Found','text-primary':blist[0].FortigatePass!='Not Found'}"><i class="fa fa-lock"></i> {{blist[0].FortigatePass}}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 text-bold">
+                                <div class="alert alert-info">
+                                    <div class="row">
+                                        <div class="col-md-3">
+                                            <div class="pull-left">Email</div>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <div class="pull-left" ng-class="{'text-danger':blist[0].Email=='Not Found','text-primary':blist[0].Email!='Not Found'}">{{blist[0].Email}}</div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-3">
+                                            <div class="pull-left">Password  </div>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <div class="pull-left" ng-class="{'text-danger':blist[0].EmailPass=='Not Found','text-primary':blist[0].EmailPass!='Not Found'}"><i class="fa fa-lock"></i> {{blist[0].EmailPass}}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                        
+                    </div>
+                    <div class="card-shadow-primary mb-2 card card-body card-border border-success">
+                        <div class="widget-content">
+                            <div class="widget-content-left">
+                                <div class="ribbon ribbon-bookmark  ribbon-success">My Details</div><br />
+                                <div class="row">
+                                    <div class="col-md-6 col-xl-6">
+                                        <div class="row">
+                                            <div class="col-md-1">
+
+                                            </div>
+                                            <div class="col-md-11">
+                                                <div class="widget"><span class="pull-left"><span class="lnr-user icon-gradient bg-plum-plate"></span><b> Name</b> : {{blist[0].Name}}</span></div>
+                                                <div class="widget-subheading"><i class="fa fa-birthday-cake icon-gradient bg-plum-plate"></i> <b> DOB</b> : {{blist[0].DOB}}</div>
+                                                <div class="widget-subheading"><span class="text-bold"><i class="fa fa-user-circle icon-gradient bg-plum-plate"></i> </span><b>Gender</b> : {{blist[0].Gender}}</div>
+                                                <div class="widget-subheading"><i class="fa fa-id-card icon-gradient bg-plum-plate"></i><b> Aadhar No</b> : {{blist[0].Adhar}}</div>
+                                                <div class="widget-subheading"><i class="fa fa-camera icon-gradient bg-plum-plate"></i><b> Category</b> : {{blist[0].Category}}</div>
+                                                <div class="widget-subheading"><i class="fa fa-envelope-open icon-gradient bg-plum-plate"></i><b> Personal Email</b> : {{blist[0].SPemail}} &nbsp; <i class="fa fa-edit text-danger" ng-init="flag2=false" ng-click="flag2=!flag2;"></i></div>
+                                                <div ng-show="flag2==true">
+                                                    <div class="input-group input-group-sm">
+                                                        <div class="input-group-prepend">
+                                                            <span class="input-group-text btn-gradient-success" id="basic-addon14"><i class="lnr-envelope"></i></span>
+                                                        </div>
+                                                        <input type="text" class="form-control" id="pemail" ng-model="pemail" style="width:100px" value="{{blist[0].SPemail}}" />&nbsp;
+                                                        <button type="button" class="btn btn-block btn-success btn-sm" style="width:70px" ng-click="EditContact(blist[0].SPemail,'Personal Email');">Update</button>
+                                                    </div>
+                                                </div>
+                                                <div class="widget-subheading"><i class="fa fa-tag icon-gradient bg-plum-plate"></i><b> ABC ID</b> : {{myabcid}} @*&nbsp; <i class="fa fa-edit text-danger" ng-init="flag5=false" ng-click="flag5=!flag5;"></i>*@</div>
+                                                @*<div ng-show="flag5==true">
+                                                    <div class="input-group input-group-sm">
+                                                        <div class="input-group-prepend">
+                                                            <span class="input-group-text btn-gradient-success" id="basic-addon14"><i class="lnr-bookmark"></i></span>
+                                                        </div>
+                                                        <input type="text" class="form-control" id="ABCID" ng-model="ABCID" style="width:100px" value="{{myabcid}}" />&nbsp;
+                                                        <button type="button" class="btn btn-block btn-success btn-sm" style="width:70px" ng-click="EditContact(myabcid,'ABC ID');">Update</button>
+                                                    </div>
+                                                </div>*@
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 col-xl-6">
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="widget"><span class="pull-left"><span class="fa fa-atom icon-gradient bg-plum-plate"></span><b> Univ. Roll</b> : {{blist[0].RollNo}}</span></div>
+                                                <div class="widget-subheading"><i class="fa fa-file-archive icon-gradient bg-plum-plate"></i><b> File No</b> : {{blist[0].FileNo}}</div>
+                                                <div class="widget-subheading"><i class="fa fa-couch icon-gradient bg-plum-plate"></i><b> Course</b> : {{blist[0].Course}}</div>
+                                                <div class="widget-subheading"><span class="text-bold"><i class="fa fa-code icon-gradient bg-plum-plate"></i> </span><b> Library Code</b> : {{blist[0].Other}}</div>
+                                                <div class="widget-subheading"><i class="fa fa-phone icon-gradient bg-plum-plate"></i><b> Contact No</b> : {{blist[0].SMobile}} @*&nbsp; <i class="fa fa-edit text-danger" ng-init="flag=false" ng-click="flag=!flag;"></i>*@</div>
+                                                <div ng-show="flag==true">
+                                                    @*<div class="input-group input-group-sm">
+                                            <div class="input-group-prepend">
+                                                <span class="input-group-text btn-gradient-success" id="basic-addon14"><i class="lnr-phone-handset"></i></span>
+                                            </div>
+                                            <input type="number" class="form-control" id="contact" ng-model="contact" style="width:100px" value="{{blist[0].SMobile}}" />&nbsp;
+                                            <button type="button" class="btn btn-block btn-success btn-sm" style="width:70px" ng-click="EditContact(blist[0].RollNo,'Contact No');">Update</button>
+                                        </div>*@
+                                                </div>
+
+                                                <div class="widget-subheading"><i class="fa fa-envelope-open-text icon-gradient bg-plum-plate"></i><b> Official Email</b> : {{blist[0].SOemail}}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-shadow-primary mb-2 card card-body card-border border-info">
+                        <div class="widget-content">
+                            <div class="widget-content-left">
+                                <div class="ribbon ribbon-bookmark  ribbon-info">Parents Details</div><br />
+                                <div class="row">
+                                    <div class="col-md-6 col-xl-6">
+                                        <div class="row">
+                                            <div class="col-md-1">
+
+                                            </div>
+                                            <div class="col-md-11">
+                                                <div class="widget"><span class="pull-left"><span class="lnr-user icon-gradient bg-plum-plate"></span><b> Father's Name</b> : {{blist[0].FName}}</span></div>
+                                                <div class="widget-subheading"><i class="fa fa-user-astronaut icon-gradient bg-plum-plate"></i> <b> Father's Occupation</b> : {{blist[0].FOccupation}}</div>
+                                                <div class="widget-subheading"><span class="text-bold"><i class="fa fa-graduation-cap icon-gradient bg-plum-plate"></i> </span><b> Father's Qualifation</b> : {{blist[0].FQualifation}}</div>
+                                                <div class="widget-subheading"><i class="fa fa-envelope icon-gradient bg-plum-plate"></i><b> Father's Email</b> : {{blist[0].FEmail}}</div>
+                                                <div class="widget-subheading"><i class="fa fa-phone icon-gradient bg-plum-plate"></i><b> Contact No ( Father )</b> : {{blist[0].FMobile}}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 col-xl-6">
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="widget"><span class="pull-left"><span class="fa fa-atom icon-gradient bg-plum-plate"></span><b> Mother's Name</b> : {{blist[0].MName}}</span></div>
+                                                <div class="widget-subheading"><span class="text-bold"><i class="fa fa-user-astronaut icon-gradient bg-plum-plate"></i> </span><b> Mother's Occupation</b> : {{blist[0].MOccupation}}</div>
+                                                <div class="widget-subheading"><i class="fa fa-graduation-cap icon-gradient bg-plum-plate"></i><b> Mother's Qualifation</b> : {{blist[0].MQualifation}}</div>
+                                                <div class="widget-subheading"><i class="fa fa-envelope-open-text icon-gradient bg-plum-plate"></i><b> Mother's Email</b> : {{blist[0].MEmail}}</div>
+                                                <div class="widget-subheading"><i class="fa fa-envelope-open-text icon-gradient bg-plum-plate"></i><b> Contact No ( Mother )</b> : {{blist[0].MMobile}}  &nbsp; <i class="fa fa-edit text-danger" ng-init="flagM=false" ng-click="flagM=!flagM;"></i></div>
+                                                <div ng-show="flagM==true">
+                                                    <div class="input-group input-group-sm">
+                                                    <div class="input-group-prepend">
+                                                        <span class="input-group-text btn-gradient-success" id="basic-addon14"><i class="lnr-phone-handset"></i></span>
+                                                    </div>
+                                                    <input type="number" class="form-control" id="mcontact" ng-model="mcontact" style="width:100px" value="{{blist[0].MMobile}}" />&nbsp;
+                                                    <button type="button" class="btn btn-block btn-success btn-sm" style="width:70px" ng-click="EditContact(blist[0].RollNo,'Mother Contact No');">Update</button>
+                                                </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="tab-pane tabs-animation fade" id="tab-content-2" role="tabpanel">
+            <div class="row hide">
+                <div class="col-md-6">
+                    <div class="main-card mb-3 card">
+                        <div class="card-body">
+                            <h5 class="card-title">Present Address</h5>
+
+                            <div class="position-relative form-group">
+                                <label for="Stream" class="">Address Line 1</label>
+                                <textarea rows="2" name="dob" id="txt_preadd1" ng-model="ngpreAdd1" ng-value="blist[0].CAddressL1"  placeholder="Address Line 1" type="text" class="form-control disable"></textarea>
+                            </div>
+
+
+                            <div class="position-relative form-group">
+                                <label for="Stream" class="">Post + Address Line2</label>
+                                <input name="dob" id="txt_preadd2" ng-model="ngpreAdd2" ng-value="blist[0].CAddressL2"  type="text" class="form-control disable">
+                            </div>
+
+
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="position-relative form-group">
+                                        <label for="Stream" class="">Tehsil/Adm. Divison</label>
+                                        <input name="dob" id="txt_pretehsil" ng-model="ngpretehsil" ng-value="blist[0].CTehsil" type="text" class="form-control disable">
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="position-relative form-group">
+                                        <label for="Stream" class="">Country</label>
+                                        <input name="dob" id="txt_precountry" ng-model="ngprecountry" type="text" ng-value="blist[0].CCountry"  class="form-control disable">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="position-relative form-group">
+                                        <label for="Stream" class="">State</label>
+                                        <input name="dob" id="txt_state" ng-model="ngprestate" placeholder="State" ng-value="blist[0].CState"  type="text" class="form-control disable">
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="position-relative form-group">
+                                        <label for="Stream" class="">District</label>
+                                        <input name="dob" id="txt_predistrict" ng-model="ngpredistrict" type="text" ng-value="blist[0].CDistrict"  class="form-control disable">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="position-relative form-group">
+                                        <label for="Stream" class="">PIN</label>
+                                        <input name="dob" id="txt_prepin" ng-model="ngprepin" type="text" ng-value="blist[0].CPin"  class="form-control disable">
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="position-relative form-group">
+                                        <label for="Stream" class="">Telephone</label>
+                                        <input name="dob" id="txt_preTelephone" ng-model="ngpredistrict" ng-value="blist[0].CTelephone"  type="text" class="form-control disable">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="main-card mb-3 card">
+                        <div class="card-body">
+                            <h5 class="card-title">Parmanent Address</h5>
+
+
+                            <div class="position-relative form-group">
+                                <label for="Stream" class="">Address Line 1</label>
+                                <textarea rows="2" name="dob" id="txt_preadd1" ng-model="ngpreAdd1" ng-value="blist[0].PAddressL1"  type="text" class="form-control disable"></textarea>
+                            </div>
+
+
+                            <div class="position-relative form-group">
+                                <label for="Stream" class="">Post + Address Line2</label>
+                                <input name="dob" id="txt_preadd2" ng-model="ngpreAdd2" type="text" ng-value="blist[0].PAddressL2"  class="form-control disable">
+                            </div>
+
+
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="position-relative form-group">
+                                        <label for="Stream" class="">Tehsil/Adm. Divison</label>
+                                        <input name="dob" id="txt_pretehsil" ng-model="ngpretehsil" ng-value="blist[0].PTehsil"  type="text" class="form-control disable">
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="position-relative form-group">
+                                        <label for="Stream" class="">Country</label>
+                                        <input name="dob" id="txt_precountry" ng-model="ngprecountry" ng-value="blist[0].PCountry"  type="text" class="form-control disable">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="position-relative form-group">
+                                        <label for="Stream" class="">State</label>
+                                        <input name="dob" id="txt_state" ng-model="ngprestate" ng-value="blist[0].PState"  placeholder="State" type="text" class="form-control disable">
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="position-relative form-group">
+                                        <label for="Stream" class="">District</label>
+                                        <input name="dob" id="txt_predistrict" ng-model="ngpredistrict" ng-value="blist[0].PDistrict"  type="text" class="form-control disable">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="position-relative form-group">
+                                        <label for="Stream" class="">PIN</label>
+                                        <input name="dob" id="txt_prepin" ng-model="ngprepin" ng-value="blist[0].PPin"  type="text" class="form-control disable">
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="position-relative form-group">
+                                        <label for="Stream" class="">Telephone</label>
+                                        <input name="dob" id="txt_preTelephone" ng-model="ngpredistrict" ng-value="blist[0].PTelephone"  type="text" class="form-control disable">
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row hide">
+                <div class="col-md-12">
+                    <div class="main-card mb-3 card">
+                        <div class="card-body">
+                            <h5 class="card-title">Emergency Contact Person's Details</h5>
+
+                            <div class="row">
+                                <div class="col-sm-3">
+                                    <div class="position-relative form-group">
+                                        <label for="Stream" class="">Person Name</label>
+                                        <input name="dob" id="txt_pename" placeholder="Person Name" ng-value="blist[0].EName"  type="text" class="form-control disable">
+                                    </div>
+                                </div>
+                                <div class="col-sm-3">
+                                    <div class="position-relative form-group">
+                                        <label for="Stream" class="">Relation</label>
+                                        <input name="dob" id="rela" placeholder="Relation with student's" ng-value="blist[0].ERelation"  type="text" class="form-control disable">
+                                    </div>
+                                </div>
+                           
+                                <div class="col-sm-3">
+                                    <div class="position-relative form-group">
+                                        <label for="Stream" class="">City</label>
+                                        <input name="dob" id="city" placeholder="City" ng-value="blist[0].ECity"  type="text" class="form-control disable">
+                                    </div>
+                                </div>
+                                <div class="col-sm-3">
+                                    <div class="position-relative form-group">
+                                        <label for="econtact" class="">Contact No</label>
+                                        <input name="dob" id="econtact" type="text" ng-value="blist[0].EContact"  class="form-control disable">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-2">
+                <div class="card-header">
+                    <i class="header-icon lnr-bookmark icon-gradient bg-malibu-beach"></i> Communication Details
+                </div>
+                <div class="card-body">
+                    <div class="card-shadow-primary mb-2 card card-body card-border border-success">
+                        <div class="widget-content">
+                            <div class="widget-content-left">
+                                <div class="ribbon ribbon-bookmark  ribbon-success">Present Address</div><br />
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="widget"><span class="pull-left"><span class="fa fa-address-book icon-gradient bg-plum-plate"></span><b> Address Line 1</b> : {{blist[0].CAddressL1}}</span></div>
+                                    </div>
+                                </div>
+                                <div class="row" ng-if="blist[0].CAddressL2!=''">
+                                    <div class="col-md-12">
+                                        <div class="widget"><span class="pull-left"><span class="fa fa-address-book icon-gradient bg-plum-plate"></span><b> Post + Address Line2</b> : {{blist[0].CAddressL2}}</span></div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 col-xl-4">
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="widget-subheading"><i class="fa fa-tag icon-gradient bg-plum-plate"></i> <b> Tehsil/Adm. Divison</b> : {{blist[0].CTehsil}}</div>
+                                                <div class="widget-subheading"><span class="text-bold"><i class="fa fa-map-marker-alt icon-gradient bg-plum-plate"></i> </span><b>District</b> : {{blist[0].CDistrict}}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 col-xl-4">
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="widget"><span class="pull-left"><span class="fa fa-map icon-gradient bg-plum-plate"></span><b> Country</b> : {{blist[0].CCountry}}</span></div>
+                                                <div class="widget-subheading"><i class="fa fa-map-pin icon-gradient bg-plum-plate"></i><b> PIN</b> : {{blist[0].CPin}}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 col-xl-4">
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="widget"><span class="pull-left"><span class="fa fa-charging-station icon-gradient bg-plum-plate"></span><b> State</b> : {{blist[0].CState}}</span></div>
+                                                <div class="widget-subheading"><i class="fa fa-telegram-plane icon-gradient bg-plum-plate"></i><b> Telephone</b> : {{blist[0].CTelephone}}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-shadow-primary mb-2 card card-body card-border border-info">
+                        <div class="widget-content">
+                            <div class="widget-content-left">
+                                <div class="ribbon ribbon-bookmark  ribbon-info">Parmanent Address</div><br />
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="widget"><span class="pull-left"><span class="fa fa-address-book icon-gradient bg-plum-plate"></span><b> Address Line 1</b> : {{blist[0].PAddressL1}}</span></div>
+                                    </div>
+                                </div>
+                                <div class="row" ng-if="blist[0].PAddressL2!=''">
+                                    <div class="col-md-12">
+                                        <div class="widget"><span class="pull-left"><span class="fa fa-address-book icon-gradient bg-plum-plate"></span><b> Post + Address Line2</b> : {{blist[0].PAddressL2}}</span></div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 col-xl-4">
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="widget-subheading"><i class="fa fa-tag icon-gradient bg-plum-plate"></i> <b> Tehsil/Adm. Divison</b> : {{blist[0].PTehsil}}</div>
+                                                <div class="widget-subheading"><span class="text-bold"><i class="fa fa-map-marker-alt icon-gradient bg-plum-plate"></i> </span><b>District</b> : {{blist[0].PDistrict}}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 col-xl-4">
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="widget"><span class="pull-left"><span class="fa fa-map icon-gradient bg-plum-plate"></span><b> Country</b> : {{blist[0].PCountry}}</span></div>
+                                                <div class="widget-subheading"><i class="fa fa-map-pin icon-gradient bg-plum-plate"></i><b> PIN</b> : {{blist[0].PPin}}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 col-xl-4">
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="widget"><span class="pull-left"><span class="fa fa-charging-station icon-gradient bg-plum-plate"></span><b> State</b> : {{blist[0].PState}}</span></div>
+                                                <div class="widget-subheading"><i class="fa fa-telegram-plane icon-gradient bg-plum-plate"></i><b> Telephone</b> : {{blist[0].PTelephone}}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-shadow-primary mb-2 card card-body card-border border-primary">
+                        <div class="widget-content">
+                            <div class="widget-content-left">
+                                <div class="ribbon ribbon-bookmark  ribbon-primary">Emergency Contact Person's Details</div><br />
+                                
+                                <div class="row">
+                                    <div class="col-md-6 col-xl-6">
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="widget-subheading"><i class="fa fa-user-check icon-gradient bg-plum-plate"></i> <b> Person Name</b> : {{blist[0].EName}}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 col-xl-6">
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="widget"><span class="pull-left"><span class="fa fa-user-cog icon-gradient bg-plum-plate"></span><b> Relation</b> : {{blist[0].ERelation}}</span></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    </div>
+                                <div class="row">
+                                    <div class="col-md-6 col-xl-6">
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="widget"><span class="pull-left"><span class="fa fa-building icon-gradient bg-plum-plate"></span><b> City</b> : {{blist[0].ECity}}</span></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 col-xl-6">
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="widget"><span class="pull-left"><span class="fa fa-phone icon-gradient bg-plum-plate"></span><b> Contact No</b> : {{blist[0].EContact}}</span></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+        <div class="tab-pane tabs-animation fade" id="tab-content-3" role="tabpanel">
+            <div class="row hide">
+
+                <div class="col-md-3">
+                    <div class="main-card mb-3 card">
+                        <div class="card-body">
+                            <h5 class="card-title">10th Standard</h5>
+                            <div class="position-relative form-group">
+                                <label for="Stream" class="">Stream</label>
+                                <input name="dob" id="txt_10Stream" ng-model="ngtenstream" ng-value="elist[0].StreamTen" placeholder="Stream" type="text" class="form-control disable">
+                            </div>
+                            <div class="position-relative form-group">
+                                <label for="dob" class="">Board/University</label>
+                                <input name="dob" id="txt_10Stream" ng-model="ngtenboard" ng-value="elist[0].Board10" placeholder="Board/University" type="text" class="form-control disable">
+                            </div>
+                            <div class="position-relative form-group">
+                                <label for="Year" class="">Passing Year</label>
+                                <input name="dob" id="txt_10Year" ng-model="ngtenYear" ng-value="elist[0].PassingYear10" placeholder="Year" type="text" class="form-control disable">
+                            </div>
+
+                            <div class="position-relative form-group"><label for="Subject" class="">Subject</label><textarea name="text" id="txt_subject" ng-value="elist[0].Subject10" class="form-control disable"></textarea></div>
+                            <div class="position-relative form-group">
+                                <label for="Year" class="">Maximum Marks</label>
+                                <input name="maxMarks" id="txt_10MMarks" ng-model="ngtenMaxMarks" ng-value="elist[0].MaxMarks10" placeholder="Maximum Marks" type="text" class="form-control disable">
+                            </div>
+                            <div class="position-relative form-group">
+                                <label for="Year" class="">Marks Obtain</label>
+                                <input name="MarkObtain" id="txt_10MarksO" ng-model="ngtenMObtain" ng-value="elist[0].MarkObtains10" placeholder="Marks Obtain" type="text" class="form-control disable">
+                            </div>
+                            <div class="position-relative form-group">
+                                <label for="Year" class="">Percentage(%)</label>
+                                <input name="Year" id="txt_10Year" ng-model="ngtenPercentage" placeholder="Percentage(%)" ng-value="elist[0].Percentage10" type="text" class="form-control disable">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="main-card mb-3 card">
+                        <div class="card-body">
+                            <h5 class="card-title">12th Standard</h5>
+                            <div class="position-relative form-group">
+                                <label for="Stream" class="">Stream</label>
+                                <input name="dob" id="txt_12Stream" ng-model="ngtwstream" ng-value="elist[0].Stream12" placeholder="Stream" type="text" class="form-control disable">
+                            </div>
+                            <div class="position-relative form-group">
+                                <label for="dob" class="">Board/University</label>
+                                <input name="dob" id="txt_12Stream" ng-model="ngtwboard" ng-value="elist[0].Board12" placeholder="Board/University" type="text" class="form-control disable">
+                            </div>
+                            <div class="position-relative form-group">
+                                <label for="Year" class="">Passing Year</label>
+                                <input name="dob" id="txt_12Year" ng-model="ngtwYear" ng-value="elist[0].PassingYear12" placeholder="Year" type="text" class="form-control disable">
+                            </div>
+
+                            <div class="position-relative form-group"><label for="Subject" class="">Subject</label>
+                            <textarea name="text" id="txt_subject" class="form-control disable" ng-value="elist[0].Subject12"></textarea></div>
+                            <div class="position-relative form-group">
+                                <label for="Year" class="">Maximum Marks</label>
+                                <input name="maxMarks" id="txt_12MMarks" ng-model="ngtwMaxMarks" ng-value="elist[0].MaxMarks12" placeholder="Maximum Marks" type="text" class="form-control disable">
+                            </div>
+                            <div class="position-relative form-group">
+                                <label for="Year" class="">Marks Obtain</label>
+                                <input name="MarkObtain" id="txt_12MarksO" ng-model="ngtwMObtain" ng-value="elist[0].MarkObtains12" placeholder="Marks Obtain" type="text" class="form-control disable">
+                            </div>
+                            <div class="position-relative form-group">
+                                <label for="Year" class="">Percentage(%)</label>
+                                <input name="Year" id="txt_12Year" ng-model="ngtwPercentage" ng-value="elist[0].Percentage12" placeholder="Percentage(%)" type="text" class="form-control disable">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="main-card mb-3 card">
+                        <div class="card-body">
+                            <h5 class="card-title">Under Graduation</h5>
+                            <div class="position-relative form-group">
+                                <label for="Stream" class="">Stream</label>
+                                <input name="dob" id="txt_graStream" ng-model="nggrastream" ng-value="elist[0].Stream13" placeholder="Stream" type="text" class="form-control disable">
+                            </div>
+                            <div class="position-relative form-group">
+                                <label for="dob" class="">Board/University</label>
+                                <input name="dob" id="txt_10Stream" ng-model="nggraboard" ng-value="elist[0].Board13" placeholder="Board/University" type="text" class="form-control disable">
+                            </div>
+                            <div class="position-relative form-group">
+                                <label for="Year" class="">Passing Year</label>
+                                <input name="dob" id="txt_graYear" ng-model="nggraYear" ng-value="elist[0].PassingYear13" placeholder="Year" type="text" class="form-control disable">
+                            </div>
+
+                            <div class="position-relative form-group"><label for="Subject" class="">Subject</label>
+                            <textarea name="text" id="txt_subject" ng-value="elist[0].Subject13" class="form-control disable"></textarea></div>
+                            <div class="position-relative form-group">
+                                <label for="Year" class="">Maximum Marks</label>
+                                <input name="maxMarks" id="txt_graMMarks" ng-model="nggraMaxMarks" ng-value="elist[0].MaxMarks13" placeholder="Maximum Marks" type="text" class="form-control disable">
+                            </div>
+                            <div class="position-relative form-group">
+                                <label for="Year" class="">Marks Obtain</label>
+                                <input name="MarkObtain" id="txt_10MarksO" ng-model="nggraMObtain" ng-value="elist[0].MarkObtains13" placeholder="Marks Obtain" type="text" class="form-control disable">
+                            </div>
+                            <div class="position-relative form-group">
+                                <label for="Year" class="">Percentage(%)</label>
+                                <input name="Year" id="txt_graYear" ng-model="nggraPercentage" ng-value="elist[0].Subject13" placeholder="Percentage(%)" type="text" class="form-control disable">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="main-card mb-3 card">
+                        <div class="card-body">
+                            <h5 class="card-title">Post Graduate</h5>
+                            <div class="position-relative form-group">
+                                <label for="Stream" class="">Stream</label>
+                                <input name="dob" id="txt_postStream" ng-model="ngpoststream" ng-value="elist[0].Stream14" placeholder="Stream" type="text" class="form-control disable">
+                            </div>
+                            <div class="position-relative form-group">
+                                <label for="dob" class="">Board/University</label>
+                                <input name="dob" id="txt_postStream" ng-model="ngpostboard" ng-value="elist[0].Board14" placeholder="Board/University" type="text" class="form-control disable">
+                            </div>
+                            <div class="position-relative form-group">
+                                <label for="Year" class="">Passing Year</label>
+                                <input name="dob" id="txt_postYear" ng-model="ngpostYear" ng-value="elist[0].PassingYear14" placeholder="Year" type="text" class="form-control disable">
+                            </div>
+
+                            <div class="position-relative form-group"><label for="Subject" class="">Subject</label>
+                            <textarea name="text" id="txt_subject" ng-value="elist[0].Subject14" class="form-control disable"></textarea></div>
+                            <div class="position-relative form-group">
+                                <label for="Year" class="">Maximum Marks</label>
+                                <input name="maxMarks" id="txt_postMMarks" ng-model="ngpostMaxMarks" ng-value="elist[0].MaxMarks14" placeholder="Maximum Marks" type="text" class="form-control disable">
+                            </div>
+                            <div class="position-relative form-group">
+                                <label for="Year" class="">Marks Obtain</label>
+                                <input name="MarkObtain" id="txt_postMarksO" ng-model="ngpostMObtain" ng-value="elist[0].MarkObtains14" placeholder="Marks Obtain" type="text" class="form-control disable">
+                            </div>
+                            <div class="position-relative form-group">
+                                <label for="Year" class="">Percentage(%)</label>
+                                <input name="Year" id="txt_postYear" ng-model="ngpostPercentage" ng-value="elist[0].Percentage14" placeholder="Percentage(%)" type="text" class="form-control disable">
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="card">
+                <div class="card-header">
+                    <i class="lnr-graduation-hat header-icon icon-gradient bg-malibu-beach"></i> Educational Details
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="card-shadow-primary mb-2 card card-body card-border border-info">
+                                <div class="widget-content p-0">
+                                    <div class="">
+                                        <div class="widget-content-left">
+                                            <div class="ribbon ribbon-bookmark  ribbon-info">10 <sup>th</sup> Standard</div><br />
+                                            <div class="row mt-1">
+                                                <div class="col-lg-6 col-md-6">
+                                                    <div class="row">
+                                                        <div class="col-md-1">
+
+                                                        </div>
+                                                        <div class="col-md-11">
+                                                            <div class="widget"><span class="pull-left"><span class="lnr-cart icon-gradient bg-plum-plate"></span> Stream : {{elist[0].StreamTen}}</span></div>
+                                                            <div class="widget-subheading"><i class="lnr-sun icon-gradient bg-plum-plate"></i> Board/University : {{elist[0].Board10}}</div>
+                                                            <div class="widget-subheading"><span class="text-bold"><i class="lnr-flag icon-gradient bg-plum-plate"></i> </span> Roll No : {{elist[0].Rno10==''?'NA':elist[0].Rno10}}</div>
+                                                            <div class="widget-subheading"><span class="text-bold"><i class="lnr-calendar-full icon-gradient bg-plum-plate"></i> </span> Passing Year : {{elist[0].PassingYear10}}</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3 col-md-6">
+                                                    <label class="text-bold">Subjects : </label>
+                                                    {{elist[0].Subject10}}
+                                                </div>
+                                                <div class="col-lg-3 col-md-6">
+                                                    <div class="widget">
+                                                        <div class="row">
+                                                            <div class="col-md-12">
+                                                                Max Marks :
+                                                                <span class="badge badge-pill badge-focus btn-shadow-danger pull-right">{{elist[0].MaxMarks10}}</span>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row mt-1">
+                                                            <div class="col-md-12">
+                                                                Obtain :
+                                                                <span class="badge badge-pill badge-success btn-shadow-danger pull-right">{{elist[0].MarkObtains10}}</span>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row mt-1">
+                                                            <div class="col-md-12">
+                                                                Percentage(%) :
+                                                                <span class="badge badge-pill badge-secondary btn-shadow-danger pull-right">{{elist[0].Percentage10}}</span>
+                                                            </div>
+                                                            
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="row" ng-if="elist[0].Stream12!=''">
+                        <div class="col-md-12">
+                            <div class="card-shadow-primary mb-2 card card-body card-border border-info">
+                                <div class="widget-content p-0">
+                                    <div class="">
+                                        <div class="widget-content-left">
+                                            <div class="ribbon ribbon-bookmark  ribbon-info">12 <sup>th</sup> Standard</div><br />
+                                            <div class="row mt-1">
+                                                <div class="col-lg-6 col-md-6">
+                                                    <div class="row">
+                                                        <div class="col-md-1">
+
+                                                        </div>
+                                                        <div class="col-md-11">
+                                                            <div class="widget"><span class="pull-left"><span class="lnr-cart icon-gradient bg-plum-plate"></span> Stream : {{elist[0].Stream12}}</span></div>
+                                                            <div class="widget-subheading"><i class="lnr-sun icon-gradient bg-plum-plate"></i> Board/University : {{elist[0].Board12}}</div>
+                                                            <div class="widget-subheading"><span class="text-bold"><i class="lnr-flag icon-gradient bg-plum-plate"></i> </span> Roll No : {{elist[0].Rno12==''?'NA':elist[0].Rno12}}</div>
+                                                            <div class="widget-subheading"><span class="text-bold"><i class="lnr-calendar-full icon-gradient bg-plum-plate"></i> </span> Passing Year : {{elist[0].PassingYear12}}</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3 col-md-6">
+                                                    <label class="text-bold">Subjects : </label>
+                                                    {{elist[0].Subject12}}
+                                                </div>
+                                                <div class="col-lg-3 col-md-6">
+                                                    <div class="widget">
+                                                        <div class="row">
+                                                            <div class="col-md-12">
+                                                                Max Marks :
+                                                                <span class="badge badge-pill badge-focus btn-shadow-danger pull-right">{{elist[0].MaxMarks12}}</span>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row mt-1">
+                                                            <div class="col-md-12">
+                                                                Obtain :
+                                                                <span class="badge badge-pill badge-success btn-shadow-danger pull-right">{{elist[0].MarkObtains12}}</span>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row mt-1">
+                                                            <div class="col-md-12">
+                                                                Percentage(%) :
+                                                                <span class="badge badge-pill badge-secondary btn-shadow-danger pull-right">{{elist[0].Percentage12}}</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="row" ng-if="elist[0].Stream13!=''">
+                        <div class="col-md-12">
+                            <div class="card-shadow-primary mb-2 card card-body card-border border-info">
+                                <div class="widget-content p-0">
+                                    <div class="">
+                                        <div class="widget-content-left">
+                                            <div class="ribbon ribbon-bookmark  ribbon-info">Under Graduate</div><br />
+                                            <div class="row mt-1">
+                                                <div class="col-lg-6 col-md-6">
+                                                    <div class="row">
+                                                        <div class="col-md-1">
+
+                                                        </div>
+                                                        <div class="col-md-11">
+                                                            <div class="widget"><span class="pull-left"><span class="lnr-cart icon-gradient bg-plum-plate"></span> Stream : {{elist[0].Stream13}}</span></div>
+                                                            <div class="widget-subheading"><i class="lnr-sun icon-gradient bg-plum-plate"></i> Board/University : {{elist[0].Board13}}</div>
+                                                            <div class="widget-subheading"><span class="text-bold"><i class="lnr-flag icon-gradient bg-plum-plate"></i> </span> Roll No : {{elist[0].Rno13==''?'NA':elist[0].Rno13}}</div>
+                                                            <div class="widget-subheading"><span class="text-bold"><i class="lnr-calendar-full icon-gradient bg-plum-plate"></i> </span> Passing Year : {{elist[0].PassingYear13}}</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3 col-md-6">
+                                                    <label class="text-bold">Subjects : </label>
+                                                    {{elist[0].Subject13}}
+                                                </div>
+                                                <div class="col-lg-3 col-md-6">
+                                                    <div class="widget">
+                                                        <div class="row">
+                                                            <div class="col-md-12">
+                                                                Max Marks :
+                                                                <span class="badge badge-pill badge-focus btn-shadow-danger pull-right">{{elist[0].MaxMarks13}}</span>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row mt-1">
+                                                            <div class="col-md-12">
+                                                                Obtain :
+                                                                <span class="badge badge-pill badge-success btn-shadow-danger pull-right">{{elist[0].MarkObtains13}}</span>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row mt-1">
+                                                            <div class="col-md-12">
+                                                                Percentage(%) :
+                                                                <span class="badge badge-pill badge-secondary btn-shadow-danger pull-right">{{elist[0].Percentage13}}</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="row" ng-if="elist[0].Stream14!=''">
+                        <div class="col-md-12">
+                            <div class="card-shadow-primary mb-2 card card-body card-border border-info">
+                                <div class="widget-content p-0">
+                                    <div class="">
+                                        <div class="widget-content-left">
+                                            <div class="ribbon ribbon-bookmark  ribbon-info">Post Graduate</div><br />
+                                            <div class="row mt-1">
+                                                <div class="col-lg-6 col-md-6">
+                                                    <div class="row">
+                                                        <div class="col-md-1">
+
+                                                        </div>
+                                                        <div class="col-md-11">
+                                                            <div class="widget"><span class="pull-left"><span class="lnr-cart icon-gradient bg-plum-plate"></span> Stream : {{elist[0].Stream14}}</span></div>
+                                                            <div class="widget-subheading"><i class="lnr-sun icon-gradient bg-plum-plate"></i> Board/University : {{elist[0].Board14}}</div>
+                                                            <div class="widget-subheading"><span class="text-bold"><i class="lnr-flag icon-gradient bg-plum-plate"></i> </span> Roll No : {{elist[0].Rno14==''?'NA':elist[0].Rno14}}</div>
+                                                            <div class="widget-subheading"><span class="text-bold"><i class="lnr-calendar-full icon-gradient bg-plum-plate"></i> </span> Passing Year : {{elist[0].PassingYear14}}</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3 col-md-6">
+                                                    <label class="text-bold">Subjects : </label>
+                                                    {{elist[0].Subject14}}
+                                                </div>
+                                                <div class="col-lg-3 col-md-6">
+                                                    <div class="widget">
+                                                        <div class="row">
+                                                            <div class="col-md-12">
+                                                                Max Marks :
+                                                                <span class="badge badge-pill badge-focus btn-shadow-danger pull-right">{{elist[0].MaxMarks14}}</span>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row mt-1">
+                                                            <div class="col-md-12">
+                                                                Obtain :
+                                                                <span class="badge badge-pill badge-success btn-shadow-danger pull-right">{{elist[0].MarkObtains14}}</span>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row mt-1">
+                                                            <div class="col-md-12">
+                                                                Percentage(%) :
+                                                                <span class="badge badge-pill badge-secondary btn-shadow-danger pull-right">{{elist[0].Percentage14}}</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+
+        </div>
+        <div class="tab-pane tabs-animation fade" id="tab-content-4" role="tabpanel">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="main-card mb-3 card">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-2">
+                                    <label for="siblingdetails" style="font-weight:bold">Sibling Details</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="position-relative form-group">
+                                        <div>
+                                            <div class="custom-radio custom-control custom-control-inline">
+                                                <input type="radio" id="exampleCustomInline" class="custom-control-input" ng-checked="slist.length>0" name="sibling" ng-click="isVisible=true" >
+                                                <label class="custom-control-label" for="exampleCustomInline">
+                                                    Yes
+                                                </label>
+                                            </div>
+                                            <div class="custom-radio custom-control custom-control-inline">
+                                                <input type="radio" id="exampleCustomInline2" class="custom-control-input" ng-disabled="slist.length>0" name="sibling"  ng-click="isVisible=false">
+                                                <label class="custom-control-label" for="exampleCustomInline2">No</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="button" ng-show="isVisible==false && slist.length<=0"  value="Submit" class="btn-wide btn-shadow mt-1 btn btn-success pull-right" ng-click="submitSib()" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row" ng-show="isVisible==true || slist.length>0">
+                <div class="col-md-12">
+                    <div class="main-card mb-3 card">
+                        
+                            <div class="card-header-tab card-header font-icon-wrapper">
+                                <div class="card-header-title ml-2"><i class="pe-7s-plus icon-gradient bg-arielle-smile"></i>&nbsp;&nbsp; Add Sibling Details</div>
+                            </div>
+                        
+                        <div class="card-body">
+                            <form name="personForm" novalidate ng-submit="personForm.$valid && sendForm()">
+                                <div class="row">
+                                    <div class="col-md-2">
+                                        <div class="position-relative form-group">
+                                            <label for="exampleEmail" class="">Type</label>
+                                            <select id="txt_ngsibtype" ng-model="SData.Type" class="form-control" required>
+                                                <option value="Elder" label="Elder"></option>
+                                                <option value="Twins" label="Twins"></option>
+                                                <option value="Younger" label="Younger"></option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <div class="position-relative form-group">
+                                            <label for="exampleEmail" class="">Name</label>
+                                            <input id="txt_sibname" ng-model="SData.Name" placeholder="Name" type="text" class="form-control" required>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-2">
+                                        <div class="position-relative form-group">
+                                            <label for="exampleEmail" class="">Profile</label>
+                                            <select id="txt_sibprofile" ng-model="SData.Profile" class="form-control" ng-change="changeType($index)" required>
+                                                <option value="" label=""></option>
+                                                <option ng-repeat="item in Type" value="{{item}}">{{item}}</option>
+
+
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <div class="position-relative form-group">
+                                            <label for="exampleEmail" class="">Profile Type</label>
+                                            <select id="txt_sibtype1" ng-model="SData.ProfileType" class="form-control" required>
+                                                <option ng-repeat="item in StudenType" value="{{item}}">
+                                                    {{item}}
+                                                </option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+
+                                    <div class="col-md-2">
+                                        <div class="position-relative form-group">
+                                            <label for="exampleEmail" class="">Gender</label>
+                                            <select id="txt_ngsibgender" ng-model="SData.Gender" class="form-control" required>
+                                                <option value="MALE" label="MALE"></option>
+                                                <option value="FEMALE" label="FEMALE"></option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label for="exampleEmail" class="">Date Of Birth</label>
+                                        <div class="input-group">
+                                            <input type="text" id="sdob" ng-model="SData.DOB" autocomplete="off" data-autoclose="true" placeholder="mm/dd/yyyy" class="form-control">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text">
+                                                    <i class="fa fa-calendar-alt"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <div class="position-relative form-group">
+                                            <label for="exampleEmail" class="">Email</label>
+                                            <input type="email" name="input" id="txt_sibemail" ng-model="SData.Email" ng-pattern="emailFormat" placeholder="Email" class="form-control">
+                                            <span class="error text-danger" ng-show="personForm.input.$error.pattern">
+                                                Invalid Email !
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <div class="position-relative form-group">
+                                            <label for="exampleEmail" class="">Phone</label>
+                                            <input type="number" name="Phone" id="txt_sibphone" ng-model="SData.Phone" ng-pattern="ph_numbr" maxlength="10" autocomplete="off"  placeholder="Phone" class="form-control" />
+                                            <span class="error text-danger" ng-show="personForm.Phone.$dirty && personForm.Phone.$error.pattern"> Invalid Contact Number !</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <div class="position-relative form-group">
+                                            <label class="text-white">.</label><br />
+                                            <input type="Submit" class="btn-wide btn-shadow mt-1 btn btn-success pull-right" ng-disabled="personForm.$invalid" value="Add Sibling" ng-click="AddSibling()" />
+                                            @*ng-click="PlusButton()"*@
+                                            @*<span>{{msg}}</span>*@
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row" ng-show="slist.length>0" >
+                <div class="col-md-12">
+                    <div class="main-card mb-3 card">
+                        
+                            <div class="card-header-tab card-header font-icon-wrapper">
+                                <div class="card-header-title font-size-md text-capitalize font-weight-normal ml-2"><i class="pe-7s-album icon-gradient bg-arielle-smile"></i>&nbsp;&nbsp; Sibling Details</div>
+                            </div>
+                           
+                            <div class="card-body">
+                                <table class="mb-0 table table-responsive-lg">
+                                    <thead>
+                                        <tr>
+                                            <th>Type</th>
+                                            <th>Name</th>
+                                            <th>Gender</th>
+                                            <th>Profile</th>
+                                            <th>Type</th>
+                                            <th>D.O.B</th>
+                                            <th>Email</th>
+                                            <th>Phone</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr ng-repeat="x in slist">
+                                            <td>{{x.Type}}</td>
+                                            <td>{{x.Name}}</td>
+                                            <td>{{x.Gender}}</td>
+                                            <td>{{x.Profile}}</td>
+                                            <td>{{x.ProfileType}}</td>
+                                            <td>{{x.DOB | date:'dd.mm.yyyy'}}</td>
+                                            <td>{{x.Email}}</td>
+                                            <td>{{x.Phone}}</td>
+                                            <td title="Remove By Click ...">
+                                                <span style="cursor:pointer" ng-click="Remove(x.Id)">
+                                                    <i class="pe-7s-trash pe-1x text-danger"></i>
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                </div>
+            </div>
+        </div>
+        <div class="tab-pane tabs-animation fade" id="tab-content-5" role="tabpanel">
+                <div class="card mb-2">
+                    <div class="card-header">
+                        <i class="lnr-graduation-hat header-icon icon-gradient bg-malibu-beach"></i> My Documents
+                        <div class="spinner-border text-info pull-right" id="load"></div>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-12">
+
+
+                                <table class="table table-bordered table-responsive-sm" style="width:100%">
+                                    <tr class="bg-malibu-beach text-white text-center">
+                                        <th style="width:20px">SNo</th>
+                                        <th>Document Type</th>
+                                        <th style="width:110px">Doc.Category</th>
+                                        <th style="width:150px">Download/Upload</th>
+                                        @*<th style="width:80px">Upload On</th>*@
+                                        <th style="width:90px">Approved</th>
+                                        <th style="width:110px">Status</th>
+                                        <th style="width:30px"><i class="fa fa-trash"></i></th>
+                                    </tr>
+                                    <tr ng-repeat="x in docList" ng-class="{'blink':getHighlight(x.DOCNAME)!=0}">
+                                        <td align="center">{{$index+1}}</td>
+                                        <td>{{x.DOCNAME}}</td>
+                                        <td align="center">
+                                            <div class="input-group input-group-sm" ng-show="x.ID=='-1'">
+                                                <select id="type_{{$index}}">
+                                                    <option value=""></option>
+                                                    <option value="Photo State" ng-disabled="x.NoOption==1">Photo State</option>
+                                                    <option value="Internet Copy" ng-disabled="x.NoOption==1">Internet Copy</option>
+                                                    <option value="Original">Original</option>
+                                                </select>
+                                            </div>
+                                            <span ng-show="x.ID!='-1'" ng-class="{'text-danger':x.DOC!='Original','text-success':x.DOC=='Original'}">{{x.DOC}}</span>
+                                        </td>
+                                        <td>
+                                            <div class="row" ng-show="x.ID=='-1'">
+                                                <div class="col-md-8">
+                                                    <input ng-if="x.DOCTYPE!='PHOTO'" id="file_{{$index}}" type="file" accept="application/pdf" onchange="ValidateSize(this,'Other');" />
+                                                    <input ng-if="x.DOCTYPE=='PHOTO'" id="file_{{$index}}" type="file" accept=".jpg" onchange="ValidateSize(this,'PHOTO');" />
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <a class="badge bg-info text-white text-capitalize" style="cursor:pointer" ng-click="FileUploadToServer($index,x.DOCTYPE,x.DOCNAME,'original')" value="Upload">Upload</a>
+                                                </div>
+                                            </div>
+                                            <span ng-show="x.ID!='-1'" class="text-primary" style="cursor:pointer" ng-click="openP(x.DOCTYPE)"><u>Download </u> ({{x.UPLOADON}})</span>
+                                        </td>
+                                        @*<td align="center">{{x.UPLOADON}}</td>*@
+                                        <td align="center">{{x.APPON}}</td>
+                                        <td align="center"><span class="badge text-white text-capitalize" style="min-width:63px" ng-class="{'bg-warning':x.STATUS=='Not Approved','bg-success':x.STATUS=='Approved','bg-danger':x.STATUS=='Rejected','bg-primary':x.STATUS=='Pending','bg-info':x.STATUS=='Passed'}">{{x.STATUS}}</span></td>
+                                        <td align="center">
+                                            <i ng-show="x.STATUS=='Not Approved' && x.TYPE.split('#')[1]=='0'" class="fa fa-trash text-bold text-danger" style="cursor:pointer" ng-click="deleteDoc(x.DOCNAME,x.DOCTYPE,x.ID)"></i>
+                                        </td>
+                                    </tr>
+                                </table>
+                                <br />
+                                <center class="text-info text-bold">
+                                   Required Re-Upload {{docListRe.length>1?'Documents':'Document'}}  List (Previous Type : Internet Copy/Photo State)
+                                </center>
+                                <table class="table table-bordered table-responsive-sm" style="width:100%">
+                                    <tr class="bg-malibu-beach text-white text-center">
+                                        <th style="width:20px">SNo</th>
+                                        <th>Document Type</th>
+                                        <th style="width:110px">Prev.Category</th>
+                                        <th style="width:110px">Doc.Category</th>
+                                        <th style="width:150px">Download/Upload</th>
+                                        <th style="width:90px">Approved</th>
+                                        <th style="width:110px">Status</th>
+                                        @*<th style="width:30px"><i class="fa fa-trash"></i></th>*@
+                                    </tr>
+                                    <tr ng-repeat="x in docListRe">
+                                        <td align="center">{{$index+1}}</td>
+                                        <td>{{x.DOCNAME}}</td>
+                                        <td align="center" class="text-danger">{{x.DOC}}</td>
+                                        <td align="center">
+                                            <div class="input-group input-group-sm" ng-show="x.ID=='-1'">
+                                                <select id="type1_{{$index}}" ng-disabled="true">
+                                                    @*<option value=""></option>
+                                                    <option value="Photo State">Photo State</option>
+                                                    <option value="Internet Copy">Internet Copy</option>*@
+                                                    <option value="Original" ng-selected="true">Original</option>
+                                                </select>
+                                            </div>
+                                            <span ng-show="x.ID!='-1'">{{x.DOC}}</span>
+                                        </td>
+                                        <td>
+                                            <div class="row" ng-show="x.ID=='-1'">
+                                                <div class="col-md-8">
+                                                    <input ng-if="x.DOCTYPE!='PHOTO'" id="file1_{{$index}}" type="file" accept="application/pdf" onchange="ValidateSize(this,'Other');" />
+                                                    <input ng-if="x.DOCTYPE=='PHOTO'" id="file1_{{$index}}" type="file" accept=".jpg" onchange="ValidateSize(this,'PHOTO');" />
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <a class="badge bg-info text-white text-capitalize" style="cursor:pointer" ng-click="FileUploadToServerReUload($index,x.DOCTYPE,x.DOCNAME,'re-upload')" value="Upload">Upload</a>
+                                                </div>
+                                            </div>
+                                            <span ng-show="x.ID!='-1'" class="text-primary" style="cursor:pointer" ng-click="openP(x.DOCTYPE)"><u>Download </u> ({{x.UPLOADON}})</span>
+                                        </td>
+                                        <td align="center">{{x.APPON}}</td>
+                                        <td align="center"><span class="badge text-white text-capitalize" style="min-width:63px" ng-class="{'bg-warning':x.STATUS=='Not Approved','bg-success':x.STATUS=='Approved','bg-danger':x.STATUS=='Rejected','bg-primary':x.STATUS=='Pending','bg-info':x.STATUS=='Passed'}">{{x.STATUS}}</span></td>
+                                        @*<td align="center">
+                                            <i ng-show="x.STATUS=='Not Approved'" class="fa fa-trash text-bold text-danger" style="cursor:pointer" ng-click="deleteDoc(x.DOCNAME,x.DOCTYPE,x.ID)"></i>
+                                        </td>*@
+                                    </tr>
+                                </table>
+                                <br />
+                                <center class="text-danger text-bold">
+                                    Rejected Document List
+                                </center>
+                                <table class="table table-bordered table-responsive-sm" style="width:100%">
+
+                                    <tr class="bg-malibu-beach text-white text-center">
+                                        <th style="width:30px">SNo</th>
+                                        <th>Document Type</th>
+                                        <th style="width:135px">Uploaded On</th>
+                                        <th style="width:135px">Rejected On</th>
+                                        <th>Reason</th>
+                                    </tr>
+
+                                    <tr ng-repeat="x in docRej">
+                                        <td align="center">{{$index+1}}</td>
+                                        <td>{{x.Name}}</td>
+                                        <td align="center">{{x.Uon}}</td>
+                                        <td align="center">{{x.Ron}}</td>
+                                        <td>{{x.Comment}}</td>
+                                    </tr>
+                                    <tr ng-show="docRej.length==0">
+                                        <td colspan="5">
+                                            <div class="alert alert-danger">Sorry !! No Record Found ...</div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                        <input type="text" id="rno" value="@Session["Student_RNO"].ToString().Replace("-","_")" style="display:none" />
+                        <input type="text" id="refno" value="@Session["Doc_ID"].ToString()" style="display:none" />
+                        @*<div class="row">
+                <div class="col-md-4" ng-repeat="x in dlist" >
+                    <div class="mb-3 card card-body border border-info card-shadow-info">
+                        <div class="card-title text-capitalize" ><i class="fa fa-book"></i>&nbsp;{{x.Text}}</div>
+                        <div class="text-center">
+                            <a class="btn btn-success mt-2 text-white btn-flat btn-hover-shine" title="{{x.Text}}" ng-click="popup(x.Value)" ><i class="fa fa-file-pdf"></i> View Document</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>*@
+
+                    </div>
+                </div>
+            </div>
+        </div>
+</div>
+
+
+<script src="~/Scripts/jqueryLive.min.js"></script>
+<script src="~/assets/bootstrap-datepicker/bootstrap-datepicker.min.js"></script>
+<script src="~/assets/bootstrap-daterangepicker/daterangepicker.js"></script>
+
+<script src="~/Scripts/MyAngularScript/MyProfile.js?v7"></script>
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>
+<script>
+    var d_rangefrom_hostel = $('#sdob').datepicker({
+        toggleActive: true,
+        autoclose: true,
+        todayHighlight: true
+    });
+</script>

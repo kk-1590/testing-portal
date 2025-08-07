@@ -1,0 +1,194 @@
+﻿<link href="~/Content/mycss.css" rel="stylesheet" />
+<div ng-controller="aadharCtrl">
+
+    <div class="card mb-3" ng-cloak>
+        <div class="card-header-tab card-header">
+            <div class="card-header-title">
+                <i class="header-icon fa fa-book-reader icon-gradient bg-malibu-beach"> </i>
+                Aadhar Authentication
+            </div>
+
+        </div>
+        <div class="card-body">
+            <div ng-show="isValiadte=='N'">
+            <div class="row">
+                <div class="col-sm-12 col-md-3 col-xl-3 mb-1">
+                    <label>Aadhar Number</label>
+                    <div class="input-group input-group-sm">
+                        <input type="text" class="form-control" numbers-only id="aadhar" ng-model="bList[0].AadharNo" maxlength="12"  />
+                    </div>
+                </div>
+                <div class="col-sm-12 col-md-3 col-xl-3 mb-1">
+                    <label>Name</label>
+                    <div class="input-group input-group-sm">
+                        <input type="text" class="form-control" id="name" ng-model="bList[0].Name" ng-disabled="true"/>
+                    </div>
+                </div>
+                <div class="col-sm-12 col-md-3 col-xl-3 mb-1">
+                    <label>Date Of Birth</label>
+                    <div class="input-group input-group-sm">
+                        <input type="text" class="form-control" id="dob" ng-model="bList[0].DOBSHOW" ng-disabled="true"/>
+                    </div>
+                </div>
+                <div class="col-sm-12 col-md-3 col-xl-3 mb-1">
+                    <label>Gender</label>
+                    <div class="input-group input-group-sm">
+                        <input type="text" class="form-control" id="gender" ng-model="bList[0].Gender" ng-disabled="true"/>
+                    </div>
+                </div>
+            </div>
+            <div class="row pull-right">
+               
+                <div class="col-sm-12 col-md-12 col-xl-12 mt-3">
+
+                    <div class="input-group input-group-sm">
+                        <input type="button" value="Validate Aadhar Number" class="btn btn-sm btn-success pull-right" ng-click="ValidateAadharNo()" />
+                    </div>
+                </div>
+                
+            </div>
+          </div>
+            <div ng-show="isValiadte=='Y'">
+                <div class="alert alert-success">Congratulation, Aadhar Number Successfully Validate</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    app.directive('numbersOnly', function () {
+        return {
+            require: 'ngModel',
+            link: function (scope, element, attr, ngModelCtrl) {
+                function fromUser(text) {
+                    if (text) {
+                        var transformedInput = text.replace(/[^0-9]/g, '');
+
+                        if (transformedInput !== text) {
+                            ngModelCtrl.$setViewValue(transformedInput);
+                            ngModelCtrl.$render();
+                        }
+                        return transformedInput;
+                    }
+                    return '';
+                }
+                ngModelCtrl.$parsers.push(fromUser);
+            }
+        };
+    });
+    app.controller("aadharCtrl", function ($scope, myService) {
+
+        $scope.latitude = "";
+        $scope.longitude = "";
+
+        //if (navigator.geolocation) {
+        //    navigator.geolocation.getCurrentPosition(
+        //        function (position) {
+        //            var latitude = position.coords.latitude;
+        //            var longitude = position.coords.longitude;
+        //        },
+        //        function (error) {
+        //            $scope.latLongStatus = "Error: " + error.message;
+        //        }
+        //    );
+        //} else {
+        //    $scope.latLongStatus = "Geolocation is not supported by this browser.";
+        //}
+        $scope.isValiadte = 'N';
+        $scope.pagload = function () {
+            var P3 = "";
+            var Path = "/Home/GetAadharAuthBasic";
+            var getData3 = myService.UserLogin(P3, Path);
+            getData3.then(function success(d) {
+                if (d.data.Status == 'Success') {
+                    $scope.bList = d.data.list;
+                    $scope.bList[0].DOBSHOW =atob($scope.bList[0].DOB);
+                    $scope.bList[0].Name =atob($scope.bList[0].Name);
+                    $scope.bList[0].AadharNo = atob($scope.bList[0].AadharNo);
+                    $scope.bList[0].StudentId = atob($scope.bList[0].StudentId);
+                    $scope.bList[0].Gender = atob($scope.bList[0].Gender);
+                    $scope.bList[0].DOB = atob($scope.bList[0].DOB);
+                    $scope.bList[0].RollNo = atob($scope.bList[0].RollNo);
+                    $scope.isValiadte = d.data.isValiadte;
+                }
+                else {
+                    alert(d.data.Message);
+                }
+
+            }, function error(d) {
+                console.log("Error in Scholarship -> LoadAAdhar Function");
+            });
+        }
+        $scope.pagload();
+        $scope.ValidateAadharNo = function () {
+            if ($('#aadhar').val() == "" || $('#aadhar').val() == null) {
+                alert('Please Select Mention Your Aadhar Number');
+                $('#aadhar').focus();
+                return;
+            }
+            if ($('#aadhar').val().length != 12) {
+                alert('Please Select Mention Valid Aadhar Number');
+                $('#aadharNo').focus();
+                return;
+            }
+            if (confirm("Are you sure to validate this Aadhar Number ?")) {
+
+                var pam = {
+                    'AadharNo': btoa($scope.bList[0].AadharNo),
+                    'Name': btoa($scope.bList[0].Name),
+                    'StudentId': btoa($scope.bList[0].StudentId),
+                    'RollNo': btoa($scope.bList[0].RollNo),
+                    'Gender': btoa($scope.bList[0].Gender),
+                    'DOB': btoa($scope.bList[0].DOB),
+
+                };
+
+                var P3 = { 'aadhar': pam };
+
+                var Path = "/Home/ValidateAadharNumber";
+                var getData3 = myService.UserLogin(P3, Path);
+                getData3.then(function success(d) {
+                    if (d.data.Status == 'Success') {
+                        alert(atob(d.data.Message));
+                        console.log(atob(d.data.ExceptioMsg));
+                        $scope.pagload();
+                    }
+                    else {
+                        alert(atob(d.data.Message));
+                        console.log(atob(d.data.ExceptioMsg));
+                    }
+                }, function error(d) {
+                    console.log("Error in Scholarship -> SubmitScholarship Function");
+                });
+            }
+
+        }
+
+
+
+    });
+
+    function getLocation() {
+        var status = document.getElementById("status");
+
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+                function (position) {
+                    var latitude = position.coords.latitude;
+                    var longitude = position.coords.longitude;
+
+                    status.innerHTML = "Latitude: " + latitude + "<br>Longitude: " + longitude;
+
+
+                },
+                function (error) {
+                    status.innerHTML = "Error: " + error.message;
+                }
+            );
+        } else {
+            status.innerHTML = "Geolocation is not supported by this browser.";
+        }
+    }
+
+</script>
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>

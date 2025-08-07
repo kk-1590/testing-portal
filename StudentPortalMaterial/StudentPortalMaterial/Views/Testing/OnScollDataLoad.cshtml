@@ -1,0 +1,89 @@
+﻿
+@{
+    ViewBag.Title = "OnScollDataLoad";
+}
+
+<h2>OnScollDataLoad</h2>
+<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
+<div ng-controller="pageScroll">
+    
+   
+    @using (Html.BeginForm("Export", "Testing", FormMethod.Post))
+    {
+        <input type="hidden" name="GridHtml" />
+        <input type="submit" class="btn btn-success" id="btnSubmit" value="Export In Excel" />
+    }
+    <div id="Grid">
+        <table class="table table-active" style="border:1px solid black">
+            <tr>
+                <th style="background-color:aqua">Sno</th>
+                <th style="background-color:aqua">Roll</th>
+                <th style="background-color:aqua">Name</th>
+                <th style="background-color:aqua">Course</th>
+                <th style="background-color:aqua">Father's Name</th>
+            </tr>
+            <tr ng-repeat="x in mList track by $index">
+                <td><span id="id_{{Sno}}">{{$index+1}}</span></td>
+                <td>{{x.RollNo}}</td>
+                <td>{{x.Name}}</td>
+                <td>{{x.Course}}</td>
+                <td>{{x.FName}}</td>
+            </tr>
+        </table>
+        </div>
+        <div class="spinner-border text-info" id="load"></div>
+    </div>
+<script>
+    app.controller("pageScroll", function ($scope, myService) {
+        
+        var pageIndex = 1;
+        var pageCount=0;
+        $(window).scroll(function () {
+            if ($(window).scrollTop() == $(document).height() - $(window).height()) {
+                //alert(pageIndex + "/" + pageCount);
+                $("#load").show();
+                pageCount = pageIndex;
+                if (pageIndex != 1) {
+                    $scope.NoticeLoad();
+                }
+            }
+        });
+
+        $scope.mList = [];
+        $scope.mList2 = [];
+        $scope.NoticeLoad = function () {
+            pageIndex++;
+            if (pageIndex == 2 || pageIndex >= pageCount)
+            {
+                var Path = "/Testing/SearchDetails";
+                var User = {
+                    Text: pageIndex,
+                    Value: "10",
+                };
+                var getData = myService.UserLogin(User, Path);
+                getData.then(function success(d) {
+                    $scope.mList2 = d.data;
+                    $scope.mList = $scope.mList.concat($scope.mList2);
+                    //var elmnt = document.getElementById("id_" + $scope.mList[0].Sno);
+                    //elmnt.scrollIntoView();
+                    console.log($scope.mList2);
+                    $("#load").hide();
+                }, function error(d) {
+                    console.log("Error in Notice -> NoticeLoad Function");
+                });
+            }
+        }
+        $scope.NoticeLoad();
+         
+    });
+    $(function ()
+    {
+       
+        $("#btnSubmit").click(function ()
+        {
+            $("input[name='GridHtml']").val($("#Grid").html());
+        });
+    });
+</script>
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>
+

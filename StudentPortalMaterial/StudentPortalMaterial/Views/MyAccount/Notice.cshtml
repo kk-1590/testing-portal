@@ -1,0 +1,96 @@
+﻿
+@{
+    ViewBag.Title = "Notice";
+}
+
+<div class="card-hover-shadow-2x mb-3 card" ng-controller="noticeController">
+    <div class="card-header-tab card-header">
+        <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
+            <i class="header-icon lnr-lighter icon-gradient bg-amy-crisp"> </i>
+            My Notices
+        </div>
+    </div>
+    <div ng-cloak ng-if="val==true">
+        <div class="">
+            <div class="p-4" ng-if="mList.length>0">
+                <div class="vertical-time-simple vertical-without-time vertical-timeline vertical-timeline--animate vertical-timeline--one-column">
+                    <div class="vertical-timeline-item vertical-timeline-element" ng-class="{'dot-info':$index%2==0,'dot-success':$index%2!=0}" ng-repeat="x in mList">
+                        <div>
+                            <span class="vertical-timeline-element-icon bounce-in"></span>
+                            <div class="vertical-timeline-element-content bounce-in">
+                                <h4 class="timeline-title text-bold">
+                                    <span class="text-bold"> {{x.By}}</span>
+                                    <div ng-if="$index==0" class="badge badge-danger ml-2">NEW</div>
+                                </h4>
+                                <div class="main-card mb-3 card">
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item">
+                                            <div class="widget-content p-0">
+                                                <div class="widget-content-wrapper row form-group">
+
+                                                    @*<div class="widget-content-left col-md-1">
+                                                        <i class="rounded-circle fa fa-file-pdf" style="font-size:36px;color:red"></i>
+                                                    </div>*@
+                                                    <div class="widget-content-left col-md-8">
+                                                        <div class="widget-heading text-bold text-primary">{{x.Caption}}</div>
+                                                    </div>
+                                                    <div class="widget-content-right col-md-4" style="text-align:right">
+                                                        <span class="badge badge-pill badge-primary text-capitalize">{{x.Start}}</span>
+                                                    </div>
+                                                </div>
+                                                <hr />
+                                                <div class="widget-content-wrapper row">
+                                                    <div class="widget-content-left col-md-12">
+                                                        <div ng-bind-html="x.Message"></div>
+                                                    </div>
+                                                </div>
+                                                <div class="widget-content-wrapper row" ng-if="x.Pdf!='No'">
+                                                    <div class="col-md-12">
+                                                       <a href="{{x.Pdf}}" class="mb-2 mr-2 btn-transition btn btn-outline-warning btn-sm pull-right" target="_blank">Click To View Attachment</a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </li>
+
+                                    </ul>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="ps__rail-x" style="left: 0px; bottom: 0px;"><div class="ps__thumb-x" tabindex="0" style="left: 0px; width: 0px;"></div></div><div class="ps__rail-y" style="top: 0px; height: 400px; right: 0px;"><div class="ps__thumb-y" tabindex="0" style="top: 0px; height: 141px;"></div></div>
+
+            <div class="alert alert-danger bg-danger ng-scope ml-2 mr-2 mt-2" ng-if="mList.length==0">
+                <span class="text-white text-bold"> Sorry !! No Notification Found</span>
+            </div>
+        </div>
+    </div>
+    @*<div class="d-block text-center card-footer">
+        <button class="btn-shadow btn-wide btn-pill btn btn-focus">
+            <span class="badge badge-dot badge-dot-lg badge-warning badge-pulse">Badge</span>
+            View All Messages
+        </button>
+    </div>*@
+</div>
+
+<script>
+    app.controller("noticeController", function ($scope, myService) {
+        $scope.mList = [];
+        $scope.val = true;
+        $scope.NoticeLoad = function () {
+            var Path = "/MyAccount/LoadNotice";
+            var User = "";
+            var getData = myService.UserLogin(User, Path);
+            getData.then(function success(d) {
+                $scope.mList = d.data;
+            }, function error(d) {
+                console.log("Error in Notice -> NoticeLoad Function");
+            });
+        }
+        $scope.NoticeLoad();
+    });
+</script>
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>
+

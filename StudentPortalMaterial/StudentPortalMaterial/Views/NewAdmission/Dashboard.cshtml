@@ -1,0 +1,669 @@
+﻿
+@{
+    ViewBag.Title = "Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .apexcharts-toolbar {
+        display: none;
+    }
+
+    .modal-backdrop {
+        display: none;
+    }
+
+    /*@@media only screen and (max-width: 500px) {
+        #gg {
+            display:none
+        }
+    }*/
+    .player {
+        height: 120px;
+        padding: 3px;
+        border: 1px solid #16aaff;
+        border-radius: 10px;
+        box-shadow: 0 0 25px rgba(0, 0, 0, 0.1), 0 3px 3px rgba(0, 0, 0, 0.1);
+        position: relative;
+        overflow: hidden;
+        box-shadow: 5px 2px 5px 2px;
+        cursor: pointer;
+    }
+
+    .captionstyle {
+        padding: 0px;
+        position: absolute;
+        left: 0;
+        background: #16aaff;
+        color: white;
+        width: 100%;
+        text-align: center;
+        overflow: hidden;
+        line-height: 27px;
+    }
+</style>
+<script src="~/Scripts/jqueryLive.min.js"></script>
+<script src="~/assets/scripts/jquery.min.js"></script>
+<link href="~/Content/MycssF/font-awesome-animation.min.css" rel="stylesheet" />
+
+<center>
+    <div class="spinner-border text-info" role="status" id="load">
+        <span class="sr-only">Loading...</span>
+    </div>
+</center>
+<div ng-controller="homeIndexCntrl" ng-cloak>
+    <div class="row">
+        <div class="col-md-4 text-bold">
+            <div class="alert alert-info">
+                <div class="row">
+                    <div class="col-md-5">
+                        <div class="pull-left">University Roll</div>
+
+                    </div>
+                    <div class="col-md-7">
+                        <div class="pull-right text-primary">@Session["Student_RNO"]</div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="pull-left">Enrollment Number  </div>
+
+                    </div>
+                    <div class="col-md-4">
+                        <div class="pull-right text-primary">@Session["Student_ID"]</div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+        <div class="col-md-4 text-bold">
+            <div class="alert alert-info">
+                <div class="row">
+                    <div class="col-md-5">
+                        <div class="pull-left">Fortigate ID </div>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="pull-left" ng-class="{'text-danger':hlist[0].FID=='Not Found','text-primary':hlist[0].FID!='Not Found'}"><i class="fa fa-barcode"></i> {{hlist[0].FID}}</div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-5">
+                        <div class="pull-left">Password  </div>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="pull-left" ng-class="{'text-danger':hlist[0].FPASS=='Not Found','text-primary':hlist[0].FPASS!='Not Found'}"><i class="fa fa-lock"></i> {{hlist[0].FPASS}}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 text-bold">
+            <div class="alert alert-info">
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="pull-left">Email</div>
+                    </div>
+                    <div class="col-md-9">
+                        <div class="pull-left" ng-class="{'text-danger':hlist[0].Email=='Not Found','text-primary':hlist[0].Email!='Not Found'}">{{hlist[0].Email}}</div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="pull-left">Password  </div>
+                    </div>
+                    <div class="col-md-9">
+                        <div class="pull-left" ng-class="{'text-danger':hlist[0].EmailPass=='Not Found','text-primary':hlist[0].EmailPass!='Not Found'}"><i class="fa fa-lock"></i> {{hlist[0].EmailPass}}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row" ng-if="users.isValid">
+        <div class="col-md-6 col-lg-3">
+            <div class="card-shadow-primary mb-3 widget-chart widget-chart2 text-left card">
+                <div class="widget-content p-0 w-100">
+                    <div class="widget-content-outer">
+                        <div class="widget-content-wrapper">
+                            <div class="widget-content-left pr-2 fsize-1">
+                                <div class="widget-numbers mt-0 fsize-3" ng-class="{'text-danger':list[0].OverAllP<75,'text-success':list[0].OverAllP>=80,'text-primary':list[0].OverAllP>=75 && list[0].OverAllP<80}">{{overAllAP}}%</div>
+                            </div>
+                            <div class="widget-content-right w-100">
+                                <div class="progress-bar-xs progress">
+                                    <div class="progress-bar" ng-class="{'bg-danger':list[0].OverAllP<75,'bg-success':list[0].OverAllP>=80,'bg-primary':list[0].OverAllP>=75 && list[0].OverAllP<80}" role="progressbar" aria-valuenow="32" aria-valuemin="0" aria-valuemax="100" style="width: {{list[0].OverAllP}}%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="widget-content-left fsize-1">
+                            <div class="text-muted opacity-6">Attendance Percentage</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card-shadow-primary mb-2 widget-chart widget-chart2 text-left card">
+                <div class="widget-content p-0 w-100">
+                    <div class="widget-content-outer">
+                        <div class="widget-content-wrapper">
+                            <div class="widget-content-left pr-2 fsize-1 mt-1">
+                                <div class="widget-numbers mt-0 fsize-3" ng-class="{'text-danger':hlist[0].AssignmentPer<75,'text-success':hlist[0].AssignmentPer>=80,'text-primary':hlist[0].AssignmentPer>=75 && hlist[0].AssignmentPer<80}">{{hlist[0].AssignmentPer}}%</div>
+                            </div>
+                            <div class="widget-content-right w-100">
+                                <div class="progress-bar-xs progress">
+                                    <div class="progress-bar" ng-class="{'bg-danger':hlist[0].AssignmentPer<75,'bg-success':hlist[0].AssignmentPer>=80,'bg-primary':hlist[0].AssignmentPer>=75 && hlist[0].AssignmentPer<80}" role="progressbar" aria-valuenow="32" aria-valuemin="0" aria-valuemax="100" style="width: {{hlist[0].AssignmentPer}}%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="widget-content-left fsize-1">
+                            <div class="text-muted opacity-6">Assignment : {{hlist[0].AssignmentSubmited}} / {{hlist[0].AssignmentTotal}}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="card-shadow-primary mb-2 widget-chart widget-chart2 text-left card">
+                <div class="widget-content p-0 w-100">
+                    <div class="widget-content-outer">
+                        <div class="widget-content-wrapper">
+                            <div class="widget-content-left pr-2 fsize-1">
+                                <div class="widget-numbers mt-0 fsize-3" ng-class="{'text-danger':hlist[0].ExperimentsPer<75,'text-success':hlist[0].ExperimentsPer>=80,'text-primary':hlist[0].ExperimentsPer>=75 && hlist[0].ExperimentsPer<80}">{{hlist[0].ExperimentsPer}}%</div>
+                            </div>
+                            <div class="widget-content-right w-100">
+                                <div class="progress-bar-xs progress">
+                                    <div class="progress-bar" ng-class="{'bg-danger':hlist[0].ExperimentsPer<75,'bg-success':hlist[0].ExperimentsPer>=80,'bg-primary':hlist[0].ExperimentsPer>=75 && hlist[0].ExperimentsPer<80}" role="progressbar" aria-valuenow="32" aria-valuemin="0" aria-valuemax="100" style="width: {{hlist[0].ExperimentsPer}}%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="widget-content-left fsize-1">
+                            <div class="text-muted opacity-6">Experiments : {{hlist[0].ExperimentsSubmited}} / {{hlist[0].ExperimentsToatl}}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card-shadow-primary mb-2 widget-chart widget-chart2 text-left card">
+                <div class="widget-content p-0 w-100">
+                    <div class="widget-content-outer">
+                        <div class="widget-content-wrapper">
+                            <div class="widget-content-left pr-2 fsize-1 mt-1">
+                                <div class="widget-numbers mt-0 fsize-3" ng-class="{'text-danger':hlist[0].CPI<40,'text-success':hlist[0].CPI>=65,'text-primary':hlist[0].CPI>=40 && hlist[0].CPI<65}">{{hlist[0].CPI=='NA'?'NA' :(hlist[0].CPI | number : 2)}}%</div>
+                            </div>
+                            <div class="widget-content-right w-100">
+                                <div class="progress-bar-xs progress">
+                                    <div class="progress-bar" ng-class="{'bg-danger':hlist[0].CPI<40,'bg-success':hlist[0].CPI>=65,'bg-primary':hlist[0].CPI>=40 && hlist[0].CPI<65}" role="progressbar" aria-valuenow="32" aria-valuemin="0" aria-valuemax="100" style="width: {{hlist[0].CPI | number : 2}}%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="widget-content-left fsize-1">
+                            <div class="text-muted opacity-6">Result Percentage</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    @if (Session["Details"].ToString().Split('#')[2] != "PO")
+    {
+        <div class="mb-3 card">
+            <div class="card-header-tab card-header-tab-animation card-header" id="gg">
+
+                <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
+                    <i class="header-icon lnr-cloud-download icon-gradient bg-happy-itmeo"> </i>
+                    Attendance
+                </div>
+                <ul class="nav">
+                    <li class="nav-item"><a data-toggle="tab" href="#tab-eg1" class="active nav-link">Academic Attendance</a></li>
+                    <li class="nav-item" style="display:none"><a data-toggle="tab" href="#tab-eg2" class="nav-link" ng-click="LoadPrep()"> Emersion Attendance</a></li>
+                </ul>
+
+
+
+            </div>
+            <div class="p-0 card-body">
+
+                <div class="tab-content">
+                    <div class="tab-pane active show" id="tab-eg1" role="tabpanel">
+
+                        <div class="row">
+                            <div class="col-md-6" ng-show="list.length>0">
+                                <div id="perChart"></div>
+                            </div>
+                            <div class="col-md-6">
+                                @*<div style="vertical-align:middle" id="overAllG"></div>*@
+                                <div class="mt-1 mr-2 mr-2 scroll-area-md" ng-cloak ng-if="users.isValid">
+                                    <div class="scrollbar-container ps--active-y">
+                                        <div class="card">
+                                            <div class="card-header text-capitalize">
+                                                Today's Timetable
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="main-card mb-2 card" ng-repeat="x in timetable">
+                                                    <div class="no-gutters row" ng-class="{'blink':x.InLec=='Yes'}">
+                                                        <div class="col-md-6 col-sm-4 col-xl-4">
+                                                            <div class="widget-content">
+                                                                <div class="widget-content-wrapper">
+                                                                    <div class="widget-content-right ml-0 mr-3">
+                                                                        <div class="widget-numbers text-primary">{{x.LecNo}}</div>
+                                                                    </div>
+                                                                    <div class="widget-content-left">
+                                                                        <div class="widget-heading hide">{{x.SuName | TitleCase}}</div>
+                                                                        <div class="widget-subheading" data-toggle="tooltip" title="{{x.SuName | TitleCase}}" data-placement="bottom">
+                                                                            <span class="text-info">{{x.SuCode}}</span> | {{x.LecType=='Lec'?'Lecture':x.LecType }}
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-6 col-sm-4 col-xl-3">
+                                                            <div class="widget-content">
+                                                                <div class="widget-content-wrapper">
+                                                                    <div class="widget-content-left">
+                                                                        <div class="widget-heading text-primary" data-toggle="tooltip" title="{{x.EmpName | TitleCase}}" data-placement="bottom">{{x.LecTime}}</div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                        <div class="col-md-6 col-sm-4 col-xl-5 mt-1">
+                                                            <div class="widget-content">
+                                                                <div class="widget-content-wrapper">
+                                                                    <div class="widget-content-left" title="Mode : {{x.Mode}}">
+                                                                        <div class="widget-heading">{{x.Building}}</div>
+                                                                        <div class="widget-subheading">{{x.RoomNo}} </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+
+                                                <div class="mbg-3 alert alert-info alert-dismissible fade show mt-1" role="alert" ng-if="timetable.length==0">
+                                                    Sorry !! No Timetable Found
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane" id="tab-eg2" role="tabpanel">
+                        <center>
+                            <h5><span class="text-center text-bold text-primary mt-3">Emersion Details</span></h5>
+                        </center>
+                        <div class="m-2 spinner-border text-info" id="loadPrep" style="display:none"></div>
+                        <div class="mbg-3 ml-2 mr-2 alert alert-info alert-dismissible fade show mt-3" role="alert" ng-if="lprep.length==0">
+                            <span class="pr-2">
+                                <i class="fa fa-question-circle"></i>
+                            </span>
+                            Sorry !! No Emersion Attendance Record Found
+                        </div>
+                        <div class="mt-2">
+                            <div class="col-md-12" ng-repeat="x in lprep" ng-init="prIndex=$index">
+                                <div class="card-shadow-primary mb-2 card card-body card-border border-info">
+
+                                    <div class="widget-content p-0">
+                                        <div class="">
+                                            <div class="widget-content-left">
+                                                <div class="row">
+                                                    <div class="col-md-4">
+                                                        <div class="row">
+                                                            <div class="col-md-2">
+                                                                <div class="widget-content-left mr-3">
+                                                                    <img width="42" height="42" class="rounded-circle" ng-src="{{x.ImgUrl}}" onerror="this.src = '../assets/images/avatars/noPhotoAvailable.jpg';" alt="">
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-10">
+                                                                <div class="widget"><span class="pull-left"><span class="lnr-book icon-gradient bg-plum-plate"></span> {{x.SuCode}} </span><span class="small pull-right"> <span class="text-bold">Credit : {{x.Credit}}</span></span></div><br />
+                                                                <div class="widget-subheading"><i class="lnr-sun icon-gradient bg-plum-plate"></i> {{x.SubName}}</div>
+                                                                <div class="widget-subheading"><span class="text-bold"><i class="lnr-user icon-gradient bg-plum-plate"></i> </span> {{x.EmpName}}</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-2">
+                                                        <div class="row">
+                                                            <div class="col-md-12">
+                                                                <span style="font-size:larger !important;font-weight:bold" ng-class="{'text-danger':x.Per<75,'text-success':x.Per>=80,'text-primary':x.Per>=75 && x.Per<80}">{{x.Per}}%</span>
+                                                            </div>
+                                                            <div class="col-md-12 mb-2">
+                                                                <div class="progress-bar-xs progress-bar-animated-alt progress">
+                                                                    <div class="progress-bar" ng-class="{'bg-danger':x.Per<75,'bg-success':x.Per>=80,'bg-primary':x.Per>=75 && x.Per<80}" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" style="width: {{x.Per}}%;"></div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4 mb-1">
+                                                        <div class="widget"> Held : <span class="badge badge-pill badge-focus btn-shadow-danger">{{x.Held}}</span> Attend : <span class="badge badge-pill badge-success btn-shadow-danger">{{x.Attend}}</span> </div>
+                                                    </div>
+                                                    <div class="col-md-2 mt-2" ng-init="tog=true">
+                                                        <button type="button" data-toggle="collapse" ng-class="{'btn-danger':tog==false}" href="#collapseExample123{{$index}}" ng-click="tog=!tog;LoadPrepAttendance(x.Register,prIndex)" class="btn btn-info collapsed pull-right mb-1" aria-expanded="false"><i ng-class="{'lnr-plus-circle':tog==true, 'lnr-circle-minus':tog==false}"></i> {{tog==true?'Attendance':'Hide'}}</button>
+
+                                                    </div>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                    <div ng-show="tog==false">
+                                        <table class="table table-bordered table-hover mt-2" width="100%">
+                                            <tr class="bg-arielle-smile text-white">
+                                                <td style="width:20px">Sno</td>
+                                                <td>Date</td>
+                                                <td style="width:60px">Status</td>
+                                            </tr>
+                                            <tr ng-repeat="x in prepAtt[prIndex]">
+                                                <td align="center">{{$index+1}}</td>
+                                                <td>{{x.date}}</td>
+                                                <td align="center">
+                                                    <span class="badge" ng-class="{'badge-success':x.status!='0','badge-danger':x.status=='0'}">{{x.weight=='1'?'':x.status}}&nbsp;{{x.status=='0'?'A':'P'}}</span>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+        <center>
+            <h5 ng-show="list.length>0"><span class="text-center text-bold text-primary mt-3">Academic Details</span></h5>
+        </center>
+        <div class="row" ng-cloak ng-if="users.isValid">
+            <div class="row col-md-12 mb-4 pb-4 mainAcedemicCardsrow">
+                <div class="col-sm-6 col-md-5 col-lg-3 col-xl-2 mb-4" ng-repeat="x in list" ng-init="pIndex=$index;openSubjectDetails($index,x,pIndex,'New Student')">
+                    <div class="card-shadow-primary mb-2 card card-body" style="padding:1rem;">
+                        <div class="widget-content p-0">
+                            <div class="">
+                                <a href="" style="text-decoration:unset; color:unset;" id="query_{{$index}}">
+                                    <div class="widget-content-left">
+                                        <div class="row">
+                                            <div class="col-md-12">                                                
+                                                    <div class="col-md-12">
+                                                        <div class="widget"><span class="pull-left"><span class="lnr-book icon-gradient bg-plum-plate"></span> {{x.SuCode}} ({{x.SuType}})</span>@*<span class="small pull-right"> <span class="text-bold">Credit : {{x.Credit}}</span></span>*@</div>
+                                                        <div class="widget-subheading" style=" white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="{{x.SuName}}"><i class="lnr-sun icon-gradient bg-plum-plate"></i> {{x.SuName}}</div>
+                                                        @*<div class="widget-subheading"><span class="text-bold"><i class="lnr-user icon-gradient bg-plum-plate"></i> </span> {{x.EmpName}}</div>*@
+                                                    </div>
+                                                
+                                            </div>
+                                            
+                                            
+                                                <div class="col-md-12">
+                                                    <span style="font-size:larger !important;font-weight:bold" ng-class="{'text-danger':x.AttPer<75,'text-success':x.AttPer>=80,'text-primary':x.AttPer>=75 && x.AttPer<80}">{{x.AttPer}}%</span>
+                                                </div>
+                                                <div class="col-md-12 mb-2">
+                                                    <div class="progress-bar-xs progress-bar-animated-alt progress">
+                                                        <div class="progress-bar" ng-class="{'bg-danger':x.AttPer<75,'bg-success':x.AttPer>=80,'bg-primary':x.AttPer>=75 && x.AttPer<80}" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" style="width: {{x.AttPer}}%;"></div>
+                                                    </div>
+                                                </div>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>            
+        </div>
+    }
+
+    <div class="mb-2" ng-cloak id="progress">
+        <div class="row">
+            <div class="col-md-6 mt-1">
+                <div class="main-card card">
+                    <div class="card-header">
+                        <i class="header-icon pe-7s-graph1 icon-gradient btn-gradient-success"> </i>Progress
+                        <div class="btn-actions-pane-right">
+                            <div class="btn-group-sm nav btn-group" role="group">
+                                <a data-toggle="tab" href="#tab-eg2-0" class="btn-shadow active btn btn-alternate ">CPI Progress</a>
+                                <a data-toggle="tab" href="#tab-eg2-1" class="btn-shadow btn btn-alternate " ng-click="SPIprogress();">SPI Progress</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="tab-content">
+                            <div class="tab-pane show active" id="tab-eg2-0" role="tabpanel">
+                                <table class="table table-striped table-bordered table-hover">
+                                    <thead>
+                                        <tr class="bg-success text-white">
+                                            <th style="width:25px" align="center">#</th>
+                                            <th align="center">Semester</th>
+                                            <th align="center" style="width:50px">CPI</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr ng-repeat="x in cpiProgress">
+                                            <td align="center">{{$index+1}}</td>
+                                            <td align="center">{{x.Sem}} &nbsp; <i class="fa" ng-class="{'fa-arrow-down text-danger':x.Up=='down','fa-arrow-up text-success':x.Up=='up'}"></i></td>
+                                            <td align="center"><span class="badge badge-pill badge-primary">{{x.CPI}}</span> </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="tab-pane show" id="tab-eg2-1" role="tabpanel">
+                                <table class="table table-striped table-bordered table-hover">
+                                    <thead>
+                                        <tr class="bg-success text-white">
+                                            <th style="width:25px" align="center">#</th>
+                                            <th align="center">Semester</th>
+                                            <th align="center" style="width:50px">SPI</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr ng-repeat="x in spiProgress">
+                                            <td align="center">{{$index+1}}</td>
+                                            <td align="center">{{x.Sem}} &nbsp; <i class="fa" ng-class="{'fa-arrow-down text-danger':x.Up=='down','fa-arrow-up text-success':x.Up=='up'}"></i></td>
+                                            <td align="center"><span class="badge badge-pill badge-primary">{{x.CPI}}</span> </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="main-card card mt-1">
+                    <div class="card-header">
+                        <i class="header-icon pe-7s-graph3 icon-gradient btn-gradient-success"> </i>Rank
+                        <div class="btn-actions-pane-right">
+                            <div class="btn-group-sm nav btn-group" role="group">
+                                <a data-toggle="tab" href="#tab-eg3-0" ng-click="GetRank('Branch');" class="btn-shadow active btn btn-alternate ">Branch</a>
+                                <a data-toggle="tab" href="#tab-eg3-1" ng-click="GetRank('Course');" class="btn-shadow btn btn-alternate">Course</a>
+                                <a data-toggle="tab" href="#tab-eg3-2" ng-click="GetRank('University');" class="btn-shadow btn btn-alternate">University</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="tab-content">
+                            <div class="tab-pane show active" id="tab-eg3-0" role="tabpanel">
+                                <table class="table table-striped table-bordered table-hover">
+                                    <thead>
+                                        <tr class="bg-success text-white">
+                                            <th style="width:25px" align="center">#</th>
+                                            <th align="center">Semester</th>
+                                            <th align="center" style="width:80px">Total Stu.</th>
+                                            <th align="center" style="width:60px">Rank(Branch)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr ng-repeat="x in RankList">
+                                            <td align="center">{{$index+1}}</td>
+                                            <td align="center">{{x.Sem}} &nbsp; <i class="fa" ng-class="{'fa-arrow-down text-danger':x.Up=='down','fa-arrow-up text-success':x.Up=='up'}"></i></td>
+                                            <td align="center"><span class="badge badge-pill badge-warning">{{x.TotalStu}}</span> </td>
+                                            <td align="center"><span class="badge badge-pill badge-success">{{x.Rank}}</span> </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="tab-pane show" id="tab-eg3-1" role="tabpanel">
+                                <table class="table table-striped table-bordered table-hover">
+                                    <thead>
+                                        <tr class="bg-success text-white">
+                                            <th align="center" style="width:25px">#</th>
+                                            <th align="center">Semester</th>
+                                            <th align="center" style="width:80px">Total Stu.</th>
+                                            <th align="center" style="width:60px">Rank(Course)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr ng-repeat="x in RankList">
+                                            <td align="center">{{$index+1}}</td>
+                                            <td align="center">{{x.Sem}} &nbsp; <i class="fa" ng-class="{'fa-arrow-down text-danger':x.Up=='down','fa-arrow-up text-success':x.Up=='up'}"></i></td>
+                                            <td align="center"><span class="badge badge-pill badge-warning">{{x.TotalStu}}</span> </td>
+                                            <td align="center"><span class="badge badge-pill badge-success">{{x.Rank}}</span> </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="tab-pane show" id="tab-eg3-2" role="tabpanel">
+                                <table class="table table-striped table-bordered table-hover">
+                                    <thead>
+                                        <tr class="bg-success text-white">
+                                            <th align="center" style="width:25px">#</th>
+                                            <th align="center">Semester</th>
+                                            <th align="center" style="width:80px">Total Stu.</th>
+                                            <th align="center" style="width:60px">Rank(Univ.)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr ng-repeat="x in RankList">
+                                            <td align="center">{{$index+1}}</td>
+                                            <td align="center">{{x.Sem}} &nbsp; <i class="fa" ng-class="{'fa-arrow-down text-danger':x.Up=='down','fa-arrow-up text-success':x.Up=='up'}"></i></td>
+                                            <td align="center"><span class="badge badge-pill badge-warning">{{x.TotalStu}}</span> </td>
+                                            <td align="center"><span class="badge badge-pill badge-success">{{x.Rank}}</span> </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+@section MyModal
+    {
+    <div ng-controller="playVideo">
+        <div id="myModalVideo" class="modal fade" role="dialog" data-backdrop="static" data-keyboard="false" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+
+                <!-- Modal content-->
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title"><i class="fa fa-video"></i> Video Notes</h4>
+                        <button type="button" class="close" data-dismiss="modal" ng-click="closeVideo()">&times;</button>
+                    </div>
+                    <div class="modal-body" ng-if="play==true">
+                        <video controls autoplay style="width:100%;height:400px" onerror="failed(event)">
+                            <source src="{{vl}}" type="video/mp4" />
+                        </video>
+
+                        @*<iframe width="100%" height="400px"
+                            src="{{vl}}" frameborder="1" allow="accelerometer; autoplay *; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>*@
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-danger btn-sm" data-dismiss="modal" ng-click="closeVideo()">Close</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+}
+
+
+<script src="~/Scripts/ApexChartLib/mainlib.js"></script>
+<script src="~/Scripts/MyAngularScript/HomeIndexj.js?v1"></script>
+<script>
+
+    app.controller("playVideo", function ($scope,$sce, myService, videoService, $rootScope)
+    {
+
+        $scope.trustSrc = function (src)
+        {
+            return $sce.trustAsResourceUrl(src);
+        }
+        $scope.vl = "";
+        $scope.ext = "";
+        $scope.play = false;
+        $rootScope.$on("MyFunction", function ()
+        {
+            $scope.vl = $scope.trustSrc(videoService.link);
+            $scope.ext = $scope.trustSrc(videoService.extension);
+            $scope.play = true;
+        });
+        $scope.closeVideo = function ()
+        {
+            $scope.play = false;
+            $scope.vl = "";
+            $scope.ext = "";
+        }
+    });
+    function failed(e)
+    {
+        // video playback failed - show a message saying why
+        switch (e.target.error.code)
+        {
+            case e.target.error.MEDIA_ERR_ABORTED:
+                alert('You aborted the video playback.');
+                break;
+            case e.target.error.MEDIA_ERR_NETWORK:
+                alert('A network error caused the video download to fail part-way.');
+                break;
+            case e.target.error.MEDIA_ERR_DECODE:
+                alert('The video playback was aborted due to a corruption problem or because the video used features your browser did not support.');
+                break;
+            case e.target.error.MEDIA_ERR_SRC_NOT_SUPPORTED:
+                alert('The video could not be loaded, either because the server or network failed or because the format is not supported.');
+                break;
+            default:
+                alert('An unknown error occurred.');
+                break;
+        }
+    }
+
+
+</script>
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>
+<script src="~/Scripts/MyAngularScript/MyPopup.js"></script>
+
+<script>
+    function ValidateSize(file) {
+
+        var fileName = document.getElementById(file.id).value.toLowerCase();
+        if (!fileName.endsWith('.pdf')) {
+            alert('Please upload pdf file only.');
+            $(file).val('');
+            return false;
+        }
+            var FileSize = file.files[0].size / 1024 / 1024; // in MB
+            if (FileSize > 10) {
+                alert('Your File Should Not Larger Than 10 MB');
+                $(file).val('');
+                return false;
+            }
+        }
+</script>
+

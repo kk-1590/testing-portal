@@ -1,0 +1,59 @@
+/* Basic styling */
+/* Draw the lines */
+.jOrgChart .line {
+  height                : 20px;
+  width                 : 2px;
+}
+
+.jOrgChart .down {
+  background-color 		: #079a58;	
+  margin 				: 0px auto;
+}
+
+.jOrgChart .top {
+  border-top          : 1px solid #079a58;
+}
+
+.jOrgChart .left {
+  border-right          : 1px solid #079a58;
+}
+
+.jOrgChart .right {
+  border-left           : 1px solid #079a58;
+}
+
+.jOrgChart table
+{
+     width:100%;
+}
+
+/* node cell */
+.jOrgChart td {
+  text-align            : center;
+  vertical-align        : top;
+  padding               : 0;
+}
+
+/* The node */
+.jOrgChart .node 
+{
+    text-align:center !important;
+  /*background-color 		: #35363B;*/
+  display               : inline-block;
+  /*-=width                 : 96px;*/
+  /*height                : 60px;*/
+  z-index 				: 10;
+  margin               : 0 2px;
+  /*padding-left:50px;*/
+}
+
+/* jQuery drag 'n drop */
+
+.drag-active {
+  border-style			: dotted !important;
+}
+
+.drop-hover {
+  border-style			: solid !important;
+  border-color 			: #E05E00 !important;
+}

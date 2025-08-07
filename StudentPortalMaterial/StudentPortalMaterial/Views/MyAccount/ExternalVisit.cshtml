@@ -1,0 +1,398 @@
+﻿
+@{
+    ViewBag.Title = "ExternalVisit";
+}
+<link href="~/Content/mycss.css" rel="stylesheet" />
+<link href="~/assets/clockpicker/dist/jquery-clockpicker.min.css" rel="stylesheet" />
+<link href="~/assets/bootstrap-datepicker/bootstrap-datepicker.min.css" rel="stylesheet" />
+<link href="~/assets/bootstrap-daterangepicker/daterangepicker.css" rel="stylesheet" />
+<div ng-controller="extController" ng-cloak>
+    <div class="card mb-2">
+        <div class="card-header text-capitalize">
+            <i class="header-icon icon-gradient bg-malibu-beach lnr-earth"></i> External Visit
+            <div class="btn-actions-pane-right">
+                <div role="group" class="btn-group-sm nav btn-group">
+                    <a data-toggle="tab" href="#tab-eg1-0" class="btn-shadow active btn btn-primary">External Visit</a>
+                    <a data-toggle="tab" href="#tab-eg1-1" id="second" class="btn-shadow  btn btn-primary">Visit Details</a>
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="tab-content">
+                <div class="tab-pane active" id="tab-eg1-0" role="tabpanel">
+                    <div class="row">
+                        <div class="col-sm-12 col-md-6 col-xl-4">
+                            <label>Type Of Visit<span class="text-danger">*</span></label>
+                            <select class="form-control" id="type">
+                                <option value=""></option>
+                                <option ng-repeat="x in type" value="{{x}}">{{x}}</option>
+                            </select>
+                        </div>
+                        <div class="col-sm-12 col-md-6 col-xl-4">
+                            <label>Place Of Visit<span class="text-danger">*</span></label>
+                            <select class="form-control" ng-model="place" id="place">
+                                <option value=""></option>
+                                <option ng-repeat="x in city" value="{{x}}">{{x}}</option>
+                            </select>
+                        </div>
+                        <div class="col-sm-12 col-md-6 col-xl-4">
+                            <label>Date Of Event<span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="edate" />
+                        </div>
+                    </div>
+                    <div class="row mt-1">
+                        <div class="col-md-12">
+                            <label>Complete Visiting Address<span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="address" />
+                        </div>
+                    </div>
+                    <div class="row mt-1">
+                        <div class="col-sm-12 col-md-6 col-xl-4">
+                            <label>External Contact Person's Name<span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="extPname" />
+                        </div>
+                        <div class="col-sm-12 col-md-6 col-xl-4">
+                            <label>External Contact Person's Contact No<span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="extPcontact" ng-pattern-restrict="^[0-9]*$" maxlength="10" />
+                        </div>
+                        <div class="col-sm-12 col-md-6 col-xl-4">
+                            <label>Supporting Document<span class="text-danger">*(pdf)</span></label>
+                            <input type="file" class="form-control input-sm bg-primary text-white" id="doc" accept="application/pdf" onchange="ValidateSize(this)" />
+                        </div>
+                    </div>
+                    <div class="row mt-1">
+                        <div class="col-sm-12 col-md-6 col-xl-4">
+                            <label class="text-primary"> Is Academic Leave Required </label>
+                            <div class="row">
+
+                                <div class="col-md-6">
+                                    <div class="custom-control custom-radio">
+                                        <input type="radio" class="custom-control-input" id="no" name="gender" onchange="radioChange('1'); return false;" checked="checked" value="1">
+                                        <label class="custom-control-label" for="no">No</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="custom-control custom-radio">
+                                        <input type="radio" class="custom-control-input" id="yes" name="gender" value="2" onchange="radioChange('2'); return false;">
+                                        <label class="custom-control-label" for="yes">Yes</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-12 col-md-12 col-xl-8 hide" id="range">
+                            <label>Leave Date<span class="text-danger">*</span></label>
+                            <div class="input-daterange input-group" id="date-range">
+                                <input type="text" readonly="readonly" id="myfrom" placeholder="Start Date" class="form-control" name="start" />
+                                <span id="to" class="input-group-addon bg-primary b-0 date-range-mid text-white" style="line-height:35px !important">&nbsp; To &nbsp;</span>
+                                <input type="text" readonly="readonly" id="myto" placeholder="End Date" class="form-control" name="end" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mt-1">
+                        <div class="col-sm-12 col-md-6 col-xl-6">
+                            <label>Internal Contact Person<span class="text-danger">*</span></label>
+
+                            <select class="multiselect-dropdown form-control" id="recomended">
+                                <option value=""></option>
+                                <optgroup label="Internal Contact Person">
+                                    <option ng-repeat="x in emp" value="{{x.Value}}">{{x.Text}}</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                        <div class="col-sm-12 col-md-6 col-xl-6">
+                            <label>Approved By<span class="text-danger">*</span> </label>
+                            <select class="form-control" id="approved">
+                                <option value=""></option>
+                                <optgroup label="Approved By">
+                                    <option ng-repeat="x in emp" value="{{x.Value}}">{{x.Text}}</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row mt-3">
+                        <div class="col-md-12">
+                            <input type="button" class="btn-sm btn-wide btn btn-shadow-success btn-success pull-right" ng-click="Submit()" value="Submit" />
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane" id="tab-eg1-1" role="tabpanel">
+                    <div class="card-shadow-primary mb-2 card card-body" ng-repeat="x in mlist">
+                        <div class="widget-content">
+                            <div class="widget-content-left">
+                                <div style="display:flex"> <div class="ribbon ribbon-bookmark  ribbon-info">{{x.Type}}</div> </div>
+                                <br />
+                                <div class="row">
+                                    <div class="col-md-6 col-xl-6">
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="widget"><span class="pull-left"><span class="fa fa-location-arrow icon-gradient bg-plum-plate"></span><b> Event City</b> : {{x.City}}</span> <span ng-if="x.AcademicLeaveReq=='Yes'" class="text-primary">(Leave : {{x.DateFrom}} - {{x.DateTo}})</span> </div><br />
+                                                <div class="widget-subheading"><i class="fa fa-user icon-gradient bg-plum-plate"></i> <b> External Person</b> : {{x.ExternalPersonName}}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 col-xl-6">
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="widget"><span clas="pull-left"><span class="fa fa-calendar-check icon-gradient bg-plum-plate"></span><b> Event On</b> : {{x.EventDate}}</span> <span style="cursor:pointer" ng-click="printP(x.Att)"><i class="text-danger fa fa-file-pdf fa-1x"></i></span></div>
+                                                <div class="widget-subheading"><i class="fa fa-phone icon-gradient bg-plum-plate"></i><b> External Contact</b> : {{x.ExternalPersonContact}}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 col-xl-6">
+                                        <div class="widget-subheading" ng-class="{'text-danger':x.RecomendedStatus=='Pending','text-success':x.RecomendedStatus=='Approved'}"><i class="fa fa-user icon-gradient bg-plum-plate"></i><b> Recommended Status</b> : {{x.RecomendedStatus}} <span ng-if="x.RecomendedStatus=='Approved'">[{{x.RecomendedOn}}]</span></div>
+                                    </div>
+                                    <div class="col-md-6 col-xl-6">
+                                        <div class="widget-subheading" ng-class="{'text-danger':x.ApprovedStatus=='Pending','text-success':x.ApprovedStatus=='Approved'}"><i class="fa fa-user icon-gradient bg-plum-plate"></i><b> Approve Status</b> : {{x.ApprovedStatus}} <span ng-if="x.ApprovedStatus=='Approved'">[{{x.ApprovedOn}}]</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="alert alert-primary" role="alert" ng-if="mlist.length==0">
+                        Sorry !! No Record Found
+                    </div>
+                   </div>
+                </div>
+            </div>
+    </div>
+    
+</div>
+
+<script src="~/Scripts/jqueryLive.min.js"></script>
+<script src="~/assets/clockpicker/dist/jquery-clockpicker.min.js"></script>
+<script src="~/assets/bootstrap-datepicker/bootstrap-datepicker.min.js"></script>
+<script src="~/assets/bootstrap-daterangepicker/daterangepicker.js"></script>
+
+<script>
+    app.controller("extController", function ($scope, myService) {
+        $scope.type = [];
+        $scope.emp = [];
+        $scope.city = [];
+        $scope.mlist = [];
+        
+        var User = "";
+        var Path = "/MyAccount/ExternalVBasic";
+        var getData = myService.UserLogin(User, Path);
+        getData.then(function (d) {
+            $scope.type = d.data.typel;
+            $scope.emp = d.data.empl;
+            $scope.city= d.data.cityl;
+        });
+        $scope.LoadG = function () {
+            var User = "";
+            var Path = "/MyAccount/GetExternalVisitDetails";
+            var getData = myService.UserLogin(User, Path);
+            getData.then(function (d) {
+                $scope.mlist = d.data;
+            });
+        }
+        $scope.LoadG();
+        $scope.Submit = function () {
+            if(document.getElementById("type").value==""){
+                alert("Please Select Type Of Visit");
+                document.getElementById("type").focus();
+                return false;
+            }
+            if (document.getElementById("place").value == "") {
+                alert("Please Select Visiting City Name");
+                document.getElementById("place").focus();
+                return false;
+            }
+            if (document.getElementById("edate").value == "") {
+                alert("Please Select Event Date");
+                document.getElementById("edate").focus();
+                return false;
+            }
+            if (document.getElementById("address").value == "") {
+                alert("Please Enter Complete Address Of Visiting Place");
+                document.getElementById("address").focus();
+                return false;
+            }
+            if (document.getElementById("extPname").value == "") {
+                alert("Please Enter External Contact Person Name");
+                document.getElementById("extPname").focus();
+                return false;
+            }
+            if (document.getElementById("extPcontact").value == "") {
+                alert("Please Enter External Conatct Person Mobile Number");
+                document.getElementById("extPcontact").focus();
+                return false;
+            }
+            
+            if (document.getElementById("doc").value == "") {
+                alert("Please Select Supporting Document");
+                document.getElementById("doc").focus();
+                return false;
+            }
+            if (document.getElementById("yes").checked == true) {
+                if (document.getElementById("myfrom").value == "") {
+                    alert("Please Select Leave From");
+                    document.getElementById("myfrom").focus();
+                    return false;
+                }
+                if (document.getElementById("myto").value == "") {
+                    alert("Please Select Leave To");
+                    document.getElementById("myto").focus();
+                    return false;
+                }
+                var dfrom = new Date(document.getElementById("myfrom").value);
+                var dto = new Date(document.getElementById("myto").value);
+                var edt = new Date(document.getElementById("edate").value);
+                if ((edt <= dto && edt >= dfrom)) {
+                    //return true;
+                } else {
+                    alert("Event Date Not Lia Between Leave Date.\nPlease Select Valid Leave Date.");
+                    return false;
+                }
+            }
+            if (document.getElementById("recomended").value == "") {
+                alert("Please Select Internal Contact Person Name");
+                document.getElementById("recomended").focus();
+                return false;
+            }
+            if (document.getElementById("approved").value == "") {
+                alert("Please Select Approve Person Name");
+                document.getElementById("approved").focus();
+                return false;
+            }
+            if (document.getElementById("recomended").value == document.getElementById("approved").value) {
+                alert("Internal Contact Person And Approve Person Should be Different.\nPlease Select Different Person.");
+                document.getElementById("approved").value = "";
+                return false;
+            }
+            
+            if(confirm("Are You Sure To Submit ?")){
+                var User = {
+                    Type :document.getElementById("type").value,
+                    City: document.getElementById("place").value,
+                    EventDate :document.getElementById("edate").value,
+                    Address :document.getElementById("address").value,
+                    ExternalPersonName :document.getElementById("extPname").value,
+                    ExternalPersonContact: document.getElementById("extPcontact").value,
+                    AcademicLeaveReq: $("input[name='gender']:checked").val(),
+                    DateFrom :document.getElementById("myfrom").value,
+                    DateTo :document.getElementById("myto").value,
+                    RecomendedBy: document.getElementById("recomended").value,
+                    ApprovedBy: document.getElementById("approved").value,
+                };
+                var Path = "/MyAccount/ExternalVisitSubmit";
+                var getData = myService.UserLogin(User, Path);
+                getData.then(function (d) {
+                    FileUploadToServer();
+                    document.getElementById("type").value="";
+                    document.getElementById("place").value="";
+                    document.getElementById("edate").value="";
+                    document.getElementById("address").value="";
+                    document.getElementById("extPname").value="";
+                    document.getElementById("extPcontact").value="";
+                    document.getElementById("myfrom").value="";
+                    document.getElementById("myto").value="";
+                    document.getElementById("recomended").value="";
+                    document.getElementById("approved").value = "";
+                    document.getElementById("doc").value = "";
+                   
+                    $scope.LoadG();
+                    alert("Request Is Submitted Successfully");
+                });
+            }
+        }
+        $scope.printP = function (id) {
+            openMyPayPopUp("http://glauniversity.in/Students/ExternalVisit/" + id, 0, 0);
+        }
+    });
+
+    var today = new Date();
+    var start = (today.getMonth() + 1) + "/" + today.getDate() + "/" + (today.getFullYear());
+    
+    var d_range = $('#edate').datepicker({
+        toggleActive: true,
+        autoclose: true,
+        startDate: start,
+        //endDate: start,
+        pickTime: true,
+    });
+    function daterg(from, to) {
+        $("#myfrom").val("");
+        $("#myto").val("");
+
+        d_range_s.datepicker("setStartDate", from);
+        d_range_e.datepicker("setStartDate", from);
+
+        d_range_s.datepicker("setEndDate", to);
+        d_range_e.datepicker("setEndDate", to);
+
+    }
+
+    var d_range = $('#date-range').datepicker({
+        toggleActive: true,
+        autoclose: true,
+        startDate: start,
+        //endDate: start,
+        pickTime: true,
+    });
+
+    $('#date-range').datepicker().on("changeDate", function (e, picker) {
+        $('#date-range').on('click', function () {
+            dates.attr('value', '');
+            $("input[id$='myfrom']").datepicker("option", "maxDate", null);
+            $("input[id$='myto']").datepicker("option", "minDate", null);
+        });
+       // CalDays();
+    });
+
+    var d_range_s = $("#myfrom").datepicker();
+    var d_range_e = $("#myto").datepicker();
+   
+    function radioChange(sel) {
+        if (sel === "2") {
+            document.getElementById("range").style="display:block";
+        } else {
+            $("#myfrom").val("");
+            $("#myto").val("");
+            document.getElementById("range").style = "display:none";
+        }
+    }
+    function FileUploadToServer() {
+        var fileUpload = $("#doc").get(0);
+        var files = fileUpload.files;
+        var test = new FormData();
+        for (var i = 0; i < files.length; i++) {
+            test.append(files[i].name, files[i]);
+        }
+        $.ajax({
+            url: "/ImageUpload.ashx?type=ExternalVisit",
+            type: 'POST',
+            data: test,
+            cache: false,
+            contentType: false,
+            processData: false,
+            success: function (file) {
+                $('#doc').val("");
+            }
+        });
+    }
+    function ValidateSize(file)
+    {
+
+        var fileName = document.getElementById(file.id).value.toLowerCase();
+        if (!fileName.endsWith('.pdf'))
+        {
+            alert('Please upload pdf file only.');
+            $(file).val('');
+            return false;
+        }
+        var FileSize = file.files[0].size / 1024 / 1024; // in MB
+        if (FileSize > 10)
+        {
+            alert('Your File Should Not Larger Than 10 MB');
+            $(file).val(''); //for clearing with Jquery
+            return false;
+        }
+    }
+</script>
+
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>
+<script src="~/Scripts/MyAngularScript/MyPopup.js"></script>

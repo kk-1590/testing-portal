@@ -1,0 +1,278 @@
+﻿
+@{
+    ViewBag.Title = "NoDues";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/Content/mycss.css" rel="stylesheet" />
+<div ng-controller="nodues" ng-cloak>
+    
+    <div class="card no-shadow bg-transparent no-border rm-borders mb-1">
+        <div class="card">
+            <div class="no-gutters row">
+                <div class="col-md-12 col-lg-4">
+                    <ul class="list-group list-group-flush">
+                        <li class="bg-transparent list-group-item">
+                            <div class="widget-content p-0">
+                                <div class="widget-content-outer">
+                                    <div class="widget-content-wrapper">
+                                        <div class="widget-content-left">
+                                            <div class="widget-heading">Registration No</div>
+                                            <div class="widget-subheading">{{listPer[0].RegNo}}</div>
+                                        </div>
+                                        <div class="widget-content-right">
+                                            <div class="widget-numbers text-success">{{listPer[0].AddType}}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+
+                    </ul>
+                </div>
+                <div class="col-md-12 col-lg-4">
+                    <ul class="list-group list-group-flush">
+                        <li class="bg-transparent list-group-item">
+                            <div class="widget-content p-0">
+                                <div class="widget-content-outer">
+                                    <div class="widget-content-wrapper">
+                                        <div class="widget-content-left">
+                                            <div class="widget-heading">Semester</div>
+                                            <div class="widget-subheading">{{listPer[0].Semester}} - Sem</div>
+                                        </div>
+                                        <div class="widget-content-right">
+                                            <div class="widget-numbers text-danger">{{listPer[0].Nature}}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+
+                    </ul>
+                </div>
+                <div class="col-md-12 col-lg-4">
+                    <ul class="list-group list-group-flush">
+                        <li class="bg-transparent list-group-item">
+                            <div class="widget-content p-0">
+                                <div class="widget-content-outer">
+                                    <div class="widget-content-wrapper">
+                                        <div class="widget-content-left">
+                                            <div class="widget-heading">Course</div>
+                                            <div class="widget-subheading">{{listPer[0].Course}}</div>
+                                        </div>
+                                        @*<div class="widget-content-right">
+                                                <div class="widget-numbers text-success">1896</div>
+                                            </div>*@
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card no-shadow bg-transparent no-border rm-borders mb-1">
+        <div class="card">
+            <div class="no-gutters row">
+                <div class="col-md-12 col-lg-4">
+                    <ul class="list-group list-group-flush">
+                        <li class="bg-transparent list-group-item">
+                            <div class="widget-content p-0">
+                                <div class="widget-content-outer">
+                                    <div class="widget-content-wrapper">
+                                        <div class="widget-content-left">
+                                            <div class="widget-heading">Library Code</div>
+                                            <div class="widget-subheading">{{listPer[0].LibCode}}</div>
+                                        </div>
+                                        @*<div class="widget-content-right">
+                                            <div class="widget-numbers text-success">{{listPer[0].AddType}}</div>
+                                        </div>*@
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+
+                    </ul>
+                </div>
+                <div class="col-md-12 col-lg-4">
+                    @*<ul class="list-group list-group-flush">
+                        <li class="bg-transparent list-group-item">
+                            <div class="widget-content p-0">
+                                <div class="widget-content-outer">
+                                    <div class="widget-content-wrapper">
+                                        <div class="widget-content-left">
+                                            <div class="widget-heading">Semester</div>
+                                            <div class="widget-subheading">{{listPer[0].Semester}} - Sem</div>
+                                        </div>
+                                        <div class="widget-content-right">
+                                            <div class="widget-numbers text-danger">{{listPer[0].Nature}}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+
+                    </ul>*@
+                </div>
+                <div class="col-md-12 col-lg-4">
+                    @*<ul class="list-group list-group-flush">
+                        <li class="bg-transparent list-group-item">
+                            <div class="widget-content p-0">
+                                <div class="widget-content-outer">
+                                    <div class="widget-content-wrapper">
+                                        <div class="widget-content-left">
+                                            <div class="widget-heading">Course</div>
+                                            <div class="widget-subheading">{{listPer[0].Course}}</div>
+                                        </div>
+                                        <div class="widget-content-right">
+                                                <div class="widget-numbers text-success">1896</div>
+                                            </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+
+                    </ul>*@
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-2 mt-2">
+        <div class="card-header">
+            <div class="spinner-border text-info" id="load"></div>
+            <i class="header-icon icon-gradient bg-malibu-beach lnr-book"> </i> No Dues Panel
+            <div class="btn-actions-pane-right">
+                <i class="fa fa-print fa-2x text-primary" style="cursor:pointer" ng-click="openPrint()"></i>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="row form-group" style="margin-top:-21px">
+                <div class="col-md-6">
+                    <div class="ribbon ribbon-bookmark ribbon-info">Personal Details Status</div><br />
+                </div>
+            </div>
+            <div class="row" style="margin-top:27px">
+                <div class="col-md-12">
+                    <center class="{{alertColor}}"><span>Profile Percentage : </span><span class="text-bold">{{alertRequired}}</span></center>
+                </div>
+                <div class="col-md-12" ng-show="alertRequired!='100.00'">
+                    <center class="{{alertColor}}">Missing Details : <span class="text-bold">{{alertMsg}}</span></center>
+                </div>
+            </div>
+            <div class="row form-group">
+                <div class="col-md-6">
+                    <div class="ribbon ribbon-bookmark ribbon-info">Fee Dues Status</div><br />
+                </div>
+            </div>
+            <div class="row" style="margin-top:30px">
+                <div class="col-md-12">
+                    <center ng-show="fee.length==0" class="text-bold text-danger"> Sorry! Fee Not Allocated In Your Account</center>
+                    <table class="table table-bordered table-responsive-sm" style="width:100%" ng-show="fee.length>0" >
+
+                        <tr class="bg-malibu-beach text-white text-center">
+                            <th style="width:30px">SNo</th>
+                            <th>Fee Type</th>
+                            <th style="width:70px">Mode</th>
+                            <th style="width:70px">Required</th>
+                            <th style="width:70px">Deposit</th>
+                            <th style="width:70px">Scholarship</th>
+                            <th style="width:70px">Balance</th>
+                            <th style="width:70px">Status</th>
+                        </tr>
+                        <tr ng-repeat="x in fee">
+                            <td align="center">{{$index+1}}</td>
+                            <td>{{x.Type}}</td>
+                            <td align="center">{{x.Mode}}</td>
+                            <td align="center">{{x.Required}}</td>
+                            <td align="center">{{x.Deposit}}</td>
+                            <td align="center">{{x.Scholarship}}</td>
+                            <td align="center">{{x.Balance}}</td>
+                            <td align="center" ng-class="{'btn-danger':x.Status=='Dues','btn-success':x.Status=='No Dues'}">{{x.Status}}</td>
+                        </tr>
+
+                    </table>
+                </div>
+
+            </div>
+            <div class="row form-group">
+                <div class="col-md-6">
+                    <div class="ribbon ribbon-bookmark ribbon-info">Document Dues Status</div><br />
+                </div>
+            </div>
+            <div class="row" style="margin-top:30px">
+                <div class="col-md-12">
+                    <table class="table table-bordered table-responsive-sm" style="width:100%">
+
+                        <tr class="bg-malibu-beach text-white text-center">
+                            <th style="width:30px">SNo</th>
+                            <th>Document Type</th>
+                            <th style="width:100px">Doc.Category</th>
+                            <th style="width:100px">Uploaded On</th>
+                            <th style="width:100px">Approved On</th>
+                            <th style="width:100px">Status</th>
+                        </tr>
+                            <tr ng-repeat="x in doc">
+                                <td align="center">{{$index+1}}</td>
+                                <td>{{x.DOCNAME}}</td>
+                                <td align="center"><span ng-class="{'text-danger':x.TYPE!='Original','text-success':x.TYPE=='Original'}"> {{x.TYPE}}</span></td>
+                                <td align="center">{{x.UPLOADON}}</td>
+                                <td align="center">{{x.APPON}}</td>
+                                <td align="center"><span class="text-bold" ng-class="{'text-warning':x.STATUS=='Not Approved','text-success':x.STATUS=='Approved','text-danger':x.STATUS=='Rejected','text-primary':x.STATUS=='Pending','text-info':x.STATUS=='Passed'}">{{x.STATUS}}</span> </td>
+                            </tr>
+                            
+                    </table>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<script type="text/javascript">
+    app.controller("nodues", function ($scope,myService)
+    {
+        $scope.fee = [];
+        $scope.doc = [];
+        $scope.listPer = [];
+
+        var Path = "/NewAdmission/GetNoDues";
+        var noP = "";
+        var feeSt = myService.UserLogin(noP, Path);
+        feeSt.then(function success(d)
+        {
+            $scope.fee = d.data.feeList;
+            $scope.listPer = d.data.listPer;
+            $scope.doc = d.data.list;
+            $scope.alertRequired = d.data.alertRequired;
+            $scope.alertMsg = d.data.alertMsg;
+            $scope.alertColor = d.data.alertColor;
+            $scope.eid=d.data.eid
+            $('#load').hide();
+        }, function error(d)
+        {
+            console.log("Error in NewAddmission -> Getnodues Function");
+        });
+        $scope.openPrint = function ()
+        {
+            openMyPayPopUp("/ASP/NoDuesPrint.aspx?RefNo=" + $scope.eid + "&RequestBy=Self", 800, 400);
+        }
+
+    })
+</script>
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>
+
+<div class="sticky-container">
+
+    <ul class="sticky">
+        <li>
+            <img src="~/Content/Image/help.png" width="32" height="32" />
+            <p><b>Technical Help</b> <br><div style="font-size:11px; line-height:13px; font-weight:bold;"> +91 7617595613<br /></div></p>
+        </li>
+
+    </ul>
+</div>

@@ -1,0 +1,470 @@
+﻿
+@{
+    ViewBag.Title = "PHDScholarProgress";
+}
+
+<div class="card mb-3" ng-controller="myCtrl" id="myCtrl" ng-cloak>
+    <div class="card-header">
+        <i class="header-icon lnr-upload icon-gradient bg-malibu-beach"></i> Scholar Progress / {{proList[0].ForYear}}
+        <div class="btn-actions-pane-right text-capitalize">
+            <div class="form-group form-group-sm mt-3">
+                <select class="form-control" id="session" ng-model="session" ng-change="getdata()">
+                    <option value="">Year</option>
+                    @foreach (var item in ViewBag.sesList as List<string>)
+                    {
+                        <option value="@item.ToString()">@item.ToString()</option>
+                    }
+                </select>
+            </div>
+        </div>
+    </div>
+    <div class="card-body">
+      
+        <div class="mt-2 alert alert-danger" ng-show="proList.length==0">
+            Sorry !! No Record Found ....
+        </div>
+
+        <div class="row">
+            <div class="col-sm-6 col-md-4 col-xl-3" ng-repeat="x in proList">
+                <div class="card mb-2" title="Click Here For {{x.ForMonthName}} - {{x.ForYear}} Details">
+                    <div class="card-body pointMe" ng-class="{'blink card-shadow-info border border-info':x.Status=='Pending','bg-happy-green text-white':(x.Status=='Uploaded' && x.FinalStatus=='Pending'),'bg-happy-fisher text-white':(x.Status=='Uploaded' && x.FinalStatus=='Approved'),'bg-danger text-white':x.FinalStatus=='Rejected'}" ng-click="LoadSQuestion(x.Id,x.Status,x.ForMonthName,x.ForYear,x.ForMonthNumber,x.IdEnc,$index)">
+                        <h5 class="card-title text-capitalize" ng-class="{'text-white':x.Status!='Pending'}">
+                            <i class="fa fa-check-circle" ng-class="{'lnr-alarm icon-gradient bg-danger':x.Status=='Pending'}"></i> {{x.ForMonthName}} / {{x.ForYear}}
+                        </h5>
+                        <span ng-if="x.Status=='Pending'">Status : {{x.Status}}</span>
+                        <span ng-if="x.Status!='Pending'">{{x.Status}} : {{x.Done}}</span>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div ng-show="flag=='Yes'">
+            <hr />
+             <i class="lnr-book text-bold text-success"></i> <span class="text-success text-bold text-center" style="margin-bottom:10px;font-size:medium">Progress Report Of {{header}}</span>
+            <hr />
+            <div class="row form-group">
+                <div class="col-md-3">
+                    <label>Total Days</label>
+                    <div class="input-group input-group-sm">
+                        <input type="text" class="form-control" ng-model="TotalDays" ng-disabled="true" />
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label>Total Working Days</label>
+                    <div class="input-group input-group-sm">
+                        <input type="text" class="form-control" ng-model="MonthDays" ng-disabled="true" />
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label>LWP*</label>
+                    <div class="input-group input-group-sm">
+                        <input type="text" class="form-control" ng-class="{'bg-danger text-white':LWP>0}" ng-model="LWP" ng-disabled="true" />
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label>Net Payable Days</label>
+                    <div class="input-group input-group-sm">
+                        <input type="text" class="form-control" ng-class="{'bg-info text-white':WorkingDays!=MonthDays}" ng-model="WorkingDays" ng-disabled="true" />
+                    </div>
+                </div>
+            </div>
+            <div class="row form-group">
+                <div class="col-md-3">
+                    <label>Total Stipend (Rs./)</label>
+                    <div class="input-group input-group-sm">
+                        <input type="text" class="form-control" ng-model="TotalStipend" ng-disabled="true" />
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label>Payble Stipend (Rs/.)</label>
+                    <div class="input-group input-group-sm">
+                        <input type="text" class="form-control" ng-model="PayableStipend" ng-disabled="true" />
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label>Total Deduction (Rs./)</label>
+                    <div class="input-group input-group-sm">
+                        <input type="text" class="form-control" ng-class="{'bg-danger text-white':AnyDeduction>0}" ng-model="AnyDeduction" ng-disabled="true" />
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label>Net Stipend (Rs./)</label>
+                    <div class="input-group input-group-sm">
+                        <input type="text" class="form-control" ng-model="NetStipend" ng-disabled="true" />
+                    </div>
+                </div>
+            </div>
+            <div class="row form-group">
+               <div class="col-md-12">
+                   <span class="text-bold text-danger">Note : Please Check You Net Payable Days & Net Stipend Before Fill This Form. In Case of Any Discrepency, Please Contact To Your HOD Office.  </span>
+               </div>
+            </div>
+            <div class="row form-group">
+                
+                <div class="col-md-6">
+                    <label>Type</label>
+                    <div class="input-group input-group-sm">
+                        <select class="form-control" ng-model="headText" id="headText" ng-change="headText_change()">
+                            <option value=""></option>
+                            <option ng-repeat="x in headList" value="{{x.Text}}">{{x.Text}}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-6" >
+                    <label>Status</label>
+                    <div class="input-group input-group-sm">
+                        <select class="form-control" id="subText">
+                            <option value=""></option>
+                            <option ng-repeat="x in subtext.split('#')" value="{{x}}">{{x}}</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="row form-group">
+               
+                <div class="col-md-12" style="margin-top:10px">
+                    <label>Title</label>
+                    <div class="input-group input-group-sm">
+                        <input type="text" class="form-control" id="title" />
+                    </div>
+                </div>
+                <div class="col-md-11" style="margin-top:10px">
+                    <label>Description</label>
+                    <div class="input-group input-group-sm">
+                        <textarea class="form-control" cols="3" id="desc"></textarea>
+                    </div>
+                </div>
+                <div class="col-md-1 col-lg-1" style="margin-top:10px">
+                    <i title="Click Here To Add" class="fa fa-plus-circle fa-2x pull-right" style="margin-top:27px;cursor:pointer" ng-click="AddRecord()"></i>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <table class="table table-bordered table-striped" style="width:100%">
+                        <tr class="bg-malibu-beach text-white">
+                            <th style="width:20px">SNo</th>
+                            <th>Type</th>
+                            <th>Title</th>
+                            <th>Description</th>
+                            <th>Status</th>
+                            <th style="width:20px"></th>
+                        </tr>
+                        <tr ng-repeat="x in addList">
+                            <td align="center">{{$index+1}}</td>
+                            <td>{{x.type}}</td>
+                            <td>{{x.title}}</td>
+                            <td>{{x.desc}}</td>
+                            <td>{{x.status}}</td>
+                            <td align="center"><i class="fa fa-trash text-danger" style="cursor:pointer" ng-click="delete($index);"></i></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <div class="row form-group">
+                <div class="col-md-12">
+                    <label>Progress</label>
+                    <div class="input-group input-group-sm">
+                        <textarea class="form-control" cols="3" id="Progress"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="row form-group">
+                <div class="col-md-12">
+                    <label>Experiments Performed</label>
+                    <div class="input-group input-group-sm">
+                        <textarea class="form-control" cols="3" id="ExpPer"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                     <span class="text-success text-bold text-center" style="margin-bottom:10px;font-size:medium"><i class="lnr-users"></i> Lecture/Lab. Details Of {{header}}</span>
+                    <hr />
+                    <table class="table table-bordered table-striped" style="width:100%">
+                        <tr class="bg-malibu-beach text-white">
+                            <th style="width: 30px; text-align: center;">#</th>
+                            <th style="width: 80px; text-align: center;">Session</th>
+                            <th>Course</th>
+                            <th style="width: 30px; text-align: center;">Sem</th>
+                            <th style="width: 50px; text-align: center;">Sem(T)</th>
+                            <th style="width: 30px; text-align: center;">Sec</th>
+                            <th style="width: 80px; text-align: center;">Subject</th>
+                            <th style="width: 70px; text-align: center;">Class</th>
+                            <th style="width: 55px; text-align: center;">Taken</th> 
+                        </tr>
+                        <tr ng-repeat="x in lecList">
+                            <td align="center">{{$index+1}}</td>
+                            <td align="center">{{x.Session}}</td>
+                            <td>{{x.Tag}}</td>
+                            <td align="center">{{x.Semester}}</td>
+                            <td align="center">{{x.SemType}}</td>
+                            <td align="center">{{x.Section}}</td>
+                            <td align="center">{{x.Subject}}</td>
+                            <td align="center">{{x.Type}}</td>
+                            <td align="center" ng-init="lecList.Total=lecList.Total+x.Taken">{{x.Taken}}</td>
+                        </tr>
+                        <tr ng-show="lecList.length>0">
+                            <td colspan="8" align="right"><b class="text-primary">Total</b></td>
+                            <td align="center"><b class="text-primary">{{lecList.Total}}</b></td>
+                        </tr>
+                        <tr ng-show="lecList.length==0">
+                            <td colspan="9">
+                                <div class="alert alert-danger">Sorry !! Lecture/Lab. Details Of {{header}}</div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <div class="row" style="margin-bottom:10px">
+                <div class="col-md-12">
+                    <input id="Checkbox1" ng-model="Checkbox1" ng-true-value="'YES'" ng-false-value="'NO'" type="checkbox" /> Agreement
+                </div>
+            </div>
+            <button type="button" class="btn btn-sm btn-success btn-hover-shine pull-right" ng-click="uploadProgress()">Upload {{header}} Progress</button>
+        </div>
+    </div>
+</div>
+<script>
+    app.filter('unique', function ()
+    {
+        return function (items, filterOn)
+        {
+            if (filterOn === false)
+            {
+                return items;
+            }
+            if ((filterOn || angular.isUndefined(filterOn)) && angular.isArray(items))
+            {
+                var hashCheck = {}, newItems = [];
+
+                var extractValueToCompare = function (item)
+                {
+                    if (angular.isObject(item) && angular.isString(filterOn))
+                    {
+                        return item[filterOn];
+                    } else
+                    {
+                        return item;
+                    }
+                };
+
+                angular.forEach(items, function (item)
+                {
+                    var valueToCheck, isDuplicate = false;
+
+                    for (var i = 0; i < newItems.length; i++)
+                    {
+                        if (angular.equals(extractValueToCompare(newItems[i]), extractValueToCompare(item)))
+                        {
+                            isDuplicate = true;
+                            break;
+                        }
+                    }
+                    if (!isDuplicate)
+                    {
+                        newItems.push(item);
+                    }
+                });
+                items = newItems;
+            }
+            return items;
+        };
+    });
+    app.controller('myCtrl', function ($scope, myService)
+    {
+
+        $scope.getdata = function ()
+        {
+            var Path = "/MyAccount/GetProgressHead";
+            var User = { yr: $('#session').val() };
+            var getData = myService.UserLogin(User, Path);
+            getData.then(function success(d)
+            {
+                $scope.proList = d.data.list;
+                $scope.headList = d.data.listHead;
+                
+                //console.log($scope.proList);
+            }, function error(d)
+            {
+                console.log(d.data);
+            });
+        };
+        $scope.getdata();
+        $scope.headText_change = function ()
+        {
+            if ($scope.headText != "" && $scope.headText != undefined)
+                $scope.subtext = $scope.headList.filter(r=>r.Text == $scope.headText)[0].SubText;
+            else
+                $scope.subtext = "";
+        }
+        $scope.addList = [];
+        $scope.AddRecord = function ()
+        {
+            var ll = $scope.addList.filter(r=> r.type == $('#headText').val() && r.title == $('#title').val());
+            if (ll.length > 0)
+            {
+                alert('Sorry !! Duplicate Entry.Try Different');
+                return;
+            }
+            if ($('#headText').val() == "")
+            {
+                alert('Please Select Type');
+                $('#headText').focus();
+                return;
+            }
+            if ($('#subText').val() == "")
+            {
+                alert('Please Select Status');
+                $('#subText').focus();
+                return;
+            }
+            if ($('#title').val() == "")
+            {
+                alert('Please Mention Title');
+                $('#title').focus();
+                return;
+            }
+            if ($('#desc').val() == "")
+            {
+                alert('Please Mention Description');
+                $('#desc').focus();
+                return;
+            }
+            $scope.addList.push({ type: $('#headText').val(), status: $('#subText').val(), desc: $('#desc').val(), title: $('#title').val() });
+            $('#headText').val(''); $('#subText').val(''); $('#desc').val(''); $('#title').val('');
+        }
+        $scope.delete = function (index)
+        {
+            $scope.addList.splice(index,1);
+        }
+        $scope.flag = "No";
+        $scope.LoadSQuestion = function (Id, Status, ForMonth, ForYear, ForMonthNum,idInc,index)
+        {
+            if (Status == 'Pending')
+            {
+                $scope.addList = [];
+                $('#headText').val(''); $('#subText').val(''); $('#desc').val(''); $('#title').val('');
+                $scope.days = $scope.proList[index].Days;
+                $scope.salary = $scope.proList[index].Salary;
+                $scope.getPayble(ForMonthNum, ForYear, index, Id, $scope.proList[index].Code);
+            } else
+            {
+                $scope.flag = "No";
+                PopUpOpen("../ASP/PhdScholarPrint.aspx?ReqData=" + idInc, 0, 0);
+            }
+            $scope.id=Id;
+            $scope.header = ForMonth + " / " + ForYear;
+        }
+        $scope.getLecture = function (month,year)
+        {
+            var Path = "/MyAccount/GetTakenLecture";
+            var User = {Text:year,Value:month};
+            var getData = myService.UserLogin(User, Path);
+            getData.then(function success(d)
+            {
+                $scope.lecList = d.data;
+                
+            }, function error(d)
+            {
+                console.log(d.data);
+            });
+        };
+        $scope.getPayble = function (month, year, index,Id,code)
+        {
+            var Path = "/MyAccount/GetPhdPayble";
+            var User = {P1:code,P2:month,P3:year};
+            var getData = myService.UserLogin(User, Path);
+            getData.then(function success(d)
+            {
+                $scope.phdPayble = d.data;
+                console.log($scope.phdPayble);
+                if ($scope.phdPayble.AnyError == "")
+                {   
+                    $scope.getLecture(month, year);
+                    $scope.TotalDays = $scope.proList[index].TotalDays;
+                    $scope.LWP = parseInt($scope.phdPayble.MonthDays) - parseInt($scope.phdPayble.WorkingDays);
+                    $scope.MonthDays = $scope.phdPayble.MonthDays;
+                    $scope.WorkingDays=$scope.phdPayble.WorkingDays;
+                    $scope.TotalStipend=$scope.phdPayble.TotalStipend;
+                    $scope.PayableStipend=$scope.phdPayble.PayableStipend;
+                    $scope.NetStipend=$scope.phdPayble.NetStipend;
+                    $scope.AnyDeduction = $scope.phdPayble.AnyDeduction;
+                    $scope.flag = "Yes";
+                } else
+                {
+                    $scope.flag = "No";
+                    
+                    alert($scope.phdPayble.AnyError);
+                    return;
+                }
+
+            }, function error(d)
+            {
+                console.log(d.data);
+            });
+        };
+        $scope.uploadProgress = function ()
+        {
+            if ($scope.addList.length == 0)
+            {
+                alert('Please Add Work Done Status');
+                return;
+            }
+            if ($('#Progress').val() == "")
+            {
+                alert('Please Mention Progress');
+                $('#Progress').focus();
+                return;
+            }
+            if ($('#ExpPer').val() == "")
+            {
+                alert('Please Mention Experiments Performed');
+                $('#ExpPer').focus();
+                return;
+            }
+            if ($scope.Checkbox1 == "NO" || $scope.Checkbox1 == undefined)
+            {
+                alert("Please Check In Agreement");
+                return false;
+            }
+            if (confirm("Are To Sure To Upload " + $scope.header + " Progress ?"))
+            {
+                var Path = "/MyAccount/SubmitProgress";
+                var User = {
+                    MonthDays : $scope.MonthDays,
+                    WorkingDays: $scope.WorkingDays,
+                    TotalStipend: $scope.TotalStipend,
+                PayableStipend: $scope.PayableStipend,
+                NetStipend: $scope.NetStipend,
+                AnyDeduction: $scope.AnyDeduction,
+                    Id:$scope.id,
+                    Progress: $('#Progress').val(),
+                    ExpPer: $('#ExpPer').val(),
+                    Work: $scope.addList,
+                    LecTaken: $scope.lecList
+                };
+                var getData = myService.UserLogin(User, Path);
+                getData.then(function success(d)
+                {
+                    if (d.data == "ok")
+                    {
+                        alert($scope.header+" Progress Uploaded Successfully.");
+                        $scope.flag = "No";
+                        $scope.getdata();
+                    }
+                    else
+                    {
+                        alert("Some Error Occured.Please Try After Sometimes");
+                    }
+
+                }, function error(d)
+                {
+                    console.log(d.data);
+                });
+            }
+        }
+    });
+</script>
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>
+

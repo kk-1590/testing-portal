@@ -1,0 +1,238 @@
+﻿
+@{
+    ViewBag.Title = "CPICalculator";
+}
+<style>
+    .form-control {
+    display: block;
+    width: 100%;
+    height: calc(1.55rem + 2px);
+    padding: .175rem .25rem;
+    font-size: 0.7rem;
+    font-weight: 400;
+    line-height: 1.0;
+    color: #495057;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid #ced4da;
+    border-radius: .25rem;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+    .modal-backdrop {   
+    display:none;   
+}
+</style>
+<div ng-controller="cpiCalCtrl">
+    <div ng-cloak>
+
+        <div class="card mb-2">
+            <div class="card-header">
+                <i class="header-icon fa fa-calculator icon-gradient bg-malibu-beach"></i> CPI Calculator
+                <div class="btn-actions-pane-right text-capitalize">
+                    <button class="btn-wide btn-outline-2x mr-md-2 btn btn-outline-info btn-sm" ng-click="LoadIns()" data-toggle="modal" data-target="#exampleModal">Instructions</button>
+                </div>
+            </div>
+            <div class="card-body">
+
+                <div class="row">
+                    <div class="col-sm-12 col-md-6 col-xl-3 form-group">
+                        <div class="btn bg-deep-blue text-white w-100">
+                            Current Semester : @ViewBag.Sem
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 col-md-6 col-xl-3 form-group">
+                        <div class="btn bg-arielle-smile text-white w-100">
+                            CPI Upto @ViewBag.Sem Sem : @ViewBag.CPI
+                            <input type="text" id="credit" class="hide" value="@ViewBag.Credit" />
+                            <input type="text" id="cgp" class="hide" value="@ViewBag.CGP" />
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 col-md-6 col-xl-3 form-group">
+                        <div class="btn bg-sunny-morning text-white w-100">
+                            Expected SPI : {{spi |number :2}}
+                        </div>
+                    </div>
+                    <div class="col-sm-12 col-md-6 col-xl-3 form-group">
+                        <div class="btn bg-arielle-smile text-white w-100">
+                            Expected CPI : {{cpi |number :2}}
+                        </div>
+                    </div>
+                </div>
+
+
+                <span class="mb-1">* Select your 'Expected Grade' from list for specified subject</span>
+
+                <table class="table table-bordered table-hover table-responsive-md" cellspacing="3">
+                    <thead>
+                        <tr class="bg-arielle-smile">
+                            <th class="text-center text-white">#</th>
+                            <th class="text-center text-white">Sub.Code</th>
+                            <th class="text-center text-white">Sub.Name</th>
+                            <th class="text-center text-white">Exp. Grade</th>
+                            <th class="text-center text-white">Credit</th>
+                            <th class="text-center text-white">GP</th>
+                            <th class="text-center text-white">Weight</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="x in cpiCal">
+                            <td class="text-center" style="width:40px" scope="row">{{$index+1}} </td>
+                            <td class="text-center">{{x.SubCode}}</td>
+                            <td>{{x.SubName}}</td>
+                            <td class="text-center">
+                                <select class="form-control" id="gp_{{$index}}" ng-model="Grade" ng-change="Calculate()">
+                                    <option></option>
+                                    <option ng-repeat="y in x.DropDown" value="{{y.Value}}">{{y.Text}}</option>
+                                </select>
+                            </td>
+                            <td class="text-center" ng-init="cpiCal.Creadit=cpiCal.Creadit+x.Creadit"><span style="min-width:38px !important" class="badge badge-success" id="credit_{{$index}}">{{x.Creadit}}</span></td>
+
+                            <td class="text-center"><span id="gpv_{{$index}}">0</span></td>
+                            <td class="text-center"><span id="weight_{{$index}}">0</span></td>
+                        </tr>
+                    </tbody>
+                    <tfoot class="bg-arielle-smile text-white">
+                        <tr>
+                            <td colspan="3" class="text-center text-bold">Total</td>
+                            <td></td>
+                            <td class="text-bold text-center">{{cpiCal.Creadit}}</td>
+                            <td class="text-bold text-center"><span id="totalGP">0</span></td>
+                            <td class="text-bold text-center"><span id="totalWeight">0</span></td>
+                        </tr>
+
+                    </tfoot>
+                </table>
+                <div class="row hide">
+                    <div class="col-md-12">
+                        <button type="submit" ng-click="Calculate()" class="btn-wide btn-shadow btn btn-success pull-right">
+                            Calculate CPI
+                        </button>
+                    </div>
+                </div>
+                <div class="row" ng-if="cpi!=0">
+                    <div class="col-md-6 pull-left">
+                        <span class="text-bold text-primary font-size-lg">
+                            <img src="~/assets/images/SPI.png" />= <span class="text-bold text-secondary">{{spi |number:2}}</span>
+                        </span>
+                    </div>
+                    <div class="col-md-6 pull-right">
+                        <span class="text-bold text-primary font-size-lg pull-right">
+                            <img src="~/assets/images/CPI.png" /> = <span class="text-bold text-secondary">{{cpi |number:2}}</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="app-drawer-overlay d-none animated fadeIn"></div>
+        <div class="modal fade bd-example-modal-lg ml-4" id="exampleModal" style="margin-top:6%" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel"> <i class="fa fa-hand-point-right"></i>Instructions Details</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div style="position: relative; overflow: hidden; width: auto; height: 235px;" class="scrollbar-container">
+                            <table class="table table-bordered table-hover table-responsive-md" cellspacing="3">
+                                <thead>
+                                    <tr class="bg-arielle-smile">
+                                        <th class="text-center text-white">#</th>
+                                        <th class="text-center text-white">Rule Type</th>
+                                        <th class="text-center text-white">Title</th>
+                                        <th class="text-center text-white">Lower Marks</th>
+                                        <th class="text-center text-white">Upper Marks</th>
+                                        <th class="text-center text-white">Grade</th>
+                                        <th class="text-center text-white">Grade Point</th>
+                                        <th class="text-center text-white">Grade Desc.</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                       <tr ng-repeat="x in ins">
+                                           <td class="text-center">{{$index+1}}</td>
+                                           <td >{{x.RuleSubject}}</td>
+                                           <td>{{x.Title}}</td>
+                                           <td class="text-center">{{x.LMarks}}</td>
+                                           <td class="text-center">{{x.UMarks}}</td>
+                                           <td class="text-center">{{x.Grade}}</td>
+                                           <td class="text-center">{{x.GradePoint}}</td>
+                                           <td class="text-left">{{x.GradeDesc}}</td>
+                                       </tr>
+                                </tbody>
+                                </table>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" id="closeM" data-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    app.controller("cpiCalCtrl", function ($scope, myService) {
+        $scope.cpiCal = [];
+        $scope.ins = [];
+        $scope.cpi = 0;
+        $scope.spi = 0;
+        $scope.GP = 0;
+        $scope.Weight = 0;
+        var Path = "/MyAccount/GetCpiCalSubject";
+        var noP = "";
+        var feeSp = myService.UserLogin(noP, Path);
+        feeSp.then(function (d) {
+            $scope.cpiCal = d.data;
+        });
+
+        $scope.Calculate = function () {
+            var sgp = 0;
+            var cc = 0;
+            var tGP = 0;
+            var tWeight = 0;
+            for (var i = 0; i < $scope.cpiCal.length; i++) {
+               
+                if ($("#gp_" + i).val() != "") {
+                    sgp = sgp + (parseInt($("#gp_" + i).val()) * parseInt($("#credit_" + i).text()));
+                    cc = cc + parseInt($("#credit_" + i).text());
+                    $("#gpv_" + i).text($("#gp_" + i).val());
+                    $("#weight_" + i).text(parseInt($("#gp_" + i).val()) * parseInt($("#credit_" + i).text()));
+
+                    tGP = tGP + parseInt($("#gpv_" + i).text());
+                    tWeight = tWeight + parseInt($("#weight_" + i).text());
+                } else {
+                    $("#gpv_" + i).text("0");
+                    $("#weight_" + i).text("0");
+                }
+            }
+            var coSGP = parseInt($("#cgp").val()) + parseInt(sgp);
+            var coCC = parseInt($("#credit").val()) + parseInt(cc);
+            
+            $scope.spi = sgp / cc;
+            if (isNaN(coCC)) {
+                $scope.cpi = $scope.spi;
+            } else {
+                $scope.cpi = coSGP / coCC;
+            }
+            
+            $("#totalGP").text(tGP);
+            $("#totalWeight").text(tWeight);
+            
+        }
+
+        $scope.LoadIns = function () {
+            var Path = "/MyAccount/LoadExamIns";
+            var noP = "";
+            var feeSp = myService.UserLogin(noP, Path);
+            feeSp.then(function (d) {
+                $scope.ins = d.data;
+                
+            });
+        }
+    });
+</script>
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>

@@ -1,0 +1,157 @@
+﻿
+@{
+    ViewBag.Title = "Prep";
+}
+
+<div ng-controller="prepCtrl">
+  <div ng-cloak>
+     
+      <div class="card">
+          <div class="card-header">
+              <i class="header-icon lnr-bookmark icon-gradient bg-malibu-beach"></i> My PREP Report&nbsp;&nbsp; 
+          </div>
+          <div class="card-body">
+              <div class="row">
+                  <div class="col-sm-12 col-md-6 col-lg-2 mt-2">
+                      <select class="form-control" id="session">
+                          <option value="" selected>Session</option>
+                          <option value="{{x.Session}}" ng-repeat="x in dd| unique:'Session'">{{x.Session}}</option>
+                      </select>
+                  </div>
+                  <div class="col-sm-6 col-md-6 col-lg-2 mt-2">
+                      <select class="form-control" id="semester">
+                          <option value="">Semester</option>
+                          <option value="{{x.Semester}}" ng-repeat="x in dd| unique:'Semester' | orderBy:'Semester'">{{x.Semester}}</option>
+                      </select>
+                  </div>
+                  <div class="col-sm-6 col-md-6 col-lg-2 mt-2">
+                      <select class="form-control" id="subject">
+                          <option value="">Subject</option>
+                          <option value="{{x.SubCode}}" ng-repeat="x in dd| unique:'SubCode'">{{x.SubName}}</option>
+                      </select>
+                  </div>
+                  <div class="col-sm-6 col-md-6 col-lg-2 mt-2">
+                      <select class="form-control" id="examtype">
+                          <option value="">Exam Type</option>
+                          <option value="{{x.ExamType}}" ng-repeat="x in dd| unique:'ExamType'">{{x.ExamType}}</option>
+                      </select>
+                  </div>
+                  <div class="col-sm-6 col-md-6 col-lg-2 mt-2">
+                      <select class="form-control" id="status">
+                          <option value="">Status</option>
+                          <option value="{{x.Status}}" ng-repeat="x in dd| unique:'Status'">{{x.Status}}</option>
+                      </select>
+                  </div>
+
+                  <div class="col-sm-6 col-md-6 col-lg-2 mt-2">
+                      
+                      <button type="submit" class="btn-wide btn-shadow btn btn-success pull-right" ng-click="getPrepD()"><i class="fa fa-search"></i> Search</button>
+                  </div>
+              </div>
+              <div class="row form-group">
+                  <div class="spinner-border text-info mt-3 ml-3" role="status" id="load"></div>
+              </div>
+          </div>
+
+      </div>
+      <div class="card mt-3" ng-repeat="x in prep">
+          <div class="card-body">
+              <div class="row">
+                  <div class="col-sm-12 col-md-6 col-xl-4">
+                      @*<span class="badge badge-pill badge-focus ml-0 mr-2">{{$index+1}}</span>*@
+                      <div class="widget-heading"><span class="text-bold">Session : </span>{{x.Session}}</div>
+                      <div class="widget-heading"><span class="text-bold">Semester : </span>{{x.Semester}}</div>
+                      <div class="widget-heading"><span class="text-bold">Type : </span>{{x.ExamType}}</div>
+                      <div class="widget-heading"><span class="text-bold">Subject : </span>{{x.SubName}}</div>
+                  </div>
+                  <div class="col-sm-12 col-md-6 col-xl-3" ng-class="{'col-xl-6':x.Status!='Finished'}">
+                      <div class="widget-heading"><span class="text-bold">Date : </span>{{x.ExamDate}}, {{x.ExamTime}}</div>
+                      <div class="widget-heading"><span class="text-bold">Questions : </span>{{x.Total}}</div>
+                      <div class="widget-heading"><span class="text-bold">Duration : </span>{{x.Duration}}</div>
+                  </div>
+                  <div class="col-sm-12 col-md-6 col-xl-3" ng-if="x.Status=='Finished'">
+                      <div class="widget-heading text-bold">Correct : <span class="text-success">{{x.Correct}}</span></div>
+                      <div class="widget-heading text-bold">Incorrect : <span class="text-danger">{{x.InCorrect}}</span></div>
+                      <div class="widget-heading text-bold">Not Attempt : <span class="text-warning">{{x.Skip}}</span></div>
+                      <div class="widget-heading text-bold">Time Taken : <span class="text-primary">{{x.TimeTaken}} Min.</span></div>
+                  </div>
+                  <div class="col-sm-12 col-md-6 col-xl-2 ">
+                      <div class="widget-heading" ng-if="x.Status=='Finished'"><span class="text-bold">Score :</span> <span class="badge badge-pill ml-0 mr-2" ng-class="{'badge-success':x.Score!='0','badge-danger':x.Score=='0'}">{{x.Score}}</span></div>
+                      <span class="mt-2 btn-icon btn-shadow btn-dashed btn pull-right" ng-class="{'btn-outline-success':x.Status=='Finished','btn-outline-danger':x.Status=='Expired','btn-outline-info':x.Status=='Pending'}">
+                      <i class="btn-icon-wrapper" ng-class="{'fa fa-caret-square-right':x.Status=='Finished','fa fa-user':x.Status=='Expired','pe-7s-science':x.Status=='Pending'}"> </i>
+                         {{x.Status=='Expired'?'Absent':x.Status=='Finished'?'Present':x.Status=='Pending'?'Upcoming':x.Status}}
+                      </span>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </div>
+</div>
+
+<script>
+    app.filter('unique', function () {
+        return function (items, filterOn) {
+            if (filterOn === false) {
+                return items;
+            }
+            if ((filterOn || angular.isUndefined(filterOn)) && angular.isArray(items)) {
+                var hashCheck = {}, newItems = [];
+
+                var extractValueToCompare = function (item) {
+                    if (angular.isObject(item) && angular.isString(filterOn)) {
+                        return item[filterOn];
+                    } else {
+                        return item;
+                    }
+                };
+
+                angular.forEach(items, function (item) {
+                    var valueToCheck, isDuplicate = false;
+
+                    for (var i = 0; i < newItems.length; i++) {
+                        if (angular.equals(extractValueToCompare(newItems[i]), extractValueToCompare(item))) {
+                            isDuplicate = true;
+                            break;
+                        }
+                    }
+                    if (!isDuplicate) {
+                        newItems.push(item);
+                    }
+                });
+                items = newItems;
+            }
+            return items;
+        };
+    });
+    app.controller("prepCtrl", function ($scope, myService) {
+        $scope.dd = [];
+            
+        var Path = "/Home/GetPrepDropdown";
+        var noP = "";
+        var feeSp = myService.UserLogin(noP, Path);
+        feeSp.then(function (d) {
+            $scope.dd = d.data.basic;
+            $scope.prep = d.data.record;
+            $("#load").hide();
+        });
+
+        $scope.getPrepD = function () {
+            $("#load").show();
+            $scope.prep = [];
+            var Path = "/Home/GetPrepDetails";
+            var noP = {
+                'Semester': $("#semester option:selected").val(),
+                'Session': $("#session option:selected").val(),
+                'ExamType': $("#examtype option:selected").val(),
+                'SubCode': $("#subject option:selected").val(),
+                'Status': $("#status option:selected").val()
+            };
+            var feeSp = myService.UserLogin(noP, Path);
+            feeSp.then(function (d) {
+                $scope.prep = d.data;
+                $("#load").hide();
+            });
+        }
+    });
+</script>
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>

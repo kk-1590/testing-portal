@@ -1,0 +1,45 @@
+﻿@model System.Web.Mvc.HandleErrorInfo
+
+@{
+    ViewBag.Title = "Error";
+}
+<style>
+
+    .container {
+        width: auto;
+        margin: auto;
+        background: white;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+        color: #dc3545;
+    }
+
+    p {
+        color: #6c757d;
+    }
+</style>
+@*<h1 class="text-danger">Error.</h1>
+    <h2 class="text-danger">An error occurred while processing your request.</h2>*@
+
+<div class="container">
+    <h1>Oops! Something Went Wrong</h1>
+    <p>We encountered an error processing your request.</p>
+    <p>Please try again later or go back to the homepage.</p>
+    <a href="/Home/Index">Go to Homepage</a>
+</div>
+
+<script src="~/assets/scripts/jquery.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $('.app-sidebar').hide();
+        $('.header__pane').hide();
+        $('.app-main__outer').css('padding', '0px');
+
+    })
+
+</script>
+

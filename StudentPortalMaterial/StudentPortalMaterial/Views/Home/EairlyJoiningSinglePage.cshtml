@@ -1,0 +1,359 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>EairlyJoiningSinglePage</title>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta http-equiv="Content-Language" content="en">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+   
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no" />
+    <meta name="description" content="GLA University, Mathura">
+    <link rel="shortcut icon" type="image/x-icon" href="~/Content/Image/logo.ico" />
+    <!-- Disable tap highlight on IE -->
+    <meta name="msapplication-tap-highlight" content="no">
+    <link href="~/main.cba69814a806ecc7945a.css" rel="stylesheet">
+    <script src="~/Scripts/angular.js"></script>
+    <script src="~/Scripts/angular-sanitize.js"></script>
+    <script src="~/Scripts/angular-route.js"></script>
+    <script src="~/Scripts/ng-pattern-restrict.min.js"></script>
+    <script src="~/assets/scripts/ui-bootstrap-tpls-0.10.0.js"></script>
+    
+    <script src="~/Scripts/MyAngularScript/MyApp.js"></script>
+    <script src="~/assets/scripts/DemoSec.js"></script>
+    <script>
+        if (typeof document.onselectstart != "undefined") {
+        document.onselectstart = new Function("return false");
+    }
+    else {
+        document.onmousedown = new Function("return false");
+        document.onmouseup = new Function("return true");
+        }
+    </script>
+    <link href="~/assets/bootstrap-datepicker/bootstrap-datepicker.min.css" rel="stylesheet" />
+    <link href="~/assets/bootstrap-daterangepicker/daterangepicker.css" rel="stylesheet" />    
+</head>
+<body>
+    <div ng-app="myApp" ng-controller="ctrlEarlyJoining" ng-cloak class="ml-2 mr-2 mt-2 mb-2">
+
+        <div class="card">
+            <div class="card-header bg-malibu-beach text-white">
+                <i class="header-icon icon-gradient lnr-briefcase bg-white"></i>  Eairly Joining Form
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-8">
+                        <input type="text" class="form-control" id="roll" placeholder="Enter University Roll Number" />
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <a class="btn btn-wide btn-shadow btn-shadow-primary btn-primary text-white" ng-click="Check();"><i class="pe-7s-search"></i> Serach Student</a>
+                    </div>
+                </div>
+                <div class="row mt-1" ng-show="flag=='Yes'">
+                    <hr />
+                    <div class="col-md-4">
+                        <b>Name :</b> {{Rule.split('#')[1]}}
+                    </div>
+                    <div class="col-md-4">
+                        <b>Course :</b> {{Rule.split('#')[2]}}
+                    </div>
+                    <div class="col-md-4">
+                        <b>Semester :</b> {{Rule.split('#')[3]}}
+                    </div>
+                </div>
+                <div ng-show="flag=='Yes'">
+                    <form name="frm" ng-submit="submit() && $frm.valid">
+                        <hr />
+                        <div class="row">
+                            <div class="col-md-6 col-xl-3 mt-1">
+                                <label>Placement Source</label>
+                                <select class="form-control" id="sourse" ng-model="Data.PlacementSource" ng-change="PlacementSource()" required>
+                                    <option></option>
+                                    <option>Internal</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 col-xl-3 mt-1">
+                                <label>Placed Company</label>
+                                <select class="form-control" id="company" ng-model="Data.DtPlacedCompany" ng-change="CompanyChange()" required>
+                                    <option></option>
+                                    <option ng-repeat="x in company" value="{{x.CmpName}}">{{x.CmpName}}</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 col-xl-3 mt-1">
+                                <label>HR Person's Name</label>
+                                <input id="txt_hrName" type="text" ng-model="Data.HrName" class="form-control input-sm" ng-disabled="true" required />
+                                <input type="text" ng-model="Data.CmpId" class="form-control input-sm hide" />
+                                <input type="text" ng-model="Data.RefNo" class="form-control input-sm hide" />
+                                <input type="text" ng-model="Data.RelatedId" class="form-control input-sm hide" />
+                                <input type="text" ng-model="Data.RelatedName" class="form-control input-sm hide" />
+                                <input type="text" ng-model="Data.Date" class="form-control input-sm hide" />
+                            </div>
+                            <div class="col-md-6 col-xl-3 mt-1">
+                                <label>HR Contact No</label>
+                                <input id="txt_hrContact" type="text" ng-model="Data.HrContact" ng-disabled="true" class="form-control input-sm" required />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 col-xl-3 mt-1">
+                                <label>HR Email</label>
+                                <input id="txt_hrEmail" type="text" ng-model="Data.HrEmail" ng-disabled="true" class="form-control input-sm" required />
+                            </div>
+                            <div class="col-md-6 col-xl-3 mt-1">
+                                <label>Type Of Joining</label>
+                                <select class="form-control input-sm" ng-model="Data.TypeOfPlacement" required>
+                                    <option></option>
+                                    <option>Internship</option>
+                                    <option>Full Time</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 col-xl-3 mt-1">
+                                <label>Stipend/CTC (<small class="text-primary">Per Month</small>)</label>
+                                <input id="txt_ctc" type="text" class="form-control input-sm" ng-pattern-restrict="^[0-9]*$" ng-model="Data.Ctc" required />
+                            </div>
+                            <div class="col-md-6 col-xl-3 mt-1">
+                                <label>Offer/Joining Letter (*pdf)</label>
+                                <input id="File1" type="file" accept="application/pdf" required />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 col-xl-3 mt-1">
+                                <label>Expected Joining Date</label>
+                                <input id="JoinDt" type="text" ng-model="Data.JoinDt" autocomplete="off" class="form-control input-sm" required />
+                            </div>
+                            <div class="col-md-6 col-xl-3 mt-1">
+                                <label>Company Country</label>
+                                <input id="country" type="text" ng-model="Data.CompanyCountry" autocomplete="off" ng-disabled="true" class="form-control input-sm" required />
+                            </div>
+                            <div class="col-md-6 col-xl-3 mt-1">
+                                <label>Company State</label>
+                                <input id="state" type="text" ng-model="Data.CompanyState" autocomplete="off" ng-disabled="true" class="form-control input-sm" required />
+
+                            </div>
+                            <div class="col-md-6 col-xl-3 mt-1">
+                                <label>Company District</label>
+                                <input id="distritc" type="text" ng-model="Data.CompanyDistrict" autocomplete="off" ng-disabled="true" class="form-control input-sm" required />
+
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 mt-1">
+                                <label>Company Address</label>
+                                <input type="text" ng-model="Data.CompanyAddress" ng-disabled="true" class="form-control input-sm" required />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 mt-1">
+                                <label>Any Comment</label>
+                                <input type="text" ng-model="Data.Comment" class="form-control input-sm" required/>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-wide btn-shadow btn btn-success pull-right mt-1">Submit</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <span class="badge mb-2 mt-2 text-capitalize w-100 " style="font-size:medium !important">* In case of any discrepancy related to placement data contact <span class="text-bold text-success"> Mr. Mastram (Academic Block - I) </span></span>
+            </div>
+            <script src="~/Scripts/jqueryLive.min.js"></script>
+            <script src="~/assets/bootstrap-datepicker/bootstrap-datepicker.min.js"></script>
+            <script src="~/assets/bootstrap-daterangepicker/daterangepicker.js"></script>
+            <script type="text/javascript" src="~/assets/scripts/main.cba69814a806ecc7945a.js"></script>
+    
+            <script src="~/Scripts/swalalert.js"></script>
+            <script>
+
+                app.controller("ctrlEarlyJoining", function ($scope, myService) {
+                    $scope.counrty = [];
+                    $scope.state = [];
+                    $scope.district = [];
+                    $scope.company = [];
+                    $scope.flag = "No";
+                    $scope.Rule = "";
+                    $scope.dlist = [];
+
+                    $scope.Check = function () {
+                        $("#sourse").val("");
+                        $scope.Data = {};
+                        $("#JoinDt").val("");
+                        var Path = "/Home/CheckEairyJoinSinglePage";
+                        var noP = {
+                            Text: $("#roll").val(),
+                        };
+                        var getData2 = myService.UserLogin(noP, Path);
+                        getData2.then(function success(d) {
+                            if (d.data.toString().indexOf("Sorry") != -1) {
+                                alert(d.data);
+                                $scope.flag = "No";
+                            } else {
+                                $scope.Rule = d.data;
+                                $scope.flag = d.data.toString().split('#')[0];
+                            }
+                            
+
+                        }, function error(d) {
+                            console.log("Error in EarlyJoining -> CheckAlreadySubmitEarlyJoining Function");
+                        });
+                    }
+                    //$scope.Check();
+                    //if ($scope.flag == "No") {
+                    //    var Path = "/Home/GetCountry";
+                    //    var noP = "";
+                    //    var getData = myService.UserLogin(noP, Path);
+                    //    getData.then(function success(d) {
+                    //        $scope.counrty = d.data;
+                    //    }, function error(d) {
+                    //        console.log("Error in EarlyJoining -> GetCountry Function");
+                    //    })
+                    //}
+                    $scope.CountryChange = function () {
+                        var Path = "/Home/GetState";
+                        var noP = {
+                            Text: $scope.Data.CompanyCountry,
+                            Value: ""
+                        };
+                        var getData1 = myService.UserLogin(noP, Path);
+                        getData1.then(function success(d) {
+                            $scope.state = d.data;
+                        }, function error(d) {
+                            console.log("Error in EarlyJoining -> GetState Function");
+                        });
+                    }
+                    $scope.StateChange = function () {
+                        var Path = "/Home/GetDistrict";
+                        var noP = {
+                            Text: $scope.Data.CompanyCountry,
+                            Value: $scope.Data.CompanyState
+                        };
+                        var getData2 = myService.UserLogin(noP, Path);
+                        getData2.then(function success(d) {
+                            $scope.district = d.data;
+                        }, function error(d) {
+                            console.log("Error in EarlyJoining -> GetDistrict Function");
+                        });
+                    }
+                    $scope.PlacementSource = function () {
+                        $scope.company = [];
+                        var Path = "/Home/GetCompanyList";
+                        var noP = {
+                            Text: $("#sourse").val(),
+                            Value: ""
+                        };
+                        var getData = myService.UserLogin(noP, Path);
+                        getData.then(function success(d) {
+                            $scope.company = d.data;
+                        }, function error(d) {
+                            console.log("Error in EarlyJoining -> GetCompanyList Function");
+                        })
+                        $scope.Data.CompanyAddress = "";
+                        $scope.Data.HrEmail = "";
+                        $scope.Data.HrContact = "";
+                        $scope.Data.HrName = "";
+                        $scope.Data.CompanyCountry = "";
+                        $scope.Data.CompanyState = "";
+                        $scope.Data.CompanyDistrict = "";
+                    }
+                    $scope.CompanyChange = function () {
+                        var index = $scope.company.findIndex(r=>r.CmpName === $("#company").val());
+                        $scope.Data.CmpId = $scope.company[index].CmpId;
+                        $scope.Data.RefNo = $scope.company[index].RefNo;
+                        $scope.Data.Date = $scope.company[index].Date;
+                        $scope.Data.RelatedId = $scope.company[index].RelatedId;
+                        $scope.Data.RelatedName = $scope.company[index].RelatedName;
+                        $scope.Data.CompanyAddress = $scope.company[index].CmpAdd;
+                        $scope.Data.HrEmail = $scope.company[index].HrEmail;
+                        $scope.Data.HrContact = $scope.company[index].HrContact;
+                        $scope.Data.HrName = $scope.company[index].HrName;
+                        $scope.Data.CompanyCountry = $scope.company[index].CmpCountry;
+                        //$scope.CountryChange();
+                        $scope.Data.CompanyState = $scope.company[index].CmpState;
+                        //$scope.StateChange();
+                        $scope.Data.CompanyDistrict = $scope.company[index].CmpDistrict;
+                    }
+
+                    $scope.submit = function () {
+
+                        swal({
+                            title: "Are you sure to submit ?",
+                            text: "",
+                            icon: "warning",
+                            buttons: true,
+                            dangerMode: true,
+                        })
+                  .then((willDelete) => {
+                      if (willDelete) {
+                          $scope.Data.JoinDt = $("#JoinDt").val();
+                          var Path = "/Home/SubmitEarlyJoining";
+                          var User = $scope.Data;
+                          var getData = myService.UserLogin(User, Path);
+                          getData.then(function success(d) {
+                              if (d.data.indexOf("success") != -1) {
+                                  FileUploadToServer();
+
+                                  swal("Data submitted successfully !", {
+                                      icon: "success",
+                                  });
+                                  $scope.flag = "No";
+                                  $scope.Data = {};
+                                  $("#JoinDt").val("");
+                                  
+                              }
+                              else {
+                                  swal("Alert", "Sorry !! Something is wrong during submitting data.Please try after some time.");
+                              }
+                          }, function error(d) {
+                              console.log("Error in Early Joining -> SubmitEarlyJoining Function");
+                          });
+                      } else {
+                          //swal("Your imaginary file is safe!");
+                      }
+                  });
+                    }
+                    $scope.openP = function (url) {
+                        openMyPayPopUp("http://glauniversity.in/Students/JoiningLetter/" + url + ".pdf", 800, 400);
+                    }
+
+                })
+
+            </script>
+            <script src="~/Scripts/MyAngularScript/MyService.js"></script>
+            <script>
+                var today = new Date();
+                var start2 = (today.getMonth() + 1) + "/" + today.getDate() + "/" + today.getFullYear();
+                var d_rangefrom_hostel = $('#JoinDt').datepicker({
+                    toggleActive: true,
+                    autoclose: true,
+                    //startDate: start2,
+                    todayHighlight: true
+                });
+                function FileUploadToServer() {
+                    var fileUpload = $("#File1").get(0);
+                    var files = fileUpload.files;
+                    var test = new FormData();
+                    for (var i = 0; i < files.length; i++) {
+                        test.append(files[i].name, files[i]);
+                    }
+                    $.ajax({
+                        url: '/ImageUpload.ashx?type=EarlyJoining',
+                        type: 'POST',
+                        data: test,
+                        cache: false,
+                        contentType: false,
+                        processData: false,
+                        success: function (file) {
+                            //$("#fileProgress").hide();
+                            //$("#lblMessage").html("<b>" + file.name + "</b> has been uploaded.");
+                            $('#File1').val("");
+                        }
+                    });
+                }
+            </script>
+
+</body>
+</html>

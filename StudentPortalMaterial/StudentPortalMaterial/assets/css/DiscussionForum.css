@@ -1,0 +1,293 @@
+﻿
+
+.discussionForumBlock .innerSide {
+    font-size: 12px;
+}
+
+::-webkit-scrollbar {
+    width: 5px;
+}
+
+.discussionForumBlock .tagsLi span {
+    position: sticky;
+    top: -9px;
+    text-align: center;
+    background: #e1f3f1;
+    display: block;    
+    left: 0;
+    padding: 0px;
+    right: 0;
+    z-index: 9999;
+    text-transform:capitalize;
+    color:dimgrey
+}
+
+.discussionForumBlock .rightSidebar {
+    width: 300px;
+    background-color: #fff;
+    height: 100vh;
+    padding: 20px;
+    /*box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);*/
+    right: 0;
+    position: sticky;
+    top: 50px;
+}
+
+.discussionForumBlock .main {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.discussionForumBlock .rightbar {
+    width: 250px;
+    background-color: #fff;
+    height: 100vh;
+    padding: 20px;
+    box-shadow: -2px 0 8px rgba(0, 0, 0, 0.1);
+    position: fixed;
+    right: 0
+}
+
+.discussionForumBlock .profile {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.discussionForumBlock .profile img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.discussionForumBlock .profile h3 {
+    margin: 10px 0 5px;
+}
+
+.discussionForumBlock .participants h4 {
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.discussionForumBlock .participants ul {
+    list-style: none;
+    padding: 0;
+}
+
+.discussionForumBlock .participants ul li {
+    margin: 8px 0;
+    color: #333;
+}
+
+.discussionForumBlock .container {
+    max-width: 1500px !important;
+    margin: 0 auto;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.discussionForumBlock .thread {
+    background-color: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-bottom: 1px solid #e0e0e0;
+    margin: 00px auto;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.discussionForumBlock .thread:last-child {
+    border-bottom: none;
+}
+
+.discussionForumBlock .thread h3 {
+    margin: 0;
+}
+
+.discussionForumBlock .thread p {
+    margin: 10px 0;
+}
+
+.discussionForumBlock .actions button, .discussionForumBlock .ReplyButton {
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin-right: 10px;
+    color: #007BFF;
+}
+
+.discussionForumBlock .comments {
+    margin-top: 10px;
+    padding-left: 20px;
+}
+
+.discussionForumBlock .comment {
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.discussionForumBlock .reply-box,
+.discussionForumBlock .nested-reply-box {
+    margin-top: 10px;
+}
+
+.discussionForumBlock input[type="text"] {
+    width: 100%;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.discussionForumBlock .submit-btn {
+    margin-top: 5px;
+    padding: 6px 12px;
+    background-color: #007BFF;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.discussionForumBlock .replies {
+    /*    margin-left: 20px;
+            margin-top: 10px;*/
+}
+
+.discussionForumBlock .mt-2 {
+    margin-top: 10px;
+}
+
+.discussionForumBlock .selected {
+    background-color: lightblue;
+}
+
+
+.discussionForumBlock .postClass {
+    background: #fff;
+    border: 1px solid #cbcbcb73;
+    padding: 15px 15px;
+    margin-bottom: 15px;
+}
+
+.discussionForumBlock .replyBGOld {
+    color: #0b9a8d !important;
+    background-color: #0b9a8d29 !important;
+    border-color: #0b9a8d38 !important;
+}
+
+.discussionForumBlock .replyBg {
+    color: #ffffff !important;
+    background-color: #0b9a8d !important;
+    border-color: #0b9a8d38 !important;
+}
+
+.discussionForumBlock .btn:hover {
+    color: #ffffff !important;
+    background-color: #0b9a8d !important;
+    border-color: #0b9a8d38 !important;
+}
+
+.discussionForumBlock .replyButtonNew {
+    margin-left: -37px;
+    margin-top: 1px;
+    background: #d8efed;
+    padding: 0 10px;
+    align-items: anchor-center;
+    align-content: center;
+    display: flex;
+    height: 95%;
+    border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
+    TEXT-ALIGN: center;
+    margin-right: 1px;
+}
+
+.discussionForumBlock .replyBoxNew {
+    border-radius: 12px;
+    border: 1px solid #0b9a8d59;
+    box-shadow: 0px 0px 12px -5px #8dd9d4;
+}
+
+.discussionForumBlock .profileImageNew {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 10px;
+    border: 0px solid #c3f7f3;
+    padding: 1px;
+    background: #bae5c4;
+    box-shadow: 0px 0px 8px 0px #00871e;
+}
+
+.discussionForumBlock .tags span {
+    background: #ededed;
+    padding: 2px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 2px;
+    text-align: left;
+    display: inline-block;
+    font-size: 12px;
+}
+
+    .discussionForumBlock .tags span:hover {
+        background: #d7d5d5;
+    }
+
+.discussionForumBlock .clamp-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 22px;
+}
+
+.discussionForumBlock div.innerSide {
+    margin: 30px auto;
+    text-align: center;
+}
+
+.discussionForumBlock div.innerSide span {
+    cursor: pointer;
+    background: #0b9a8d1f;
+    color: #03a99a;
+    display: inline-block;
+    padding: 8px 16px;
+    min-width: 120px;
+    border-radius: 30px;
+    text-align: justify;
+    border: 1px solid #007bff1a;
+    margin: 3px auto;
+}
+
+.discussionForumBlock div.innerSide span:hover {
+    background: #0b9a8d;
+    color: #fff;
+}
+
+.discussionForumBlock .loader-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #f8f9fa;
+}
+
+.discussionForumBlock .loader {
+    width: 80px;
+    height: 80px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+

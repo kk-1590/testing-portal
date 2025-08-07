@@ -1,0 +1,335 @@
+﻿
+@{
+    ViewBag.Title = "MyResult";
+}
+<script src="~/Scripts/jqueryLive.min.js"></script>
+<style>
+    .table th, .table td {
+        padding: .25rem;
+    }
+
+
+    .m-b-0 {
+        margin-bottom:0px;
+    }
+
+</style>
+
+<div ng-controller="resultCntr">
+    <div ng-cloak ng-if="users.isValid">
+        <div class="card">
+           <div class="card-header">
+               <i class="header-icon lnr-chart-bars icon-gradient bg-malibu-beach"></i> My Result
+               <div class="spinner-border text-info" id="myLoad"></div>
+               <div class="btn-actions-pane-right text-capitalize">
+                   <i class="header-icon lnr-printer icon-gradient bg-love-kiss" style="cursor:pointer" ng-click="printMe()"></i>
+               </div>
+           </div>       
+       </div>
+        <div ng-show="basic.Message=='No'">
+            <div class="tab-pane active show" id="tab-faq-1">
+                <div id="accordion" class="accordion-wrapper mb-3">
+
+                    <div class="card">
+                        <div id="headingOne" class="card-header bg-animation" style="padding:0.55rem;">
+                            <button type="button" data-toggle="collapse" data-target="#collapseOneG" aria-expanded="false" aria-controls="collapseOne" class="text-left m-0 p-0 btn btn-link btn-block">
+                                <h6 class="m-0 p-0"><i class="fa fa-arrow-right icon-gradient bg-tempting-azure"></i> &nbsp;&nbsp;Progress Graph</h6>
+                            </button>
+                        </div>
+                        <div data-parent="#accordion" id="collapseOneG" aria-labelledby="headingOne" class="collapse show">
+                            @*ng-class="{'show':$index==0}"*@
+                            <div class="row ml-1 mt-2 mr-1">
+                                <div class="col-sm-12 col-md-7 col-lg-8">
+                                    <div class="mb-3 card">
+                                        <div class="card-header-tab card-header">
+                                            <div class="card-header-title font-size-lg text-capitalize font-weight-normal">Progress Line</div>
+                                            @*<div class="btn-actions-pane-right text-capitalize">
+                                                <button class="btn btn-warning">Actions</button>
+                                            </div>*@
+                                        </div>
+                                        <div class="pt-0 mt-2 card-body">
+                                            <div id="myChart"></div>
+                                            <div id="myChart3"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 col-md-5 col-lg-4">
+                                    <div class="mb-3 card">
+                                        <div class="card-header-tab card-header">
+                                            <div class="card-header-title font-size-lg text-capitalize font-weight-normal">Overall Percentage</div>
+                                        </div>
+                                        <div class="p-0 card-body">
+                                            <div id="divPer"></div>
+                                            <div id="divPer2"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="card" ng-repeat="sem in semester">
+                        <div id="headingOne" class="card-header bg-animation" style="padding:0.55rem">
+                            <button type="button" data-toggle="collapse" data-target="#collapseOne{{$index}}" ng-click="showResult(sem.Value,$index)" aria-expanded="false" aria-controls="collapseOne" class="text-left m-0 p-0 btn btn-link btn-block">
+                                <h6 class="m-0 p-0"><i class="fa fa-arrow-right icon-gradient bg-tempting-azure"></i> &nbsp;&nbsp;  {{sem.Text}}</h6>
+                            </button>
+                        </div>
+                        <div data-parent="#accordion" id="collapseOne{{$index}}" aria-labelledby="headingOne" class="collapse">
+                            @*ng-class="{'show':$index==0}"*@
+                            <div class="card-body">
+                                <div ng-show="basic.ResultType=='Semester'">
+                                    <div class="spinner-border text-primary" id="spin_{{$index}}" role="status">
+                                        <span class="sr-only">Loading...</span>
+                                    </div>
+                                    <div class="widget-content-wrapper" ng-show="res.length>0">
+                                        <table class="table table-bordered table-hover table-responsive-md" cellspacing="3">
+                                            <thead>
+                                                <tr class="bg-arielle-smile">
+                                                    <th class="text-center text-white">#</th>
+                                                    <th class="text-center text-white">Code</th>
+                                                    <th class="text-center text-white">Subject Name</th>
+                                                    <th class="text-center text-white">{{basic.ResultMode=='Agri'?'Status':'Grade'}}</th>
+                                                    <th class="text-center text-white">GP</th>
+                                                    <th class="text-center text-white">Credit</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr ng-repeat="x in res">
+                                                    <td class="text-center" style="width:40px" scope="row">{{$index+1}} </td>
+                                                    <td style="min-width:80px" class="text-center">{{x.SuCode}}</td>
+                                                    <td style="min-width:130px" ng-class="{'bg-warning':x.SuName.indexOf('**')!=-1}">{{x.SuName}}</td>
+                                                    <td ng-if="basic.ResultMode=='CPI'" style="min-width:50px" class="text-center"><span style="min-width:38px !important" ng-class="{'badge badge-danger':x.Grade=='F','badge badge-success':x.Grade!='F'}">{{x.Grade}}</span></td>
+                                                    <td style="min-width:50px" align="center" ng-if="basic.ResultMode=='Agri'" ng-class="{'bg-danger text-white':x.Grade=='Fail' || x.Grade=='Fail*'}">{{x.Grade}}</td>
+                                                    <td style="min-width:50px" class="text-center" ng-class="{'bg-danger text-white':x.Grade=='Fail'}">{{x.GpPrintInResult==1?x.GP:'-'}}</td>
+                                                    <td style="min-width:50px" class="text-center">{{x.Credit}}</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                    <div class="widget-content-wrapper" ng-show="res.length>0 && basic.ResultMode=='CPI'">
+                                        <table class="table table-bordered table-hover m-b-0" cellspacing="3">
+                                            <thead>
+                                                <tr class="bg-arielle-smile">
+                                                    <th class="text-center text-white">{{res[0].STCtxt}}</th>
+                                                    <th class="text-center text-white">{{res[0].SGPtxt}}</th>
+                                                    <th class="text-center text-white">{{res[0].SPItxt}}</th>
+                                                    <th class="text-center text-white">CC</th>
+                                                    <th class="text-center text-white">CGP</th>
+                                                    <th class="text-center text-white">CPI</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td class="text-center">{{res[0].STC}}</td>
+                                                    <td class="text-center">{{res[0].SGP}}</td>
+                                                    <td class="text-center">{{res[0].SPI}}</td>
+                                                    <td class="text-center">{{res[0].CC}}</td>
+                                                    <td class="text-center">{{res[0].CGP}}</td>
+                                                    <td class="text-center">{{res[0].CPI}}</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="widget-content-wrapper" ng-show="res.length>0 && basic.ResultMode=='Agri'">
+                                        <table class="table table-bordered table-hover m-b-0" cellspacing="3">
+                                            <thead>
+                                                <tr class="bg-arielle-smile">
+                                                    <th class="text-center text-white">SCC</th>
+                                                    <th class="text-center text-white">SCP</th>
+                                                    <th class="text-center text-white">GPA</th>
+                                                    <th class="text-center text-white">CCC</th>
+                                                    <th class="text-center text-white">CCP</th>
+                                                    <th class="text-center text-white">CGPA</th>
+                                                    <th class="text-center text-white">OGPA</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td class="text-center">{{res[0].STCtxt}}</td>
+                                                    <td class="text-center">{{res[0].SGPtxt}}</td>
+                                                    <td class="text-center">{{res[0].SPItxt}}</td>
+                                                    <td class="text-center">{{res[0].CC}}</td>
+                                                    <td class="text-center">{{res[0].CGP}}</td>
+                                                    <td class="text-center">{{res[0].CPI}}</td>
+                                                    <td class="text-center">{{res[0].OGPA}}</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                <div ng-show="res[0].ResultType=='Year'">
+                                    <div class="widget-content-wrapper" ng-show="res.length>0">
+                                        <table class="table table-bordered table-hover table-responsive-md" cellspacing="3">
+                                            <thead>
+                                                <tr class="bg-arielle-smile">
+                                                    <th class="text-center text-white">#</th>
+                                                    <th class="text-center text-white">Code</th>
+                                                    <th class="text-center text-white">Name</th>
+                                                    <th class="text-center text-white">Max</th>
+                                                    <th class="text-center text-white">Min</th>
+                                                    <th class="text-center text-white">Int</th>
+                                                    <th class="text-center text-white">Ext</th>
+                                                    <th class="text-center text-white">Obt</th>
+                                                    <th class="text-center text-white">Rmk</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr ng-repeat="x in res">
+                                                    <td class="text-center" style="width:40px" scope="row">{{$index+1}} </td>
+                                                    <td style="min-width:80px" class="text-center">{{x.SuCode}}</td>
+                                                    <td style="min-width:130px">{{x.SuName}}</td>
+                                                    <td style="min-width:50px" class="text-center">{{x.Max}}</td>
+                                                    <td style="min-width:50px" class="text-center">{{x.Min}}</td>
+                                                    <td style="min-width:50px" class="text-center">{{x.Int}}</td>
+                                                    <td style="min-width:50px" class="text-center">{{x.Ext}}</td>
+                                                    <td style="min-width:50px" class="text-center">{{x.Obt}}</td>
+                                                    <td style="min-width:50px" class="text-center"><span ng-class="{'badge badge-danger':x.Remark=='F','badge badge-success':x.Remark!='F'}">{{x.Remark}}</span></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <center ng-show="res.length>0">
+                                        <table class="table table-bordered  m-b-0" cellspacing="3">
+                                            <thead>
+                                                <tr class="bg-arielle-smile">
+                                                    <th class="text-center text-white" style="width:120px">Year</th>
+                                                    <th class="text-center text-white">I<sup>st</sup></th>
+                                                    <th class="text-center text-white">II<sup>nd</sup></th>
+                                                    <th class="text-center text-white">III<sup>rd</sup></th>
+                                                    <th class="text-center text-white">IV<sup>th</sup></th>
+                                                    <th class="text-center text-white" style="width:90px">Total</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th class="text-center bg-happy-fisher">Max. Marks</th>
+                                                    <td class="text-center">{{fiMax}}</td>
+                                                    <td class="text-center">{{seMax}}</td>
+                                                    <td class="text-center">{{thMax}}</td>
+                                                    <td class="text-center">{{foMax}}</td>
+                                                    <td class="text-center bg-happy-fisher text-bold" >{{toMax}}</td>
+                                                </tr>
+                                                <tr>
+                                                    <th class="text-center bg-happy-fisher">Obt. Marks</th>
+                                                    <td class="text-center">{{fiObt}}</td>
+                                                    <td class="text-center">{{seObt}}</td>
+                                                    <td class="text-center">{{thObt}}</td>
+                                                    <td class="text-center">{{foObt}}</td>
+                                                    <td class="text-center bg-happy-fisher text-bold">{{toObt}}</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </center>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-shadow-success border mb-3 card card-body border-success">
+                    <h5 class="card-title"><i class="header-icon lnr-book icon-gradient bg-mixed-hopes"> </i>Important Notes</h5>
+                    <div ng-show="basic.ResultMode=='CPI'">
+                        <div class="row">
+                            <div class="col-md-4">
+                                {{basic.STC}}
+                            </div>
+                            <div class="col-md-4">
+                                {{basic.SGP}}
+                            </div>
+                            <div class="col-md-4">
+                                {{basic.SPI}}
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">
+                                {{basic.CC}}
+                            </div>
+                            <div class="col-md-4">
+                                {{basic.CGP}}
+                            </div>
+                            <div class="col-md-4">
+                                {{basic.CPI}}
+                            </div>
+                        </div>
+                    </div>
+                    <div ng-show="basic.ResultMode=='Percent'">
+                        <div class="row">
+                            <div class="col-md-4">
+                                Max : Maximum Marks
+                            </div>
+                            <div class="col-md-4">
+                                Min : Minimum Marks
+                            </div>
+                            <div class="col-md-4">
+                                Int : Internal Obtained Marks
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">
+                                Ext : External Obtained Marks
+                            </div>
+                            <div class="col-md-4">
+                                Obt : Total Obtained Marks
+                            </div>
+                            <div class="col-md-4">
+                                Rmk : Remark / Status
+                            </div>
+                        </div>
+                    </div>
+                    <div ng-show="basic.ResultMode=='Agri'">
+                        <div class="row">
+                            <div class="col-md-4">
+                                SCC : Semester Course Credits
+                            </div>
+                            <div class="col-md-4">
+                                SCP : Semester Credit Points
+                            </div>
+                            <div class="col-md-4">
+                                GPA : Grade Point Average
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">
+                                CCC : Cumulative Course Credits
+                            </div>
+                            <div class="col-md-4">
+                                CCP : Cumulative Credit Points
+                            </div>
+                            <div class="col-md-4">
+                                CGPA : Cumulative Grade Point Average
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">
+                                OGPA : Overall Grade Point Average
+                            </div>
+                        </div>
+                    </div>
+                    <hr class="bg-grow-early" />
+                    <div class="row">
+                        <div class="col-md-12">
+                            <span class="text-bold text-primary">Disclaimer:<br /></span>
+                            <span class="text-bold text-danger" >
+                              <span ng-bind-html="basic.Desclaimer"></span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div ng-show="basic.Message!='No'">
+            <div class="mbg-3 alert alert-info alert-dismissible fade show mt-1" role="alert">
+                {{basic.Message}}
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/Scripts/MyAngularScript/MyResult.js"></script>
+  
+<script src="~/Scripts/ApexChartLib/mainlib.js"></script>
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>
+<script src="~/Scripts/MyAngularScript/MyPopup.js"></script>

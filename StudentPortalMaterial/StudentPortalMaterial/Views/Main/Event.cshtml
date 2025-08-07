@@ -1,0 +1,78 @@
+﻿
+@{
+    ViewBag.Title = "GLA University / Events";
+    Layout = "~/Views/Shared/_Home.cshtml";
+}
+
+<div ng-controller="Main_SetupEvent" ng-cloak>
+    <section class="pop-cour">
+        <div class="container com-sp pad-bot-50">
+            <div class="row">
+                <div class="con-title">
+                    <h2>{{Mode}} / <span>Upcoming All </span>Event</h2>
+                    <p>Find and register for upcoming events in GLA University.</p>
+                </div>
+            </div>
+            <div class="row" style="margin-top:20px;">
+                <div class="cor about-sp">
+                    <div class="s18-age-event l-info-pack-days">
+                        <ul>
+                            <li ng-repeat="E in Events">
+                                <div class="age-eve-com age-eve-1">
+                                    <img ng-src="{{E.ClubId==-1?'/Static/images/icon/awa/5.png':'/Static/images/icon/awa/2.png'}}" alt="">
+                                </div>
+                                <div class="s17-eve-time">
+                                    <div class="s17-eve-time-tim">
+                                        <span>{{E.EveFromM}}</span>
+                                    </div>
+                                    <div class="s17-eve-time-msg">
+                                        <h4><a href="/Main/EventDetails?Key={{E.Key}}">{{E.EventName}}&nbsp;<sup class="label label-success label-sm text-white" style="line-height:15px;" ng-class="{'label-success':E.EveStatus=='U','label-warning':E.EveStatus=='C','label-info':E.EveStatus=='O'}">{{(E.EveStatus=='U'?'Upcoming':(E.EveStatus=='O'?'Active':'Closed'))}}</sup>&nbsp;<sup ng-show="E.RegStatus!='--'" class="label label-success label-sm text-white" style="line-height:15px;" ng-class="{'label-success':E.RegStatus=='U','label-warning':E.RegStatus=='C','label-info':E.RegStatus=='O'}">{{(E.RegStatus=='U'?'Registration Not started':(E.RegStatus=='O'?'Registration Started':'Registration Closed'))}}</sup></a></h4>
+                                        <p ng-bind-html="E.Description| to_trusted"></p>
+                                    </div>
+                                </div>
+                                <div ng-if="$last && HideWait()"></div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="ed-about-sec1">
+                        <div class="col-md-6"></div>
+                        <div class="col-md-6"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script>
+    app.controller("Main_SetupEvent", function ($scope, myService) {
+        $scope.Setup = function () {
+            $("#MyLoader").show();
+            var User = '';
+            var Path = "/Main/SetupEvent";
+            var getData = myService.UserLogin(User, Path);
+            getData.then(function (d) {
+                if (d.data.RStatus.toString() != "" && d.data.RStatus.toString() != "Error") {
+                    $scope.Events = d.data.Events;
+                    $scope.Mode = d.data.Mode;
+                    if ($scope.Events.length == 0)
+                    {
+                        $scope.HideWait();
+                    }
+                }
+                else {                    
+                    CallSwal('Oops..', 'error', d.data.RMsg, '', ''); return false;
+                }
+            },function error(d)
+            {
+                console.log(d);
+            });
+        }
+        $scope.Setup();
+        $scope.HideWait = function () {
+            $("#MyLoader").hide();
+        }
+    });
+</script>
+<script src="/Scripts/MyAngularScript/MyService.js"></script>
+

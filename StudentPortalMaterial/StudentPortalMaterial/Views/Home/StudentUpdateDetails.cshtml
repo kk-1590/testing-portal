@@ -1,0 +1,742 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no" />
+    <meta name="description" content="GLA University, Mathura">
+    <link rel="shortcut icon" type="image/x-icon" href="~/Content/Image/logo.ico" />
+    <link href="~/assets/Boostrap/css/bootstrap.min.css" rel="stylesheet" />
+    <title>Student Details Update</title>
+    <script src="~/assets/scripts/jquery.min.js"></script>
+
+    <script src="~/assets/scripts/bootstrap.min.js"></script>
+    <script src="~/Scripts/angular.min.js"></script>
+    <link href="~/Appointment/css/font-awesome.min.css" rel="stylesheet" />
+    <style>
+        .ed-top {
+            background: linear-gradient(to right,#00bdda 0%, #0178bc 100%);
+        }
+        .card {
+            box-shadow: 0px 6px 21px 0px #00000024;
+        }
+        #SuccessText b {
+            background: #00a9d16b;
+            padding: 2px 22px;            
+            font-weight: 400;
+            border-radius: 16px;
+            color: #0188c3;
+            box-shadow: 0 0 9px 0 #00a9d180;
+        }
+        .newRow{
+            display:none;
+        }
+        .RowOld {
+            display: block;
+        }
+        @@media(max-width:991px){
+            .newRow {
+                display: block
+            }
+            .RowOld{
+                display:none;
+            }
+            #SuccessText b {
+                background: unset;
+                padding: 0;
+                font-weight: 400;
+                border-radius: unset;
+                color: #0188c3;
+                box-shadow: unset;
+            }
+        }
+        body{
+           /* overflow-x:hidden*/
+        }
+    </style>
+</head>
+<body>
+    <div class="section">
+        <div class="">
+            <div class="text-center ed-top">
+                <div class="row">
+                    <div class="col-md-12 text-left"><img src="/Static/images/logo.png" alt="Alternate Text" /></div>
+                    @*<div class="col-md-7 text-left"> <h4 style="color:white">Gla University, Mathura</h4></div>*@
+                </div>
+
+            </div>
+        </div>
+        <div class="card-body" ng-app="myApp" ng-controller="myCtrl">
+            <div class="text-center">
+                <div class="card">
+                    <div class="card-header text-left col-md-12" style="">
+                            <i class="fa fa-user"></i>&nbsp;Student Details
+                        </div>
+                    <div class="card-body">
+                        <div class="shadow-lg border-0 rounded-4">
+                            <div class="p-4">
+                                <div class="row text-center"  ng-show="IsSendOtp==0">
+                                    <div class="col-md-3"></div>
+                                    <div class="col-md-7">
+                                        <div class="row mb-2">
+                                            <div class="col-sm-6 col-md-6 col-lg-4 text-left">
+                                                University Roll No.:
+                                            </div>
+
+                                            <div class="col-sm-6 col-md-6 col-lg-6">
+                                                <input type="text" name="rollno" class="form-control numberonly" maxlength="12" ng-model="SName" id="SName" placeholder="Enter Your University Roll" value="" ng-disabled="IsSendOtp==1" />
+                                            </div>
+                                        </div>
+                                        <div class="row mb-2">
+                                            <div class="col-sm-6 col-md-6 col-lg-4 text-left">
+                                                Registered/Official Email :
+                                            </div>
+
+                                            <div class="col-sm-6 col-md-6 col-lg-6">
+                                                <input type="text" name="email" class="form-control" id="Email" ng-model="Email" placeholder="Enter Official Email Id" value="" ng-disabled="IsSendOtp==1" />
+                                            </div>
+                                        </div>
+                                        <div class="row mb-2">
+                                            <div class="col-sm-6 col-md-6 col-lg-4 text-left">
+                                                Registered Mobile No. :
+                                            </div>
+                                            <div class="col-sm-6 col-md-6 col-lg-6">
+                                                <input type="text" name="contactno" maxlength="10" class="form-control numberonly" id="Mobile" ng-model="Mobile" placeholder="Registered Mobile No." value="" ng-disabled="IsSendOtp==1" />
+                                            </div>
+                                            <div class="col-md-2 RowOld" style="align-content:center;align-items:center;">
+                                                <button class="btn btn-info btn-sm pull-right" ng-click="SendOtp()" ng-disabled="IsSendOtp==1">Verify Yourself</button>
+                                            </div>
+                                        </div>
+                                        <div class="row mb-2 newRow" style="margin-top:20px">                                          
+                                            <div class="col-md-12" style="align-content:center;align-items:center;">
+                                                <button class="btn btn-info btn-sm pull-right" ng-click="SendOtp()" ng-disabled="IsSendOtp==1">Verify Yourself</button>
+                                            </div>
+                                        </div>
+                                        <span id="ErrorText" style="color:red;display:none"><b>User Details Not Found</b></span>
+                                        <div class="row" style="margin-top:30px;">
+                                            <div class="col-md-12">
+                                                <div class="alert alert-info">
+                                                    To access the above details, log in to <a target="_blank" href="https://glauniversity.in:8085">https://glauniversity.in:8085</a> and navigate to <b>Main Account > My Profile</b>.
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row text-center" ng-show="IsSendOtp==1 && IsOtpValidate==0" style="margin:0 auto;width:100%;">                                    
+                                    <div id="SuccessText" style="display: none; margin-left: 30px; margin-top: 16px; margin-bottom: 34px; width: 100%;"><b>{{Message}}</b></div>
+                                </div>
+                                <div class="row text-center" ng-show="IsSendOtp==1 && IsOtpValidate==0">                                    
+                                    <div class="col-md-3 text-left">                                       
+                                    </div>
+                                    <div class="col-md-7 text-center col-lg-5">                                      
+                                        <input type="text" name="name" value="" ng-model="Otp" id="Otp" class="form-control numberonly" maxlength="6" placeholder="Enter OTP" />
+                                    </div>
+                                    <div class="col-md-4 text-left RowOld">
+                                        <span class="btn btn-success btn-sm" ng-click="ValidateOtp()">Validate Otp</span>
+                                        <button class="btn btn-danger btn-sm" ng-click="IsSendOtp=0;" ng-show="IsSendOtp==1">Reset</button>
+                                    </div>
+                                </div>
+                                <div class="row newRow" style="margin-top:20px" ng-show="IsSendOtp==1 && IsOtpValidate==0">
+                                    <div class="col-md-12 text-center">
+                                        <span class="btn btn-success btn-sm" ng-click="ValidateOtp()">Validate Otp</span>
+                                        <button class="btn btn-danger btn-sm" ng-click="IsSendOtp=0;" ng-show="IsSendOtp==1">Reset</button>
+                                    </div>
+                                </div>
+                                <br /><br /><br />
+                                <div class="row" ng-show="IsOtpValidate==1" style="margin-top:-70px">
+
+                                    <div class="col-md-12 mb-2" ng-if="AlreadyUpdate==1">
+                                        <div class="alert alert-success">Congrats! You Have Successfully Send Your Request To Update Personal Details </div>
+                                    </div>
+                                    <div class="col-md-2 mb-2">
+                                        <div class="row text-center">
+                                            <div class="col-md-12"><img src="{{ImageUrl}}" alt="Student" height="180" width="150"></div>
+                                        </div>
+                                        @*<div class="row text-center" style="text-align:center">
+                    <span class="btn btn-primary btn-sm col-md-4" ng-click="ShowUploadButton()">Edit Image</span>
+                </div>*@
+                                        <div>
+                                            <br />
+                                            <input type="checkbox" name="name" value="" ng-model="ChangePic" ng-disabled="AlreadyUpdate==1" />&nbsp;&nbsp;Update
+                                        </div>
+                                        <div ng-show="ChangePic && AlreadyUpdate==0">
+                                            <span>Select Picture With 256px * 256px</span>
+                                            <br />
+                                            <input type="file" name="name" value="" class="form-control form-control-sm" accept="image/jpg" onchange="angular.element(this).scope().validateImage(this)" ng-model="selectedFile" id="imageFile" />&nbsp;&nbsp;
+
+
+                                        </div>
+                                        <div ng-show="AlreadyUpdate==0">
+                                            <img ng-if="imageSrc" ng-src="{{imageSrc}}" alt="Selected Image" style="max-width: 300px; max-height: 300px;" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-10">
+                                        <div class="row mb-2">
+                                            <div class="col-md-2" style="font-weight: 500; text-align: left">Name : </div>
+                                            <div class="col-md-5 mb-1">
+                                                <input type="text" name="StuEngName" ng-model="StuEngName" id="StuEngName" class="form-control" value="{{StuDetails.EName}} " disabled />
+                                            </div>
+                                            <div class="col-md-1 mb-1" style="align-content: space-evenly !important;"><input type="checkbox" ng-checked="UpdateStuEngName!=''" ng-disabled="UpdateStuEngName!='' || AlreadyUpdate==1" name="name" value="" ng-model="EnglishNameEdit" /><span class="bi bi-pencil-square">&nbsp;Update</span></div>
+                                            <div ng-show="EnglishNameEdit ||UpdateStuEngName!=''" class="col-md-4 mb-1">
+                                                <input type="text" name="UpdateStuEngName" ng-model="UpdateStuEngName" ng-disabled="AlreadyUpdate==1" placeholder="Enter Your Correct Name(English)" id="UpdateStuEngName" class="form-control" value="{{StuDetails.EName}} " />
+                                            </div>
+                                        </div>
+
+                                        <div class="row mb-2">
+                                            <div class="col-md-2" style="font-weight: 500; text-align: left">Hindi Name : </div>
+                                            <div class="col-md-5">
+                                                <input type="text" name="StuHindiName" ng-model="StuHindiName" id="StuHindiName" class="form-control" value="{{StuDetails.HName}} " disabled />
+                                            </div>
+                                            <div class="col-md-1 mb-1" style="align-content: space-evenly !important;"><input type="checkbox" ng-checked="UpdateStuHindiName!=''" ng-disabled="UpdateStuHindiName!='' || AlreadyUpdate==1" name="name" value="true" ng-model="HindiNameEdit" /> &nbsp;Update</div>
+                                            <div ng-show="HindiNameEdit || UpdateStuHindiName!=''" class="col-md-4 mb-1">
+                                                <input type="text" name="UpdateStuEngName" ng-model="UpdateStuHindiName" ng-disabled="AlreadyUpdate==1" placeholder="Enter Your Correct Name(Hindi)" id="UpdateStuHindiName" ng-keypress="translateText('UpdateStuHindiName',$event)" class="form-control" value="{{StuDetails.EName}} " />
+                                            </div>
+                                        </div>
+
+                                        <div class="row mb-2">
+                                            <div class="col-md-2" style="font-weight:500;text-align:left">Father Name :</div>
+                                            <div class="col-md-5 mb-1">
+                                                <input type="text" name="FatherEngName" ng-model="FatherEngName" id="FatherEngName" class="form-control" disabled />
+                                            </div>
+                                            <div class="col-md-1 mb-1" style="align-content: space-evenly !important;"><input type="checkbox" ng-checked="UpdateFatherEnglishName!=''" ng-disabled="UpdateFatherEnglishName!='' || AlreadyUpdate==1" name="name" value="" ng-model="EditFatherEnglish" />&nbsp;Update</div>
+                                            <div ng-show="EditFatherEnglish || UpdateFatherEnglishName!=''" class="col-md-4 mb-1">
+                                                <input type="text" name="UpdateFatherEnglishName" ng-model="UpdateFatherEnglishName" ng-disabled="AlreadyUpdate==1" placeholder="Enter Your Correct Father Name(English)" id="UpdateFatherEnglishName" class="form-control" value="{{StuDetails.EName}} " />
+                                            </div>
+                                        </div>
+                                        <div class="row mb-2">
+                                            <div class="col-md-2" style="font-weight:500;text-align:left">Father Name(Hindi) :</div>
+
+                                            <div class="col-md-5">
+                                                <input type="text" name="FatherHindiName" ng-model="FatherHindiName" id="FatherHindiName" class="form-control" disabled />
+                                            </div>
+                                            <div class="col-md-1 mb-1" style="align-content: space-evenly !important;"><input type="checkbox" name="name" ng-checked="UpdateFatherHindiName!=''" ng-disabled="UpdateFatherHindiName!='' ||AlreadyUpdate==1" value="" ng-model="EditFatherHindi" />&nbsp;Update</div>
+                                            <div ng-show="EditFatherHindi || UpdateFatherHindiName!=''" class="col-md-4 mb-1">
+                                                <input type="text" name="UpdateFatherHindiName" ng-model="UpdateFatherHindiName" ng-disabled="AlreadyUpdate==1" placeholder="Enter Your Correct Father Name(Hindi)" id="UpdateFatherHindiName" ng-keypress="translateText('UpdateFatherHindiName',$event)" class="form-control" value="{{StuDetails.EName}} " />
+                                            </div>
+                                        </div>
+                                        <div class="row mb-2">
+                                            <div class="col-md-2" style="font-weight: 500; text-align: left">Mother Name : </div>
+                                            <div class="col-md-5 mb-1">
+                                                <input type="text" name="MotherEngName" ng-model="MotherEngName" id="MotherEngName" class="form-control" disabled />
+                                            </div>
+                                            <div class="col-md-1 mb-1" style="align-content: space-evenly !important;"><input type="checkbox" ng-checked="UpdateMotherEnglishiName!=''" ng-disabled="UpdateMotherEnglishiName!='' || AlreadyUpdate==1" name="name" value="" ng-model="EditMotherEnglish" />&nbsp;Update</div>
+                                            <div ng-show="EditMotherEnglish || UpdateMotherEnglishiName!=''" class="col-md-4 mb-1">
+                                                <input type="text" name="UpdateMotherEnglishiName" ng-model="UpdateMotherEnglishiName" ng-disabled="AlreadyUpdate==1" placeholder="Enter Your Correct Mother Name(English)" id="UpdateMotherEnglishiName" class="form-control" value="{{StuDetails.EName}} " />
+                                            </div>
+                                        </div>
+
+                                        <div class="row mb-2">
+                                            <div class="col-md-2" style="font-weight: 500; text-align: left">Mother Name(Hindi) : </div>
+
+                                            <div class="col-md-5">
+                                                <input type="text" name="MotherHindiName" ng-model="MotherHindiName" id="MotherHindiName" class="form-control" disabled />
+                                            </div>
+                                            <div class="col-md-1 mb-1" style="align-content: space-evenly !important;"><input type="checkbox" ng-checked="UpdateMotherHindiName!=''" ng-disabled="UpdateMotherHindiName!='' || AlreadyUpdate==1" name="name" value="" ng-model="EditMotherHindiName" />&nbsp;Update</div>
+                                            <div ng-show="EditMotherHindiName || UpdateMotherHindiName!=''" class="col-md-4 mb-1">
+                                                <input type="text" name="UpdateMotherHindiName" ng-model="UpdateMotherHindiName" ng-disabled="AlreadyUpdate==1" placeholder="Enter Your Correct Mother Name(Hindi)" ng-keypress="translateText('UpdateMotherHindiName',$event)" id="UpdateMotherHindiName" class="form-control" value="{{StuDetails.EName}} " />
+                                            </div>
+                                        </div>
+                                        <div class="row mb-2">
+                                            <div class="col-md-2" style="font-weight: 500; text-align: left">UID No. : </div>
+                                            <div class="col-md-5 mb-1">
+                                                <input type="text" name="Uid" ng-model="Uid" id="Uid" class="form-control numberonly" maxlength="12" disabled />
+                                            </div>
+                                            <div class="col-md-1 mb-1" style="align-content: space-evenly !important;"><input type="checkbox" ng-disabled="UpdateUid!='' || AlreadyUpdate==1" ng-checked="UpdateUid!=''" name="name" value="" ng-model="EditUid" />&nbsp;Update</div>
+                                            <div ng-show="EditUid || UpdateUid!=''" class="col-md-4 mb-1">
+                                                <input type="text" name="UpdateUid" ng-model="UpdateUid" ng-disabled="AlreadyUpdate==1" maxlength="12" placeholder="Enter Your Correct UID No." id="UpdateUid" class="form-control numberonly" value="{{StuDetails.EName}} " />
+                                            </div>
+                                        </div>
+                                        <div class="alert alert-info">
+                                            <div class="row mb-2">
+
+                                               
+                                                <div class="col-md-12 text-left">
+
+                                                    <div>
+                                                        <b>Instructions :</b><hr />
+                                                        <ul>
+                                                            <li>The purpose of filling this form is to recheck the data to be printed on Degree & Mark sheets, so as to avoid any corrections in future.</li>
+                                                            <li>Please check the names as per 10th Mark sheet.</li>
+                                                            <li>This form will allow only once to check & update the details, so please check properly as second time editing option is not available.</li>
+                                                            <li>This form is to be filled within one week of time from receipt by email</li>
+                                                            <li>In case, if student request for any correction later on, after 15 days from receipt of the information by email, then any correction related to name, UID No and Photo, is subject to approval of competent authority along with payment of Rs 200 per mark sheet & Rs 1500 per Degree correction and correction will take 60 days’ time after the request made and original mark sheet & degree sent back & received to Exam Dept GLA University </li>
+                                                            
+                                                        </ul>
+                                                        <input type="checkbox" name="Instuction" ng-model="Instuction" id="Instuction" value="" /> <b>The information provided by me is true and correct to the best of my knowledge. I understand that if any information is found to be false or misleading, the University reserves the right to take necessary action.</b>
+                                                    </div>
+                                                </div>
+                                                
+                                            </div>
+                                        </div>
+                                        <div class="row mb-2" ng-if="AlreadyUpdate==0">
+                                            <div class="col-md-12 text-right">
+                                                <div class="btn btn-success btn-sm" ng-click="UpdateDetails()">Update Details</div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div> <!-- row -->
+            </div>
+        </div>
+    </div>
+
+
+
+    @*<script src="~/Scripts/MyAngularScript/MyService.js"></script>*@
+
+
+    <script>
+
+        var app = angular.module('myApp', []);
+
+        app.service("myService", function ($http) {
+            this.UserLogin = function (User, Path) {
+                return $http({
+                    method: "POST",
+                    url: Path,
+                    data: JSON.stringify(User),
+                    headers: { 'Content-Type': 'application/json' }
+                });
+            };
+        });
+
+        app.controller('myCtrl', function ($scope, myService,$http) {
+
+            //$scope.IsSendOtp = 1;
+            //$scope.IsOtpValidate = 1;
+
+
+            $scope.EnglishNameEdit = false;
+            $scope.HindiNameEdit = false;
+            $scope.EditFatherEnglish = false;
+            $scope.EditFatherHindi = false;
+            $scope.EditMotherEnglish = false;
+            $scope.EditMotherHindiName = false;
+            $scope.EditUid = false;
+            $scope.ChangePic = false;
+
+            $scope.glist = [{}]; // Ensure glist exists
+            $scope.StuDetails = [];
+            $scope.getBasic = function () {
+                var Path = "/Home/GetBasicDetails";
+                var P = {};
+
+                myService.UserLogin(P, Path).then(function success(d) {
+                    console.log(d.data);
+                    $scope.StuDetails = d.data;
+                    $scope.StuEngName = $scope.StuDetails.EName;
+                    $scope.Uid = $scope.StuDetails.Uid;
+                    $scope.StuHindiName = $scope.StuDetails.HName;
+                    $scope.FatherEngName = $scope.StuDetails.EFName;
+                    $scope.FatherHindiName = $scope.StuDetails.HFName;
+                    $scope.MotherEngName = $scope.StuDetails.EMName;
+                    $scope.MotherHindiName = $scope.StuDetails.HMName;
+                    $scope.AlreadyUpdate = $scope.StuDetails.AlreadyUpdate;
+                    $scope.UpdateStuEngName = $scope.StuDetails.UpdateEngStu;
+                    $scope.UpdateStuHindiName = $scope.StuDetails.UpdateHindiStu;
+                    $scope.UpdateFatherEnglishName = $scope.StuDetails.UpdateEngFather;
+                    $scope.UpdateFatherHindiName = $scope.StuDetails.UpdateHindiFather;
+                    $scope.UpdateMotherEnglishiName = $scope.StuDetails.UpdateEngMother;
+                    $scope.UpdateMotherHindiName = $scope.StuDetails.UpdateHindiMother;
+                    $scope.UpdateUid = $scope.StuDetails.UpdateUid;
+                    $scope.ImageUrl = $scope.StuDetails.ImageUrl;
+
+                }, function error(err) {
+                    console.error("Error occurred:", err);
+                    alert("Server error.");
+                });
+            };
+            //$scope.getBasic();
+            
+            $scope.FileUploadToServer = function (idd) {
+                var fileUpload = $("#imageFile").get(0);
+                var files = fileUpload.files;
+                var test = new FormData();
+                for (var i = 0; i < files.length; i++) {
+                    test.append(files[i].name, files[i]);
+                }
+
+                $.ajax({
+                    url: '/ImageUpload.ashx?type=OnlineStudentPhoto_' + idd,
+                    type: 'POST',
+                    data: test,
+                    contentType: false,
+                    processData: false,
+                    success: function (result) {
+                    },
+                    error: function (err) {
+                        alert(err.statusText);
+                    }
+                });
+            }
+
+            $scope.UpdateDetails = function () {
+                //EnglishNameEdit,HindiNameEdit,EditFatherEnglish,EditFatherHindi,EditMotherEnglish,EditMotherHindiName,EditUid
+                //UpdateStuEngName,UpdateStuHindiName,UpdateFatherEnglishName,UpdateFatherHindiName,UpdateMotherEnglishiName,UpdateMotherHindiName,UpdateUid
+                $scope.updateStudentInfo = {
+                    StuEngName: $scope.StuEngName,
+                    StuHindiName: $scope.StuHindiName,
+                    MotherEngName: $scope.MotherEngName,
+                    MotherHindiName: $scope.MotherHindiName,
+                    FatherEngName: $scope.FatherEngName,
+                    FatherHindiName: $scope.FatherHindiName,
+                    Uid: $scope.Uid,
+                    UpdateStuEngName: "",
+                    UpdateStuHindName: "",
+                    UpdateMotherEngName: "",
+                    UpdateMotherHindiName: "",
+                    UpdateFatherEngName: "",
+                    UpdateFatherHindiName: "",
+                    UpdateUid: "",
+                };
+                if ($scope.EnglishNameEdit) {
+                    if ($scope.UpdateStuEngName == null || $scope.UpdateStuEngName == undefined || $scope.UpdateStuEngName == "") {
+                        alert("Please Enter Student Name(English)");
+                        $("#UpdateStuEngName").focus();
+                        return;
+                    }
+                    else {
+                        $scope.updateStudentInfo.UpdateStuEngName = $scope.UpdateStuEngName;
+                    }
+                }
+                if ($scope.HindiNameEdit) {
+                    if ($scope.UpdateStuHindiName == null || $scope.UpdateStuHindiName == undefined || $scope.UpdateStuHindiName == "") {
+                        alert("Please Enter Student Name(Hindi)");
+                        $("#UpdateStuHindiName").focus();
+                        return;
+                    }
+                    else {
+                        $scope.updateStudentInfo.UpdateStuHindiName = $scope.UpdateStuHindiName;
+                    }
+                }
+                if ($scope.EditFatherEnglish) {
+                    if ($scope.UpdateFatherEnglishName == null || $scope.UpdateFatherEnglishName == undefined || $scope.UpdateFatherEnglishName == "") {
+                        alert("Please Enter Father Name(English)");
+                        $("#UpdateFatherEnglishName").focus();
+                        return;
+                    }
+                    else {
+                        $scope.updateStudentInfo.UpdateFatherEngName = $scope.UpdateFatherEnglishName;
+                    }
+                }
+                if ($scope.EditFatherHindi) {
+                    if ($scope.UpdateFatherHindiName == null || $scope.UpdateFatherHindiName == undefined || $scope.UpdateFatherHindiName == "") {
+                        alert("Please Enter Father Name(Hindi)");
+                        $("#UpdateFatherHindiName").focus();
+                        return;
+                    }
+                    else {
+                        $scope.updateStudentInfo.UpdateFatherHindiName = $scope.UpdateFatherHindiName;
+                    }
+                }
+                if ($scope.EditMotherEnglish) {
+                    if ($scope.UpdateMotherEnglishiName == null || $scope.UpdateMotherEnglishiName == undefined || $scope.UpdateMotherEnglishiName == "") {
+                        alert("Please Enter Mother Name(English)");
+                        $("#UpdateMotherEnglishiName").focus();
+                        return;
+                    }
+                    else {
+                        $scope.updateStudentInfo.UpdateMotherEngName = $scope.UpdateMotherEnglishiName;
+                    }
+                }
+                if ($scope.EditMotherHindiName) {
+                    if ($scope.UpdateMotherHindiName == null || $scope.UpdateMotherHindiName == undefined || $scope.UpdateMotherHindiName == "") {
+                        alert("Please Enter Mother Name(Hindi)");
+                        $("#UpdateMotherHindiName").focus();
+                        return;
+                    }
+                    else {
+                        $scope.updateStudentInfo.UpdateMotherHindiName = $scope.UpdateMotherHindiName;
+                    }
+                }
+                if ($scope.EditUid) {
+                    if ($scope.UpdateUid == null || $scope.UpdateUid == undefined || $scope.UpdateUid == "") {
+                        alert("Please Enter UID No.");
+                        $("#UpdateUid").focus();
+                        return;
+                    }
+                    else {
+                        $scope.updateStudentInfo.UpdateUid = $scope.UpdateUid;
+                    }
+                }
+                if ($scope.ChangePic && $('#imageFile').val() == '') {
+                    alert('Please Select Image To Update');
+                    $("#imageFile").focus();
+                    return;
+                }
+                if ($scope.EnglishNameEdit == false && $scope.HindiNameEdit == false && $scope.EditFatherEnglish == false && $scope.EditFatherHindi == false && $scope.EditMotherEnglish == false && $scope.EditMotherHindiName == false && $scope.EditUid == false && $scope.ChangePic == false)
+                {
+                    alert('Please Select Atleast One Field To Update');
+                    return;
+                }
+                
+                if (!$scope.Instuction) {
+                    alert('Please Read And Check Disclaimer');
+                    return;
+                }
+
+
+                if (confirm("Are You Sure To Update Your Details")) {
+                    var P = { "updateStudentInfo": $scope.updateStudentInfo };
+                    var Path = "/Home/SubmitStudent";
+                    myService.UserLogin(P, Path).then(function success(d) {
+                        console.log(d.data);
+                        if (d.data.Status == "Success") {
+                            alert(d.data.Message);
+                            if ($scope.ChangePic && $('#imageFile').val() != "") {
+                                $scope.FileUploadToServer(d.data.RollNo);
+                                setTimeout(function () {
+                                    $scope.getBasic();
+                                }, 3000);
+                            }
+                            else {
+                                $scope.getBasic();
+                            }
+                            
+                        }
+                        else {
+                            alert('Some Error Occured Please Try Again')
+                        }
+
+
+                    }, function error(err) {
+                        console.error("Error occurred:", err);
+                        alert("Server error.");
+                    });
+                }
+
+            }
+
+           $scope.IsOtpValidate = 0;
+           $scope.IsSendOtp = 0;
+
+            $scope.translateText = function (fName, event) {
+                console.log(event);
+                if (event && event.keyCode == 32) { // Spacebar key
+                    console.log($("#" + fName).val());
+                    var val1 = "";
+
+                    // Get the initial input value
+                    switch (fName) {
+                        case 'UpdateStuHindiName':
+                            val1 = $scope.UpdateStuHindiName || "";
+                            break;
+                        case 'UpdateFatherHindiName':
+                            val1 = $scope.UpdateFatherHindiName || "";
+                            break;
+                        case 'UpdateMotherHindiName':
+                            val1 = $scope.UpdateMotherHindiName || "";
+                            break;
+                    }
+
+                    // Split the string into an array
+                    var val = val1.split(' ');
+                    console.log(val);
+
+                    if (fName.trim() !== '') {
+                        var url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=hi&dt=t&q=' + encodeURIComponent(val[val.length - 1]);
+                        $http.get(url).then(function (response) {
+                            $scope.translatedText = response.data[0][0][0];
+                            // Update the respective scope variable
+                            switch (fName) {
+                                case 'UpdateStuHindiName':
+                                        val.pop();
+                                        $scope.UpdateStuHindiName = val.join(" ") + " " + $scope.translatedText + " ";
+
+                                    break;
+                                case 'UpdateFatherHindiName':
+
+                                        val.pop();
+                                        $scope.UpdateFatherHindiName = val.join(" ") + " " + $scope.translatedText + " ";
+
+                                    break;
+                                case 'UpdateMotherHindiName':
+                                    val.pop();
+                                    $scope.UpdateMotherHindiName = val.join(" ") + " " + $scope.translatedText + " ";
+
+                                    break;
+                            }
+
+                            console.log($scope.translatedText);
+                        }, function (error) {
+                            $scope.translatedText = 'Translation failed.';
+                        });
+                    } else {
+                        $scope.translatedText = '';
+                    }
+                }
+            };
+
+            $scope.selectedFile = null;
+
+            $scope.imageSrc = null;
+
+            $scope.previewImage = function (input) {
+                if (input.files && input.files[0]) {
+                    var reader = new FileReader();
+
+                    reader.onload = function (e) {
+                        $scope.$apply(function () {
+                            $scope.imageSrc = e.target.result;
+                        });
+                    };
+
+                    reader.readAsDataURL(input.files[0]);
+                }
+            }
+
+            $scope.validateImage = function (input) {
+                console.log('validate fun');
+                // Get the file input element
+                //var input = document.getElementById('fileInput');
+                var file = input.files[0];
+
+                if (!file) {
+                    $scope.imageError = 'No file selected.';
+                    $scope.selectedFile = null;
+                    return;
+                }
+
+                // Check if the file is a PNG
+                //if (file.type !== 'image/png') {
+                //    $scope.imageError = 'Please upload a PNG file only.';
+                //    input.value = ''; // Clear the input
+                //    $scope.selectedFile = null;
+                //    $scope.$apply(); // Trigger digest cycle
+                //    return;
+                //}
+
+                // Check image dimensions
+                var img = new Image();
+                var objectUrl = URL.createObjectURL(file);
+
+                img.onload = function () {
+                    if (img.width !== 256 || img.height !== 256) {
+                        $scope.imageError = 'Image must be exactly 256px by 256px. Current size: ' + img.width + 'x' + img.height;
+                        input.value = ''; // Clear the input
+                        $scope.selectedFile = null;
+                        $scope.imageSrc = null;
+                        alert($scope.imageError);
+                        return;
+                    } else {
+                        $scope.imageError = '';
+                        console.log('Valid PNG file with 256x256 dimensions:', file.name);
+                        // Proceed with your logic (e.g., store the file)
+                        $scope.validImageFile = file;
+                        $scope.previewImage(input);
+                    }
+                    URL.revokeObjectURL(objectUrl); // Clean up
+                    $scope.$apply(); // Trigger digest cycle
+                };
+
+                img.onerror = function () {
+                    $scope.imageError = 'Error loading image.';
+                    input.value = ''; // Clear the input
+                    $scope.selectedFile = null;
+                    URL.revokeObjectURL(objectUrl);
+                    $scope.$apply(); // Trigger digest cycle
+                };
+
+                img.src = objectUrl;
+
+            };
+
+            $scope.SendOtp = function () {
+                //SName, Email, Mobile
+                if ($scope.Mobile == "" || $("#Mobile").val().length != 10) {
+                    alert("Please Enter Valid Mobile Number");
+                    $("#Mobile").focus();
+                    return;
+                }
+                if ($("#SName").val() == "") {
+                    alert("Please Enter Valid University RollNo.");
+                    $("#SName").focus();
+                    return;
+                }
+                if ($("#Email").val() == "" || $("#Email").val().indexOf('.') == -1) {
+                    alert("Please Enter Valid Email Id");
+                    $("#Email").focus();
+                    return;
+                }
+
+                if (confirm('Are You Sure To Validate Yourself ?')) {
+                    var data = {
+                        mobileNo: $scope.Mobile,
+                        RollNo: $scope.SName,
+                        Email: $scope.Email
+                    }
+                    var Path = "/Home/SendOtp";
+                    myService.UserLogin(data, Path).then(function success(d) {
+                        if (d.data.Status == "Error") {
+                            $scope.Message = "Sorry Invalid User Details Found";
+                            document.getElementById("ErrorText").style.display = 'none';
+                            document.getElementById("ErrorText").style.display = 'block';
+                            $scope.IsSendOtp = 0;
+                        }
+                        else {
+                            document.getElementById("SuccessText").style.display = 'block';
+                            document.getElementById("ErrorText").style.display = 'none';
+                            $scope.IsSendOtp = 1;
+                            $scope.Message = d.data.Message;
+                        }
+                        console.log(d.data);
+                    }, function error(err) {
+                        console.error("Error occurred:", err);
+                        alert("Server error.");
+                    });
+                }
+            }
+
+            $scope.ValidateOtp = function () {
+                if ($("#Otp").val() == "") {
+                    alert("Please Enter OTP");
+                    $("#Otp").val().focus();
+                    return;
+                }
+
+                var data = {
+                    "OTP": $("#Otp").val()
+                }
+                var Path = "/Home/OtpVerification";
+                myService.UserLogin(data, Path).then(function success(d) {
+                    if (d.data.Status == "Error") {
+                        $scope.Message = d.data.Message;
+                        document.getElementById("ErrorText").style.display = 'none';
+                        document.getElementById("ErrorText").style.display = 'block';
+                        //$scope.IsSendOtp = 0;
+                    }
+                    else {
+                        document.getElementById("SuccessText").style.display = 'block';
+                        document.getElementById("ErrorText").style.display = 'none';
+                        $scope.IsSendOtp = 1;
+                        $scope.IsOtpValidate = 1;
+                        $scope.Message = d.data.Message;
+                        $scope.getBasic();
+                    }
+                    console.log(d.data);
+                }, function error(err) {
+                    console.error("Error occurred:", err);
+                    alert("Server error.");
+                });
+            }
+
+
+
+        });
+        $('.numberonly').bind('keyup blur', function () {
+            var node = $(this);
+            node.val(node.val().replace(/[^0-9]/, ''));
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,339 @@
+﻿
+@{
+    ViewBag.Title = "Counselling";
+}
+<style>
+    .cardMe {
+        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+        max-width: 100%;
+        margin: auto;
+        font-family: arial;
+        margin-bottom: 10px;
+        background-color: white;
+    }
+
+    .ggr {
+        color: forestgreen;
+        font-weight: bold;
+    }
+
+    .rrd {
+        color: red;
+        font-weight: bold;
+    }
+
+    .yel {
+        color: #3f6ad8;
+    }
+
+    .badge-notification {
+        position: relative;
+        margin-right: 10px;
+    }
+
+        .badge-notification[data-badge]::after {
+            content: attr(data-badge);
+            position: absolute;
+            top: -11px;
+            right: -10px;
+            display: flex;
+            justify-content: center;
+            align-content: center;
+            width: 22px;
+            height: 22px;
+            line-height: 22px;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 50%;
+            background: var(--secondary);
+            color: #fff;
+        }
+
+    span.badge-notification {
+        margin-right: 24px;
+    }
+
+        span.badge-notification[data-badge]::after {
+            top: -11px;
+            right: -24px;
+        }
+</style>
+<!-- Include Flatpickr CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+<!-- Include jQuery and Flatpickr JS -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+
+@*<button type="button" data-badge="3" class="d-block btn btn-outline badge-notification">A flat button</button>
+    <div class="material-icons text-black-secondary badge-notification mt-5" data-badge="13">account_box</div>
+    <span class="badge-notification mt-5" data-badge="4">Inbox</span>*@
+
+<ul class="body-tabs body-tabs-layout tabs-animated body-tabs-animated nav">
+    <li class="nav-item">
+        <a role="tab" class="nav-link active" id="tab-0" data-toggle="tab" href="#tab-content-0">
+            <span>Apply For Counselling</span>
+        </a>
+    </li>
+    <li class="nav-item">
+        <a role="tab" class="nav-link" id="tab-1" data-toggle="tab" href="#tab-content-1">
+            <span>Counselling Status</span>
+        </a>
+    </li>
+
+</ul>
+@*<a onclick="document.getElementById('tab-1').click(); return false;">sdgfdd</a>*@
+<div class="tab-content" ng-controller="counsellingCTRL" ng-cloak>
+    <div class="tab-pane tabs-animation fade show active" id="tab-content-0" role="tabpanel">
+        <div class="main-card mb-3 card">
+            <div class="card-body">
+                <h5 class="card-title">Counselling</h5>
+                <div class="form-row">
+                    <div class="col-md-2">
+                        <div class="position-relative form-group">
+                            <label for="exampleEmail11">Own Age</label>
+                            @*<input name="age" id="age" placeholder="Age ..." type="number" ng-model="age" ng-min="minValue" ng-max="maxValue" ng-change="validateAge()" class="form-control" required>*@
+                            <input name="age" id="age" placeholder="Age ..." type="number" ng-model="age"  class="form-control" required  ng-blur="validateAge()" />
+                        </div>
+                    </div>
+                   
+                   
+                    <div class="col-md-3">
+                        <div class="position-relative form-group">
+                            <label for="exampleEmail11">Appointment</label>                            
+                            <input name="appointDate" id="appointDate" ng-model="appointDate" placeholder="Appointment Date" type="text" class="form-control">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-7">
+                        <div class="position-relative form-group">
+                            <label for="examplePassword11">Your Hobbies</label>
+                            <input name="hobby" id="hobby" ng-model="hobby" placeholder="Details Of Your Hobbies ..." type="text" class="form-control">
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="position-relative form-group">
+                            <label for="examplePassword11">Purpose</label>
+                            <select name="purpose" id="purpose" ng-model="purpose" class="form-control">
+                                <option value="undefined" label="Select Purpose"></option>
+                                <option ng-repeat="option in PurposeList" value="{{option.text}}">{{option.text}}</option>
+                            </select>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12">
+                        <div class="position-relative form-group">
+                            <label for="examplePassword11">Sibling Details</label>
+                            <input name="sdetails" id="sdetails" ng-model="sdetails" placeholder="Brothers & Sisters Details ..." type="text" class="form-control">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-md-12">
+                        <div class="position-relative form-group">
+                            <label for="examplePassword11">Counselling Description</label>
+                            <input name="description" id="description" ng-model="description" placeholder="Description ..." type="text" class="form-control">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-wide btn-pill btn-shadow btn-hover-shine btn btn-success btn-lg pull-right" ng-click="counsellingClick()" ng-disabled="!(age  && sdetails && purpose && hobby && description && appointDate)">Submit Details</button>
+
+            </div>
+        </div>
+    </div>
+    <div class="tab-pane tabs-animation fade" id="tab-content-1" role="tabpanel">
+
+        <div class="row">
+       
+
+
+                <div class="col-md-12 col-lg-6 col-xl-4" ng-repeat="x in CounDetails">
+                    <div class="card-hover-shadow profile-responsive card-border border-success mb-3 card">
+                        <div class="dropdown-menu-header">
+                            <div class="dropdown-menu-header-inner" ng-class="{'bg-success':x.Status=='Closed' || x.Status=='Refer' || x.Status=='Matured' || x.Status=='Scheduled','bg-danger':x.Status=='Rejected','bg-warning':x.Status=='Next Meeting','bg-info':x.Status=='Request'}">
+                                <div class="menu-header-content">
+                                    <div data-badge="{{x.Age}}" class="avatar-icon-wrapper btn-hover-shine mb-2 avatar-icon-xl badge-notification">
+                                        <div class="avatar-icon rounded">
+                                            <img src="@HttpContext.Current.Session["Student_Photo"].ToString()"
+                                                 alt="Avatar 6">
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <h5 class="menu-header-title">{{x.Name}}</h5>
+                                        <h6 class="menu-header-subtitle">{{x.Course}}-{{x.Year}} Year</h6>
+                                    </div>
+                                    <div class="menu-header-btn-pane pt-2">
+                                        <div role="group" class="btn-group text-center">
+                                            <div class="nav">
+                                                <a href="#tab-2-eg-{{$index}}-{{$index+1}}" data-toggle="tab" class="active btn btn-dark mr-1 ml-1">Description</a>
+                                                @*<a href="#tab-2-eg2" data-toggle="tab" class="btn btn-dark mr-1 ml-1">Parents Details</a>*@
+                                                <a href="#tab-2-eg-{{$index}}-{{$index+3}}" data-toggle="tab" class="btn btn-dark">Status</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-0 card-body">
+                            <div class="tab-content">
+                                <div class="tab-pane active show" id="tab-2-eg-{{$index}}-{{$index+1}}">
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item">
+                                            <div class="widget-content p-0">
+                                                <div class="widget-content-wrapper">
+                                                    <div class="widget-content-left flex2">
+                                                        <div class="widget-heading">Counselling Purpose</div>
+                                                        @*<div class="widget-subheading opacity-10"><span class="pr-2"><b>43</b> Sales</span><span><b class="text-success">$156,24</b> Totals</span></div>*@
+                                                        <div class="widget-subheading opacity-10">{{x.Purpose}}</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </li>
+                                        <li class="list-group-item">
+                                            <div class="widget-content p-0">
+                                                <div class="widget-content-wrapper">
+                                                    <div class="widget-content-left flex2">
+                                                        <div class="widget-heading">Description</div>
+                                                        @*<div class="widget-subheading opacity-10"><span class="pr-2"><b class="text-danger">12</b> Leads</span><span><b class="text-warning">$56,24</b> Totals</span></div>*@
+                                                        <div class="widget-subheading opacity-10">{{x.Description}}</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </li>
+                                        <li class="list-group-item">
+                                            <div class="widget-content p-0">
+                                                <div class="widget-content-wrapper">
+                                                    <div class="widget-content-left flex2">
+                                                        <div class="widget-heading">Apply On</div>
+                                                        <div class="widget-subheading opacity-10">{{x.On}}</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="tab-pane" id="tab-2-eg-{{$index}}-{{$index+2}}">
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item">
+                                            <div class="widget-content p-0">
+                                                <div class="widget-content-wrapper">
+                                                    <div class="widget-content-left flex2">
+                                                        <div class="widget-heading">Father's Details</div>
+                                                        <div class="widget-subheading opacity-10">{{x.Fname}}, <span class="pr-2 text-success"><b>{{x.Fage}}</b></span>Years <span><small>@@{{x.Foccupation}}</small></span></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </li>
+                                        <li class="list-group-item">
+                                            <div class="widget-content p-0">
+                                                <div class="widget-content-wrapper">
+                                                    <div class="widget-content-left flex2">
+                                                        <div class="widget-heading">Mother's Details</div>
+                                                        <div class="widget-subheading opacity-10">{{x.Mname}}, <span class="pr-2 text-success"><b>{{x.Mage}}</b></span>Years <span><small>@@{{x.Moccopation}}</small></span></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </li>
+                                        <li class="list-group-item">
+                                            <div class="widget-content p-0">
+                                                <div class="widget-content-wrapper">
+                                                    <div class="widget-content-left flex2">
+                                                        <div class="widget-heading">Sibling's Details</div>
+                                                        <span class="pr-2 text-success"><b>{{x.Sibling}}</b></span>({{x.Sdetails}})
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="tab-pane" id="tab-2-eg-{{$index}}-{{$index+3}}">
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item">
+                                            <div class="widget-content p-0">
+                                                <div class="widget-content-wrapper">
+                                                    <div class="widget-content-left flex2">
+                                                        <div class="widget-heading">Final Status </div>
+                                                        <div class="widget-subheading opacity-10 text-danger"><span ng-class="{'ggr':x.Status!='Request','text-danger':x.Status=='Rejected','text-warning':x.Status=='Next Meeting'}">{{x.Status == 'Request'?'Pending':x.Status}}</span></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </li>
+                                        <li class="list-group-item">
+                                            <div class="widget-content p-0">
+                                                <div class="widget-content-wrapper">
+                                                    <div class="widget-content-left flex2">
+                                                        <div class="widget-heading">Venue </div>
+                                                        <div class="widget-subheading opacity-10"><span ng-class="{'yel':x.Venue=='Waiting'}">{{x.Venue}}</span></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </li>
+                                        <li class="list-group-item">
+                                            <div class="widget-content p-0">
+                                                <div class="widget-content-wrapper">
+                                                    <div class="widget-content-left flex2">
+                                                        <div class="widget-heading">Authority </div>
+                                                        <div class="widget-subheading opacity-10"><span ng-class="{'yel':x.Aname=='Waiting'}">{{x.Aname}}</span></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </li>
+                                        <li class="list-group-item">
+                                            <div class="widget-content p-0">
+                                                <div class="widget-content-wrapper">
+                                                    <div class="widget-content-left flex2">
+                                                        <div class="widget-heading">Appointment Date </div>
+                                                        <div class="widget-subheading opacity-10"><span ng-class="{'yel  badge-warning':x.Adate=='Waiting','badge-success':x.Adate !='Waiting'}" class="badge">{{x.Adate}}</span></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </li>
+                                        <li class="list-group-item">
+                                            <div class="widget-content p-0">
+                                                <div class="widget-content-wrapper">
+                                                    <div class="widget-content-left flex2">
+                                                        <div class="widget-heading">Request Appointment Date </div>
+                                                        <div class="widget-subheading opacity-10"><span>{{x.appointmentDate}}</span></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </li>
+                                        <li class="list-group-item">
+                                            <div class="widget-content p-0">
+                                                <div class="widget-content-wrapper">
+                                                    <div class="widget-content-left flex2">
+                                                        <div class="widget-heading">Counselling Report </div>
+                                                        <div class="widget-subheading opacity-10"><span ng-class="{'yel':x.Review=='Waiting'}">{{x.Review}}</span></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-center d-block card-footer">
+                            <button class="mr-2 text-danger btn btn-link btn-sm" ng-click="counDelete(x.Id)" ng-show="x.Status=='Request'">Cancel Counselling Request</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div ng-show="CounDetails.length==0">
+                @*<div class="cardMe text-center">
+                <span style="color:red;text-align:center">Sorry !! No Record Found</span>
+            </div>*@
+                <div class="mbg-3 alert alert-info alert-dismissible fade show mt-1 ng-scope" role="alert">
+                    Sorry !! No Counselling History Found
+                </div>
+            </div>
+        </div>
+</div>
+<script src="~/Scripts/MyAngularScript/Counselling.js?d561"></script>
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>
+

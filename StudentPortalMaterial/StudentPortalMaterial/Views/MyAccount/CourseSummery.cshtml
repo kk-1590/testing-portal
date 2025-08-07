@@ -1,0 +1,311 @@
+﻿
+@{
+    ViewBag.Title = "CourseSummery";
+}
+<link href="~/Content/mycss.css" rel="stylesheet" />
+<div ng-controller="courseSummery">
+    <div class="card mb-2" ng-cloak>
+        <div class="card-header">
+            <i class="header-icon icon-gradient bg-malibu-beach lnr-history"></i> Course Summary
+            &nbsp; <div class="spinner-border text-info" id="load"></div>
+        </div>
+        <div class="card-body">
+            
+                <div class="row">
+                    <div class="col-sm-12 col-md-12 col-xl-12">
+                        <table class="w-100 table table-bordered table-responsive-sm table-responsive-md">
+                            <thead>
+                                <tr class="bg-arielle-smile">
+                                    <th colspan="3" class="text-center text-white">Subject Category Details</th>
+                                    <th colspan="2" class="text-center text-white">Required (Min)</th>
+                                    <th colspan="2" class="text-center text-white">Earned</th>
+                                    @*<th colspan="2" class="text-center text-white">Studying</th>*@
+                                    <th colspan="2" class="text-center text-white">Balance</th>
+                                </tr>
+                                <tr class="bg-arielle-smile">
+                                    <td></td>
+                                    <th style="width:15px" class="text-center text-white">SNo</th>
+                                    <th class="text-center text-white">Subject Category</th>
+                                    <th style="width:70px" class="text-center text-white">Credit</th>
+                                    <th style="width:70px" class="text-center text-white">Subject</th>
+                                    <th style="width:70px" class="text-center text-white">Credit</th>
+                                    <th style="width:70px" class="text-center text-white">Subject</th>
+                                    <th style="width:70px" class="text-center text-white">Credit</th>
+                                    <th style="width:70px" class="text-center text-white">Subject</th>
+                                </tr>
+                            </thead>
+                            <tbody ng-repeat="x in tlist|unique:'CategoryCode'" ng-init="parent=$index">
+                                <tr ng-class="{'bg-dander':x.Flag==1}">
+                                    <td style="text-align:center;cursor:pointer;width:25px;" ng-init="flag1=false"><i style="font-weight:bold" class="text-info fa" ng-class="{'fa-minus':flag1==true,'fa-plus':flag1==false}" ng-click="flag1=!flag1;getCourseDetails(x.CategoryCode,parent)"></i></td>
+                                    <td class="text-center">{{$index+1}}</td>
+                                    <td>{{x.Category}}</td>
+                                    <td class="text-center" ng-init="tlist.ReqCr=tlist.ReqCr+x.ReqCr">{{x.ReqCr}}</td>
+                                    <td class="text-center" ng-init="tlist.ReqSub=tlist.ReqSub+x.ReqSub">{{x.ReqSub==0?'-':x.ReqSub}}</td>
+                                    <td class="text-center" ng-init="tlist.ErnCr=tlist.ErnCr+x.ErnCr">{{x.ErnCr}}</td>
+                                    <td class="text-center" ng-init="tlist.ErnSub=tlist.ErnSub+(x.ReqSub>0?x.ErnSub:0)">{{x.ReqSub>0?(x.ErnSub==0?'-':x.ErnSub):'-'}}</td>
+                                    <td class="text-center text-white" ng-class="{'bg-danger':x.BalCr!='0','bg-success':x.BalCr=='0'}" ng-init="tlist.BalCr=tlist.BalCr+x.BalCr">{{x.BalCr}}</td>
+                                    <td class="text-center text-white" ng-class="{'bg-danger':x.BalSub!='0','bg-success':x.BalSub=='0'}" ng-init="tlist.BalSub=tlist.BalSub+x.BalSub">{{x.BalSub}}</td>
+                                </tr>
+                                <tr ng-if="flag1==true">
+                                    <td colspan="9">
+                                        <table class="w-100 table table-bordered table-responsive-sm table-responsive-md">
+                                            <thead>
+                                                <tr class="bg-amy-crisp">
+                                                    <th style="width:15px" class="text-center text-white">SNo</th>
+                                                    <th class="text-center text-white">Code</th>
+                                                    <th class="text-center text-white">Subject Name</th>
+                                                    <th class="text-center text-white" style="width:50px">Type</th>
+                                                    <th style="width:20px" class="text-center text-white">Sem</th>
+                                                    <th style="width:50px" class="text-center text-white">Credit</th>
+                                                    <th class="text-center text-white">Category</th>
+                                                    <th style="width:50px" class="text-center text-white">Grade</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr ng-repeat="y in courselist[parent]">
+                                                    <td class="text-center">{{$index+1}}</td>
+                                                    <td class="text-center">{{y.SubjectCode}}</td>
+                                                    <td>{{y.SubjectName}}</td>
+                                                    <td class="text-center">{{y.Type}}</td>
+                                                    <td class="text-center">{{y.Semester}}</td>
+                                                    <td class="text-center" ng-init="courselist[parent].sum=courselist[parent].sum+ y.Credit">{{y.Credit}}</td>
+                                                    <td>{{y.Category.split('#')[0]}}</td>
+                                                    <td class="text-center"><span class="badge" ng-class="{'badge-success':y.Grade!='F','badge-danger':y.Grade=='F'}" style="width:40px">{{y.Grade}}</span> </td>
+                                                </tr>
+                                                <tr ng-if="courselist[parent].length==0">
+                                                    <td colspan="8" class="text-center text-danger text-bold">Sorry !! No Record Found</td>
+                                                </tr>
+                                            </tbody>
+                                            <tfoot>
+                                                <tr class="bg-amy-crisp">
+                                                    <td colspan="3" class="text-center text-white text-bold">Total Earned Credit</td>
+                                                    <td></td>
+                                                    <td></td>
+                                                    <td class="text-center text-white text-bold">{{courselist[parent].sum}}</td>
+                                                    <td></td>
+                                                    <td></td>
+                                                </tr>
+                                            </tfoot>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </tbody>
+                            <tfoot class="bg-arielle-smile">
+                                <tr>
+                                    <td colspan="3" class="text-center text-white">Total</td>
+                                    <td class="text-center text-white">{{tlist.ReqCr}}</td>
+                                    <td class="text-center text-white">{{tlist.ReqSub}}</td>
+                                    <td class="text-center text-white">{{tlist.ErnCr}}</td>
+                                    <td class="text-center text-white">{{tlist.ErnSub}}</td>
+                                    @*<td class="text-center text-white">{{tlist.StudyCr}}</td>
+                                <td class="text-center text-white">{{tlist.StudySub}}</td>*@
+                                    <td class="text-center text-white">{{tlist.BalCr}}</td>
+                                    <td class="text-center text-white">{{tlist.BalSub}}</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-12 col-md-6 col-xl-6">
+                        <div id="chart"></div>
+                    </div>
+                    <div class="col-sm-12 col-md-6 col-xl-6">
+                        <div class="card">
+                            <div class="card-header text-capitalize">
+                                Current Semester Credit Details
+                            </div>
+                            <div class="card-body">
+                                <table class="w-100 table table-bordered table-responsive-sm table-responsive-md">
+                                    <thead>
+                                        <tr class="bg-arielle-smile">
+                                            <th></th>
+                                            <th style="width:15px" class="text-center text-white">SNo</th>
+                                            <th class="text-center text-white">Subject Category</th>
+                                            <th class="text-center text-white">Credit</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody ng-repeat="x in cslist | unique:'Category'" ng-init="parent1=$index">
+                                        <tr>
+                                            <td style="text-align:center;cursor:pointer;width:25px;" ng-init="flag=false"><i style="font-weight:bold" class="text-info fa" ng-class="{'fa-minus':flag==true,'fa-plus':flag==false}" ng-click="flag=!flag;getSubDetails(x.Category,parent1);"></i></td>
+                                            <td class="text-center">{{$index+1}}</td>
+                                            <td>{{x.Category}}</td>
+                                            <td class="text-center">{{crSum(x.Category)}}</td>
+                                        </tr>
+                                        <tr ng-if="flag==true">
+                                            <td colspan="5">
+                                                <table class="w-100 table table-bordered table-responsive-sm table-responsive-md">
+                                                    <thead>
+                                                        <tr class="bg-amy-crisp">
+                                                            <th style="width:15px" class="text-center text-white">SNo</th>
+                                                            <th class="text-center text-white">Code</th>
+                                                            <th class="text-center text-white">Sub. Name</th>
+                                                            <th class="text-center text-white" style="width:50px">Type</th>
+                                                            <th style="width:50px" class="text-center text-white">Credit</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr ng-repeat="y in subjectlist[parent1]">
+                                                            <td class="text-center">{{$index+1}}</td>
+                                                            <td class="text-center">{{y.Code}}</td>
+                                                            <td>{{y.Name}}</td>
+                                                            <td class="text-center">{{y.Type}}</td>
+                                                            <td class="text-center" ng-init="subjectlist[parent1].sum=subjectlist[parent1].sum+ y.Credit">{{y.Credit}}</td>
+                                                        </tr>
+                                                        <tr ng-if="subjectlist[parent1].length==0">
+                                                            <td colspan="6" class="text-center text-danger text-bold">Sorry !! No Record Found</td>
+                                                        </tr>
+                                                    </tbody>
+                                                    <tfoot>
+                                                        <tr class="bg-amy-crisp">
+                                                            <td colspan="3" class="text-center text-white text-bold">Total Credit</td>
+                                                            <td></td>
+                                                            <td class="text-center text-white text-bold">{{subjectlist[parent1].sum}}</td>
+
+
+                                                        </tr>
+                                                    </tfoot>
+                                                </table>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            
+          </div>
+    </div>
+</div>
+<script src="~/Scripts/ApexChartLib/mainlib.js"></script>
+<script>
+    app.filter('unique', function () {
+        return function (items, filterOn) {
+            if (filterOn === false) {
+                return items;
+            }
+            if ((filterOn || angular.isUndefined(filterOn)) && angular.isArray(items)) {
+                var hashCheck = {}, newItems = [];
+
+                var extractValueToCompare = function (item) {
+                    if (angular.isObject(item) && angular.isString(filterOn)) {
+                        return item[filterOn];
+                    } else {
+                        return item;
+                    }
+                };
+
+                angular.forEach(items, function (item) {
+                    var valueToCheck, isDuplicate = false;
+
+                    for (var i = 0; i < newItems.length; i++) {
+                        if (angular.equals(extractValueToCompare(newItems[i]), extractValueToCompare(item))) {
+                            isDuplicate = true;
+                            break;
+                        }
+                    }
+                    if (!isDuplicate) {
+                        newItems.push(item);
+                    }
+                });
+                items = newItems;
+            }
+            return items;
+        };
+    });
+    app.controller("courseSummery", function ($scope, myService) {
+        $scope.tlist = [];
+        $scope.glist = [];
+        $scope.crlist = [];
+        $scope.courselist = {};
+        $scope.cslist = [];
+        $scope.subjectlist = {};
+        $scope.load = function () {
+            var Path = "/MyAccount/GetCourseSUmmeryData";
+            var noP = "";
+            var feeSp = myService.UserLogin(noP, Path);
+            feeSp.then(function success(d) {
+                $scope.tlist = d.data.tlist;
+                $scope.glist = d.data.glist;
+                $scope.crlist = d.data.crlist;
+                $scope.cslist = d.data.cslist;
+                
+                $scope.Graph($scope.glist);
+                $("#load").hide();
+            }, function error(d) {
+                console.log("Error in CourseSUmmery -> load Function");
+            });
+        }
+        $scope.load();
+        $scope.getCourseDetails = function (code,index) {
+            
+            $scope.courselist[index] = $scope.crlist.filter(x=>x.Category === code);
+        }
+        $scope.getSubDetails = function (code, index) {
+            $scope.subjectlist[index] = $scope.cslist.filter(x=>x.Category === code);
+        }
+        $scope.crSum = function (cate) {
+            var lst = $scope.cslist.filter(Result => Result.Category == cate).map(Result => Result.Credit);
+            return lst.reduce(function (a, b) { return parseInt(a) + parseInt(b); }, 0);
+        }
+        $scope.Graph = function (list) {
+            var options = {
+                chart: {
+                    height: 350,
+                    type: 'bar',
+                },
+                plotOptions: {
+                    bar: {
+                        horizontal: false,
+                        columnWidth: '55%',
+                        endingShape: 'rounded'
+                    },
+                },
+                dataLabels: {
+                    enabled: false
+                },
+                stroke: {
+                    show: true,
+                    width: 2,
+                    colors: ['transparent']
+                },
+                series: [{
+                    name: 'Required Credit',
+                    data: list[0].totalL
+                }, {
+                    name: 'Earned Credit',
+                    data: list[0].earnL
+                }],
+                xaxis: {
+                    categories: list[0].catL,
+                },
+                yaxis: {
+                    title: {
+                        text: 'Credit'
+                    }
+                },
+                fill: {
+                    opacity: 1
+                },
+                tooltip: {
+                    y: {
+                        formatter: function (val) {
+                            return val
+                        }
+                    }
+                }
+            }
+
+            var chart = new ApexCharts(
+                document.querySelector("#chart"),
+                options
+            );
+
+            chart.render();
+        }
+    });
+   
+</script>
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>

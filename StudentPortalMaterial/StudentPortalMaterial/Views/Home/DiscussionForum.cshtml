@@ -1,0 +1,1065 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Discussion Forum</title>
+    <link rel="shortcut icon" type="image/x-icon" href="~/Content/Image/logo.ico" />
+    <style>
+        /*        @@media(max-width:1054px) {*/
+        /*.header .col-md-10 {
+            padding: 5px;
+            margin-top: 47px;
+            position: absolute;
+            z-index: 9999;
+            width: 100%;
+            color: black;
+            max-width: 100%;
+            margin-left: 0 !important;
+            background: #fff !important;
+            box-shadow: 0 -5px 11px 0px grey;
+            background: #fff;*/
+        /*}*/
+
+
+        /*        }*/
+
+        /*        .main {
+            margin-top: 35px;
+        }*/
+
+        @@media(max-width:967px) {
+            .sidebar, .rightSidebar {
+                display: none;
+            }
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #e9f2ff;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .header {
+            position: sticky;
+            top: 0;
+            /*background-color: #347cc9;*/
+            color: white;
+            padding: 5px 15px;
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+            z-index: 1000;
+        }
+
+        .content {
+            display: flex;
+            flex: 1;
+        }
+
+        .sidebar {
+            width: 200px;
+            background-color: #fff;
+            height: 100vh;
+            padding: 20px;
+            /*box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);*/
+            left: 0;
+            position: sticky;
+            top: 50px;
+        }
+
+            .sidebar h2 {
+                font-size: 20px;
+                margin-bottom: 20px;
+            }
+
+            .sidebar ul {
+                list-style: none;
+                padding: 0;
+            }
+
+                .sidebar ul li {
+                    margin: 15px 0;
+                    cursor: pointer;
+                    padding: 8px 16px;
+                    border-radius: 30px;
+                    text-align: justify;
+                    border: 1px solid #007bff1a;
+                }
+
+                    .sidebar ul li:hover {
+                        /*background: #0b9a8d;
+                        color: #fff;*/
+                        background: #0b9a8d1f;
+                        color: #03a99a;
+                    }
+
+                    .sidebar ul li:nth-child(2) {
+                        max-height: 300px;
+                        overflow: auto;
+                    }
+
+                        .sidebar ul li:nth-child(2):hover {
+                            background: #0b9a8d1f;
+                            color: #03a99a;
+                        }
+
+        .active-filter {
+            background: #0b9a8d1f;
+            color: #03a99a;
+        }
+
+        .innerSide {
+            font-size: 12px;
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .tagsLi span {
+            position: sticky;
+            top: -9px;
+            text-align: center;
+            background: #e1f3f1;
+            display: block;
+            /* width: 105%; */
+            left: 0;
+            padding: 0px;
+            right: 0;
+            z-index: 9999;
+        }
+
+        .rightSidebar {
+            width: 300px;
+            background-color: #fff;
+            height: 100vh;
+            padding: 20px;
+            /*box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);*/
+            right: 0;
+            position: sticky;
+            top: 50px;
+        }
+
+        .main {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .rightbar {
+            width: 250px;
+            background-color: #fff;
+            height: 100vh;
+            padding: 20px;
+            box-shadow: -2px 0 8px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            right: 0
+        }
+
+        .profile {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+            .profile img {
+                width: 80px;
+                height: 80px;
+                border-radius: 50%;
+                object-fit: cover;
+            }
+
+            .profile h3 {
+                margin: 10px 0 5px;
+            }
+
+        .participants h4 {
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .participants ul {
+            list-style: none;
+            padding: 0;
+        }
+
+            .participants ul li {
+                margin: 8px 0;
+                color: #333;
+            }
+
+        .container {
+            max-width: 1500px !important;
+            margin: 0 auto;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .thread {
+            background-color: #fff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid #e0e0e0;
+            margin: 00px auto;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+            .thread:last-child {
+                border-bottom: none;
+            }
+
+            .thread h3 {
+                margin: 0;
+            }
+
+            .thread p {
+                margin: 10px 0;
+            }
+
+        .actions button, .ReplyButton {
+            background: none;
+            border: none;
+            cursor: pointer;
+            margin-right: 10px;
+            color: #007BFF;
+        }
+
+        .comments {
+            margin-top: 10px;
+            padding-left: 20px;
+        }
+
+        .comment {
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .reply-box,
+        .nested-reply-box {
+            margin-top: 10px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .submit-btn {
+            margin-top: 5px;
+            padding: 6px 12px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .replies {
+            /*    margin-left: 20px;
+            margin-top: 10px;*/
+        }
+
+        .mt-2 {
+            margin-top: 10px;
+        }
+
+        .selected {
+            background-color: lightblue;
+        }
+    </style>
+    <style>
+        .bg-arielle-smile {
+            background-image: linear-gradient(to right, #0b9a8d 0%, #0b9a8d 100%) !important;
+        }
+
+        .postClass {
+            background: #fff;
+            border: 1px solid #cbcbcb73;
+            padding: 15px 15px;
+            margin-bottom: 15px;
+        }
+
+        .replyBGOld {
+            color: #0b9a8d !important;
+            background-color: #0b9a8d29 !important;
+            border-color: #0b9a8d38 !important;
+        }
+
+        .replyBg {
+            color: #ffffff !important;
+            background-color: #0b9a8d !important;
+            border-color: #0b9a8d38 !important;
+        }
+
+        .btn:hover {
+            color: #ffffff !important;
+            background-color: #0b9a8d !important;
+            border-color: #0b9a8d38 !important;
+        }
+
+        .replyButtonNew {
+            margin-left: -37px;
+            margin-top: 1px;
+            background: #d8efed;
+            padding: 10px;
+            align-items: anchor-center;
+            align-content: center;
+            display: flex;
+            height: 95%;
+            border-top-right-radius: 5px;
+            border-bottom-right-radius: 5px;
+            TEXT-ALIGN: center;
+            margin-right: 1px;
+        }
+
+        .replyBoxNew {
+            border-radius: 12px;
+            border: 1px solid #0b9a8d59;
+            box-shadow: 0px 0px 12px -5px #8dd9d4;
+        }
+
+        .profileImageNew {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+            border: 0px solid #c3f7f3;
+            padding: 1px;
+            background: #bae5c4;
+            box-shadow: 0px 0px 8px 0px #00871e;
+        }
+
+        .tags span {
+            background: #ededed;
+            padding: 2px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 2px;
+            text-align: left;
+            display: inline-block;
+            font-size: 12px;
+        }
+
+            .tags span:hover {
+                background: #d7d5d5;
+            }
+
+        .clamp-text {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 22px;
+        }
+
+        div.innerSide {
+            margin: 30px auto;
+            text-align: center;
+        }
+
+            div.innerSide span {
+                cursor: pointer;
+                background: #0b9a8d1f;
+                color: #03a99a;
+                display: inline-block;
+                padding: 8px 16px;
+                min-width: 120px;
+                border-radius: 30px;
+                text-align: justify;
+                border: 1px solid #007bff1a;
+                margin: 3px auto;
+            }
+
+                div.innerSide span:hover {
+                    background: #0b9a8d;
+                    color: #fff;
+                }
+    </style>
+    <style>
+        .loader-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f8f9fa;
+        }
+
+        .loader {
+            width: 80px;
+            height: 80px;
+            animation: spin 1s linear infinite;
+        }
+
+        @@keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+
+    <link href="~/assets/Boostrap/css/bootstrap.min.css" rel="stylesheet" />
+    <script src="~/Scripts/angular.min.js"></script>
+    <script src="~/assets/Boostrap/js/bootstrap.min.js"></script>
+    <link href="~/Appointment/css/font-awesome.min.css" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js"></script>
+    @*<script src="~/Content/Js/moment.min.js"></script>*@
+</head>
+<body>
+    <div>
+        <div class="loader-container" id="loaderTest" style="display:none;">
+            <img src="~/Image/loading.png" alt="Loading..." class="loader" />
+        </div>
+        <div ng-app="discussApp" ng-controller="discusCtrl" ng-cloak>
+            <div class="header bg-arielle-smile">
+                <div class="row">
+                    <div class="col-md-2 text-left" style="width:250px;">
+                        <img src="~/Static/images/logo.png" alt="logo" style="width: 215px;" />
+                    </div>
+                    <div class="col-md-10 text-center " style="padding: 5px; margin-left: -120px; font-weight: bold; color: white;">
+                        <span>Discussion Forum</span>
+                    </div>
+                </div>
+            </div>
+            <div style="color:#fff; padding: 8px; z-index: 9999; width: 100%;text-align:center;font-weight:bold; color: black; max-width: 100%; margin-left: 0 !important; background: #fff !important; box-shadow: 0 -5px 11px 0px grey; background: #fff;"><span style="text-transform: capitalize; font-size: 16px;">({{subName}}-[&nbsp;{{subType}}&nbsp;]-&nbsp;{{subCode}}&nbsp;)</span></div>
+            <div class="content container">
+                <div class="sidebar">
+                    <ul class="filterList">
+                        <li class="active-filter" ng-click="getPosts()"><i class="fa fa-home text-success"></i>&nbsp;Home</li>
+                        @if (string.IsNullOrEmpty(Session["MasterEmpCode"].ToString()))
+                        {
+                            <li ng-click="filterThreads()"><i class="fa fa-cloud text-primary"></i>&nbsp;Your Threads</li>
+                        }
+                    </ul>
+                </div>
+                <div class="main">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div ng-repeat="x in posts" ng-init="xIndex = $index;MasterEmpCode='@((Session["MasterEmpCode"] != null) ? Session["MasterEmpCode"].ToString() : "")';
+                                 MasterStuCode='@((Session["MasterStuCode"] != null) ? Session["MasterStuCode"].ToString() : "")'">
+                                <div class="thread postClass">
+                                    <div class="m-2 p-2">
+                                        <div class="">
+                                            <div class="row">
+                                                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12" style="padding-left:0">
+                                                    <h5 class="no-padding no-margin text-primary text-active titlePost">{{x.postText}}</h5>
+                                                    <div style="display: flex; color: #616262;font-size:11px;">
+                                                        <span style="display:flex">
+                                                            <strong>Posted By - </strong> &nbsp;{{x.addedByEmpCode.split('#')[1] | TitleCase}}
+                                                        </span>
+                                                        <span>
+                                                            &nbsp;<strong>,</strong> {{x.addedOn | time}}
+                                                        </span> &nbsp;&nbsp;
+                                                        <span>
+                                                            <small style="line-height: 1.5">
+                                                                <span>Deadline:&nbsp;&nbsp;<b>{{x.startDate}} - {{x.endDate}}</b></span>&nbsp;&nbsp;<strong>@*<i class="fa fa-star ratingStar text-yellow" ng-repeat="r in [].constructor(5) track by $index"></i>*@</strong>
+                                                            </small>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="m-2 p-2">
+                                        <div ng-class="{'clamp-text': !x.expanded}">
+                                            <p ng-bind-html="x.description | rawHtml"></p>
+                                        </div>
+                                        <a href="#" ng-if="isLongText(x.description)" ng-click="x.expanded = !x.expanded">
+                                            {{ x.expanded ? 'See Less' : 'See More' }}
+                                        </a>
+                                    </div>
+
+                                    <div class="tags m-2 p-2" ng-show="x.tags.length > 0">
+                                        <span ng-repeat="tag in x.tags" ng-show="tag != ''">{{tag}}</span>
+                                    </div>
+                                    <div class="mt-2 d-flex gap-3" style="gap:25px !important">
+                                        <div style="display:flex;gap:3px;">
+                                            @*@if (string.IsNullOrEmpty(Session["MasterEmpCode"].ToString()))
+                                                {
+                                                    <button class="btn btn-light d-flex align-items-center replyBGOld btn-sm" title="Like Post" ng-click="like(x.id,$index)"><i class="fa fa-thumbs-up"></i>&nbsp;{{x.likesCount}}</button>
+
+
+                                                    <button class="btn btn-light d-flex align-items-center replyBGOld btn-sm" title="Dislike Post" ng-click="dislike(x.id,$index)" ng-show="x.likesCount > 0"><i class="fa fa-thumbs-down"></i>&nbsp;</button>
+                                                }
+                                                else
+                                                {
+                                                    <button class="btn btn-light d-flex align-items-center replyBGOld btn-sm" title="Like Post"><i class="fa fa-thumbs-up"></i>&nbsp;{{x.likesCount}}</button>
+
+
+                                                    <button class="btn btn-light d-flex align-items-center replyBGOld btn-sm" title="Dislike Post" ng-show="x.likesCount > 0"><i class="fa fa-thumbs-down"></i>&nbsp;</button>
+                                                }*@
+                                            <button class="btn btn-light d-flex align-items-center replyBGOld btn-sm" ng-click="like(x.id,$index)" title="Like Post"><i class="fa fa-thumbs-up"></i>&nbsp;{{x.likesCount}}</button>
+
+                                            <button class="btn btn-light d-flex align-items-center replyBGOld btn-sm" ng-click="dislike(x.id,$index)" title="Dislike Post" ng-show="x.likesCount > 0"><i class="fa fa-thumbs-down"></i>&nbsp;</button>
+                                        </div>
+                                        <div>
+                                            <button class="btn btn-light btn-sm replyBGOld" ng-click="showReply(x.id)" ng-class="{'replyBg':x.replies.length > 0}">
+                                                <div style=" display: flex; align-items: center; gap: 3px;">
+                                                    <svg rpl="" aria-hidden="true" class="icon-comment" fill="currentColor" height="16" icon-name="comment-outline" viewBox="0 0 20 20" width="16" xmlns="http://www.w3.org/2000/svg"> <!--?lit$936837356$--><!--?lit$936837356$--><path d="M10 19H1.871a.886.886 0 0 1-.798-.52.886.886 0 0 1 .158-.941L3.1 15.771A9 9 0 1 1 10 19Zm-6.549-1.5H10a7.5 7.5 0 1 0-5.323-2.219l.54.545L3.451 17.5Z"></path><!--?--> </svg>
+                                                    &nbsp;<span ng-show="x.replies.length > 0">{{x.replies.length}}</span>
+                                                </div>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="replies mt-4">
+                                        <div class="reply-box row" style=" display: flex; align-items: center;" ng-if="MasterStuCode != '' || (MasterEmpCode != '' && MasterEmpCode === x.addedByEmpCode.split('#')[0])">
+                                            <div class="col-md-12" style="display:inline-flex;">
+                                                @*@if (string.IsNullOrEmpty(Session["MasterEmpCode"].ToString()))
+                                                    {*@
+                                                <input type="text" id="postReply_{{x.id}}" placeholder="Reply to {{x.addedByEmpCode.split('#')[1] | TitleCase}}" class="form-control form-control-sm replyBoxNew" ng-model="replytext">
+                                                <span class="ReplyButton" ng-click="doReply(x.id,$index)"><i class="fa fa-paper-plane text-success replyButtonNew"></i></span>
+                                                @*}*@
+                                            </div>
+                                        </div>
+                                        <div ng-repeat="y in x.replies" ng-show="y.parentReplyId == ''" class="col-md-12 p-3 mt-3 shadow bg-body rounded" style="padding:0.2rem !important">
+                                            <div class="" style="display:flex;align-items:center;gap:5px;">
+                                                <div style=" display: flex; align-items: center; color: #0b9a8d; font-weight: 400;">
+                                                    <img class="profileImageNew"
+                                                         ng-src="{{ getProfileImage(y.replyUserType, y.repliedBy) }}"
+                                                         onerror="this.src='../../assets/images/avatars/noPhotoAvailable.jpg'"
+                                                         alt="profile" />
+                                                    {{y.repliedBy.split('#')[1] | TitleCase}} <span ng-if="y.replyUserType == 'Faculty'">&nbsp;(Faculty)</span>&nbsp;.
+                                                </div>
+                                                <div>
+                                                    <b style="color: #0b9a8d;">{{y.repliedOn | time}}</b>
+                                                </div>
+                                            </div>
+                                            <div style="padding-left: 50px !important; font-size: 14px;">{{y.replyText}}</div>
+
+                                            <div style=" padding-left: 50px; margin-top: 10px; display: flex; align-items: center; gap: 7px;cursor:pointer;" ng-click="toggleTxtArea(x.id,y.id)">
+                                                <svg rpl="" style="cursor:pointer;" aria-hidden="true" class="icon-comment" fill="currentColor" height="16" icon-name="comment-outline" viewBox="0 0 20 20" width="16" xmlns="http://www.w3.org/2000/svg"> <path d="M10 19H1.871a.886.886 0 0 1-.798-.52.886.886 0 0 1 .158-.941L3.1 15.771A9 9 0 1 1 10 19Zm-6.549-1.5H10a7.5 7.5 0 1 0-5.323-2.219l.54.545L3.451 17.5Z" style="color:green"></path></svg>
+                                                <span style="cursor:pointer;" ng-show="getNestedReplyCount(x, y) > 0">{{getNestedReplyCount(x, y)}}</span>
+                                            </div>
+                                            <div style="margin-left: 50px; margin-top: 14px; display: flex; flex-direction: column; gap: 10px;display:none;" id="commentBox-{{x.id}}-{{y.id}}" ng-model="commentBox[x.id][y.id]">
+                                                <div>
+                                                    {{y.replies}}
+                                                </div>
+                                                <div ng-repeat="z in x.replies" ng-show="z.parentReplyId == y.id" class="pddd" style="margin-bottom: 9px;">
+                                                    <div style="display:flex;align-items:center;gap:5px;">
+                                                        <div style="display: flex; align-items: center; color: #0b9a8d; font-weight: 400;">
+                                                            @*<img class="profileImageNew" ng-src="https://glauniversity.in:8111/{{y.repliedBy.split('#')[2]}}.jpg" onerror="this.src='../../assets/images/avatars/noPhotoAvailable.jpg'" alt="profile" />*@
+                                                            <img class="profileImageNew"
+                                                                 ng-src="{{ getProfileImage(z.replyUserType, z.repliedBy) }}"
+                                                                 onerror="this.src='../../assets/images/avatars/noPhotoAvailable.jpg'"
+                                                                 alt="profile" />
+                                                            <span class="" style=" color: #3dafa4; ">{{z.repliedBy.split('#')[1] | TitleCase}} <span ng-if="z.replyUserType == 'Faculty'">&nbsp;(Faculty)</span>&nbsp;.</span>
+                                                        </div>
+                                                        <div>
+                                                            <b style="color: #0b9a8d;">{{y.repliedOn | time}}</b>
+                                                        </div>
+                                                    </div>
+                                                    <div style="padding-left: 50px !important; font-size: 14px;">{{z.replyText}}</div>
+                                                </div>
+                                                <div style="display:inline-flex;" ng-if="MasterStuCode != '' || (MasterEmpCode != '' && MasterEmpCode === x.addedByEmpCode.split('#')[0])">
+                                                    <textarea rows="2" class="form-control replyBoxNew" style="border-radius: 12px;" ng-model="commentBox[y.id]"></textarea>
+                                                    <span class="text-success" ng-click="submitReplyForReply(x.id,y.id,xIndex)" style="margin-left: -31px; align-items: center; height: 100%;margin-top: 12px; padding: 5px; cursor: pointer"><i class="fa fa-paper-plane text-success"></i></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row col-md-12" ng-show="posts.length == 0">
+                                <div class="alert alert-danger" style="width:100% !important">Sorry! No Posts Found</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="rightSidebar">
+                    <div class="card">
+                        <div class="card-header text-center" style="color: #0b9a8d; font-weight: 500;">Subject Information</div>
+                        <div class="card-body" style="margin:0 auto">
+                            <div>
+                                <h6>Post Statistics</h6>
+                                <span><span style="width:100px;display:inline-block">Total Posts</span><span class="badge badge-info">{{posts.length}}</span></span><br />
+                                @*<span><span style="width: 100px; display: inline-block">Open</span><span class="badge badge-success">5</span></span><br />
+                                    <span><span style="width: 100px; display: inline-block">Closed</span><span class="badge badge-danger">5</span></span><br />*@
+                            </div>
+                        </div>
+                        @*<div class="card-footer text-center">
+                                <span class="text-success">Most Feasible</span>
+                            </div>*@
+                    </div>
+                    <div>
+                        <div class="innerSide">
+                            <span ng-repeat="tag in postTags">{{tag}}</span>
+                            @*<span>HTML</span>
+                                <span>Css</span>
+                                <span>C++</span>
+                                <span>C Programming</span>
+                                <span>Data Structure</span>
+                                <span>JavaScript</span>
+                                <span>>C#.net </span>
+                                <span>>Python</span>*@
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <script src="~/assets/scripts/jquery.min.js"></script>
+            <script>
+                //$(document).ready(function () {
+
+                //    function getQueryParams() {
+                //        const params = {};
+                //        window.location.search.substring(1).split("&").forEach(function (param) {
+                //            const [key, value] = param.split("=");
+                //            console.log(key, value);
+                //            if (key) {
+                //                params[decodeURIComponent(key)] = decodeURIComponent(value || "");
+                //            }
+                //        });
+                //        console.log(params);
+                //        return params;
+                //    }
+
+                //    const queryParams = getQueryParams();
+
+                //    const hasEmpCode = queryParams.hasOwnProperty("empCode");
+
+                //    if (!hasEmpCode) {
+                //        $("#threadDiv").hide();
+                //        $("#toggleDiv").hide();
+                //        document.getElementById("toggleDiv").style.display = 'none';
+                //        document.getElementById("hideBtn").display = 'none';
+                //    } else {
+                //        $("#threadDiv").show();
+                //        $("#toggleDiv").show();
+                //        document.getElementById("toggleDiv").style.display = 'block';
+                //        document.getElementById("hideBtn").display = 'block';
+                //    }
+                //});
+
+                function like(btn) {
+                    const count = btn.querySelector('span');
+                    count.textContent = parseInt(count.textContent) + 1;
+                }
+
+                function dislike(btn) {
+                    const count = btn.querySelector('span');
+                    count.textContent = parseInt(count.textContent) + 1;
+                }
+
+                function addReply(button) {
+                    const input = button.previousElementSibling;
+                    const replyText = input.value;
+                    if (replyText.trim() !== '') {
+                        const replyContainer = button.closest('.comment').querySelector('.replies');
+                        const replyDiv = document.createElement('div');
+                        replyDiv.innerHTML = '<strong>You:</strong> ' + replyText;
+                        replyContainer.appendChild(replyDiv);
+                        input.value = '';
+                    }
+                }
+
+                function addComment(button) {
+                    const input = button.previousElementSibling;
+                    const commentText = input.value;
+                    if (commentText.trim() !== '') {
+                        const commentBox = button.closest('.comments');
+                        const newComment = document.createElement('div');
+                        newComment.classList.add('comment');
+                        newComment.innerHTML = `
+                                                                                                      <strong>You:</strong> ${commentText}
+                                                                                                      <div class="replies"></div>
+                                                                                                      <div class="nested-reply-box">
+                                                                                                        <input type="text" placeholder="Reply to your comment...">
+                                                                                                        <button class="ReplyButton mt-2" onclick="addReply(this)">Reply</button>
+                                                                                                      </div>
+                                                                                                    `;
+                        commentBox.insertBefore(newComment, commentBox.querySelector('.reply-box'));
+                        input.value = '';
+                    }
+                }
+
+                $('.filterList li').on('click', function () {
+                    $('.filterList li').removeClass('active-filter');
+                    $(this).addClass('active-filter');
+                });
+            </script>
+
+            @*<div class="row">
+                    <div class="col-md-3">
+                        <input type="text" class="form-control form-control-sm" ng-model="postContent" placeholder="Post Content" />
+                    </div>
+                    <div class="col-md-3">
+                        <button class="btn btn-success" ng-click="createPost()">Add Post</button>
+                    </div>
+                </div>*@
+        </div>
+
+        <script type="text/javascript">
+            var app = angular.module("discussApp", []);
+            app.filter('rawHtml', ['$sce', function ($sce) {
+                return function (val) {
+                    return $sce.trustAsHtml(val);
+                };
+            }]);
+            app.filter('time', function () {
+                //return function (time) {
+                //    const now = new Date();
+                //    const postTime = new Date(time);
+                //    const diffInSec = Math.floor((now - postTime) / 1000);
+
+                //    if (diffInSec < 60) return 'a few seconds ago';
+                //    const diffInMin = Math.floor(diffInSec / 60);
+                //    if (diffInMin < 60) return diffInMin + ' minute(s) ago';
+                //    const diffInHours = Math.floor(diffInMin / 60);
+                //    if (diffInHours < 24) return diffInHours + ' hour(s) ago';
+                //    const diffInDays = Math.floor(diffInHours / 24);
+                //    return diffInDays + ' day(s) ago';
+                //};
+                return function (input) {
+                    if (!input) return '';
+
+                    var duration = moment.duration(moment().diff(moment(input)));
+
+                    if (duration.asSeconds() < 60)
+                        return Math.floor(duration.asSeconds()) + 's ago';
+                    if (duration.asMinutes() < 60)
+                        return Math.floor(duration.asMinutes()) + 'm ago';
+                    if (duration.asHours() < 24)
+                        return Math.floor(duration.asHours()) + 'h ago';
+                    if (duration.asDays() < 7)
+                        return Math.floor(duration.asDays()) + 'd ago';
+                    if (duration.asWeeks() < 4)
+                        return Math.floor(duration.asWeeks()) + 'w ago';
+
+                    return moment(input).fromNow();
+                };
+            });
+            app.filter('TitleCase', function () {
+                return function (input) {
+                    if (input.indexOf(' ') !== -1) {
+                        var inputPieces,
+                            i;
+
+                        input = input.toLowerCase();
+                        inputPieces = input.split(' ');
+
+                        for (i = 0; i < inputPieces.length; i++) {
+                            inputPieces[i] = capitalizeString(inputPieces[i]);
+                        }
+
+                        return inputPieces.toString().replace(/,/g, ' ');
+                    }
+                    else {
+                        input = input.toLowerCase();
+                        return capitalizeString(input);
+                    }
+
+                    function capitalizeString(inputString) {
+                        return inputString.substring(0, 1).toUpperCase() + inputString.substring(1);
+                    }
+                };
+            });
+
+            app.controller("discusCtrl", function ($scope, myService) {
+                $scope.isLongText = function (html) {
+                    return html && html.length > 250;
+                };
+
+                $scope.toggleDescription = function () {
+                    $scope.IsDescription = !$scope.IsDescription;
+                }
+                $scope.activeReplyId = null;
+
+                $scope.toggleTxtArea = function (postId, replyId) {
+                    //console.log(postId, replyId);
+                    //document.getElementById("commentBox-" + postId + "-" + replyId).style.display = 'flex';
+                    var box = document.getElementById("commentBox-" + postId + "-" + replyId);
+                    if (box.style.display === 'none' || box.style.display === '') {
+                        box.style.display = 'flex';
+                    } else {
+                        box.style.display = 'none';
+                    }
+                };
+
+                $scope.getNestedReplyCount = function (x, y) {
+                    return x.replies.filter(function (reply) {
+                        return reply.parentReplyId === y.id;
+                    }).length;
+                };
+
+                $scope.commentBox = {};
+                $scope.showCommentSection = true;
+                $scope.showCommentBtn = true;
+                $scope.likedPosts = {};
+                $scope.dislikedPosts = {};
+                $scope.posts = [];
+                $scope.loading = false;
+
+                $scope.obj = {
+                    like: 0,
+                    dislike: 0
+                }
+
+                $scope.showHideComment = function (id) {
+                    var post = $scope.posts.find(p => p.id === id);
+                    if (post) {
+                        post.showReplyBtn = !post.showReplyBtn;
+                    }
+                }
+
+                $scope.showReply = function (id) {
+                    var post = $scope.posts.find(p => p.id === id);
+                    if (post) {
+                        post.showReplyBtn = !post.showReplyBtn;
+                    }
+                }
+
+                $scope.createPost = function () {
+                    console.log($scope.postContent);
+                    console.log(document.getElementById('postContent').value);
+
+                    if (document.getElementById('postContent').value == "") {
+                        alert("Please specify Post Content");
+                        return false;
+                    }
+
+                    if (document.getElementById('postDescription').value == "") {
+                        alert("Please specify Post Description");
+                        $scope.IsDescription = true;
+                        return false;
+                    }
+
+                    var Path = "/Home/SubmitPost";
+                    var noP = {
+                        postContent: document.getElementById('postContent').value,
+                        postDescription: document.getElementById('postDescription').value
+                        //subjectCode: $scope.subjectCode
+                    };
+                    var feeSp = myService.UserLogin(noP, Path);
+                    feeSp.then(function success(d) {
+                        console.log(d);
+                        if (d.data.Status == "Success") {
+                            alert("Post created successfully.");
+                            document.getElementById('postContent').value = "";
+                            $scope.getPosts();
+                        }
+                    }, function error(d) {
+                        console.log("Error in discusCtrl -> createPost Function");
+                    })
+                }
+
+                $scope.getPosts = function () {
+                    document.getElementById('loaderTest').style.display = "flex";
+                    var Path = "/Home/GetPosts";
+                    var noP = {};
+                    var feeSp = myService.UserLogin(noP, Path);
+                    feeSp.then(function success(d) {
+                        console.log(d);
+                        $scope.posts = d.data.lst;
+                        $scope.subjectDetail = d.data.subjectDetail;
+                        if ($scope.subjectDetail) {
+                            $scope.subName = $scope.subjectDetail.split('#')[0];
+                            $scope.subType = $scope.subjectDetail.split('#')[1];
+                            $scope.subCode = $scope.subjectDetail.split('#')[2];
+                        }
+                        $scope.postTags = d.data.postTags;
+                        document.getElementById('loaderTest').style.display = "none";
+                    }, function error(d) {
+                        console.log("Error in discusCtrl -> getPosts Function");
+                        document.getElementById('loaderTest').style.display = "none";
+                    })
+                };
+                $scope.getPosts();
+
+                $scope.getPostSpecificId = function (id, index) {
+                    //console.log($scope.posts[index]);
+                    var Path = "/Home/GetPostSpecificId";
+                    var noP = { postId: id };
+                    var feeSp = myService.UserLogin(noP, Path);
+                    feeSp.then(function success(d) {
+                        //console.log(d);
+                        $scope.posts[index] = d.data.lst[0];
+                        //$scope.subjectDetail = d.data.subjectDetail;
+                        //if ($scope.subjectDetail) {
+                        //    $scope.subName = $scope.subjectDetail.split('#')[0];
+                        //    $scope.subType = $scope.subjectDetail.split('#')[1];
+                        //    $scope.subCode = $scope.subjectDetail.split('#')[2];
+                        //}
+                        //$scope.postTags = d.data.postTags;
+                    }, function error(d) {
+                        console.log("Error in discusCtrl -> getPostSpecificId Function");
+                    })
+                };
+
+                $scope.getProfileImage = function (replyUserType, repliedBy) {
+                    const parts = repliedBy.split('#');
+                    if (replyUserType === 'Student') {
+                        return 'https://glauniversity.in:8111/' + parts[2] + '.jpg';
+                    } else {
+                        return 'https://glauniversity.in:8088/assets/profiles/' + parts[0] + '.jpg';
+                    }
+                };
+
+                $scope.like = function (id, index) {
+                    //console.log(id, index);
+                    if ($scope.likedPosts[id]) {
+                        console.log("Already liked.");
+                        return;
+                    }
+
+                    if ($scope.dislikedPosts[id]) {
+                        delete $scope.dislikedPosts[id];
+                        console.log("Removed dislike from post: " + id);
+                    }
+                    if (!$scope.likedPosts[id]) {
+                        var Path = "/Home/Like";
+                        var noP = { postId: id };
+                        var feeSp = myService.UserLogin(noP, Path);
+                        feeSp.then(function success(d) {
+                            console.log(d);
+                            $scope.getPostSpecificId(id, index);
+                            $scope.likedPosts[id] = true;
+                        }, function error(d) {
+                            console.log("Error in discusCtrl -> like Function");
+                        })
+                        console.log("Liked post: " + id);
+
+                    } else {
+                        console.log("Already liked or disliked.");
+                    }
+                }
+
+                $scope.dislike = function (id, index) {
+                    //console.log(id, index);
+                    if ($scope.dislikedPosts[id]) {
+                        console.log("Already disliked.");
+                        return;
+                    }
+
+                    if ($scope.likedPosts[id]) {
+                        delete $scope.likedPosts[id];
+                        console.log("Removed like from post: " + id);
+                    }
+                    if (!$scope.dislikedPosts[id]) {
+                        var Path = "/Home/Dislike";
+                        var noP = { postId: id };
+                        var feeSp = myService.UserLogin(noP, Path);
+                        feeSp.then(function success(d) {
+                            console.log(d);
+                            $scope.getPostSpecificId(id, index);
+                            $scope.dislikedPosts[id] = true;
+                        }, function error(d) {
+                            console.log("Error in discusCtrl -> dislike Function");
+                        })
+                        console.log("Disliked post: " + id);
+
+                    } else {
+                        console.log("Already disliked or liked.");
+                    }
+
+                }
+
+                $scope.toggle = function (postId) {
+                    var Path = "/Home/ToggleVisibility";
+                    var noP = { postId: postId };
+                    var feeSp = myService.UserLogin(noP, Path);
+                    feeSp.then(function success(d) {
+                        console.log(d);
+                        $scope.getPosts();
+                    }, function error(d) {
+                        console.log("Error in discusCtrl -> toggle Function");
+                    })
+                }
+
+                $scope.toggleNew = function (postId) {
+                    var Path = "/Home/ToggleVisibilityNew";
+                    var noP = { postId: postId };
+                    var feeSp = myService.UserLogin(noP, Path);
+                    feeSp.then(function success(d) {
+                        console.log(d);
+                        $scope.getPosts();
+                    }, function error(d) {
+                        console.log("Error in discusCtrl -> toggleNew Function");
+                    })
+                }
+
+                $scope.getLikesCount = function () {
+                    var Path = "/Home/GetLikeCount";
+                    var noP = {};
+                    var feeSp = myService.UserLogin(noP, Path);
+                    feeSp.then(function success(d) {
+                        //console.log(d);
+                        $scope.posts = d.data.lst;
+                    }, function error(d) {
+                        console.log("Error in discusCtrl -> getLikesCount Function");
+                    })
+                }
+
+                $scope.doReply = function (id, index) {
+                    if (document.getElementById('postReply_' + id).value.trim() == "") {
+                        alert("Please enter the reply");
+                        return false;
+                    }
+                    var Path = "/Home/doReply";
+                    var noP = { postId: id, replyContent: $('#postReply_' + id).val().trim().replaceAll("'","`") };
+                    var feeSp = myService.UserLogin(noP, Path);
+                    feeSp.then(function success(d) {
+                        //console.log(d);
+                        $scope.getPostSpecificId(id, index);
+                    }, function error(d) {
+                        console.log("Error in discusCtrl -> doReply Function");
+                    })
+                }
+
+                $scope.submitReplyForReply = function (postId, replyId, index) {
+                    //console.log(postId, replyId, index);
+                    var replyText = $scope.commentBox[replyId].trim().replaceAll("'","`");
+                    if (!replyText || replyText.trim() === "") {
+                        alert("Please write a reply before submitting.");
+                        return;
+                    }
+                    document.getElementById('loaderTest').style.display = "flex";
+                    var Path = "/Home/doReplyNested";
+                    var noP = { postId: postId, parentReplyId: replyId, replyContent: replyText };
+                    var feeSp = myService.UserLogin(noP, Path);
+                    feeSp.then(function success(d) {
+                        //console.log(d);
+                        $scope.getPostSpecificId(postId, index);
+                        $scope.commentBox[replyId] = "";
+                        document.getElementById(`commentBox-${postId}-${replyId}`).style.display = "none";
+                        document.getElementById('loaderTest').style.display = "none";
+                    }, function error(d) {
+                        console.log("Error in discusCtrl -> submitReplyForReply Function");
+                        document.getElementById('loaderTest').style.display = "none";
+                    })
+                }
+
+                $scope.filterThreads = function () {
+                    document.getElementById('loaderTest').style.display = "flex";
+                    var Path = "/Home/filterThreads";
+                    var noP = {};
+                    var feeSp = myService.UserLogin(noP, Path);
+                    feeSp.then(function success(d) {
+                        //console.log(d);
+                        $scope.posts = d.data.lst;
+                        document.getElementById('loaderTest').style.display = "none";
+                    }, function error(d) {
+                        console.log("Error in discusCtrl -> submitReplyForReply Function");
+                        document.getElementById('loaderTest').style.display = "none";
+                    })
+                }
+            });
+        </script>
+
+        <script src="~/Scripts/MyAngularScript/MyService.js"></script>
+    </div>
+</body>
+</html>

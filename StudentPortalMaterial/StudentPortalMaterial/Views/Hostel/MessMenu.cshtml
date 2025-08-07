@@ -1,0 +1,100 @@
+﻿
+@{
+    ViewBag.Title = "MessMenu";
+}
+
+<style>
+    .vertical-text {
+     height:100%;
+	writing-mode: vertical-lr;
+    -ms-writing-mode: tb-rl;
+    transform: rotate(270deg);
+}
+</style>
+<div ng-controller="messMenuCtrl" ng-cloak>
+    <div class="card mb-3">
+        <div class="card-header">
+            <i class="header-icon lnr-menu icon-gradient bg-malibu-beach"></i> Mess Menu
+            &nbsp;&nbsp;
+            <div class="spinner-border text-info" role="status" id="load">
+                <div class="sr-only">Loading ..</div>
+            </div>
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered table-hover table-responsive-lg table-responsive-md table-responsive-sm">
+                <tr class="bg-arielle-smile">
+                    <th class="text-center text-white w-auto">Day</th>
+                    <th class="text-center text-white">Breakfast</th>
+                    <th class="text-center text-white">Lunch</th>
+                    <th class="text-center text-white">Snacks</th>
+                    <th class="text-center text-white">Dinner</th>
+                </tr>
+                <tr ng-repeat="x in menu track by $index">
+                    <td class="text-center">
+                        <div style="width:100px">
+                            <span class="text-bold text-info" style="font-size:medium">{{x.DayName}}</span><br />
+                            <b>{{x.Date}}</b>
+                        </div>
+                    </td>
+                    @*<td><ul class="list-group mt-1" ng-repeat="y in x.Items[0].Items.split('#') track by $index"><li class="list-group-item pt-1 pb-1">{{y}}</li></ul></td>
+                    <td><ul class="list-group mt-1" ng-repeat="y in x.Items[1].Items.split('#') track by $index"><li class="list-group-item pt-1 pb-1 list-group-item-info">{{y}}</li></ul></td>
+                    <td><ul class="list-group mt-1" ng-repeat="y in x.Items[2].Items.split('#') track by $index"><li class="list-group-item pt-1 pb-1">{{y}}</li></ul></td>
+                    <td><ul class="list-group mt-1" ng-repeat="y in x.Items[3].Items.split('#') track by $index"><li class="list-group-item pt-1 pb-1 list-group-item-info">{{y}}</li></ul></td>*@
+                    <td style="min-width:130px"><div class="" ng-repeat="y in x.Items[0].Items.split('#') track by $index "><div class="mt-1 text-secondary"><i class="fa fa-dot-circle"></i> {{y| TitleCase}}</div></div></td>
+                    <td style="min-width:130px"><div class="" ng-repeat="y in x.Items[1].Items.split('#') track by $index "><div class="mt-1 text-success"><i class="fa fa-dot-circle"></i> {{y| TitleCase}}</div></div></td>
+                    <td style="min-width:130px"><div class="" ng-repeat="y in x.Items[2].Items.split('#') track by $index "><div class="mt-1 text-secondary"><i class="fa fa-dot-circle"></i> {{y | TitleCase}}</div></div></td>
+                    <td style="min-width:130px"><div class="" ng-repeat="y in x.Items[3].Items.split('#') track by $index "><div class="mt-1 text-success"><i class="fa fa-dot-circle"></i> {{y | TitleCase}}</div></div></td>
+                </tr>
+            </table>
+
+            <div class="mbg-3 alert alert-info alert-dismissible fade show mt-1" role="alert" ng-if="menu.length==0">
+                Sorry !! No Record Found
+            </div>
+        </div>
+    </div>
+    @*{{menu|json}}*@
+</div>
+
+<script>
+    app.filter('TitleCase', function () {
+        return function (input) {
+            if (input.indexOf(' ') !== -1) {
+                var inputPieces,
+                    i;
+
+                input = input.toLowerCase();
+                inputPieces = input.split(' ');
+
+                for (i = 0; i < inputPieces.length; i++) {
+                    inputPieces[i] = capitalizeString(inputPieces[i]);
+                }
+
+                return inputPieces.toString().replace(/,/g, ' ');
+            }
+            else {
+                input = input.toLowerCase();
+                return capitalizeString(input);
+            }
+
+            function capitalizeString(inputString) {
+                return inputString.substring(0, 1).toUpperCase() + inputString.substring(1);
+            }
+        };
+    });
+    app.controller("messMenuCtrl", function ($scope, myService) {
+        $("#load").show();
+      $scope.menu = [];
+        var Path = "/Hostel/MessMenuFn";
+        var noP = "";
+        var feeSp = myService.UserLogin(noP, Path);
+        feeSp.then(function success(d) {
+            $scope.menu = d.data;
+            //console.log(d.data);
+            $("#load").hide();
+        }, function error(d) {
+            console.log("Error in MessMenu pageload Function");
+        });
+
+    });
+</script>
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>

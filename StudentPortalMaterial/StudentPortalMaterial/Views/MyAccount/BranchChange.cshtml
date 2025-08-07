@@ -1,0 +1,176 @@
+﻿
+@{
+    ViewBag.Title = "BranchChange";
+}
+
+<div ng-controller="barnchChange" ng-cloak>
+    <div class="card mb-2">
+        <div class="card-header">
+            <i class="header-icon lnr-home icon-gradient bg-malibu-beach"></i> Branch Change
+        </div>
+        <div class="card-body">
+         @if (ViewBag.Message == "Yes")
+         {
+             <div ng-show="myShow=='Branch'">
+            <center class="text-bold mb-2">Select Your Branch Preferences / Priorities</center>
+              <table class="table table-bordered table-hover" style="width:100% !important">
+                  
+                <thead>
+                    <tr class="bg-malibu-beach text-white">
+                        <th style="text-align:center">SNo</th>
+                        <th style="text-align:center">Select</th>
+                        <th style="text-align:center">Branch</th>
+                        <th style="text-align:center">Priority</th>
+                    </tr>
+                </thead>
+                  <tbody>
+                      <tr ng-repeat="x in list">
+                          <td style="width:20px" align="center">{{$index+1}}</td>
+                          <td style="width:30px" align="center">
+                              <input type="checkbox" ng-model="x.Selected" ng-change="chk_change($index)" />
+                          </td>
+                          <td>{{x.Name}}</td>
+                          <td style="width:80px" align="center">
+                              <div class="input-group input-group-sm">
+
+
+                                  <select ng-model="x.SetPriority" class="form-control" ng-change="dd_change(x.SetPriority,$index)" ng-disabled="x.DD=!x.Selected">
+                                      <option value="0"></option>
+                                      <option ng-repeat="y in x.Priority">{{y}}</option>
+                                  </select>
+                              </div>
+                          </td>
+                      </tr>
+                  </tbody>
+                </table>
+              <center ng-show="list.length>0">
+                  <button class="btn btn-sm btn-success btn-shadow-danger" ng-click="confirm()">Confirm</button>
+              </center>
+             </div>
+             <div ng-show="myShow=='Confirm'">
+                 1. I have filled the choices with the concent of my own and my parents.<br />
+                 2. I agree that once changed it will not be reverted back.<br />
+                 3. The information given by me is correct and i would be responsible in case of any discrepancy <br />
+                 <br />
+                 <input type="checkbox" id="myCheck" ng-model="myCheck" /><span class="text-success"> I agree above all tems and conditions</span>
+                 <div class="mt-2">
+                     <button class="btn btn-sm btn-danger btn-shadow-danger pull-right ml-2" ng-click="cancel()">Cancel</button>&nbsp;&nbsp;
+                     &nbsp;&nbsp;<button class="btn btn-sm btn-success btn-shadow-danger pull-right" ng-click="submit()">Submit</button>&nbsp;&nbsp;
+                 </div>
+             </div>
+         }else
+         {
+             if (@ViewBag.Color == "Green")
+             {
+                <div class="alert alert-success">
+                    @ViewBag.Message
+                </div>
+             }
+             else
+             {
+                <div class="alert alert-danger">
+                    @ViewBag.Message
+                </div>
+             }
+         }
+</div>
+    </div>
+    
+</div>
+<script>
+    app.controller("barnchChange", function ($scope, myService, $route)
+    {
+        $scope.list = [];
+        $scope.myShow = 'Branch';
+        $scope.myCheck = false;
+
+        $scope.loadBasic = function ()
+        {
+            var User = "";
+            var Path = "/MyAccount/GetBranchDetails";
+            var getData = myService.UserLogin(User, Path);
+            getData.then(function (d)
+            {
+                $scope.list = d.data;
+
+            });
+        }
+        $scope.loadBasic();
+        $scope.chk_change = function (index)
+        {
+            if ($scope.list[index].Selected == false)
+            {
+                $scope.list[index].SetPriority = 0;
+            }
+            
+        }
+        $scope.dd_change = function (myVal, myIndex)
+        {
+            
+            var alt = "no";
+            angular.forEach($scope.list, function (value, key)
+            {
+                if (value.SetPriority != "0" && key!=myIndex)
+                {
+                    if (value.SetPriority == myVal)
+                    {
+                        alt = "yes";
+                    }
+                }
+            });
+            if (alt == "yes")
+            {
+                alert("This priority already selected. Please select another priority");
+                $scope.list[myIndex].SetPriority = 0;
+            }
+        }
+        $scope.confirm = function ()
+        {
+            var alt="no";
+            angular.forEach($scope.list, function (value, key)
+            {
+                if (value.Selected == true && value.SetPriority == 0)
+                {
+                    alt = "yes";
+                }
+            });
+            if (alt == "yes")
+            {
+                alert('Please select all priority');
+                return;
+            } else
+            {
+                $scope.myShow = 'Confirm';
+            }
+            console.log($scope.list);
+        }
+        $scope.cancel = function ()
+        {
+            $scope.myShow = 'Branch';
+        }
+        
+        $scope.submit = function ()
+        {
+            if ($scope.myCheck == false)
+            {
+                alert("Please select agreement");
+                return;
+            } else
+            {
+                if (confirm("Are you sure to submit ?"))
+                {
+                    var User = $scope.list;
+                    var Path = "/MyAccount/SubmitBranchChange";
+                    var getData = myService.UserLogin(User, Path);
+                    getData.then(function (d)
+                    {
+                        alert(d.data);
+                        window.location.reload();
+                    });
+                }
+            }
+        }
+    });
+</script>
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>
+

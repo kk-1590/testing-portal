@@ -1,0 +1,209 @@
+﻿
+@{
+    ViewBag.Title = "MyTimeTable";
+}
+@*<link href="~/Scripts/angular-csp.css" rel="stylesheet" />*@
+<style>
+  [ng\:cloak], [ng-cloak], [data-ng-cloak], [x-ng-cloak], .ng-cloak, .x-ng-cloak {
+  display: none !important;
+}
+  .blinkme{
+      color:white;
+      background-color:#f542c2;
+      font-weight:bold;
+      animation: blinkme 2s linear infinite;
+	}
+@@keyframes blinkme{
+0%{opacity: 0;}
+50%{opacity: .5;}
+100%{opacity: 1;}
+}
+</style>
+<link href="~/assets/bootstrap-datepicker/bootstrap-datepicker.min.css" rel="stylesheet" />
+<link href="~/assets/bootstrap-daterangepicker/daterangepicker.css" rel="stylesheet" />
+<div ng-controller="timetable">
+    <div ng-cloak >
+        <div class="mb-2 card">
+            <div class="card-header-tab card-header">
+                <div class="card-header-title">
+                    <i class="header-icon lnr-calendar-full icon-gradient bg-love-kiss"> </i>
+                    My Time Table &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    <div class="spinner-border text-info" id="load"></div>
+                </div>
+                
+            </div>
+            <div class="card-body hide" id="body">
+                <div class="row hide">
+                    <div class="col-md-4">
+                        <div class="input-group">
+                            <input type="text" id="dt" autocomplete="off" data-autoclose="true" placeholder="mm/dd/yyyy" class="form-control">
+                            <div class="input-group-prepend">
+                                <div class="input-group-text">
+                                    <i class="fa fa-calendar-alt"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="col-md-8">
+                        
+                            <button class="ladda-button btn-wide btn-shadow mt-1 btn btn-success pull-right" data-style="expand-right" ng-click="dateChange()">
+                                <span class="ladda-label">
+                                    Search Time Table
+                                </span>
+
+                                <span class="ladda-spinner">
+                                </span><div class="ladda-progress" style="width: 0px;"></div>
+                            </button>
+                       
+                    </div>
+                </div>
+                
+                <table class="table table-bordered table-responsive-sm" style="width:100% !important">
+                    <thead>
+                        <tr class="bg-arielle-smile text-white text-center">
+                            @*<th style="width:20px" class="text-center">Lec</th>*@
+                            <th style="width:100px">Time \ Day</th>
+                            <th ng-repeat="x in timetableweek | unique:'LecDate'">{{x.LecDay}}<br />{{x.LecDate}}</th>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="x in timetableweek | unique:'LecTime'">
+                            @*<td class="text-center"><span class="badge badge-pill badge-info">{{$index+1}}</span></td>*@
+                            <td class="bg-info text-white text-center" style="min-width:100px">{{x.LecTime}}</td>
+                            <td style="min-width:130px" class="text-center" ng-repeat="x1 in timetableweek | unique:'LecDate'" ng-class="{'bg-success text-white':x1.HiglightDay=='Yes'}">
+                                <div ng-click="getDetails(x1.LecDate,x.LecTime)" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" ng-class="{'blinkme':fl=='Yes'}">
+                                    <div ng-bind-html="getLecture(x1.LecDate,x.LecTime)==0?'----':getLecture(x1.LecDate,x.LecTime)">
+                                        {{fl}}
+                                    </div>
+                                </div>
+                                <div ng-if="details.length>0" tabindex="-1" role="menu" aria-hidden="true" class="dropdown-menu-shadow dropdown-menu-hover-link dropdown-menu" x-placement="bottom-start" style="position: absolute; will-change: transform; top: 0px; left: 0px; transform: translate3d(0px, 36px, 0px);">
+                                    <ul class="nav flex-column">
+
+                                        <li class="nav-item">
+                                              <div class="row ml-1 mr-1 mb-2">
+                                                <div class="col-md-12">
+                                                    <strong> Subject : </strong> <span style="font-weight:normal !important">{{details[0].SuName |TitleCase}}</span> 
+                                                </div>
+                                            </div>
+                                            <div class="row ml-1 mr-1 mb-2">
+                                                <div class="col-md-12">
+                                                    <strong> Type : </strong>
+                                                    <span class="pull-right ml-auto badge badge-secondary">{{details[0].LecType}}</span>
+                                                </div>
+                                            </div>
+                                            <div class="row ml-1 mr-1 mb-2">
+                                                <div class="col-md-12">
+                                                    <strong> Faculty :</strong> <span style="font-weight:normal !important">{{details[0].EmpName | TitleCase}}</span>
+
+                                                </div>
+                                            </div>
+                                            <div class="row ml-1 mr-1 mb-2">
+                                                <div class="col-md-12">
+                                                    <strong> Time :</strong>  
+                                                    <div class="ml-auto badge badge-success pull-right" >{{details[0].LecTime}}</div>
+                                                </div>
+                                            </div>
+                                            <div class="row ml-1 mr-1 mb-2">
+                                                <div class="col-md-12">
+                                                    <strong> Building : </strong> 
+                                                    <span class="pull-right ml-auto badge badge-primary">{{details[0].Building}}</span>
+                                                </div>
+                                            </div>
+                                            <div class="row ml-1 mr-1 mb-2">
+                                                <div class="col-md-12">
+                                                    <strong> Room No :</strong>  
+                                                    <span class="pull-right ml-auto badge badge-info">{{details[0].RoomNo}}</span>
+                                                </div>
+                                            </div>
+                                            <div class="row ml-1 mr-1 mb-2">
+                                                <div class="col-md-12">
+                                                    <strong> Mode :</strong>
+                                                    <span class="pull-right ml-auto badge badge-info">{{details[0].Mode}}</span>
+                                                </div>
+                                            </div>
+                                        </li>
+                                        
+                                    </ul>
+                                    
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <ng-include src="'demoTable.html'"></ng-include>  
+                <div class="mbg-3 alert alert-info alert-dismissible fade show" role="alert" ng-if="timetableweek.length==0" ng-cloak>
+                    <span class="text-bold"> Sorry !! No Time Table Found</span>
+                </div>
+            </div>
+        </div>
+        <div class="main-card mb-2 card" ng-repeat="x in timetable">
+            <div class="no-gutters row">
+                <div class="col-md-6 col-xl-4">
+                    <div class="widget-content">
+                        <div class="widget-content-wrapper">
+                            <div class="widget-content-right ml-0 mr-3">
+                                <div class="widget-numbers text-primary">{{x.LecNo}}</div>
+                            </div>
+                            <div class="widget-content-left">
+                                <div class="widget-heading">{{x.SuName | TitleCase}}</div>
+                                <div class="widget-subheading"><span class="text-info">{{x.SuCode}}</span> | {{x.LecType=='Lec'?'Lecture':x.LecType }} </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-3">
+                    <div class="ml-4 mt-2">
+                        <div class="widget-content-wrapper">
+                            <div class="widget-content-right ml-0 mr-3">
+                                <div class="text-bold text-warning">{{x.LecTime}}</div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-2">
+                    <div class="ml-4 mt-2">
+                        <div class="widget-content-left">
+                            <div class="widget-heading text-bold">{{x.Building}}</div>
+                            <div class="widget-subheading">{{x.RoomNo}}</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-3">
+                        <div class="ml-4 mt-2">
+                            <div class="widget-content-wrapper">
+                                @*<div class="widget-content-right ml-0 mr-3">
+                            <div class="widget-numbers text-danger">45.9%</div>
+                        </div>*@
+                                <div class="widget-content-left">
+                                    <div class="widget-heading text-bold">Faculty - {{x.EmpName | TitleCase}}</div>
+                                    <div class="widget-subheading text-bold" ng-class="{'text-success':x.LecStatus=='Completed','text-danger':x.LecStatus!='Completed'}">
+                                        {{x.LecStatus}}
+                                        <button ng-if="x.LecStatus=='Completed'" class="border-0 btn-transition btn btn-outline-success">
+                                            <i class="fa fa-check"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+        </div>
+        
+    </div>
+
+</div>
+
+<script src="~/Scripts/jqueryLive.min.js"></script>
+<script src="~/assets/bootstrap-datepicker/bootstrap-datepicker.min.js"></script>
+<script src="~/assets/bootstrap-daterangepicker/daterangepicker.js"></script>
+<script src="~/Scripts/MyAngularScript/TimeTable.js"></script>
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>
+<script>
+    var d_rangefrom_hostel = $('#dt').datepicker({
+        toggleActive: true,
+        autoclose: true,
+        todayHighlight: true
+    });
+</script>

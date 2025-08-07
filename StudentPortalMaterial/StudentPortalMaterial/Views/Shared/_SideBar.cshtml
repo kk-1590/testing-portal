@@ -1,0 +1,94 @@
+﻿@using StudentPortalMaterial.Models;
+<div class="scrollbar-sidebar">
+    <div class="app-sidebar__inner">
+        <ul class="vertical-nav-menu">
+            @{
+                if (Session["Menu"] != null && Session["Menu"].ToString().Length > 0 && Session["HideMenu"].ToString() == "No")
+                {
+                    List<StudentPortalMaterial.Models.MyMenu> MasterSetup = (List<StudentPortalMaterial.Models.MyMenu>)Session["Menu"];
+                    List<StudentPortalMaterial.Models.MyMenu> L1 = MasterSetup.Where(n => n.MyLevel == 0).OrderBy(n => n.MenuOrder).ToList<StudentPortalMaterial.Models.MyMenu>();
+
+
+                    foreach (MyMenu L1_M in L1)
+                    {
+                        List<StudentPortalMaterial.Models.MyMenu> L2 = MasterSetup.Where(n => n.MyLevel == 1 && n.Heading == L1_M.Heading).OrderBy(n => n.MenuOrder).ToList<StudentPortalMaterial.Models.MyMenu>();
+                        if (L2.Count > 0)
+                        {
+                            <li class="app-sidebar__heading">@L1_M.Heading</li>
+                            foreach (MyMenu L2_M in L2)
+                            {
+                                if (@L2_M.Url != "")
+                                {
+                                    if (L2_M.IsPopUp)
+                                    {
+
+                                        if (L2_M.PopUpType == "Blank")
+                                        {
+                                            <li><a target="_blank" href="@L2_M.Url"><i class="metismenu-icon pe-7s-way"></i>@L2_M.MainMenu</a></li>
+                                        }
+                                        else if (L2_M.PopUpType == "New")
+                                        {
+                                            <li><a target="_NEW" href="@L2_M.Url"><i class="metismenu-icon pe-7s-way"></i>@L2_M.MainMenu</a></li>
+                                        }
+                                        else
+                                        {
+                                            <li><a href="#" onclick="openMyPopUpFix(`@L2_M.Url`,0,0,'NewPopUp'); return false;"><i class="metismenu-icon pe-7s-browser"></i>@L2_M.MainMenu</a></li>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <li><a href="@L2_M.Url"><i class="metismenu-icon pe-7s-graph1"></i>@L2_M.MainMenu</a></li>
+
+                                    }
+                                }
+                                else
+                                {
+
+
+                                    List<StudentPortalMaterial.Models.MyMenu> L3 = MasterSetup.Where(n => n.MyLevel == 2 && n.Heading == L1_M.Heading && n.MainMenu == L2_M.MainMenu).OrderBy(n => n.MenuOrder).ToList<StudentPortalMaterial.Models.MyMenu>();
+                                    if (L3.Count > 0)
+                                    {
+                                        <li>
+                                            <a href="#"><i class="metismenu-icon @L2_M.Icon"></i>@L2_M.MainMenu<i class="metismenu-state-icon pe-7s-angle-down caret-left"></i></a>
+                                            <ul>
+                                                @{
+                                                    foreach (MyMenu L3_M in L3)
+                                                    {
+                                                        if (@L3_M.Url != "")
+                                                        {
+                                                            if (L3_M.IsPopUp)
+                                                            {
+                                                                if (L3_M.PopUpType == "New")
+                                                                {
+                                                                    <li><a target="_NEW" href="@L3_M.Url"><i class="metismenu-icon pe-7s-way"></i>@L3_M.SubMenu</a></li>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <li><a href="#" onclick="openMyPopUpFix(`@L3_M.Url`,0,0,'NewPopUp'); return false;"><i class="metismenu-icon pe-7s-browser"></i>@L3_M.SubMenu</a></li>
+                                                                }
+                                                            }
+                                                            else
+                                                            {
+                                                                <li><a href="@L3_M.Url"><i class="metismenu-icon @L3_M.Icon"></i>@L3_M.SubMenu</a></li>
+
+                                                            }
+                                                        }
+                                                    }
+                                                }
+
+                                            </ul>
+                                        </li>
+
+                                    }
+
+
+                                }
+
+                            }
+                        }
+                    }
+                }
+            }
+        </ul>
+</div>
+</div>

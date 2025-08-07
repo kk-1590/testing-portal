@@ -1,0 +1,1049 @@
+﻿
+@{
+    Layout = null;
+    var basic = Model.StudentBasicDetails.FirstOrDefault();
+}
+
+@model StudentPortalMaterial.Models.StudentProfile
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>StudentProfilePrint</title>
+    <link href="~/ResourceFolder/Resource/assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/ResourceFolder/Resource/assets/css/owl.carousel.min.css" rel="stylesheet" />
+    <link href="~/ResourceFolder/Resource/assets/css/flaticon.css" rel="stylesheet" />
+    <link href="~/ResourceFolder/Resource/assets/css/price_rangs.css" rel="stylesheet" />
+    <link href="~/ResourceFolder/Resource/assets/css/slicknav.css" rel="stylesheet" />
+    <link href="~/ResourceFolder/Resource/assets/css/animate.min.css" rel="stylesheet" />
+    <link href="~/ResourceFolder/Resource/assets/css/magnific-popup.css" rel="stylesheet" />
+    <link href="~/ResourceFolder/Resource/assets/css/fontawesome-all.min.css" rel="stylesheet" />
+    <link href="~/ResourceFolder/Resource/assets/css/themify-icons.css" rel="stylesheet" />
+    <link href="~/ResourceFolder/Resource/assets/css/slick.css" rel="stylesheet" />
+    <link href="~/ResourceFolder/Resource/assets/css/nice-select.css" rel="stylesheet" />
+    <link href="~/ResourceFolder/Resource/assets/css/style.css" rel="stylesheet" />
+    <link href="~/Content/hr-design-cascade.css" rel="stylesheet" />
+    <link href="~/ResourceFolder/Resource/assets/css/font-awesome.min.css" rel="stylesheet" />
+    <link href="~/ResourceFolder/Resource/assets/css/font-awesome-6-5-2.css" rel="stylesheet" />
+    <link href="~/Content/assets/plugins/sweetalert/sweetalert2.min.css" rel="stylesheet" />
+    <style>
+        .criteria {
+            cursor: pointer;
+        }
+
+        .leftBar {
+            padding: 0px 10px;
+            background: #e9e9e93b;
+            border-left: 3px solid #4a90e2;
+            border-radius: 5px;
+        }
+
+        .innerCard {
+            padding: 10px;
+            background: #e6f1f9a1;
+            border-radius: 5px;
+            border: 1px solid #8080807d;
+        }
+
+        .focusError {
+            border: 2px solid #c10101 !important;
+            box-shadow: 0px 0px 16px -8px red !important;
+        }
+
+        .manualIndex {
+            z-index: 1040 !important;
+        }
+
+        #UploadResume {
+            background: #000000b2;
+            overflow-y: scroll;
+        }
+
+            #UploadResume .modal-dialog {
+                /*margin: unset !important;*/
+                max-width: 95vw !important;
+                max-height: 100vh;
+            }
+
+            #UploadResume .modal-content {
+                /*height:100vh;*/
+            }
+
+        #extracting {
+            background: #000000b2;
+            position: fixed;
+            width: 100%;
+            left: 0;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            z-index: 9999;
+            color: #fff;
+            margin: 0 auto;
+            text-align: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 900;
+        }
+
+        .loaderMsg {
+            margin-top: 25%;
+        }
+    </style>
+    <style>
+        /* Basic styles for the loading container */
+        .loading1 {
+            font-size: 30px;
+            font-weight: bold;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 5px; /* Space between dots */
+        }
+
+        /* Style for each dot */
+        .dot {
+            opacity: 0;
+            animation: dot-blink 1.5s infinite; /* Animation for blinking dots */
+        }
+
+        /* Animation keyframes */
+        @@keyframes dot-blink {
+            0% {
+                opacity: 0;
+            }
+
+            33% {
+                opacity: 1;
+            }
+
+            66% {
+                opacity: 0;
+            }
+        }
+
+        .dot:nth-child(1) {
+            animation-delay: 0s; /* No delay for the first dot */
+        }
+
+        .dot:nth-child(2) {
+            animation-delay: 0.3s; /* Delay for the second dot */
+        }
+
+        .dot:nth-child(3) {
+            animation-delay: 0.6s; /* Delay for the third dot */
+        }
+
+        #Preview {
+            background: #000000b2;
+        }
+    </style>
+</head>
+<body>
+    <div style="text-align:right">@Html.ActionLink("Print Employees", "PrintEmployee")</div>
+
+    <main>
+        <style>
+            .profilePage {
+                margin: 40px;
+            }
+
+            .dashboard-component {
+                background: #fff;
+            }
+
+            .topSection {
+                /*border-bottom: 1px solid gray;*/
+                padding: 10px;
+            }
+
+            .bottomSection {
+                padding: 10px;
+            }
+
+                .bottomSection .col1 {
+                    padding: 10px;
+                }
+
+                    .bottomSection .col1:first-child {
+                        border-right: 1px solid gray;
+                        border-top: 15px solid transparent;
+                        border-bottom: 15px solid transparent;
+                    }
+
+            .profilePage .wraper {
+                background: #fff;
+            }
+
+            .topRightBlock {
+                padding: 20px;
+                margin: 0;
+                box-shadow: none;
+                height: 225px;
+                background-color: #FFF2E3;
+                border-radius: 10px;
+                position: relative;
+            }
+
+                .topRightBlock p {
+                    padding: 8px;
+                }
+
+                .topRightBlock button {
+                    margin: 0 auto;
+                    text-align: center;
+                }
+
+            .cursorPointer {
+                cursor: pointer;
+            }
+
+            .profileImageSection {
+                /*   border-radius: 50%;
+            border: 3px solid green;*/
+                width: 100px;
+                height: 100px;
+                margin: 0 auto;
+            }
+
+            .profile-image-wrapper {
+                margin: 0 auto;
+                text-align: center;
+                vertical-align: middle;
+                padding: 9px;
+            }
+
+            .dashboard-component {
+                /*padding: 25px;*/
+            }
+
+            .profileImageSection:hover {
+                background: rgb(159 159 159) !important;
+            }
+
+            .quickLinksDetails {
+                margin-bottom: 15px;
+            }
+
+            .acccSummary li {
+                padding-top: 10px;
+            }
+
+            .opacite-08 {
+                opacity: 0.7;
+            }
+
+            .header-sticky.sticky-bar {
+                padding: 15px;
+            }
+
+            .marg-10 {
+                margin-top: 10px;
+            }
+
+            .marg-5 {
+                margin-top: 10px;
+            }
+
+            input[type=date] {
+                box-sizing: border-box !important;
+                height: unset !important;
+                margin: unset;
+            }
+
+            .deleteHover:hover {
+                font-weight: bold;
+                text-decoration: underline;
+            }
+
+            #postApplied .card-body {
+                overflow: auto;
+            }
+
+            @@media(max-width:767px) {
+                #dashboard-component {
+                    margin: 0 auto;
+                }
+
+                .bottomSection .col1:first-child {
+                    border-bottom: 1px solid gray;
+                    border-left: 15px solid transparent;
+                    border-right: 15px solid transparent;
+                }
+            }
+
+            .pull-left {
+                float: left;
+            }
+
+            #navigation {
+                display: none;
+            }
+
+            @@media(max-width:991px) {
+                #navigation {
+                    display: block
+                }
+            }
+
+            .left-pane, .right-container {
+                width: 100% !important;
+                float: unset !important;
+            }
+        </style>
+        <div class="profilePage">
+            <div class="">
+                <!--<div class="dashboard-component">
+                <div class="row">
+                    <div class="row col-md-12">
+                        <div class="col-md-3 profile-image-wrapper">-->
+                @*@if (@ViewBag.ImageUser.ToString().Contains("Profile"))
+                    {
+                        <img src="@ViewBag.ImageUser" class="profileImageSection" style="border-radius: 50%;border: 3px solid green;" />
+                    }
+                    else
+                    {
+                        <img src="@ViewBag.ImageUser" class="profileImageSection" />
+                    }*@
+                <!--<img src="http://localhost:50754/Image/stu2215.jpg" class="profileImageSection" alt="student image" style="border-radius: 50%;border: 3px solid green;" />
+                            </div>
+                            <div class="col-md-9">
+                                <div class="row bottomSection topSection">
+                                    <div class="col-md-4 col1">
+                                        <h3><strong>{{basicDetails[0].Name}}</strong></h3>
+                                        <h5 class="mt-2">{{basicDetails[0].Course}}</h5>
+                                    </div>
+                                    <div class="col-md-8 col1" style="border-top: 7px solid transparent;">
+                                        <p><i class="fa fa-phone text-success"></i>&nbsp; {{basicDetails[0].SMobile}}</p>
+                                        <p><i class="fa fa-envelope text-success"></i>&nbsp; {{basicDetails[0].Email}}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>-->
+                <div class="dashboard-component">
+                    <div class="row">
+                        <div class="row col-md-12">
+                            <div class="col-md-3 profile-image-wrapper">
+                                @{
+                                    string imageUrl = $"{basic.E_Student_Id}";
+                                }
+                                <img src="@imageUrl" class="profileImageSection" alt="student image"
+                                     style="border-radius: 50%; border: 3px solid green;" />
+
+                                @*<img src="http://localhost:50754/Image/stu2215.jpg" class="profileImageSection" alt="student image"
+                                    style="border-radius: 50%; border: 3px solid green;" />*@
+                            </div>
+                            <div class="col-md-9">
+                                <div class="row bottomSection topSection">
+                                    <div class="col-md-4 col1">
+                                        <h3><strong>@basic.Name</strong></h3>
+                                        <h5 class="mt-2">@basic.Course</h5>
+                                    </div>
+                                    <div class="col-md-8 col1" style="border-top: 7px solid transparent;">
+                                        <p><i class="fa fa-phone text-success"></i>&nbsp; @basic.SMobile</p>
+                                        <p><i class="fa fa-envelope text-success"></i>&nbsp; @basic.Email</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row" style="margin: 0 auto;">
+                <div class="right-container col-md-9">
+                    <div class="right-pane">
+                        <div class="registerWrapper">
+                            <div class="quickLinksDetails" id="postApplied">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <span><b>Online Profiles</b></span>
+                                    </div>
+
+                                    <div class="card-body">
+                                        @if (Model.OnlineProfiles == null || !Model.OnlineProfiles.Any())
+                                        {
+                                            <div class="alert alert-danger" style="margin-bottom:0px !important">
+                                                Sorry!! No Online Profiles Found...
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            foreach (var x in Model.OnlineProfiles)
+                                            {
+                                                var imgSrc = "";
+                                                switch (x.ProfileType?.ToLower())
+                                                {
+                                                    case "github":
+                                                        imgSrc = Url.Content("~/Image/github.png");
+                                                        break;
+                                                    case "hackerrank":
+                                                        imgSrc = Url.Content("~/Image/hacker.png");
+                                                        break;
+                                                    case "leetcode":
+                                                        imgSrc = Url.Content("~/Image/leetcode.png");
+                                                        break;
+                                                    case "linkedin":
+                                                        imgSrc = Url.Content("~/Image/linkedin.png");
+                                                        break;
+                                                    default:
+                                                        imgSrc = Url.Content("~/Image/default.png"); // fallback
+                                                        break;
+                                                }
+
+                                                <div class="mb-20 d-flex justify-content-between align-items-center" style="display:flex;align-items:center;justify-content:space-between;">
+                                                    <div style="display:flex;gap:20px;align-items:center;">
+                                                        <div>
+                                                            <img src="@imgSrc" alt="@x.ProfileType" style="width:35px;height:34px;border-radius:50%;" />
+                                                        </div>
+                                                        <div>
+                                                            <h4 class="text-capitalize">@x.ProfileType</h4>
+                                                            <p>
+                                                                <strong>Profile URL : </strong>
+                                                                <a href="@x.ProfileUrl" target="_blank" class="text-primary">@x.ProfileUrl</a>
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                    <div>
+                                                        @* Uncomment when delete action is available *@
+                                                        @* <small class="pull-right deleteHover text-danger" style="cursor:pointer">Delete</small> *@
+                                                    </div>
+                                                </div>
+                                            }
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="quickLinksDetails" id="personalDetails">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <span><b>External Certifications</b></span>
+                                    </div>
+                                    <div class="card-body">
+                                        @if (Model.ExternalCertifications == null || !Model.ExternalCertifications.Any())
+                                        {
+                                            <div class="alert alert-danger" style="margin-bottom:0px !important">
+                                                Sorry!! No External Certification Details Found...
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            foreach (var x in Model.ExternalCertifications)
+                                            {
+                                                <div class="mb-20">
+                                                    <h4><strong>Certification Provider: </strong>@(System.Globalization.CultureInfo.CurrentCulture.TextInfo.ToTitleCase(x.CertificationProvider ?? ""))</h4>
+                                                    <p>
+                                                        <a href="@x.CertificationUrl" target="_blank" class="text-primary">
+                                                            @x.CertificationName
+                                                        </a>
+                                                    </p>
+                                                </div>
+                                            }
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="quickLinksDetails" id="education">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <span><b>Education</b></span>
+                                    </div>
+                                    <div class="card-body">
+                                        @if (Model.EducationPrint != null && Model.EducationPrint.Any())
+                                        {
+                                            var edu = Model.EducationPrint[0];
+
+                                            if (!string.IsNullOrWhiteSpace(edu.StreamTen))
+                                            {
+                                                <div class="mb-20">
+                                                    <h4>High School @(!string.IsNullOrWhiteSpace(edu.StreamTen) ? " | " + edu.StreamTen : "")</h4>
+                                                    <p class="">
+                                                        <small><strong>Board/University: </strong>@edu.Board10</small>
+                                                        <small><strong> | Passing Year: </strong>@edu.PassingYear10</small>
+                                                        <small><strong> | Percentage: </strong>@edu.Percentage10</small>
+                                                    </p>
+                                                </div>
+                                            }
+
+                                            if (!string.IsNullOrWhiteSpace(edu.Stream12))
+                                            {
+                                                <div class="mb-20">
+                                                    <h4>Intermediate @(!string.IsNullOrWhiteSpace(edu.Stream12) ? " | " + edu.Stream12 : "")</h4>
+                                                    <p class="">
+                                                        <small><strong>Board/University: </strong>@edu.Board12</small>
+                                                        <small><strong> | Passing Year: </strong>@edu.PassingYear12</small>
+                                                        <small><strong> | Percentage: </strong>@edu.Percentage12</small>
+                                                    </p>
+                                                </div>
+                                            }
+
+                                            if (!string.IsNullOrWhiteSpace(edu.Stream13))
+                                            {
+                                                <div class="mb-20">
+                                                    <h4>Graduation @(!string.IsNullOrWhiteSpace(edu.Stream13) ? " | " + edu.Stream13 : "")</h4>
+                                                    <p class="">
+                                                        <small><strong>Board/University: </strong>@edu.Board13</small>
+                                                        <small><strong> | Passing Year: </strong>@edu.PassingYear13</small>
+                                                        <small><strong> | Percentage: </strong>@edu.Percentage13</small>
+                                                    </p>
+                                                </div>
+                                            }
+
+                                            if (!string.IsNullOrWhiteSpace(edu.Stream14))
+                                            {
+                                                <div class="mb-20">
+                                                    <h4>Post Graduation @(!string.IsNullOrWhiteSpace(edu.Stream14) ? " | " + edu.Stream14 : "")</h4>
+                                                    <p class="">
+                                                        <small><strong>Board/University: </strong>@edu.Board14</small>
+                                                        <small><strong> | Passing Year: </strong>@edu.PassingYear14</small>
+                                                        <small><strong> | Percentage: </strong>@edu.Percentage14</small>
+                                                    </p>
+                                                </div>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <div class="alert alert-danger" style="margin-bottom:0px !important">
+                                                Sorry!! No Education Details Found...
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="quickLinksDetails" id="careerProfile">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <span><b>Experience</b></span>
+                                    </div>
+
+                                    <div class="card-body">
+
+                                        @if (Model.ExperienceDetails == null || !Model.ExperienceDetails.Any())
+                                        {
+                                            <div class="alert alert-danger" style="margin-bottom:0px !important">
+                                                Sorry!! No Experience Details Found...
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            foreach (var x in Model.ExperienceDetails)
+                                            {
+                                                <div class="mb-20">
+                                                    <h4>@x.ExperienceType | @x.Position</h4>
+                                                    <p>@x.Organization</p>
+                                                    <p>
+                                                        <small>
+                                                            @x.ExpFrom -
+                                                            @(x.IsCurrent == "Yes" ? "Currently Working" : x.ExpTo) |
+                                                            Gross Salary : @x.GrossSalary
+                                                        </small>
+                                                    </p>
+                                                </div>
+                                            }
+                                        }
+
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="quickLinksDetails" id="itSkills">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <span><b>IT Skills</b></span>
+                                    </div>
+
+                                    <div class="card-body">
+                                        @if (Model.SkillsDetails == null || !Model.SkillsDetails.Any())
+                                        {
+                                            <div class="alert alert-danger" style="margin-bottom:0px !important">
+                                                Sorry!! No Skill Details Found...
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            foreach (var x in Model.SkillsDetails)
+                                            {
+                                                <div class="mb-20">
+                                                    <h4>@x.SkillName | @x.Version</h4>
+                                                    <p>
+                                                        <small>
+                                                            Last Used: @x.LastUsed |
+                                                            Experience: @x.ExpYear Years @x.ExpMonth Months
+                                                        </small>
+                                                    </p>
+                                                </div>
+                                            }
+                                        }
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="quickLinksDetails" id="leadership">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <span><b>Leadership Details</b></span>
+                                    </div>
+
+                                    <div class="card-body">
+                                        @if (Model.LeadershipDetails == null || !Model.LeadershipDetails.Any())
+                                        {
+                                            <div class="alert alert-danger" style="margin-bottom:0px !important">
+                                                Sorry!! No Leadership Details Found...
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            foreach (var x in Model.LeadershipDetails)
+                                            {
+                                                <div class="row mb-20">
+                                                    <div class="col-md-6">
+                                                        <div class="opacite-08">Leadership Role</div>
+                                                        <div>@x.LeadershipRole</div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="opacite-08">Team Size</div>
+                                                        <div>@x.TeamSize</div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="row mb-20">
+                                                    <div class="col-md-12">
+                                                        <div class="opacite-08">Duration</div>
+                                                        <div>From @x.DurationFrom To @x.DurationTo</div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="row mb-20">
+                                                    <div class="col-md-12">
+                                                        <div class="opacite-08">Description of leadership profile</div>
+                                                        <div>@x.Description</div>
+                                                    </div>
+                                                </div>
+
+                                                if (!string.IsNullOrWhiteSpace(x.LeavingReason))
+                                                {
+                                                    <div class="row mb-20">
+                                                        <div class="col-md-12">
+                                                            <div class="opacite-08">Reason for leaving the previous role</div>
+                                                            <div>@x.LeavingReason</div>
+                                                        </div>
+                                                    </div>
+                                                }
+
+                                                @*<div class="row mb-20">
+                                                        <div class="col-md-12">
+                                                            <small class="pull-right deleteHover text-danger" style="cursor:pointer">Delete</small>
+                                                        </div>
+                                                    </div>*@
+                                            }
+                                        }
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="quickLinksDetails" id="achievments">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <span><b>Achievement Details</b></span>
+                                    </div>
+
+                                    <div class="card-body">
+                                        @if (Model.AchievementDetails == null || !Model.AchievementDetails.Any())
+                                        {
+                                            <div class="alert alert-danger" style="margin-bottom:0px !important">
+                                                Sorry!! No Achievement Details Found...
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            foreach (var x in Model.AchievementDetails)
+                                            {
+                                                <div class="mb-20">
+                                                    <h4>Title: @x.Title | Year: @x.Year</h4>
+                                                    <p>
+                                                        <small>
+                                                            Level: @x.Level
+                                                            @if (!string.IsNullOrWhiteSpace(x.OtherDetails))
+                                                            {
+                                                                @: - @x.OtherDetails
+                                                            }
+                                                        </small>
+                                                        @*<small class="pull-right deleteHover text-danger" style="cursor:pointer">
+                                                                Delete
+                                                            </small>*@
+                                                    </p>
+                                                </div>
+                                            }
+                                        }
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="quickLinksDetails" id="Strength_Weakness">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <span><b>Strength/Weakness</b></span>
+                                    </div>
+
+                                    <div class="card-body">
+                                        @if (Model.StrengthWeakness == null || !Model.StrengthWeakness.Any())
+                                        {
+                                            <div class="alert alert-danger" style="margin-bottom:0px !important">
+                                                Sorry!! No Strength & Weakness Details Found...
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <div class="row mb-10">
+                                                <div class="col-md-12 pl-2">
+                                                    @for (int i = 0; i < Model.StrengthWeakness.Count; i++)
+                                                    {
+                                                        var x = Model.StrengthWeakness[i];
+
+                                                        if (i != 0)
+                                                        {
+                                                            <br />
+                                                        }
+
+                                                        <p><b>@(i + 1). @x.Category | @x.Title</b></p>
+                                                        <p>@x.Details</p>
+                                                        @*<small class="pull-right deleteHover text-danger" style="cursor:pointer">
+                                                                Delete
+                                                            </small>*@
+                                                    }
+                                                </div>
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="quickLinksDetails" id="Award_recog">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <span><b>Award And Recognition</b></span>
+                                    </div>
+
+                                    <div class="card-body">
+                                        @if (Model.AwardsAndRecognition == null || !Model.AwardsAndRecognition.Any())
+                                        {
+                                            <div class="alert alert-danger" style="margin-bottom:0px !important">
+                                                Sorry!! No Award And Recognition Details Found...
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            foreach (var x in Model.AwardsAndRecognition)
+                                            {
+                                                <div class="mb-20">
+                                                    <h4>@x.Category | @x.AwardStatus</h4>
+                                                    <p>
+                                                        <small>
+                                                            @if (!string.IsNullOrWhiteSpace(x.OtherDetails))
+                                                            {
+                                                                @: @x.OtherDetails -
+
+                                                            }
+                                                            Year: @x.Year
+                                                        </small>
+                                                        @*<small class="pull-right deleteHover text-danger" style="cursor:pointer">
+                                                                Delete
+                                                            </small>*@
+                                                    </p>
+                                                </div>
+                                            }
+                                        }
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="quickLinksDetails" id="Membership">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <span><b>Membership</b></span>
+                                    </div>
+
+                                    <div class="card-body">
+                                        @if (Model.Memberships == null || !Model.Memberships.Any())
+                                        {
+                                            <div class="alert alert-danger" style="margin-bottom:0px !important">
+                                                Sorry!! No Membership Details Found...
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            foreach (var x in Model.Memberships)
+                                            {
+                                                <div class="mb-20">
+                                                    <h4>@x.Details</h4>
+                                                    <p>
+                                                        <small>Duration: @x.FromYear - @x.ToYear</small>
+                                                        @*<small class="pull-right deleteHover text-danger" style="cursor:pointer">
+                                                                Delete
+                                                            </small>*@
+                                                    </p>
+                                                </div>
+                                            }
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="quickLinksDetails" id="Research">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <span><b>Research/Publications</b></span>
+                                    </div>
+
+                                    <div class="card-body">
+                                        @if (Model.ResearchDetails == null || !Model.ResearchDetails.Any())
+                                        {
+                                            <div class="alert alert-danger" style="margin-bottom:0px !important">
+                                                Sorry!! No Research Details Found...
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-center" style="font-size: larger; color: #f12641;">Publication Details</span>
+
+                                            <table class="table table-bordered" style="width: 100%; margin-top: 10px !important;">
+                                                <thead>
+                                                    <tr class="text-center">
+                                                        <th>#</th>
+                                                        <th>Document Type</th>
+                                                        <th>Type</th>
+                                                        <th>Title</th>
+                                                        <th style="width:92px;">Auth. Pos.</th>
+                                                        <th style="width:95px;">Document</th>
+                                                        <th>Status</th>
+                                                        @*<th style="width:90px;">Delete</th>*@
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    @for (int i = 0; i < Model.ResearchDetails.Count; i++)
+                                                    {
+                                                        var x = Model.ResearchDetails[i];
+                                                        <tr>
+                                                            <td class="text-center" style="vertical-align: middle;">@(i + 1)</td>
+                                                            <td style="vertical-align: middle;">@x.DocumentType</td>
+                                                            <td style="vertical-align: middle;">@x.Type</td>
+                                                            <td>
+                                                                <a href="@x.PublicationLink" class="deleteHover" target="_blank" style="color:blue;text-decoration:underline">
+                                                                    @x.Title
+                                                                </a>
+                                                            </td>
+                                                            <td class="text-center" style="vertical-align: middle;">@x.AuthorPosition</td>
+                                                            <td class="text-center" style="vertical-align: middle;">
+                                                                @if (!string.IsNullOrWhiteSpace(x.Document))
+                                                                {
+                                                                    <a href="@x.Document" class="deleteHover" target="_blank" style="color:blue;text-decoration:underline">
+                                                                        Document
+                                                                    </a>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <span>--</span>
+                                                                }
+                                                            </td>
+                                                            <td class="text-center text-@((x.Status == "Rejected") ? "danger" : "default")" style="vertical-align: middle;">
+                                                                @x.Status
+                                                            </td>
+                                                            @*<td class="text-center" style="vertical-align: middle;">
+                                                                    @if (x.ApprovalStatus == "Pending")
+                                                                    {
+                                                                        <small class="deleteHover text-danger" style="cursor:pointer">Delete</small>
+                                                                    }
+                                                                </td>*@
+                                                        </tr>
+
+                                                        if (x.ApprovalStatus != "Pending")
+                                                        {
+                                                            <tr style="background: aliceblue;">
+                                                                <td colspan="9">
+                                                                    <b>Action Details:</b>
+                                                                    <span class="text-@(x.ApprovalStatus == "Approved" ? "success" : "danger")">
+                                                                        @x.ApprovalStatus on @x.ActionOn
+                                                                    </span><br />
+                                                                    <b>Action Remark:</b>
+                                                                    <span class="text-@(x.ApprovalStatus == "Approved" ? "success" : "danger")">
+                                                                        @(string.IsNullOrWhiteSpace(x.ActionRemark) ? "--" : x.ActionRemark)
+                                                                    </span>
+                                                                </td>
+                                                            </tr>
+                                                        }
+                                                    }
+                                                </tbody>
+                                            </table>
+                                        }
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="quickLinksDetails" id="projects">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <span><b>Projects</b></span>
+                                    </div>
+                                    <div class="card-body">
+                                        @if (Model.Projects == null || !Model.Projects.Any())
+                                        {
+                                            <div class="alert alert-danger" style="margin-bottom:0px !important">
+                                                Sorry!! No Project Details Found...
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            foreach (var x in Model.Projects)
+                                            {
+                                                <div class="mb-25">
+                                                    <strong>@x.Title</strong>
+                                                    <p>Client : @x.ClientName | @x.ProjectStatus</p>
+                                                    <p><strong>Duration :</strong> @x.Duration Months</p>
+                                                    <p><strong>Details :</strong> @x.Detail</p>
+                                                    @* You can conditionally show delete logic only if editing is allowed *@
+                                                    @* <small class="pull-right deleteHover text-danger" style="cursor:pointer">Delete</small> *@
+                                                </div>
+                                            }
+                                        }
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="quickLinksDetails" id="Consultancy">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <span><b>Consultancy</b></span>
+                                    </div>
+                                    <div class="card-body">
+                                        @if (Model.ConsultancyDetails == null || !Model.ConsultancyDetails.Any())
+                                        {
+                                            <div class="alert alert-danger" style="margin-bottom:0px !important">
+                                                Sorry!! No Consultancy Details Found...
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            foreach (var x in Model.ConsultancyDetails)
+                                            {
+                                                <div class="mb-20">
+                                                    <h4>@x.Title</h4>
+                                                    <p>
+                                                        <small>Amount : @x.Amount | Duration : @x.FromYear - @x.ToYear</small>
+                                                        @* Optional Delete Button *@
+                                                        @* <small class="pull-right deleteHover text-danger" style="cursor:pointer">Delete</small> *@
+                                                    </p>
+                                                </div>
+                                            }
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="quickLinksDetails" id="Patent">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <span><b>Patent Details</b></span>
+                                    </div>
+                                    <div class="card-body">
+                                        @if (Model.Patents == null || !Model.Patents.Any())
+                                        {
+                                            <div class="alert alert-danger" style="margin-bottom:0px !important">
+                                                Sorry!! No Patent Details Found...
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            foreach (var x in Model.Patents)
+                                            {
+                                                <div class="mb-20">
+                                                    <h4>@x.Title | @x.Scope</h4>
+                                                    <p>Agency : @x.Agency</p>
+                                                    <p>
+                                                        <small>Stage : @x.Stage | Application No. : @x.ApplicationNo</small>
+                                                        @* <small class="pull-right deleteHover text-danger" style="cursor:pointer">Delete</small> *@
+                                                    </p>
+                                                </div>
+                                            }
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <style>
+        /* Styles go here */
+
+        .chips {
+            border-radius: 15px !important;
+            width: auto;
+        }
+
+        .chipsContainer {
+            border: 1px solid #121224;
+            background: #e7e7f1;
+            color: #121224;
+            padding: 3px 15px 3px 15px;
+            border-radius: 50px;
+            margin: 0 10px;
+        }
+
+        .pointer {
+            cursor: pointer;
+        }
+
+        .iconReset {
+            font-size: xx-small;
+            background: #fff;
+            border-radius: 50%;
+            padding: 5px;
+        }
+
+        .collection li.active {
+            background: #efefef;
+            border-radius: 20px;
+        }
+
+        * {
+            scroll-behavior: smooth;
+        }
+
+        .right-pane {
+            scroll-padding-top: 2em;
+        }
+    </style>
+
+    <script src="~/Scripts/angular.min.js"></script>
+    <script src="~/ResourceFolder/Resource/assets/js/vendor/modernizr-3.5.0.min.js"></script>
+    <script src="~/ResourceFolder/Resource/assets/js/vendor/jquery-1.12.4.min.js"></script>
+    <script src="~/ResourceFolder/Resource/assets/js/popper.min.js"></script>
+    <script src="~/ResourceFolder/Resource/assets/js/bootstrap.min.js"></script>
+    <script src="~/ResourceFolder/Resource/assets/js/animated.headline.js"></script>
+    <script src="~/ResourceFolder/Resource/assets/js/jquery.slicknav.min.js"></script>
+    <script src="~/ResourceFolder/Resource/assets/js/owl.carousel.min.js"></script>
+    <script src="~/ResourceFolder/Resource/assets/js/slick.min.js"></script>
+    <script src="~/ResourceFolder/Resource/assets/js/price_rangs.js"></script>
+    <script src="~/ResourceFolder/Resource/assets/js/wow.min.js"></script>
+    <script src="~/ResourceFolder/Resource/assets/js/jquery.magnific-popup.js"></script>
+    <script src="~/ResourceFolder/Resource/assets/js/jquery.scrollUp.min.js"></script>
+    <script src="~/ResourceFolder/Resource/assets/js/jquery.nice-select.min.js"></script>
+    <script src="~/ResourceFolder/Resource/assets/js/jquery.sticky.js"></script>
+    <script src="~/ResourceFolder/Resource/assets/js/contact.js"></script>
+    <script src="~/ResourceFolder/Resource/assets/js/jquery.form.js"></script>
+    <script src="~/ResourceFolder/Resource/assets/js/jquery.validate.min.js"></script>
+    <script src="~/ResourceFolder/Resource/assets/js/mail-script.js"></script>
+    <script src="~/ResourceFolder/Resource/assets/js/jquery.ajaxchimp.min.js"></script>
+    <script src="~/ResourceFolder/Resource/assets/js/plugins.js"></script>
+    <script src="~/ResourceFolder/Resource/assets/js/main.js"></script>
+    <script src="~/Content/assets/plugins/sweetalert/sweetalert2.all.min.js"></script>
+</body>
+</html>

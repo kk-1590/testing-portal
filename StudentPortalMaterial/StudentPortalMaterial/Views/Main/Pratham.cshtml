@@ -1,0 +1,186 @@
+﻿
+@{
+    ViewBag.Title = "Pratham";
+    Layout = "~/Views/Shared/_Home.cshtml";
+}
+<style>
+    .s17-eve-time-tim {
+        float: left;
+        width:100%;
+        box-sizing: border-box;
+    }
+</style>
+<div class="card" ng-controller="regTable">
+    <section class="pop-cour">
+        <div class="container com-sp pad-bot-50" style="width: 100%;">
+            <div class="row">
+                <div class="con-title">
+                    <h2 class="ng-binding"><span>GLA University's</span> across the Globe.</h2>
+                    <p>Find the places you can study with GLA University.</p>
+                </div>
+            </div>
+            <div class="row" style="margin-top:20px;">
+                <div class="cor about-sp">
+                    <div class="col-md-4">
+                        <div class="s18-age-event l-info-pack-days">
+                            <ul ng-repeat=" c in PrathamSummaryRecordsAll">
+
+                                <li style="cursor:pointer" ng-click="PrathamDetailedFunctionAll(c.ReferenceNo)">
+                                    <div class="age-eve-com age-eve-1" >
+                                        <img ng-src="~/Static/images/icon/awa/5.png" alt=""
+                                             src="~/Static/images/icon/awa/5.png" />
+                                    </div>
+                                    <div class="s17-eve-time">
+                                        <a class="s17-eve-time-tim">
+                                            <span class="ng-binding" >{{c.UniversityName}}</span>
+                                        </a>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="cor about-sp col-md-8">
+                        <div>
+                            <div>
+                                <table class="table table-hover table-borderless" style="color:inherit">
+
+                                    <tbody style="background-color:inherit">
+                                        <tr ng-repeat="c in PrathamDetailedRecordsAll">
+                                            <td style="text-align: left; max-width: 70px;">
+                                                {{c.Head}}
+                                            </td>
+                                            <td style="text-align: left; max-width: 70px;" ng-if="$index == 7"><pre style="border: 0px; background: transparent; font-family: Helvetica Neue, Helvetica, Arial, sans-serif; font-size: unset; padding: unset;">{{c.Text}}</pre></td>
+                                            <td style="text-align: left; max-width: 70px;" ng-if="$index != 7">{{c.Text}}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+                        <div class="ed-about-sec1">
+                            <div class="col-md-6"></div>
+                            <div class="col-md-6"></div>
+                        </div>
+                    </div>
+                </div>
+               
+            </div>
+        </div>
+    </section>
+</div>
+
+<script type="text/javascript">
+
+    app.controller('regTable', async function ($scope, myService, $http, $sce) {
+        $scope.PrathamSummaryRecordsAll = [];
+        $scope.PrathamDetailedRecordsAll = [];
+
+        $scope.PrathamSummaryFunctionAll = function () {
+            $("#MyLoader").show();
+            var User = '';
+            var Path = "/Main/PrathamSummary";
+
+            var getData = myService.UserLogin(User, Path);
+            getData.then(function (d) {
+                if (d.data.RStatus.toString() != "" && d.data.RStatus.toString() != "Error") {
+
+                    $scope.PrathamSummaryRecordsAll = d.data.list;
+                    $scope.PrathamDetailedFunctionAll($scope.PrathamSummaryRecordsAll[0].ReferenceNo);
+
+                    $scope.HideWait();
+                }
+                else {
+                    $scope.HideWait();
+                    CallSwal('Oops..', 'error', d.data.RMsg, '', ''); return false;
+
+
+                }
+            });
+        }
+        $scope.PrathamSummaryFunctionAll();
+
+        $scope.PrathamDetailedFunctionAll = function (ReferenceNo) {
+            $("#MyLoader").show();
+            var User = '';
+            var Path = "/Main/PrathamDetailed";
+            User= { "ReferenceNo": ReferenceNo };
+            var getData = myService.UserLogin(User, Path);
+            getData.then(function (d) {
+                if (d.data.RStatus.toString() != "" && d.data.RStatus.toString() != "Error") {
+
+                    $scope.PrathamDetailedRecordsAll = d.data.list;
+                    
+                    $scope.HideWait();
+                }
+                else {
+                    $scope.HideWait();
+                    CallSwal('Oops..', 'error', d.data.RMsg, '', ''); return false;
+
+
+                }
+            });
+        }
+        $scope.HideWait = function () {
+            $("#MyLoader").hide();
+        }
+
+        //$scope.PrathamSummaryFunctionAll = function () {
+        //    $scope.OtherFeeReportexpanded = false;
+        //    var res = {
+        //        method: 'POST',
+        //        url: 'Pratham2.aspx/PrathamSummary',
+        //        data: {},
+        //        headers: { 'Content-Type': 'application/json' }
+        //    };
+        //    $http(res).then(function success(response) {
+        //        if (response.data.d.Status == 'Success') {
+        //            $scope.PrathamSummaryRecordsAll = response.data.d.list;
+        //            //console.log($scope.PrathamSummaryRecordsAll);
+        //            console.log($scope.PrathamSummaryRecordsAll[0].ReferenceNo);
+        //            $scope.PrathamDetailedFunctionAll($scope.PrathamSummaryRecordsAll[0].ReferenceNo);
+        //            $scope.isLoading = false;
+        //        }
+        //        else {
+        //            alert(response.d.Message);
+        //            $scope.isProcessData = false;
+        //            $scope.isLoading = false;
+        //            return false;
+        //        }
+        //    }, function (error) {
+        //        console.log(error);
+        //        $scope.isLoading = false;
+        //    });
+        //}();
+
+        
+        //$scope.PrathamDetailedFunctionAll = function (ReferenceNo) {
+        //    $scope.OtherFeeReportexpanded = false;
+        //    //console.log(ReferenceNo);
+        //    //console.log(typeof (ReferenceNo));
+        //    var res = {
+        //        method: 'POST',
+        //        url: 'Pratham2.aspx/PrathamDetailed',
+        //        data: { "ReferenceNo": ReferenceNo },
+        //        headers: { 'Content-Type': 'application/json' }
+        //    };
+        //    $http(res).then(function success(response) {
+        //        if (response.data.d.Status == 'Success') {
+        //            $scope.PrathamDetailedRecordsAll = response.data.d.list;
+        //            console.log($scope.PrathamDetailedRecordsAll);
+        //            $scope.isLoading = false;
+        //        }
+        //        else {
+        //            alert(response.d.Message);
+        //            $scope.isProcessData = false;
+        //            $scope.isLoading = false;
+        //            return false;
+        //        }
+        //    }, function (error) {
+        //        console.log(error);
+        //        $scope.isLoading = false;
+        //    });
+        //};
+    });
+    
+</script>
+

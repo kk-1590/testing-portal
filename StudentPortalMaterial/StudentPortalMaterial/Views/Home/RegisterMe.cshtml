@@ -1,0 +1,1021 @@
+﻿
+@{
+    ViewBag.Title = "RegisterMe";
+}
+<link href="~/assets/bootstrap-datepicker/bootstrap-datepicker.min.css" rel="stylesheet" />
+<link href="~/assets/bootstrap-daterangepicker/daterangepicker.css" rel="stylesheet" />
+
+<style>
+    .red{
+        color:orangered;
+        font-weight:bold;
+    }
+    .green{
+        color:green;
+        font-weight:bold;
+    }
+    .hemant li {
+        margin-bottom: 5px;
+    }
+</style>
+
+<div ng-controller="HomeCtrl">
+
+    <center>
+        <div class="spinner-border text-info pull-left hide" id="loadR"></div>
+    </center>
+    <div class="tab-content">
+        <div class="tab-pane tabs-animation fade show active" id="tab-content-0" role="tabpanel" style="display:none">
+            <div ng-show="ShowValidateByParentOtpPanel=='No'">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="main-card mb-3 card card-border border-info">
+                            <div class="card-body">
+                                <h5 class="card-title text-info text-capitalize">Academic Bank Of Credits / Undertaking of Anti-Ragging</h5>
+                                <div>
+
+                                    <div class="row mt-4">
+                                        <div class="col-sm-5 text-bold">
+                                            ABC ID (Academic Bank Of Credits) <a href="https://www.digilocker.gov.in/" target="_blank" class="text-bold">Click Here</a>:
+                                        </div>
+                                        <div class="col-sm-3">
+                                            <div class="input-group input-group-sm">
+                                                <input name="antiRagging" id="antiRagging" ng-model="antiRagging" placeholder="Mention ABC ID" type="text" class="form-control" ng-disabled="Dues[0].ABCID.legth>=12" numericonly>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-4 mt-1" style="text-align:end">
+                                            @*<small style="color:blue;text-align:end">
+                                                <i class="fa fa-info-circle"></i> To Update ABC ID Contact COE Office
+                                            </small>*@
+                                        </div>
+                                    </div>
+                                    <div class="row mt-2">
+                                        <div class="col-sm-5 text-bold">
+                                            Anti-Ragging Undertaking Reference No <a href="https://www.antiragging.in/index.html" target="_blank" class="text-bold">Click Here</a> :
+                                        </div>
+                                        <div class="col-sm-3">
+                                            <div class="input-group input-group-sm">
+                                                <input name="antiRaggingRefNo" id="antiRaggingRefNo" ng-model="antiRaggingRefNo" placeholder="Mention Anti-Ragging Undertaking Reference No" type="text" class="form-control">
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-4 mt-1">
+                                            <small style="color:blue;text-align:end">
+                                                <a href="~/Content/Download/Anti-Rangging_Letter.pdf" target="_blank" class="blink text-bold pull-right text-secondary"> <i class="fa fa-eye"></i><u> Anti-Ragging Registration Process</u></a>
+                                            </small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                @*<div class="row">
+                <div class="col-md-12">
+                    <div class="main-card mb-3 card card-border border-info">
+                        <div class="card-body">
+                            <h5 class="card-title text-info text-capitalize">Undertaking of Anti-Ragging</h5>
+                            <div>
+
+                                <div class="row mt-4">
+                                    <div class="col-sm-5 text-bold">
+                                        Anti-Ragging Undertaking Reference No <a href="https://www.antiragging.in/index.html" target="_blank" class="text-bold">Click Here</a> :
+                                    </div>
+                                    <div class="col-sm-3">
+                                        <div class="input-group input-group-sm">
+                                            <input name="antiRaggingRefNo" id="antiRaggingRefNo" ng-model="antiRaggingRefNo" placeholder="Mention Anti-Ragging Undertaking Reference No" type="text" class="form-control">
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 mt-1">
+                                        <small style="color:blue;text-align:end">
+                                            <a href="~/Content/Download/Anti-Rangging_Letter.pdf" target="_blank" class="blink text-bold pull-right text-secondary"> <i class="fa fa-eye"></i><u> Anti-Ragging Registration Process</u></a>
+                                        </small>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>*@
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="main-card mb-3 card">
+                            <div class="card-body">
+                                <div>
+                                    Overall Status :<span ng-class="{'green': Dues[0].DuesMessage.indexOf('Error') <=-1 , 'red': Dues[0].DuesMessage.indexOf('Error') >-1 }"> {{Dues[0].DuesMessage.replace("Error","")}}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="main-card mb-3 card">
+                            <div class="card-body">
+                                <table class="mb-0 table">
+                                    <thead>
+                                        <tr>
+                                            <th colspan="2" style="text-align:center" class="card-title text-white text-capitalize ng-binding text-center bg-arielle-smile p-2"> Academic Fee</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td style="white-space:nowrap">Dues Amount(Minimum)</td>
+                                            <td class="pull-right" ng-class="{'text-danger text-bold':Dues[0].AcaSemWise!='0.00/- Rs','text-success text-bold':Dues[0].AcaSemWise=='0.00/- Rs'}">{{Dues[0].AcaSemWise}}</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>Dues Status</td>
+                                            <td class="pull-right">{{Dues[0].AcaDuesSt}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Permitted Amount</td>
+                                            <td class="pull-right">{{Dues[0].AcaPermited}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Permitted By</td>
+                                            <td class="pull-right">{{Dues[0].AcaPermitedBy}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Permission Upto</td>
+                                            <td class="pull-right">{{Dues[0].AcaPermitedUpto}}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="main-card mb-3 card">
+                            <div class="card-body">
+                                <table class="mb-0 table">
+                                    <thead>
+                                        <tr>
+                                            <th colspan="2" style="text-align:center" class="card-title text-white text-capitalize ng-binding text-center bg-arielle-smile p-2">Hostel Fee</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td style="white-space:nowrap">Dues Amount(Minimum)</td>
+                                            <td class="pull-right" ng-class="{'text-danger text-bold':Dues[0].HosteSemWise!='0.00/- Rs','text-success text-bold':Dues[0].HosteSemWise=='0.00/- Rs'}">{{Dues[0].HosteSemWise}}</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>Dues Status</td>
+                                            <td class="pull-right">{{Dues[0].HosteDuesSt}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Permitted Amount</td>
+                                            <td class="pull-right">{{Dues[0].HostePermited}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Permitted By</td>
+                                            <td class="pull-right">{{Dues[0].HostePermitedBy}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Permission Upto</td>
+                                            <td class="pull-right">{{Dues[0].HostePermitedUpto}}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="main-card mb-3 card">
+                            <div class="card-body">
+                                <table class="mb-0 table">
+                                    <thead>
+                                        <tr>
+                                            <th colspan="2" style="text-align:center" class="card-title text-white text-capitalize ng-binding text-center bg-arielle-smile p-2">Mess Fee</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td style="white-space:nowrap">Dues Amount(Minimum)</td>
+                                            <td class="pull-right" ng-class="{'text-danger text-bold':Dues[0].MessSemWise!='0.00/- Rs','text-success text-bold':Dues[0].MessSemWise=='0.00/- Rs'}">{{Dues[0].MessSemWise}}</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>Dues Status</td>
+                                            <td class="pull-right">{{Dues[0].MessDuesSt}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Permitted Amount</td>
+                                            <td class="pull-right">{{Dues[0].MessPermited}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Permitted By</td>
+                                            <td class="pull-right">{{Dues[0].MessPermitedBy}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Permission Upto</td>
+                                            <td class="pull-right">{{Dues[0].MessPermitedUpto}}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="main-card mb-3 card">
+                            <div class="card-body">
+                                <table class="mb-0 table">
+                                    <thead>
+                                        <tr>
+                                            <th colspan="2" style="text-align:center" class="card-title text-white text-capitalize ng-binding text-center bg-arielle-smile p-2">Transport Fee</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td style="white-space:nowrap">Dues Amount(Minimum)</td>
+                                            <td class="pull-right" ng-class="{'text-danger text-bold':Dues[0].BusSemWise!='0.00/- Rs','text-success text-bold':Dues[0].BusSemWise=='0.00/- Rs'}">{{Dues[0].BusSemWise}}</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>Dues Status</td>
+                                            <td class="pull-right">{{Dues[0].BusDuesSt}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Permitted Amount</td>
+                                            <td class="pull-right">{{Dues[0].BusPermited}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Permitted By</td>
+                                            <td class="pull-right">{{Dues[0].BusPermitedBy}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Permission Upto</td>
+                                            <td class="pull-right">{{Dues[0].BusPermitedUpto}}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-shadow-primary mb-2 card card-body card-border border-info">
+                    <div>
+                        <div class="widget-content-left">
+                            <h5 class="card-title text-info text-capitalize">Personal Details</h5>
+                            <div class="row">
+                                <div class="col-md-6 col-xl-6">
+                                    <div class="row">
+
+                                        <div class="col-md-11">
+                                            <div class="widget"><span class="pull-left"><span class="lnr-user icon-gradient bg-plum-plate"></span> Name : {{Edu[0].Student_FName}} ({{Edu[0].StudentHName}})</span></div>
+                                            <div class="widget-subheading"><i class="fa fa-birthday-cake icon-gradient bg-plum-plate"></i> DOB : {{Edu[0].StuDOB}}</div>
+                                            <div class="widget-subheading"><span class="text-bold"><i class="fa fa-user-circle icon-gradient bg-plum-plate"></i> </span>Gender : {{Edu[0].Gender}}</div>
+                                            <div class="widget-subheading"><i class="fa fa-id-card icon-gradient bg-plum-plate"></i> Aadhar No : {{Edu[0].UUIDNo}}</div>
+                                            <div class="widget-subheading"><i class="fa fa-camera icon-gradient bg-plum-plate"></i> Category : {{Edu[0].Category}}</div>
+                                            <div class="widget-subheading"><i class="fa fa-envelope-open icon-gradient bg-plum-plate"></i> Personal Email : {{Edu[0].Email}} </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-xl-6">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            @*<div class="widget"><span class="pull-left"><span class="fa fa-atom icon-gradient bg-plum-plate"></span><b class="text-muted"> Univ. Roll</b> : {{Edu[0].RollNo}}</span></div>*@
+                                            <div class="widget-subheading"><span class="text-bold"><i class="fa fa-code icon-gradient bg-plum-plate"></i> </span> Library Code: {{Edu[0].Lib_Code}}</div>
+                                            <div class="widget-subheading"><i class="fa fa-phone icon-gradient bg-plum-plate"></i> Contact No: {{Edu[0].Corr_Mob_Student}} </div>
+                                            <div class="widget-subheading"><i class="fa fa-envelope-open-text icon-gradient bg-plum-plate"></i> Official Email : {{Edu[0].Sub_Category}}</div>
+                                            <div class="widget-subheading"><i class="fa fa-map icon-gradient bg-plum-plate"></i> Per.Address : {{Edu[0].Per}}</div>
+                                            <div class="widget-subheading"><i class="fa fa-map icon-gradient bg-plum-plate"></i> Corr.Address : {{Edu[0].Corr}}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-shadow-primary mb-2 card card-body card-border border-info">
+                    <div>
+                        <div class="widget-content-left">
+                            <h5 class="card-title text-info text-capitalize">Parents Details</h5>
+                            <div class="row">
+                                <div class="col-md-6 col-xl-6">
+                                    <div class="row">
+                                        <div class="col-md-11">
+                                            <div class="widget"><span class="pull-left"><span class="lnr-user icon-gradient bg-plum-plate"></span> Father's Name : {{Edu[0].Father_Name}} ({{Edu[0].FatherHName}})</span></div>
+                                            <div class="widget-subheading"><i class="fa fa-user-astronaut icon-gradient bg-plum-plate"></i> Father's Occupation : {{Edu[0].Father_Occupation}}</div>
+                                            <div class="widget-subheading"><span class="text-bold"><i class="fa fa-graduation-cap icon-gradient bg-plum-plate"></i> </span> Father's Qualifation : {{Edu[0].Father_Qualification}}</div>
+                                            <div class="widget-subheading"><i class="fa fa-envelope icon-gradient bg-plum-plate"></i> Father's Email : {{Edu[0].Father_Email}}</div>
+                                            <div class="widget-subheading"><i class="fa fa-phone icon-gradient bg-plum-plate"></i> Contact No ( Father ) : {{Edu[0].FatherContact}}</div>
+                                            <div class="widget-subheading" ng-class="{'text-danger':Edu[0].EmgContact==''}"><i class="fa fa-phone icon-gradient bg-plum-plate"></i> Contact No ( Emergency Contact Perosn ) : {{Edu[0].EmgContact}}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-xl-6">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="widget"><span class="pull-left"><span class="fa fa-atom icon-gradient bg-plum-plate"></span> Mother's Name : {{Edu[0].Mother_Name}} ({{Edu[0].MotherHName}})</span></div>
+                                            <div class="widget-subheading"><span class="text-bold"><i class="fa fa-user-astronaut icon-gradient bg-plum-plate"></i> </span> Mother's Occupation : {{Edu[0].Mother_Occupation}}</div>
+                                            <div class="widget-subheading"><i class="fa fa-graduation-cap icon-gradient bg-plum-plate"></i> Mother's Qualifation : {{Edu[0].Mother_Qualification}}</div>
+                                            <div class="widget-subheading"><i class="fa fa-envelope-open-text icon-gradient bg-plum-plate"></i> Mother's Email : {{Edu[0].Mother_Email}}</div>
+                                            <div class="widget-subheading" ng-class="{'text-danger':Edu[0].MotherContact==''}"><i class="fa fa-phone icon-gradient bg-plum-plate"></i> Contact No ( Mother ) : {{Edu[0].MotherContact}}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row mt-2">
+                                <div class="col-sm-12">
+                                    <b>Note : </b> If any of the above `Hindi Name` details are incorrect, please contact the examination cell and change to mobile number contact to your HOD office
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="main-card mb-3 card card-border border-info">
+                            <div class="card-body">
+                                <h5 class="card-title text-primary">10th Standard</h5>
+                                <div class="position-relative form-group">
+                                    <label for="Stream">Stream</label>
+                                    <input name="10Stream" id="txt_10Stream" ng-model="ngTenStream" ng-disabled="true" type="text" class="form-control">
+                                </div>
+                                <div class="position-relative form-group">
+                                    <label for="dob">Board/University</label>
+                                    <input name="dob" ng-disabled="true" id="txt_10board" ng-model="ng10Board" type="text" class="form-control">
+                                </div>
+                                <div class="position-relative form-group">
+                                    <label for="Year">Passing Year</label>
+                                    <input name="dob" ng-disabled="true" id="txt_10Year" ng-model="ng10Year" type="text" class="form-control">
+                                </div>
+
+                                <div class="position-relative form-group">
+                                    <label for="Subject">Subject</label>
+                                    <textarea name="text" ng-disabled="true" id="txt_10Subject" ng-model="ng10Subject" class="form-control"></textarea>
+                                </div>
+                                <div class="position-relative form-group">
+                                    <label for="Year">Maximum Marks</label>
+                                    <input name="maxMarks" ng-disabled="true" id="txt_10MMarks" ng-model="ng10MMarks" type="text" class="form-control">
+                                </div>
+                                <div class="position-relative form-group">
+                                    <label for="Year">Marks Obtain</label>
+                                    <input name="MarkObtain" ng-disabled="true" id="txt_10MarksO" ng-model="ng10MarksO" type="text" class="form-control">
+                                </div>
+                                <div class="position-relative form-group">
+                                    <label for="Year">Percentage(%)</label>
+                                    <input name="Year" ng-disabled="true" id="txt_10Percentage" ng-model="ng10Percentage" type="text" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="main-card mb-3 card card-border border-info">
+                            <div class="card-body">
+                                <h5 class="card-title text-primary">12th Standard</h5>
+                                <div class="position-relative form-group">
+                                    <label for="Stream">Stream</label>
+                                    <input name="dob" ng-disabled="true" id="txt_12Stream" ng-model="ng12Stream" type="text" class="form-control">
+                                </div>
+                                <div class="position-relative form-group">
+                                    <label for="dob" ng-disabled="true">Board/University</label>
+                                    <input name="dob" ng-disabled="true" id="txt_12Board" ng-model="ng12Board" type="text" class="form-control">
+                                </div>
+                                <div class="position-relative form-group">
+                                    <label for="Year">Passing Year</label>
+                                    <input name="dob" ng-disabled="true" id="txt_12Year" ng-model="ng12Year" type="text" class="form-control">
+                                </div>
+
+                                <div class="position-relative form-group">
+                                    <label for="Subject">Subject</label>
+                                    <textarea name="text" ng-disabled="true" id="txt_12Subject" ng-model="ng12Subject" class="form-control"></textarea>
+                                </div>
+                                <div class="position-relative form-group">
+                                    <label for="Year">Maximum Marks</label>
+                                    <input name="maxMarks" ng-disabled="true" id="txt_12MMarks" ng-model="ng12MMarks" type="text" class="form-control">
+                                </div>
+                                <div class="position-relative form-group">
+                                    <label for="Year">Marks Obtain</label>
+                                    <input name="MarkObtain" ng-disabled="true" id="txt_12MarksO" ng-model="ng12MarksO" type="text" class="form-control">
+                                </div>
+                                <div class="position-relative form-group">
+                                    <label for="Year">Percentage(%)</label>
+                                    <input name="Year" ng-disabled="true" id="txt_12Percentage" ng-model="ng12Percentage" type="text" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="main-card mb-3 card card-border border-info">
+                            <div class="card-body">
+                                <h5 class="card-title text-primary">Under Graduation</h5>
+                                <div class="position-relative form-group">
+                                    <label for="Stream">Stream</label>
+                                    <input name="dob" ng-disabled="true" id="txt_graStream" ng-model="nggraStream" type="text" class="form-control">
+                                </div>
+                                <div class="position-relative form-group">
+                                    <label for="dob">Board/University</label>
+                                    <input name="dob" ng-disabled="true" id="txt_graStream" ng-model="nggraBoard" type="text" class="form-control">
+                                </div>
+                                <div class="position-relative form-group">
+                                    <label for="Year">Passing Year</label>
+                                    <input name="dob" ng-disabled="true" id="txt_graYear" ng-model="nggraYear" type="text" class="form-control">
+                                </div>
+
+                                <div class="position-relative form-group">
+                                    <label for="Subject">Subject</label>
+                                    <textarea name="text" ng-disabled="true" id="txt_graSubject" ng-model="nggraSubject" class="form-control"></textarea>
+                                </div>
+                                <div class="position-relative form-group">
+                                    <label for="Year">Maximum Marks</label>
+                                    <input name="maxMarks" ng-disabled="true" id="txt_graMMarks" ng-model="nggraMMarks" type="text" class="form-control">
+                                </div>
+                                <div class="position-relative form-group">
+                                    <label for="Year">Marks Obtain</label>
+                                    <input name="MarkObtain" ng-disabled="true" id="txt_graMarksO" ng-model="nggraMarksO" type="text" class="form-control">
+                                </div>
+                                <div class="position-relative form-group">
+                                    <label for="Year">Percentage(%)</label>
+                                    <input name="Year" ng-disabled="true" id="txt_graPercentage" ng-model="nggraPercentage" type="text" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="main-card mb-3 card card-border border-info">
+                            <div class="card-body">
+                                <h5 class="card-title text-primary">Post Graduate</h5>
+                                <div class="position-relative form-group">
+                                    <label for="Stream">Stream</label>
+                                    <input name="dob" ng-disabled="true" id="txt_postStream" ng-model="ngpostStream" type="text" class="form-control">
+                                </div>
+                                <div class="position-relative form-group">
+                                    <label for="dob">Board/University</label>
+                                    <input name="dob" ng-disabled="true" id="txt_postBoard" ng-model="ngpostBoard" type="text" class="form-control">
+                                </div>
+                                <div class="position-relative form-group">
+                                    <label for="Year">Passing Year</label>
+                                    <input name="dob" ng-disabled="true" id="txt_postYear" ng-model="ngpostYear" type="text" class="form-control">
+                                </div>
+
+                                <div class="position-relative form-group">
+                                    <label for="Subject">Subject</label>
+                                    <textarea name="text" ng-disabled="true" id="txt_postSubject" ng-model="ngpostSubject" class="form-control"></textarea>
+                                </div>
+                                <div class="position-relative form-group">
+                                    <label for="Year">Maximum Marks</label>
+                                    <input name="maxMarks" ng-disabled="true" id="txt_postMMarks" ng-model="ngpostMMarks" type="text" class="form-control">
+                                </div>
+                                <div class="position-relative form-group">
+                                    <label for="Year">Marks Obtain</label>
+                                    <input name="MarkObtain" ng-disabled="true" id="txt_postMarksO" ng-model="ngpostMarksO" type="text" class="form-control">
+                                </div>
+                                <div class="position-relative form-group">
+                                    <label for="Year">Percentage(%)</label>
+                                    <input name="Year" ng-disabled="true" id="txt_postPercentage" ng-model="ngpostPercentage" type="text" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="main-card mb-3 card card-border border-info" ng-show="Dues[0].Specelization=='YES'">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">Additional Details</h5>
+                        <table class="mb-0 table table-borderless">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Category</th>
+                                    <th>Select</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="x in Specialization">
+                                    <td><p class="text-bold">{{$index+1}}</p> </td>
+                                    <td><p id="p_{{$index}}">{{x.Text}}</p></td>
+                                    <td>
+                                        <select id="dd_speciali_{{$index}}" class="form-control">
+                                            <option></option>
+                                            <option ng-repeat="y in x.Value.split(',')">{{x.Value.split(',')[$index]}}</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="main-card mb-3 card card-border border-info" ng-show="Dues[0].TraningVisible=='YES'">
+                    <form name="myForm" novalidate ng-submit="myForm.$valid">
+                        <div class="card-body">
+                            <h5 class="card-title text-primary">Industrial Training Details</h5>
+                            <div class="row form-group">
+                                <div class="col-md-12">
+                                    <label>Project Title</label>
+                                    <input name="postFile" id="txt_postFile" value="Hemanta" ng-model="txt_postFile" type="text" class="form-control" style="display:none">
+                                    <input name="projectTitle" id="txt_projectTitle" ng-model="txt_projectTitle" type="text" class="form-control">
+                                </div>
+                            </div>
+                            <div class="row form-group">
+                                <div class="col-md-6">
+                                    <label>Company Domain</label>
+                                    <select name="companyDomain" id="dd_companyDomain" ng-model="dd_companyDomain" class="form-control">
+                                        <option>Domain</option>
+                                        <option ng-repeat="option in Domain" value="{{option.Value}}">{{option.Text}}</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-5">
+                                    <label>Traning Period</label>
+                                    @*<input type="text" class="form-control" name="daterange" value="01/01/2018 - 01/15/2018" />*@
+                                    <div class="input-daterange input-group" id="date-range">
+                                        <input type="text" readonly="readonly" id="myfrom" placeholder="Start Date" class="form-control" name="start" />
+                                        <span id="to" class="input-group-addon bg-primary b-0 date-range-mid text-white" style="line-height:35px !important">&nbsp; To &nbsp;</span>
+                                        <input type="text" readonly="readonly" id="myto" placeholder="End Date" class="form-control" name="end" />
+                                    </div>
+                                </div>
+
+
+                                <div class="col-md-1">
+                                    <label>Days</label>
+                                    <div>
+                                        <input type="text" id="myDays" readonly="readonly" class="form-control" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row form-group">
+                                <div class="col-md-12">
+                                    <label>Company Name</label>
+                                    <input id="txt_companyName" type="text" class="form-control" />
+                                </div>
+                            </div>
+                            <div class="row form-group">
+                                <div class="col-md-12">
+                                    <label>Company Address</label>
+                                    <input id="txt_companyAdd" type="text" class="form-control" />
+                                </div>
+                            </div>
+                            <div class="row form-group">
+                                <div class="col-md-6">
+                                    <label>Contact Person Name</label>
+                                    <input id="txt_ContactPerson" type="text" class="form-control" />
+                                </div>
+                                <div class="col-md-6">
+                                    <label>Contact Person EmailId</label>
+                                    <input id="txt_contactEmail" type="email" name="emial" ng-model="cmpEmail" ng-pattern="emailFormat" class="form-control" required />
+                                    <span class="text-danger" ng-show="myForm.emial.$error.pattern">
+                                        Invalid Email!
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="row form-group">
+                                <div class="col-md-6">
+                                    <label>Contact Person Mobile Number</label>
+                                    <input id="cmpContact" type="text" name="Phone" ng-model="cmpContact" ng-pattern="ph_numbr" class="form-control" required />
+                                    <span class="text-danger" ng-show="myForm.Phone.$dirty && myForm.Phone.$error.pattern"> Invalid Contact Number!</span>
+                                </div>
+                                <div class="col-md-6">
+                                    <label>Certificate Copy(<small class="text-bold text-danger">*.pdf</small>)</label>
+                                    <input type="file" name="postedFile" id="postedFile" ng-model="postedFile" style="width:100%" accept="application/pdf" />
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="main-card mb-3 card card-border border-info" ng-show="Dues[0].PlacementConsent=='YES'">
+
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">Placement Consent</h5>
+                        <div class="row mt-4">
+                            <div class="col-sm-4 text-bold">
+                                <b>Are You Interest To Take Placement Offer From GLA University </b>
+                            </div>
+                            <div class="col-sm-2">
+                                <label class="form-check-label"><input type="radio" name="PlacementConsent" value="Yes" id="YesValue" ng-model="YesValue" ng-click="PlacementConsentClick('Yes')">Yes</label>&nbsp;&nbsp;
+                                <label class="form-check-label"><input type="radio" name="PlacementConsent" value="No" id="NoValue" ng-model="NoValue" ng-click="PlacementConsentClick('No')">No</label>
+                            </div>
+                        </div>
+
+                        <br />
+                        <div ng-repeat="x in feedbackdata|unique:'GroupName' as Group" ng-init="outerIndex=$index">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="main-card mb-3 card">
+                                        <div class="card-body ">
+
+                                            <div class="row">
+                                                <div class="col-md-9">
+                                                    <span style="font-weight:bold" name="Grpname{{$index}}" id="Group_{{$index}}" ng-model="Group[x.GroupName]"><i class="fa fa-book"></i>&nbsp;{{x.GroupName}}</span>
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <label class="pull-right">
+                                                        <span class="badge badge-pill badge-success ml-0 mr-2" id="quescount_{{$index}}">{{(feedbackdata | filter: {GroupName:x.GroupName}).length}}</span><span ng-if="(feedbackdata | filter: {GroupName:x.GroupName}).length>1">Questions</span><span ng-if="(feedbackdata | filter: {GroupName:x.GroupName}).length<=1">Question</span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <hr class="bg-success " />
+                                            <div ng-repeat="y in feedbackdata|filter:{GroupName:x.GroupName}" ng-init="innerIndex=$index">
+                                                <div class="row">
+
+                                                    <span style="display:none" id="control_{{$index}}">{{y.MyList.split(',').length}}</span>
+                                                    <div class="col-md-9">
+                                                        <span style="font-weight:bold">{{$index+1}}</span>.&nbsp;{{y.Question}}
+                                                    </div>
+                                                    <div class="col-md-3" ng-if="y.AnswerType=='Radio'">
+                                                        <div class="custom-radio custom-control" ng-repeat="check in y.MyList.split(',')">
+
+                                                            <div class="position-relative form-check">
+                                                                <label class="form-check-label"><input type="radio" name="G{{outerIndex}}Q{{innerIndex}}" class="form-check-input" value="{{y.MyList.split(',')[$index]}}" id="G{{outerIndex}}Q{{innerIndex}}I{{$index}}" ng-model="radio[$index]" required>{{y.MyList.split(',')[$index]}}</label>
+                                                            </div>
+                                                        </div>
+
+                                                    </div>
+                                                    <div class="col-md-3" ng-if="y.AnswerType=='Check'">
+                                                        <div class="custom-radio custom-control" ng-repeat="check in y.MyList.split(',')">
+                                                            <div class="position-relative form-check">
+                                                                <label class="form-check-label"><input name="G{{outerIndex}}Q{{innerIndex}}" type="checkbox" id="G{{outerIndex}}Q{{innerIndex}}I{{$index}}" ng-model="Check[$index]" class="form-check-input" value="{{y.MyList.split(',')[$index]}}" required>{{y.MyList.split(',')[$index]}}</label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3" ng-if="y.AnswerType=='Text'">
+                                                        <div class="position-relative form-group">
+                                                            <input id="G{{outerIndex}}Q{{innerIndex}}I0" ng-model="Text1" type="text" class="form-control font-size-md input-sm" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3" ng-if="y.AnswerType=='List'">
+                                                        <select id="G{{outerIndex}}Q{{innerIndex}}I0" ng-model="List[$index]" class="form-control" required>
+                                                            <option ng-repeat="check in y.MyList.split(',')">{{y.MyList.split(',')[$index]}}</option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-md-3" ng-if="y.AnswerType=='Rank'">
+                                                        <div star-rating rating-value="1" max="y.MaxPoint" on-rating-selected="getSelectedRating(outerIndex, innerIndex, rating)"></div>
+                                                        <input type="text" id="G{{outerIndex}}Q{{innerIndex}}R" style="display:none" />
+                                                    </div>
+                                                </div>
+                                                <hr style="background-color:lightgray" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="row" ng-show="Dues[0].IsDisability==''">
+                    <div class="col-md-12">
+                        <div class="main-card mb-3 card card-border border-info">
+                            <div class="card-body">
+                                <div>
+                                    <p>We ask this question to better understand and support the needs of all our students. Your response is confidential.</p>
+                                    <div class="row mt-4" ng-show="isDisabilityUploaded=='No'">
+                                        <div class="col-sm-4 text-bold">
+                                            Do you have a disability?
+                                        </div>
+                                        <div class="col-sm-2">
+                                            <div class="input-group input-group-sm">
+                                                <label class="form-check-label"><input type="radio" name="DisabilityConsent" value="Yes" id="YesValue" ng-model="Disability" ng-click="DisabilityConsentClick('Yes')">Yes</label>&nbsp;&nbsp;
+                                                <label class="form-check-label"><input type="radio" name="DisabilityConsent" value="No" id="NoValue" ng-model="Disability" ng-click="DisabilityConsentClick('No')">No</label>
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+                                    <div class="row mt-4" ng-show="Disability=='Yes' && isDisabilityUploaded!='Yes'">
+                                        <div class="col-sm-3 mt-2">
+                                            <div class="input-group input-group-sm">
+                                                <select class="form-control input-sm" id="DisabilityType">
+                                                    <option value="">Select Disability Type</option>
+                                                    <option ng-repeat="x in disabilityTypes" value="{{x}}">{{x}}</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-3 mt-2">
+                                            <div class="input-group input-group-sm">
+                                                <select class="form-control" id="DisabilityPer">
+                                                    <option value="">Select Disability %Age</option>
+                                                    <option ng-repeat="x in disabilityPer" value="{{x}}">{{x}}</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-5 mt-2">
+                                            <div class="input-group input-group-sm">
+                                                <input type="file" id="DisabilityFile" onchange="ValidateSize(this);" accept=".pdf" />
+                                                &nbsp;&nbsp;
+                                                <input type="button" class="btn btn-success btn-sm" value="Add Disability Details" ng-click="UploadDisability('DisabilityFile',Dues[0].EFile_No)" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row mt-4" ng-show="isDisabilityUploaded=='Yes'">
+                                        <div class="col-sm-12">
+                                            <a href="https://glauniversity.in/Students/Disability/{{Dues[0].EFile_No}}.pdf" target="_blank"><b>Click here to view attachment</b></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="main-card mb-3 card card-border border-info">
+                            <div class="card-body">
+                                <div>
+                                    <h5 class="card-title text-primary">Extra Details</h5>
+                                    <div class="row mt-4">
+                                        <div class="col-sm-4 text-bold">
+                                            Has your relative studied or is currently studying at GLA University?
+                                        </div>
+                                        <div class="col-sm-2">
+                                            <div class="input-group input-group-sm">
+                                                <label class="form-check-label"><input type="radio" name="StudingConsent" value="Yes" id="YesValue" ng-model="StudingConsent" ng-click="StudingConsentClick('Yes')">Yes</label>&nbsp;&nbsp;
+                                                <label class="form-check-label"><input type="radio" name="StudingConsent" value="No" id="NoValue" ng-model="StudingConsent" ng-click="StudingConsentClick('No')">No</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row mt-4" ng-show="StudingConsent=='Yes'">
+                                        <div class="col-sm-3 mt-2">
+                                            <label for="reName">Relative Person Name</label>
+                                            <div class="input-group input-group-sm">
+                                                <input type="text" class="form-control input-sm" id="reName" />
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-2 mt-2">
+                                            <label for="relCourse">Studied or Studying Course</label>
+                                            <div class="input-group input-group-sm">
+                                                <select class="form-control" id="relCourse">
+                                                    <option value="">Select Course</option>
+                                                    <option ng-repeat="x in courseList" value="{{x.CourseCode}}">{{x.Tag}}</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-3 mt-2">
+                                            <label for="refatherName">Relative Father's Name</label>
+                                            <div class="input-group input-group-sm">
+                                                <input type="text" class="form-control input-sm" id="refatherName" />
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-3 mt-2">
+                                            <label for="refContactNo">Relative Contact Number</label>
+                                            <div class="input-group input-group-sm">
+                                                <input type="text" class="form-control input-sm numberonly" id="refContactNo" ng-model="refContactNo" maxlength="10" numericonly />
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-1 mt-2">
+                                            <label for="refatherName" class="text-white">.</label>
+                                            <div class="input-group input-group-sm">
+                                                <input type="button" class="btn btn-success btn-sm" title="Click here to add this details" value="Add" ng-click="AddRelativeStudingConsent()" />
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="row mt-4" ng-show="StudingConsent=='Yes'">
+                                        <div class="col-sm-12 table-responsive" ng-show="(relativeList|filter:{'Category':'Relative Student Details'}).length>0">
+                                            <table class="table table-bordered table-striped">
+                                                <thead>
+                                                    <tr class="bg-arielle-smile text-white">
+                                                        <th>Relative Name</th>
+                                                        <th>Studied/Studying Course</th>
+                                                        <th>Relative Father's Name</th>
+                                                        <th>Contact Number</th>
+                                                        <th style="width:50px"><i class="fa fa-gears"></i></th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr ng-repeat="x in relativeList|filter:{'Category':'Relative Student Details'}">
+                                                        <td>{{x.Name}}</td>
+                                                        <td>{{x.Tag}}</td>
+                                                        <td>{{x.FatherName}}</td>
+                                                        <td>{{x.ContactNo}}</td>
+                                                        <td align="center">
+                                                            <i class="fa fa-trash text-danger" style="cursor:pointer" ng-click="DeleteRelativeStudingConsent(x.Id)" title="Click here to delete this record"></i>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+
+                                    <hr />
+
+                                    <div class="row mt-4">
+                                        <div class="col-sm-4 text-bold">
+                                            Are you an alumnus or a pass-out of GLA University?
+                                        </div>
+                                        <div class="col-sm-2">
+                                            <div class="input-group input-group-sm">
+                                                <label class="form-check-label"><input type="radio" name="AlumniConsent" value="Yes" id="YesValue" ng-model="AlumniConsent" ng-click="AlumniConsentClick('Yes')">Yes</label>&nbsp;&nbsp;
+                                                <label class="form-check-label"><input type="radio" name="AlumniConsent" value="No" id="NoValue" ng-model="AlumniConsent" ng-click="AlumniConsentClick('No')">No</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div ng-show="AlumniConsent=='Yes'">
+
+                                        <div class="row mt-4">
+                                            <div class="col-sm-5 mt-2">
+                                                <label for="reName">Mention Your Previous University Roll No</label>
+                                                <div class="input-group input-group-sm">
+                                                    <input type="text" class="form-control input-sm" id="alumniRollNo" ng-model="alumniRollNo" numericonly />
+                                                </div>
+                                            </div>
+
+                                            <div class="col-sm-1 mt-2">
+                                                <label for="refatherName" class="text-white">.</label>
+                                                <div class="input-group input-group-sm">
+                                                    <input type="button" class="btn btn-success btn-sm" title="Click here to validate this details" value="Validate" ng-click="ValidateAlumniDetails()" />
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <table class="table table-bordered table-striped mt-4" ng-show="(relativeList|filter:{'Category':'Alumni Details'}).length>0">
+                                            <thead>
+                                                <tr class="bg-arielle-smile text-white">
+                                                    <th>University Roll No</th>
+                                                    <th>Name</th>
+                                                    <th>Course</th>
+                                                    <th style="width:50px"><i class="fa fa-gears"></i></th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr ng-repeat="x in relativeList|filter:{'Category':'Alumni Details'}">
+                                                    <td>{{x.AlumniUniversityRollNo}}</td>
+                                                    <td>{{x.AlumniName}}</td>
+                                                    <td>{{x.AlumniCourse}}</td>
+                                                    <td align="center">
+                                                        <i class="fa fa-trash text-danger" style="cursor:pointer" ng-click="DeleteRelativeStudingConsent(x.Id)" title="Click here to delete this record"></i>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="main-card mb-3 card" ng-show="Dues[0].LockButton=='YES'">
+                    <div class="card-body ">
+                        <div class="card-title">
+                            <center>Agreement & Lock</center>
+                        </div>
+                        <div class="row form-group">
+                            <div class="col-sm-2">
+                                <input id="Checkbox1" ng-model="Checkbox1" ng-true-value="'YES'" ng-false-value="'NO'" type="checkbox" /> Agreement
+                            </div>
+                            <div class="col-sm-10">
+                                I have read all the instructions carefully.<br /> <span class="text-success">
+                                    <strong>
+                                        All the details provided here
+                                        by me is correct from best of my knowledge.
+                                    </strong>
+                                </span><br /> In case of any misprint on
+                                marksheet or anywhere else, I will be responsible for that.<br />
+                                <span class="text-danger">
+                                    <strong>
+                                        In case of rectification in Name, Parent&#39;s Name
+                                        (Hindi / English), Please Contact To Exam Section.
+                                    </strong>
+                                </span><br />
+                                <span class="text-danger">
+                                    <strong>
+                                        In case of rectification in Contact No., Address,
+                                        Email-Id, Please Contact To Class Advisor.
+                                    </strong>
+                                </span><br />
+                                <span class="text-bold">
+                                    <strong>
+                                        Please make sure that you have selected all the
+                                        essential subjects that are required to register you in this semester
+                                    </strong>
+                                </span>.<br />
+                                I have agree, In case of any other correction which are not editable here, I
+                                will contact to my class advisor to update them.
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+
+
+
+                <div class="row" ng-show="Dues[0].LockPanel=='YES'">
+                    <div class="col-md-12">
+                        <div class="main-card mb-3 card">
+                            <div class="card-body">
+                                <div>
+                                    <b class="text-danger mb-2">Please Complete The Following Pendencies Before Academic Registration</b><br />
+                                    <div ng-bind-html="Dues[0].AlertMessage| to_trusted"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                &nbsp;<div class="spinner-border text-info pull-left hide" id="loadR"></div>&nbsp; 
+                <button ng-show="Dues[0].LockButton=='YES' && isParentOtpRequired==false" class="mt-1 btn-wide btn-shadow btn btn-success  pull-right" style="margin-bottom:10px" ng-click="Submit()"> Register Me</button>
+                <button class="mt-1 btn-wide btn-shadow btn btn-primary  pull-right" style="margin-bottom:10px" ng-show="Dues[0].LockButton=='YES' && isParentOtpRequired" ng-click="PushParentOtp()"> Validate Registration Request</button>
+            </div>
+            <div class="main-card mb-3 card" ng-show="Dues[0].LockButton=='YES' && ShowValidateByParentOtpPanel=='Yes' && isParentOtpRequired">
+
+                <div class="card-body ">
+                    <div class="card-title">
+                        <center>To get OTP follow the steps</center>
+                    </div>
+                    <div class="row form-group">
+
+                        <div class="col-sm-9">
+                            <ul class="hemant">
+                                <li>
+                                    <span class="text-bold text-blue">Step 1 :</span>  Install <a href="https://apps.apple.com/app/gla-university/id6476174400" target="_New">
+                                        IoS
+                                    </a>/<a href="https://play.google.com/store/apps/details?id=com.glauniversity.main" target="_New">Android</a> App on father's/guirdian phone.<br />
+                                </li>
+                                <li>
+                                    <span class="text-bold text-blue">Step 2 :</span>  Login though student's Registration/University Roll no and enter the login OTP received on father's/guirdian register mobile number.<br />
+                                </li>
+                                <li>
+                                    <span class="text-bold text-blue">Step 3 :</span>  Click On notification tab to get registration OTP to complete the Academic registration.
+                                </li>
+                                <li>
+                                    <span class="text-bold text-blue">Step 4 :</span>  Enter the registration OTP and click on registration button.
+                                </li>
+
+                            </ul>
+
+                        </div>
+                        <div class="col-sm-3">
+                            <span class="text-bold text-blue pull-right"><a href="https://youtu.be/y5UrUldH6ms" target="_blank">Click here for help video</a> </span><br />
+                            <ul style="text-align: right; list-style:none;margin-top:5px;">
+                                <li>
+                                    <a href="https://play.google.com/store/apps/details?id=com.glauniversity.main" target="_New"><span class="sprite sprite-android"></span></a>
+                                </li>
+                                <li>
+                                    <a href="https://apps.apple.com/app/gla-university/id6476174400" target="_New"><span class="sprite sprite-android" style="background: url(../Static/images/sprite.png) no-repeat -171px -15px "></span></a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="row form-group">
+                        <div class="col-sm-8">
+                            <input type="number" name="Phone" id="txt_otp" ng-model="txt_otp" maxlength="10" autocomplete="off" placeholder="Parent OTP" class="form-control" />
+                        </div>
+                        <div class="col-sm-4">
+
+                            &nbsp;<div class="spinner-border text-info pull-left hide" id="loadR"></div>&nbsp;
+                            <button class="mt-1 btn-wide btn-shadow btn btn-success  pull-right" style="margin-bottom:10px" ng-click="Submit()">Validate & Register Yourself</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+<script src="~/Scripts/MyAngularScript/RegisterMe.js?vj4df747dsffds123"></script>
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>
+<script src="~/Scripts/jqueryLive.min.js"></script>
+
+<script src="~/assets/bootstrap-datepicker/bootstrap-datepicker.min.js"></script>
+<script src="~/assets/bootstrap-daterangepicker/daterangepicker.js"></script>
+<script>
+    var today = new Date();
+    var start = today.getDate() + "/" + (today.getMonth() + 1) + "/" + (today.getFullYear() - 3);
+    var end = today.getDate() + "/" + (today.getMonth() + 1) + "/" + (today.getFullYear());
+    var d_range = $('#date-range').datepicker({
+        toggleActive: true,
+        autoclose: true,
+        //startDate: start,
+        //endDate: end,
+        todayHighlight: true
+    });
+    $('#date-range').datepicker().on("changeDate", function (e, picker) {        
+        CalDays();
+    });
+   
+    function CalDays() {
+        if (document.getElementById("myfrom").value.toString().length > 0 && document.getElementById("myto").value.toString().length > 0) {
+            var date1 = new Date(document.getElementById("myfrom").value);
+            var date2 = new Date(document.getElementById("myto").value);
+            var timeDiff = Math.abs(date2.getTime() - date1.getTime());
+            var diffDays = Math.ceil(timeDiff / (1000 * 3600 * 24)) + 1;
+            document.getElementById("myDays").value = diffDays;
+            //showdays.innerHTML = diffDays + " Days";
+            //myDays.className = "btn-success";
+        }
+        else {
+            document.getElementById("myDays").value = "0";
+            //showdays.innerHTML = "0 Days";
+            //myDays.className = "btn-danger";
+        }
+    }
+</script>
+
+

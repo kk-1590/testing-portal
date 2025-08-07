@@ -1,0 +1,283 @@
+﻿
+@{
+    ViewBag.Title = "Grievance";
+}
+
+<link href="~/Content/mycss.css" rel="stylesheet" />
+<div ng-controller="grievenceCtrl" ng-cloak>
+        <div class="card mb-2">
+            <div class="card-header-tab card-header-tab-animation card-header">
+
+                <div class="card-header-title font-size-lg text-capitalize font-weight-normal text-bold">
+                    <i class="header-icon icon-gradient pe-7s-science icon-gradient bg-happy-itmeo"></i> Grievance Management
+                    
+                </div>
+                <ul class="nav">
+                    <li class="nav-item"><a data-toggle="tab" href="#tab-eg1" class="active nav-link" ng-click="GetDetails()" >Complaint Details</a></li>
+                    <li class="nav-item"><a data-toggle="tab" href="#tab-eg2" class="nav-link" ng-click="LoadPrep()">New Complaint</a></li>
+                </ul>
+
+            </div>
+            
+            <div class="card-body">
+                <div class="tab-content">
+                    <div class="tab-pane" id="tab-eg2" role="tabpanel">
+                        <div class="row">
+                            <div class="col-md-6 col-sm-12 col-xl-3">
+                                <label>Complaint Area</label>
+                                <div class="input-group input-group-sm">
+                                    <select id="cmp_from" class="form-control" ng-model="cmp_from" ng-change="cmp_roomno='';locationType='';location='';SetRoomIfFee()">
+                                        <option value=""></option>
+                                        <option ng-repeat="x in place|unique:'Text'" value="{{x.Text}}">{{x.Text}}</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-sm-12 col-xl-3">
+                                <label>Related To</label>
+                                <div class="input-group input-group-sm">
+                                    <select id="cmp_place" class="form-control" ng-model="cmp_place">
+                                        <option value=""></option>
+                                        <option ng-repeat="x in place |unique:'SubText' | filter:{'Text':cmp_from}" value="{{x.SubText}}">{{x.SubText}}</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 col-sm-12 col-xl-3">
+                                <label>Complaint Type</label>
+                                <div class="input-group input-group-sm">
+                                    <select id="cmp_type" class="form-control" ng-model="cmp_type">
+                                        <option value=""></option>
+                                        <option ng-repeat="x in place |filter:{'Text':cmp_from,'SubText':cmp_place}" value="{{x.Value}}">{{x.Value}}</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 col-sm-12 col-xl-3">
+                                <label>Priority </label>
+                                <div class="input-group input-group-sm">
+                                    <select id="cmp_req" class="form-control" ng-model="cmp_req">
+                                        <option value=""></option>
+                                        <option>Urgent</option>
+                                        <option>Normal</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-12 col-sm-12 col-xl-12" style="margin-bottom:2px;color:red;" ng-hide="cmp_from==undefined || cmp_from==null || cmp_from == '' || cmp_place==undefined || cmp_place==null || cmp_place =='' ||   cmp_type==undefined || cmp_type==null || cmp_type =='' || GetTagline(place,cmp_from,cmp_place,cmp_type)==''">
+                                {{GetTagline(place,cmp_from,cmp_place,cmp_type)}}
+                            </div>
+                        </div>
+                        <div class="row mt-2" >
+                            <div class="col-md-6 col-sm-12 col-xl-3">
+                                <label>Location Type</label>
+                                <div class="input-group input-group-sm">
+                                    <select id="locationType" class="form-control" ng-model="locationType" ng-change="locationType_change()" ng-disabled="cmp_from=='Fee'">
+                                        <option value=""></option>
+                                        <option value="Hostel" ng-show="cmp_from=='Maintenance'">Hostel</option>
+                                        <option value="Academic Block">Academic Block</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-sm-12 col-xl-3" >
+                                <label>Location</label>
+                                <div class="input-group input-group-sm">
+                                    <select id="location" class="form-control" ng-model="location" ng-disabled="cmp_from=='Fee'">
+                                        <option value=""></option>
+                                        <option ng-repeat="x in type" value="{{x}}">{{x}}</option>
+                                    </select>
+                                    <input type="text" ng-show="hostel!='No'" ng-model="hostelDetail" ng-disabled="true" id="hostelDetail" class="form-control input-sm hide" />
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-sm-12 col-xl-3">
+                                <label>Room No</label>
+                                <div class="input-group input-group-sm">
+                                    <input id="cmp_roomno" class="form-control" ng-disabled="locationType=='Hostel' || cmp_from=='Fee'" ng-model="cmp_roomno" type="text" maxlength="150" />
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-sm-12 col-xl-3">
+                                <label>Attachment </label>
+                                <div class="input-group input-group-sm text-white">
+                                    <input type="file" id="myFile" accept="image/*,application/pdf" class="form-control bg-primary text-white" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-md-12">
+                                <label>Complaint Detail</label>
+                                <div class="input-group input-group-sm">
+                                    <textarea id="cmp_remark" class="form-control" ng-model="cmp_remark" rows="2" maxlength="200"></textarea>
+                                </div>
+                                <span class="pull-right">{{200-cmp_remark.length}} Left</span>
+                                <br />
+                                <input type="button" value="Submit Grievance" ng-click="submit()" class="btn btn-shadow-success btn-success btn-wide pull-right mt-2" />
+                            </div>
+                        </div>
+                        
+                    </div>
+                    <div class="tab-pane active show" id="tab-eg1" role="tabpanel">
+                        <div ng-show="details.length>0">
+                            <div class="card hide">
+                                <div class="card-header-tab card-header bg-amy-crisp">
+                                    <div class="card-header-title text-capitalize font-weight-normal">
+                                        <i class="header-icon icon-gradient bg-white lnr-user"></i><b class="text-white"> Grievance Details</b>
+                                        &nbsp;&nbsp;<div class="spinner-border text-info" id="load"></div>
+                                    </div>
+                                    <div class="btn-actions-pane-right text-capitalize">
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="input-group input-group-sm">
+                                <select ng-model="fstatus" class="form-control input-sm btn-outline-primary pull-right mb-1">
+                                    <option value="">Status</option>
+                                    <option ng-repeat="x in details | unique:'status'" value="{{x.status}}">{{x.status}}</option>
+                                </select>
+                            </div>
+                            <div class="card-shadow-success mb-2 card card-body card-border" ng-repeat="x in details | filter:{'status':fstatus}" ng-init="flag=false">
+                                <div class="widget-content">
+                                    <div class="widget-content-left">
+                                        <div class="ribbon ribbon-bookmark ribbon-info" ng-class="{'ribbon-danger':x.req=='Urgent'}">{{x.subtype}} [ {{x.req}} ]</div><br>
+                                        <div class="row">
+                                            <div class="col-md-11 col-xl-11">
+                                                <div class="row">
+                                                    <div class="col-md-6 col-xl-6">
+                                                        <div class="widget widget-subheading">
+                                                            <span class="pull-left ng-binding"><span class="fa fa-home icon-gradient bg-happy-itmeo"></span><b> Grievance Area</b> : {{x.from}}</span>
+                                                            &nbsp;&nbsp; <a ng-show="x.link!=''" href="{{x.link}}" target="_blank"><i style="cursor:pointer" class="fa fa-paperclip text-primary"></i></a>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6 col-xl-6">
+                                                        <div class="widget widget-subheading"><span class="pull-left ng-binding"><span class="fa fa-calendar icon-gradient bg-happy-itmeo"></span><b> Date On</b> : {{x.cmpdate}}</span></div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-md-6 col-xl-6">
+                                                        <div class="widget widget-subheading">
+                                                            <span class="pull-left ng-binding">
+                                                                <span class="fa fa-broadcast-tower icon-gradient bg-happy-itmeo"></span>
+                                                                <span> <b> Grievance Type</b> : {{x.type}} ({{x.subtype}})</span>
+                                                                @*<span ng-show="x.from!='Maintenance'"> <b> Grievance Type</b> : {{x.related}}</span>*@
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6 col-xl-6">
+                                                        <div class="widget widget-subheading"><span class="pull-left ng-binding"><span class="fa fa-star icon-gradient bg-happy-itmeo"></span><b> Status</b> : <span class="text-bold" ng-class="{'text-success':x.status=='Completed','text-danger':x.status=='Pending' || x.status=='Not-Completed','text-warning':x.status=='Under Process' || x.status=='Request'}">{{x.status}} <span ng-if="x.status=='Completed'"> On {{x.completeDt}}</span></span> </span></div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-md-12 col-xl-12">
+                                                        <div class="widget widget-subheading"><span class="pull-left ng-binding"><span class="fa fa-landmark icon-gradient bg-happy-itmeo"></span><b> Remark</b> : {{x.remark}}</span></div>
+                                                    </div>
+                                                </div>
+                                                <div class="row" ng-show="x.studentfeedback!=''">
+                                                    <div class="col-md-6 col-xl-6">
+                                                        <div class="widget"><span class="pull-left ng-binding"><span class="fa fa-pen-square icon-gradient bg-happy-itmeo"></span><b> Feedback </b> : {{x.studentfeedback}} (<b class="text-primary">{{x.rating}} Star</b> ) </span></div>
+                                                    </div>
+                                                    <div class="col-md-6 col-xl-6">
+                                                        <div class="widget" ng-if="x.empremark!=''"><span class="pull-left ng-binding"><span class="fa fa-pen-nib icon-gradient bg-happy-itmeo"></span><b> Emp. Remark</b> : {{x.empremark}} <small class="text-primary"> ( {{x.empname}} )</small></span></div>
+                                                    </div>
+                                                </div>
+                                                
+                                            </div>
+                                            <div class="col-md-12 col-xl-1" ng-show="x.status!='Completed'">
+                                                <button class="mb-2 mr-2 btn-icon btn-icon-only btn btn-link btn-sm" ng-class="{'text-primary':flag==false,'text-secondary':flag==true}" ng-click="flag=!flag;ResetChat($index);"><i class="fa fa-comment btn-icon-wrapper font-size-xlg"> </i><span class="badge badge-pill badge-danger" ng-show="x.notification!=0">{{x.notification}}</span></button>
+                                            </div>
+                                        </div>
+                                        <hr ng-show="(x.feedbackStatus=='Not Completed' || x.feedbackStatus=='') && x.status=='Completed'" />
+                                        <div class="row mt-1" ng-show="(x.feedbackStatus=='Not Completed' || x.feedbackStatus=='') && x.status=='Completed'">
+                                            <div class="col-md-2 col-xl-2">
+                                                <div star-rating rating-value="1" max="5" on-rating-selected="getSelectedRating(rating)"></div>
+                                            </div>
+                                            <div class="col-md-2 col-xl-2 mt-1">
+                                                <div class="input-group input-group-sm">
+                                                    <select class="form-control input-sm" id="feedback_{{$index}}">
+                                                        <option value="">Status</option>
+                                                        <option value="Completed">Completed</option>
+                                                        <option value="Not Completed">Not Completed</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6 col-xl-6">
+                                                <div class="position-relative form-group">
+                                                    <div class="input-group input-group-sm">
+                                                        <div class="input-group-prepend">
+                                                            <span class="input-group-text btn-success mt-1" id="basic-addon14"><i class="lnr-book"></i></span>
+                                                        </div>
+                                                        <input type="text" placeholder="Write your valuable feedback" class="form-control mt-1" id="txt_{{$index}}" />
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-2 col-xl-2 col-sm-12">
+                                                <div class="input-group input-group-sm">
+                                                    <a class="btn btn-success btn-sm btn-flat text-white pull-right mt-1" ng-click="submitfeedback($index)"><i class="fa fa-paper-plane"></i> Feedback</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="" ng-show="flag">
+                                            <hr />
+
+                                              <div class="chat-wrapper p-1">
+                                                <div class="chat-box-wrapper" ng-repeat="y in x.Comm">
+                                                   
+                                                    <div class="avatar-icon-wrapper mr-1" ng-show="y.MsgFlag=='Left'">
+                                                        <div class="badge badge-bottom btn-shine badge-success badge-dot badge-dot-lg"></div>
+                                                        <div class="avatar-icon avatar-icon-lg rounded">
+                                                            <img ng-src="https://glauniversity.in:8088/assets/profiles/{{x.Code}}.jpg" onerror="this.src = '../assets/images/avatars/noPhotoAvailable.jpg';" alt="">
+                                                        </div>
+                                                    </div>
+                                                    
+                                                    <div ng-show="y.MsgFlag=='Left'">
+                                                        <div class="chat-box">
+                                                            {{y.Message}}
+                                                        </div>
+                                                        <small class="opacity-6">
+                                                            <i class="fa fa-calendar-alt mr-1"></i>
+                                                            {{y.SendOn}} | Semester : {{x.Sem}}
+                                                        </small>
+                                                    </div>
+
+                                                     
+                                                            <div class="chat-box-wrapper chat-box-wrapper-right" ng-show="y.MsgFlag=='right'"  style="margin:-5px !important;">
+                                                                <div class="chat-box-wrapper-right">
+                                                                    <div class="chat-box">{{y.Message}}</div>
+                                                                    <small class="opacity-6">
+                                                                        <i class="fa fa-calendar-alt mr-1"></i>
+                                                                        {{y.SendOn}}
+                                                                    </small>
+                                                                </div>
+                                                              
+                                                                <div class="avatar-icon-wrapper ml-1">
+                                                                        <div class="badge badge-bottom btn-shine badge-success badge-dot badge-dot-lg"></div>
+                                                                        <div class="avatar-icon avatar-icon-lg rounded">
+                                                                            <img ng-src="https://glauniversity.in:8103/{{y.Code}}.jpg" onerror="this.src = '../assets/images/avatars/noPhotoAvailable.jpg';" alt="">
+                                                                        </div>
+                                                                    </div>
+                                                               
+                                                            </div>
+                                                  
+                                                </div>
+                                                </div>
+                                            <div class="input-group input-group-sm" style="display:flex">
+                                                <input type="text" class="form-control" placeholder="Write Comment Here ...." id="comment_{{$index}}" style="width:45%;" autocomplete="off" ng-keydown="$event.keyCode === 13 && ChatSubmit($index)" />
+                                                <span class="input-group-text" ng-click="ChatSubmit($index);" href="#" style="position: absolute;width: 36px;right: 0px;left: auto;height: 31px;z-index: 101;cursor:pointer">
+                                                    <i class="fa fa-location-arrow text-primary"></i>
+                                                </span>
+
+                                            </div>
+
+                                        </div>
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+    
+ </div>
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>
+<script src="~/Scripts/MyAngularScript/Grievance.js?v3ss"></script>

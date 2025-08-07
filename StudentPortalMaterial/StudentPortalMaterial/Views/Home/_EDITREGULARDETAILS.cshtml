@@ -1,0 +1,3399 @@
+﻿
+<link href="~/Content/mycss.css" rel="stylesheet" />
+<style>
+    .wrapper1 {
+        position: relative;
+    }
+
+        .wrapper1 .selected-items-box {
+            cursor: pointer;
+            border: solid 1px #ddd;
+            padding: 10px;
+            background-color: #eee;
+        }
+
+    .selected-items-box .items-list {
+        list-style-type: none;
+        width: 100%;
+        padding: 0;
+        margin: 0;
+    }
+
+        .selected-items-box .items-list li {
+            display: inline;
+        }
+
+    .wrapper1 .list {
+        display: none;
+        height: 200px;
+        overflow-y: auto;
+        overflow-x: hidden;
+        /*border-left: solid 1px #C7C6C7;
+    border-right: solid 1px #C7C6C7;
+    border-bottom: solid 1px #C7C6C7;*/
+        z-index: 100;
+        position: absolute;
+        width: 100%;
+    }
+
+    .list .items-list {
+        list-style-type: none;
+        width: 100%;
+        padding: 0;
+        margin: 0;
+    }
+
+        .list .items-list li {
+            margin: 0;
+            width: 100%;
+            padding: 0;
+            border-bottom: solid 1px #C7C6C7;
+            padding: 5px;
+            background-color: #fff;
+        }
+
+    .toolbar-top {
+        display: none;
+    }
+
+    .bacRequiredAndPending {
+        background-image: linear-gradient(120deg, #fff0df 0%, #fff0df 100%) !important;
+    }
+
+    .sw > .tab-content {
+        height: unset !important;
+    }
+</style>
+<style>
+    .onlyMobile {
+        display: none;
+    }
+
+    @@media only screen and (max-width: 600px) {
+        .onlyMobile {
+            display: block;
+        }
+
+        .mobileAlert {
+            text-align: center;
+            margin: 0 auto;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+    }
+</style>
+
+<style type="text/css">
+    /* Absolute Center Spinner */
+    .loading {
+        position: fixed;
+        z-index: 999;
+        height: 2em;
+        width: 2em;
+        overflow: show;
+        margin: auto;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        right: 0;
+    }
+
+        /* Transparent Overlay */
+        .loading:before {
+            content: '';
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(rgba(20, 20, 20,.8), rgba(0, 0, 0, .8));
+            background: -webkit-radial-gradient(rgba(20, 20, 20,.8), rgba(0, 0, 0,.8));
+        }
+
+        /* :not(:required) hides these rules from IE9 and below */
+        .loading:not(:required) {
+            /* hide "loading..." text */
+            font: 0/0 a;
+            color: transparent;
+            text-shadow: none;
+            background-color: transparent;
+            border: 0;
+        }
+
+            .loading:not(:required):after {
+                content: '';
+                display: block;
+                font-size: 10px;
+                width: 1em;
+                height: 1em;
+                margin-top: -0.5em;
+                -webkit-animation: spinner 150ms infinite linear;
+                -moz-animation: spinner 150ms infinite linear;
+                -ms-animation: spinner 150ms infinite linear;
+                -o-animation: spinner 150ms infinite linear;
+                animation: spinner 150ms infinite linear;
+                border-radius: 0.5em;
+                -webkit-box-shadow: rgba(255,255,255, 0.75) 1.5em 0 0 0, rgba(255,255,255, 0.75) 1.1em 1.1em 0 0, rgba(255,255,255, 0.75) 0 1.5em 0 0, rgba(255,255,255, 0.75) -1.1em 1.1em 0 0, rgba(255,255,255, 0.75) -1.5em 0 0 0, rgba(255,255,255, 0.75) -1.1em -1.1em 0 0, rgba(255,255,255, 0.75) 0 -1.5em 0 0, rgba(255,255,255, 0.75) 1.1em -1.1em 0 0;
+                box-shadow: rgba(255,255,255, 0.75) 1.5em 0 0 0, rgba(255,255,255, 0.75) 1.1em 1.1em 0 0, rgba(255,255,255, 0.75) 0 1.5em 0 0, rgba(255,255,255, 0.75) -1.1em 1.1em 0 0, rgba(255,255,255, 0.75) -1.5em 0 0 0, rgba(255,255,255, 0.75) -1.1em -1.1em 0 0, rgba(255,255,255, 0.75) 0 -1.5em 0 0, rgba(255,255,255, 0.75) 1.1em -1.1em 0 0;
+            }
+
+    /* Animation */
+
+    @@-webkit-keyframes spinner {
+        0% {
+            -webkit-transform: rotate(0deg);
+            -moz-transform: rotate(0deg);
+            -ms-transform: rotate(0deg);
+            -o-transform: rotate(0deg);
+            transform: rotate(0deg);
+        }
+
+        100% {
+            -webkit-transform: rotate(360deg);
+            -moz-transform: rotate(360deg);
+            -ms-transform: rotate(360deg);
+            -o-transform: rotate(360deg);
+            transform: rotate(360deg);
+        }
+    }
+
+    @@-moz-keyframes spinner {
+        0% {
+            -webkit-transform: rotate(0deg);
+            -moz-transform: rotate(0deg);
+            -ms-transform: rotate(0deg);
+            -o-transform: rotate(0deg);
+            transform: rotate(0deg);
+        }
+
+        100% {
+            -webkit-transform: rotate(360deg);
+            -moz-transform: rotate(360deg);
+            -ms-transform: rotate(360deg);
+            -o-transform: rotate(360deg);
+            transform: rotate(360deg);
+        }
+    }
+
+    @@-o-keyframes spinner {
+        0% {
+            -webkit-transform: rotate(0deg);
+            -moz-transform: rotate(0deg);
+            -ms-transform: rotate(0deg);
+            -o-transform: rotate(0deg);
+            transform: rotate(0deg);
+        }
+
+        100% {
+            -webkit-transform: rotate(360deg);
+            -moz-transform: rotate(360deg);
+            -ms-transform: rotate(360deg);
+            -o-transform: rotate(360deg);
+            transform: rotate(360deg);
+        }
+    }
+
+    @@keyframes spinner {
+        0% {
+            -webkit-transform: rotate(0deg);
+            -moz-transform: rotate(0deg);
+            -ms-transform: rotate(0deg);
+            -o-transform: rotate(0deg);
+            transform: rotate(0deg);
+        }
+
+        100% {
+            -webkit-transform: rotate(360deg);
+            -moz-transform: rotate(360deg);
+            -ms-transform: rotate(360deg);
+            -o-transform: rotate(360deg);
+            transform: rotate(360deg);
+        }
+    }
+</style>
+<div ng-controller="step2" ng-cloak>
+
+    <div class="card no-shadow bg-transparent no-border rm-borders mb-1">
+        <div class="card">
+            <div class="no-gutters row">
+                <div class="col-md-12 col-lg-12">
+                    <ul class="list-group list-group-flush">
+                        <li class="bg-transparent list-group-item">
+                            <center><h2 class="text-bold text-info">@Session["Campus"].ToString().Split('#')[0]</h2></center>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-12 col-lg-4">
+                    <ul class="list-group list-group-flush">
+                        <li class="bg-transparent list-group-item">
+                            <div class="widget-content p-0">
+                                <div class="widget-content-outer">
+                                    <div class="widget-content-wrapper">
+                                        <div class="widget-content-left">
+                                            <div class="widget-heading">Roll No</div>
+                                            <div class="widget-subheading">{{lpersonal[0].RegNo}}</div>
+                                        </div>
+                                        <div class="widget-content-right">
+                                            <div class="widget-numbers text-success">{{lpersonal[0].AddType}}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+
+                    </ul>
+                </div>
+                <div class="col-md-12 col-lg-4">
+                    <ul class="list-group list-group-flush">
+                        <li class="bg-transparent list-group-item">
+                            <div class="widget-content p-0">
+                                <div class="widget-content-outer">
+                                    <div class="widget-content-wrapper">
+                                        <div class="widget-content-left">
+                                            <div class="widget-heading">Semester</div>
+                                            <div class="widget-subheading">{{lpersonal[0].Semester}} - Sem</div>
+                                        </div>
+                                        <div class="widget-content-right">
+                                            <div class="widget-numbers text-danger">{{lpersonal[0].Nature}}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+
+                    </ul>
+                </div>
+                <div class="col-md-12 col-lg-4">
+                    <ul class="list-group list-group-flush">
+                        <li class="bg-transparent list-group-item">
+                            <div class="widget-content p-0">
+                                <div class="widget-content-outer">
+                                    <div class="widget-content-wrapper">
+                                        <div class="widget-content-left">
+                                            <div class="widget-heading">Course</div>
+                                            <div class="widget-subheading">{{lpersonal[0].Course}}</div>
+                                        </div>
+                                        @*<div class="widget-content-right">
+                                                <div class="widget-numbers text-success">1896</div>
+                                            </div>*@
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-shadow-info border mb-2 card card-body border-info mb-2 hide">
+        <h5 class="card-title text-info"><i class="fa fa-user"></i> Basic Details</h5>
+        <div class="row">
+            <div class="col-md-2 col-xl-2">
+                <b>Course : </b>
+            </div>
+            <div class="col-md-10">{{lpersonal[0].Course}}</div>
+        </div>
+        <div class="row">
+            <div class="col-md-2 col-sm-6 col-xs-6"><b>Roll No : </b></div>
+            <div class="col-md-2 col-sm-6 col-xs-6 text-primary">{{lpersonal[0].RegNo}}</div>
+            <div class="col-md-2 col-sm-6 col-xs-6"><b>Type : </b></div>
+            <div class="col-md-2 col-sm-6 col-xs-6 text-success">{{lpersonal[0].AddType}}</div>
+            <div class="col-md-2 col-sm-6 col-xs-6"><b>Semester : </b></div>
+            <div class="col-md-2 col-sm-6 col-xs-6 text-info">{{lpersonal[0].Semester}}</div>
+        </div>
+    </div>
+
+    <div class="alert alert-danger mt-3">Fill all the details as per the 10th record carefully. These details are required for marksheet and other official documentation. For name change kindly contact to concern authority.</div>
+    <div id="smartwizard" class="sw sw-theme-arrows sw-justified">
+
+        <ul class="nav">
+            <li class="nav-item">
+                <a class="nav-link inactive active" href="#step-1">
+                    <strong>Step 1</strong> <br>Personal Details
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link inactive" href="#step-2">
+                    <strong>Step 2</strong> <br>Residential Details
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link inactive" href="#step-3" ng-click="LoadStream()">
+                    <strong>Step 3</strong> <br>Educational Details
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link inactive" href="#step-4" ng-click="LoadDocument()">
+                    <strong>Step 4</strong> <br>Document Details
+                </a>
+            </li>
+        </ul>
+
+        <div class="tab-content" style="width:100% !important;height:unset !important">
+            <div id="step-1" class="tab-pane" role="tabpanel" aria-labelledby="step-1">
+                <div class="main-card mb-1 card">
+                    <div class="card-header text-capitalize hide"><i class="fa fa-user header-icon icon-gradient bg-malibu-beach"></i> Personal Details</div>
+                    <div class="card-body">
+
+                        <form name="perFrm" ng-submit="savePersonalStep2()">
+                            <div class="form-row">
+                                <div class="col-md-6 col-xl-4">
+                                    <label><span class="text-danger text-bold">*</span> First Name</label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="text" class="form-control" ng-model="dd.firstName" disabled />
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-xl-4">
+                                    <label> Middle Name</label>
+                                    <div class="input-group input-group-sm">
+
+                                        <input type="text" class="form-control" ng-model="dd.middleName" disabled />
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-xl-4">
+                                    <label>Last Name</label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="text" class="form-control" ng-model="dd.lastName" disabled />
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-6 col-xl-4">
+                                    <label><span class="text-danger text-bold">*</span> DOB (mm/dd/yyyy)</label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="date" class="form-control" ng-model="dd.dob" />
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-xl-4">
+                                    <label><span class="text-danger text-bold">*</span> Gender</label>
+                                    <div class="input-group input-group-sm">
+                                        @*<input type="text" class="form-control" ng-model="dd.gender" disabled />*@
+                                        <select class="form-control" ng-model="dd.gender" required>
+                                            <option value=""></option>
+                                            <option value="Male">Male</option>
+                                            <option value="Female">Female</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6 col-xl-4 col-sm-12">
+                                    <label><span class="text-danger text-bold">*</span> Mobile (Student)</label>
+                                    <div class="row">
+                                        <div class="col-md-{{isOTPRequiredServer==true?6:12}} col-xl-{{isOTPRequiredServer==true?6:12}} col-sm-12">
+                                            <div class="input-group input-group-sm">
+                                                <input type="text" class="form-control" ng-model="dd.mobs" name="mobs" ng-pattern="/^[0-9]{10,10}$/" required @*ng-disabled="!ShowOTPSend && isOTPRequiredServer==true"*@ />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 col-xl-6 col-sm-12" ng-show="isOTPRequiredServer==true">
+                                            <input type="button" class="btn btn-primary btn-sm btn-wide pull-right" value="Send OTP" ng-show="dd.mobs!='' && dd.mobs.length==10 && ShowOTPSend && isValidationDoneMob=='NO'" ng-click="ContactOTPValidated=false;ShowFirstBtn=false;OTPMOBILE='';SendOtpMobileVerify(dd.mobs)" />
+                                            @*<input type="button" class="btn btn-primary btn-sm btn-wide pull-right" value="Edit Contact" ng-hide="ShowOTPSend" ng-click="ContactOTPValidated=true;ShowOTP=false;ShowFirstBtn=false;" />*@
+                                        </div>
+                                    </div>
+
+                                    <small><span class="text-danger text-bold" ng-show="perFrm.mobs.$dirty && perFrm.mobs.$error.pattern">Enter Valid Mobile Number</span></small>
+                                </div>
+
+
+                            </div>
+                            <div class="form-row" ng-show="ShowOTP">
+                                <div class="col-md-6 col-xl-4"></div>
+                                <div class="col-md-6 col-xl-4"></div>
+                                <div class="col-md-6 col-xl-4 col-sm-12">
+                                    <label><span class="text-danger text-bold">*</span> Enter Mobile OTP</label>
+                                    <div class="row">
+                                        <div class="col-md-6 col-xl-6 col-sm-12">
+                                            <div class="input-group input-group-sm">
+                                                <input type="text" class="form-control" ng-show="isValidationDoneMob =='NO'" ng-model="OTPMOBILE" name="OTPMOBILE" placeholder="Enter 6 Digit Mobile OTP Here..." autocomplete="off" />
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6 col-xl-6 col-sm-12">
+                                            <input type="button" class="btn btn-success btn-sm btn-wide pull-right" value="Verify OTP" ng-show="OTPMOBILE!='' && OTPMOBILE.length==6" ng-click="VerifyOTP(OTPMOBILE,dd.mobs)" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-6 col-xl-4 mt-3">
+                                    <label> Email-ID</label>
+                                    <div class="row">
+                                        <div class="col-md-{{isOTPRequiredEmailServer==true?6:12}} col-xl-{{isOTPRequiredEmailServer==true?6:12}} col-sm-12">
+                                            <div class="input-group input-group-sm">
+                                                <input type="email" class="form-control" ng-model="dd.email" name="email1" @*ng-disabled="!ShowOTPSendEmail"*@ />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 col-xl-6 col-sm-12" ng-show="isOTPRequiredEmailServer==true">
+                                            <input type="button" class="btn btn-primary btn-sm btn-wide pull-right" value="Send OTP" ng-show="dd.email!='' && ShowOTPSendEmail  && isValidationDoneEmail =='NO'" ng-click="EmailOTPValidated=false;ShowFirstBtn=false;OTPEMAIL='';SendOtpEmailVerify(dd.email)" />
+                                            @*<input type="button" class="btn btn-primary btn-sm btn-wide pull-right" value="Edit Email" ng-hide="ShowOTPSendEmail" ng-click="EmailOTPValidated=true;ShowOTPSendEmail=!ShowOTPSendEmail;ShowOTPEmail=false;ShowFirstBtn=false;" />*@
+                                        </div>
+                                    </div>
+
+                                    <small class="text-danger" ng-show="perFrm.email1.$dirty && perFrm.email1.$error.email">Enter Valid Email</small>
+                                    <div class="form-row" ng-show="ShowOTPEmail">
+
+                                        <div class="col-md-12 col-xl-12 col-sm-12">
+                                            <label><span class="text-danger text-bold">*</span> Enter Email OTP</label>
+                                            <div class="row">
+                                                <div class="col-md-6 col-xl-6 col-sm-12">
+                                                    <div class="input-group input-group-sm">
+                                                        <input type="text" class="form-control" ng-show="isValidationDoneEmail =='NO'" ng-model="OTPEMAIL" name="OTPEMAIL" placeholder="Enter 6 Digit Email OTP Here..." autocomplete="off" />
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-6 col-xl-6 col-sm-12">
+                                                    <input type="button" class="btn btn-success btn-sm btn-wide pull-right" value="Verify OTP" ng-show="OTPEMAIL!='' && OTPEMAIL.length==6" ng-click="VerifyOTPMail(OTPEMAIL,dd.email)" />
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-xl-4 mt-3">
+                                    <label><span class="text-danger text-bold">*</span> Category</label>
+                                    <div class="input-group input-group-sm">
+                                        @*<input type="text" class="form-control" ng-model="dd.category" disabled />*@
+                                        <select class="form-control" ng-model="dd.category" required>
+                                            <option value=""></option>
+                                            <option value="GEN">GEN</option>
+                                            <option value="OBC">OBC</option>
+                                            <option value="ST">ST</option>
+                                            <option value="SC">SC</option>
+                                            <option value="MIN">MIN</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-xl-4 mt-3">
+                                    <label><span class="text-danger text-bold">*</span> Sub-Category</label>
+                                    <div class="input-group input-group-sm">
+                                        <select class="form-control" ng-model="dd.subCat" name="subCat" required>
+                                            <option value=""></option>
+                                            <option value="No">No</option>
+                                            <option value="Armed Forces Division">Armed Forces Division</option>
+                                            <option value="Physical Handicap">Physical Handicap</option>
+                                            <option value="Freedom Fighter Division">Freedom Fighter Division</option>
+                                        </select>
+                                    </div>
+                                    <small><span class="text-danger" ng-show="perFrm.subCat.$dirty && perFrm.subCat.$error.required">Select Sub-Category</span></small>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="col-md-6 col-xl-4 mt-3">
+                                    <label>Blood Group</label>
+                                    <div class="input-group input-group-sm">
+                                        <select class="form-control" ng-model="dd.blood" name="blood">
+                                            <option value=""></option>
+                                            <option value="A+">A+</option>
+                                            <option value="A-">A-</option>
+                                            <option value="B+">B+</option>
+                                            <option value="B-">B-</option>
+                                            <option value="AB+">AB+</option>
+                                            <option value="AB-">AB-</option>
+                                            <option value="O+">O+</option>
+                                            <option value="O-">O-</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-xl-4 mt-3">
+                                    <label> <span class="text-danger text-bold">*</span> Religion</label>
+                                    <div class="input-group input-group-sm">
+                                        <select class="form-control" ng-model="dd.religion" name="religion" required>
+                                            <option value=""></option>
+                                            <option value="Hindu">Hindu</option>
+                                            <option value="Muslim">Muslim</option>
+                                            <option value="Christian">Christian</option>
+                                            <option value="Sikh">Sikh</option>
+                                            <option value="Buddh">Buddh</option>
+                                            <option value="Jain">Jain</option>
+                                        </select>
+                                    </div>
+                                    <small class="text-danger" ng-show="perFrm.religion.$dirty && perFrm.religion.$error.required">Select Religion</small>
+                                </div>
+                                <div class="col-md-6 col-xl-4 mt-3">
+                                    <label><span class="text-danger text-bold">*</span> Adhar Card No</label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="text" class="form-control" ng-model="dd.adhar" name="adhar" ng-pattern="/^[0-9]{12,12}$/" required />
+                                    </div>
+                                    <small><span class="text-danger" ng-show="perFrm.adhar.$dirty && perFrm.adhar.$error.pattern">Enter Valid Adhar Card No</span></small>
+                                </div>
+
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-6 col-xl-4 mt-3">
+                                    <label>Father's Name</label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="text" class="form-control" ng-model="dd.fname" required />
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-xl-4 mt-3">
+                                    <label><span class="text-danger text-bold">*</span> Father's Qualification</label>
+                                    <div class="input-group input-group-sm">
+                                        <select class="form-control" ng-model="dd.fqualification" name="fqualification" required>
+                                            <option value=""></option>
+                                            <option value="Undergraduate">Undergraduate</option>
+                                            <option value="Graduate">Graduate</option>
+                                            <option value="Postgraduate">Postgraduate</option>
+                                            <option value="Other">Other</option>
+                                        </select>
+                                    </div>
+                                    <small><span class="text-danger" ng-show="perFrm.fqualification.$dirty && perFrm.fqualification.$error.required">Select Father Qualification</span></small>
+                                </div>
+                                <div class="col-md-6 col-xl-4 mt-3">
+                                    <label> <span class="text-danger text-bold">*</span> Father's Occupation</label>
+                                    <div class="input-group input-group-sm">
+                                        <select class="form-control" ng-model="dd.foccupation" name="foccupation" required>
+                                            <option value=""></option>
+                                            <option value="Business">Business</option>
+                                            <option value="Farmer">Farmer</option>
+                                            <option value="Private Service">Private Service</option>
+                                            <option value="Govt. Service">Govt. Service</option>
+                                            <option value="Retired">Retired</option>
+                                            <option value="Other">Other</option>
+                                        </select>
+                                    </div>
+                                    <small class="text-danger" ng-show="perFrm.foccupation.$dirty && perFrm.foccupation.$error.required">Select Father's Occupation</small>
+                                </div>
+
+
+                            </div>
+                            <div class="form-row" ng-show="dd.foccupation=='Govt. Service'">
+                                <div class="col-md-6 col-xl-4 mt-3">
+                                    <label><span class="text-danger text-bold">*</span>Father's Designation</label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="text" class="form-control" ng-model="dd.fdesg" name="fdesg" ng-required="dd.foccupation=='Govt. Service'" />
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-xl-4 mt-3">
+                                    <label><span class="text-danger text-bold">*</span> Father's Work Department</label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="text" class="form-control" ng-model="dd.fdept" name="fdept" ng-required="dd.foccupation=='Govt. Service'" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-6 col-xl-4 mt-3">
+                                    <label>Father's Email-ID</label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="email" class="form-control" ng-model="dd.femail" name="femail" />
+                                    </div>
+                                    <small class="text-danger" ng-show="perFrm.femail.$dirty && perFrm.femail.$error.pattern">Enter Valid Email</small>
+                                </div>
+                                <div class="col-md-6 col-xl-4 mt-3">
+                                    <label><span class="text-danger text-bold">*</span> Father's Mobile No</label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="text" class="form-control" ng-model="dd.fmob" name="fmob" ng-pattern="/^[0-9]{10,10}$/" required />
+                                    </div>
+                                    <small><span class="text-danger" ng-show="perFrm.fmob.$dirty && perFrm.fmob.$error.pattern">Enter Valid Mobile Number</span></small>
+                                </div>
+                                <div class="col-md-6 col-xl-4 mt-3">
+                                    <label><span class="text-danger text-bold">*</span> Mother's Name</label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="text" class="form-control" ng-model="dd.mname" name="mname" required />
+                                    </div>
+                                    <small><span class="text-danger" ng-show="perFrm.mname.$dirty && perFrm.mname.$error.required">Enter Mother's Name</span></small>
+                                </div>
+                            </div>
+                            <div class="form-row">
+
+                                <div class="col-md-6 col-xl-4 mt-3">
+                                    <label><span class="text-danger text-bold">*</span> Mother's Qualification</label>
+                                    <div class="input-group input-group-sm">
+                                        <select class="form-control" ng-model="dd.mqualification" name="mqualification" required>
+                                            <option value=""></option>
+                                            <option value="Undergraduate">Undergraduate</option>
+                                            <option value="Graduate">Graduate</option>
+                                            <option value="Postgraduate">Postgraduate</option>
+                                            <option value="Other">Other</option>
+                                        </select>
+                                    </div>
+                                    <small><span class="text-danger" ng-show="perFrm.mqualification.$dirty && perFrm.mqualification.$error.required">Select Mother Qualification</span></small>
+                                </div>
+                                <div class="col-md-6 col-xl-4 mt-3">
+                                    <label>Mother's Mobile No</label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="text" class="form-control" ng-model="dd.mmob" name="mmob" ng-pattern="/^[0-9]{10,10}$/" />
+                                    </div>
+                                    <small><span class="text-danger" ng-show="perFrm.mmob.$dirty && perFrm.mmob.$error.pattern">Enter Valid Mobile Number</span></small>
+                                </div>
+                                <div class="col-md-6 col-xl-4 mt-3">
+                                    <label> <span class="text-danger text-bold">*</span> Mother's Occupation</label>
+                                    <div class="input-group input-group-sm">
+                                        <select class="form-control" ng-model="dd.moccupation" name="moccupation" required>
+                                            <option value=""></option>
+                                            <option value="House Wife">House Wife</option>
+                                            <option value="Business">Business</option>
+                                            <option value="Farmer">Farmer</option>
+                                            <option value="Private Service">Private Service</option>
+                                            <option value="Govt. Service">Govt. Service</option>
+                                            <option value="Retired">Retired</option>
+                                            <option value="Other">Other</option>
+                                        </select>
+                                    </div>
+                                    <small class="text-danger" ng-show="perFrm.moccupation.$dirty && perFrm.moccupation.$error.required">Select Mother's Occupation</small>
+                                </div>
+                            </div>
+                            <div class="form-row" ng-show="dd.moccupation=='Govt. Service'">
+                                <div class="col-md-6 col-xl-4 mt-3">
+                                    <label><span class="text-danger text-bold">*</span>Mother's Designation</label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="text" class="form-control" ng-model="dd.mdesg" name="mdesg" ng-required="dd.moccupation=='Govt. Service'" />
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-xl-4 mt-3">
+                                    <label><span class="text-danger text-bold">*</span> Mother's Work Department</label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="text" class="form-control" ng-model="dd.mdept" name="mdept" ng-required="dd.moccupation=='Govt. Service'" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-6 col-xl-4 mt-3">
+                                    <label>Mother's Email-ID</label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="email" class="form-control" ng-model="dd.memail" name="memail" />
+                                    </div>
+                                    <small class="text-danger" ng-show="perFrm.memail.$dirty && perFrm.memail.$error.pattern">Enter Valid Email</small>
+                                </div>
+                                <div class="col-md-6 col-xl-4 mt-3">
+                                    <label><span class="text-danger text-bold">*</span> Parents' Annual Income</label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="text" class="form-control" ng-model="dd.income" name="income" ng-pattern="/^[0-9]*$/" required />
+                                    </div>
+                                    <small><span class="text-danger" ng-show="perFrm.income.$dirty && perFrm.income.$error.pattern">Allow Only Number</span></small>
+                                </div>
+                                <div class="col-md-6 col-xl-4 mt-3">
+                                    <label><span class="text-danger text-bold">*</span>Parents PAN Card No.</label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="text" class="form-control" id="pancardDetails" ng-model="dd.pan" name="pan" @*ng-pattern="/[a-zA-Z]{5}[0-9]{4}[a-zA-Z]{1}/"*@ pan-regex required />
+
+                                    </div>
+                                    <small id="panMsg" style="display:none;padding:4px 0;"><span class="text-danger" style="background: #ff000024; padding: 2px 5px;border-radius:5px;"><i class="fa fa-info-circle"></i> Pan number should be in correct format</span></small>
+                                    <small><span class="text-danger" ng-show="perFrm.pan.$dirty && perFrm.pan.$error.pattern">Enter Valid PAN Number</span></small>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-md-6 col-xl-4 mt-3">
+                                    <label><span class="text-danger text-bold">*</span>ABC ID</label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="text" class="form-control" ng-model="dd.ABCID" name="ABCID" id="ABCID" placeholder="ABC ID" autocomplete="off" ng-pattern="/^[0-9]{12,12}$/" required />
+                                    </div>
+                                    <small><span class="text-danger" ng-show="perFrm.ABCID.$dirty && perFrm.ABCID.$error.pattern">Enter Valid ABC ID</span></small>
+                                </div>
+
+                            </div>
+
+                            <hr />
+                            <span><span class="alert alert-danger mobileAlert" style="padding:1px 5px;width:100%"><i class="fa fa-info-circle"></i>&nbsp;Next button will be enabled after successfull OTP validation of mobile number and email.</span></span>
+                            <br class="onlyMobile" />
+                            <button class="btn btn-success btn-sm btn-wide pull-right" type="submit" ng-disabled="!(EmailOTPValidated == true && ContactOTPValidated == true)">Save Personal Details & Next <i class="fa fa-forward"></i> </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div id="step-2" class="tab-pane" role="tabpanel" aria-labelledby="step-2">
+                <div class="main-card mb-1 card">
+                    <div class="card-body">
+                        <form name="frmRes" ng-submit="saveResidential() && frmRes.$valid">
+                            <div class="ribbon ribbon-bookmark ribbon-info">Present Address</div><br />
+                            <div class="row mt-2">
+                                <div class="col-md-12">
+                                    <div class="alert alert-danger">
+                                        * Address must consist Vill + Post Details in case of applicability as per you best knowledge.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row" style="margin-top:-20px">
+                                <div class="col-md-9 mt-2">
+                                    <label><span class="text-danger text-bold">*</span> Address</label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="text" class="form-control" ng-model="rr.corAddres" name="corAddres" required />
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mt-2">
+                                    <label>Tehsil/Administration Division</label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="text" class="form-control" ng-model="rr.corTehsil" name="corTehsil" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-3 mt-2">
+                                    <label><span class="text-danger text-bold">*</span> Country</label>
+                                    <div class="input-group input-group-sm">
+                                        <select class="form-control" ng-model="rr.corCountry" name="corCountry" ng-change="corCountry_Change()" required>
+                                            <option value=""></option>
+                                            <option ng-repeat="x in countrylist|unique:'Country'" value="{{x.Country}}" ng-selected="x.Country==rr.corCountry">{{x.Country}}</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mt-2">
+                                    <label><span class="text-danger text-bold">*</span> State</label>
+                                    <div class="input-group input-group-sm">
+                                        <select class="form-control" ng-model="rr.corState" name="corState" ng-change="corState_Change()" required>
+                                            <option value=""></option>
+                                            <option ng-repeat="x in statelist" value="{{x}}">{{x}}</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mt-2">
+                                    <label><span class="text-danger text-bold">*</span> District</label>
+                                    <div class="input-group input-group-sm">
+                                        <select class="form-control" ng-model="rr.corDistrict" id="corDistrict" name="corDistrict" required>
+                                            <option value=""></option>
+                                            <option ng-repeat="x in districtlist" value="{{x}}">{{x}}</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mt-2">
+                                    <label><span class="text-danger text-bold">*</span> Pin</label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="text" class="form-control" ng-model="rr.corPin" name="corPin" required />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="ribbon ribbon-bookmark ribbon-info" style="margin-left:-6px">Permanent Address</div> <br />
+                                </div>
+                                <div class="col-md-9" style="margin-top:16px">
+                                    <input type="checkbox" ng-model="chk" ng-true-value="1" ng-false-value="0" ng-click="checkboxClick()" /> <span class="text-primary">Same As Corrospondance</span>
+                                </div>
+                            </div>
+
+                            <div class="row mt-2">
+                                <div class="col-md-9 mt-2">
+                                    <label><span class="text-danger text-bold">*</span> Address</label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="text" class="form-control" ng-model="rr.perAddres" name="perAddres" required />
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mt-2">
+                                    <label>Tehsil/Administration Division</label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="text" class="form-control" ng-model="rr.perTehsil" name="perTehsil" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-3 mt-2">
+                                    <label><span class="text-danger text-bold">*</span> Country</label>
+                                    <div class="input-group input-group-sm">
+                                        <select class="form-control" ng-model="rr.perCountry" name="perCountry" ng-change="corCountry2_Change()" required>
+                                            <option value=""></option>
+                                            <option ng-repeat="x in countrylist|unique:'Country'" value="{{x.Country}}">{{x.Country}}</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mt-2">
+                                    <label><span class="text-danger text-bold">*</span> State</label>
+                                    <div class="input-group input-group-sm">
+                                        <select class="form-control" ng-model="rr.perState" name="perState" ng-change="corState2_Change()" required>
+                                            <option value=""></option>
+                                            <option ng-repeat="x in statelist2" value="{{x}}">{{x}}</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mt-2">
+                                    <label><span class="text-danger text-bold">*</span> District</label>
+                                    <div class="input-group input-group-sm">
+                                        <select class="form-control" ng-model="rr.perDistrict" id="perDistrict" name="perDistrict" required>
+                                            <option value=""></option>
+                                            <option ng-repeat="x in districtlist2" value="{{x}}">{{x}}</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mt-2">
+                                    <label><span class="text-danger text-bold">*</span> Pin</label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="text" class="form-control" ng-model="rr.perPin" ng-pattern="/^[0-9]{6,6}$/" name="perPin" required />
+                                    </div>
+                                    <small><span class="text-danger" ng-show="frmRes.perPin.$dirty && frmRes.perPin.$error.pattern">Enter Valid PIN Code</span></small>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="ribbon ribbon-bookmark ribbon-info" style="margin-left:-6px">Emergency Contact</div> <br />
+                                </div>
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col-md-3 mt-2">
+                                    <label><span class="text-danger text-bold">*</span> Name</label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="text" class="form-control" ng-model="rr.emgName" name="emgName" required />
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mt-2">
+                                    <label> City</label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="text" class="form-control" ng-model="rr.emgCity" name="emgCity" />
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mt-2">
+                                    <label><span class="text-danger text-bold">*</span> Relationship</label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="text" class="form-control" ng-model="rr.emgRel" name="emgRel" required />
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mt-2">
+                                    <label><span class="text-danger text-bold">*</span> Mobile Number</label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="text" class="form-control" ng-model="rr.empemgContact" ng-pattern="/^[0-9]{10,10}$/" name="emgContact" required />
+                                    </div>
+                                    <small><span class="text-danger" ng-show="frmRes.emgContact.$dirty && frmRes.emgContact.$error.pattern">Enter Valid Mobile Number</span></small>
+                                </div>
+                            </div>
+                            <hr />
+                            <button class="btn sw-btn-prev btn-success btn-sm btn-wide pull-left" type="button"><i class="fa fa-backward"></i> Previous</button>
+                            <button type="submit" class="btn btn-success btn-sm btn-wide pull-right">Save & Next <i class="fa fa-forward"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div id="step-3" class="tab-pane" role="tabpanel" aria-labelledby="step-3">
+                @*{{frnmName.$valid}}
+                    @Session["Details"]*@
+                <form name="frnmName" ng-submit="frnmName.$valid && Submit(Edu)">
+                    <div class="main-card mb-1 card">
+                        <div class="card-body">
+                            <div class="spinner-border text-info pull-right hide" id="loadE"></div>
+                            <div class="ribbon ribbon-bookmark ribbon-info">10th (Secondary)</div><br />
+                            <div class="row mt-2">
+                                <div class="col-md-12">
+                                    <div class="row">
+                                        <div class="col-md-3">
+                                            <div class="position-relative form-group">
+                                                <div class="input-group input-group-sm">
+                                                    <select id="txt_tenthStream" ng-model="Edu.tenthStream" name="tenthStream" class="form-control" ng-required="ValCon>= 1">
+                                                        <option value="">Stream</option>
+                                                        <option ng-repeat="s in Stream|filter:{qualification_order:'10th - High School'}:true" value="{{s.degree}}">{{s.degree}}</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="position-relative form-group">
+                                                <div class="input-group input-group-sm">
+                                                    <input type="text" class="form-control" numbers-only ng-model="Edu.tenthRno" placeholder="Roll No" name="tenthRno" id="txt_tenthRno" ng-required="ValCon>= 1" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="position-relative form-group">
+                                                <div class="input-group input-group-sm">
+                                                    <select id="txt_tenthBoard" ng-model="Edu.tenthBoard" name="tenthBoard" class="form-control" ng-required="ValCon>= 1">
+                                                        <option value="">
+                                                            Board
+                                                        </option>
+                                                        <option ng-repeat="b in Board" value="{{b.Board}}">{{b.Board}}</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="position-relative form-group">
+                                                <div class="input-group input-group-sm">
+                                                    <select id="txt_tenthCountry" ng-model="Edu.tenthSchoolCountry" name="tenthSchoolCountry" class="form-control" ng-required="ValCon>= 1" ng-change="tenCountry_Change();">
+                                                        <option value="">
+                                                            School Country
+                                                        </option>
+                                                        <option ng-repeat="x in countrylist|unique:'Country'" value="{{x.Country}}">{{x.Country}}</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="position-relative form-group">
+                                                <div class="input-group input-group-sm">
+                                                    <select id="txt_tenthState" ng-model="Edu.tenthSchoolState" name="tenthSchoolState" class="form-control" ng-required="ValCon>= 1" ng-change="tenState_Change()">
+                                                        <option value="">
+                                                            School State
+                                                        </option>
+                                                        <option ng-repeat="b in statelistTen" value="{{b}}">{{b}}</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="col-md-6">
+                                            <div class="position-relative form-group">
+                                                <div class="input-group input-group-sm">
+                                                    <select id="txt_tenthSchool" ng-model="Edu.tenthSchool" name="tenthSchool" class="form-control" ng-required="ValCon>= 1" ng-change="GettenthCBscList(Edu.tenthSchool,'10')">
+                                                        <option value="">
+                                                            School District
+                                                        </option>
+                                                        <option ng-repeat="b in districtlistTen" value="{{b}}">{{b}}</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="position-relative form-group">
+                                                <div class="input-group input-group-sm">
+                                                    <input type="text" class="form-control" list="cbcs" ng-model="Edu.tenthSchName" placeholder="School Name" name="tenthSchName" id="txt_tenthSchName" ng-required="ValCon>= 1" />
+                                                    <datalist name="cbcs" id="cbcs">
+                                                        <option ng-repeat="x in cbsc10List" value="{{x}}"></option>
+                                                    </datalist>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="position-relative form-group">
+                                                <div class="input-group input-group-sm">
+                                                    <select id="txt_tenthYear" ng-model="Edu.tenthYear" name="tenthYear" ng-change="Edu.tenthYear=='Awaited'?(Edu.tenthMax=Edu.tenthObt=Edu.tenthAgre=''):''" class="form-control" ng-required="ValCon>= 1">
+                                                        <option value="">
+                                                            Passing Year
+                                                        </option>
+                                                        <option value="Awaited">Awaited</option>
+                                                        <option ng-repeat="y in YearList" value="{{y}}">{{y}}</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-1">
+                                            <div class="position-relative form-group">
+                                                <div class="input-group input-group-sm" title="Total Marks">
+                                                    <input type="text" id="txt_tenthMax" class="form-control" numbers-only placeholder="Max" ng-model="Edu.tenthMax" ng-blur="ChangeMarkValue(Edu.tenthMax,Edu.tenthObt,'sec')" name="tenthMax" ng-required="ValCon>= 1 && Edu.tenthYear!='Awaited'" ng-disabled="Edu.tenthYear=='Awaited'" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-1">
+                                            <div class="position-relative form-group">
+                                                <div class="input-group input-group-sm" title="Obtained Marks">
+                                                    <input type="text" id="txt_tenthObt" placeholder="Obt" numbers-only class="form-control" ng-model="Edu.tenthObt" ng-blur="ChangeMarkValue(Edu.tenthMax,Edu.tenthObt,'sec')" name="tenthObt" ng-required="ValCon>= 1 && Edu.tenthYear!='Awaited'" ng-disabled="Edu.tenthYear=='Awaited'" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-1">
+                                            <div class="position-relative form-group">
+                                                <div class="input-group input-group-sm" title="Obtained Percentage">
+                                                    <input type="text" id="txt_tenthAgre" class="form-control" only-digits placeholder="(%)Age" maxlength="6" ng-model="Edu.tenthAgre" name="tenthAgre" ng-required="ValCon>= 1 && Edu.tenthYear!='Awaited'" ng-disabled="Edu.tenthYear=='Awaited'" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="position-relative form-group">
+                                                <div class="input-group input-group-sm">
+                                                    <input type="text" class="form-control" ng-model="Edu.tenthSubjects" placeholder="All Subjects (, Separated)" name="tenthSubjects" id="txt_tenthSubjects" ng-required="ValCon>= 1" />
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="row mb-2">
+                                <div class="col-md-12">
+                                    <div class="ribbon ribbon-bookmark ribbon-info" style="margin-left:-6px">12th (Higher Secondary/Diploma)</div><br />
+                                </div>
+                            </div>
+                            <div class="row pt-4">
+                                <div class="col-md-3">
+                                    <div class="position-relative form-group">
+                                        <div class="input-group input-group-sm">
+                                            <select id="txt_twelveStream" ng-model="Edu.twelveStream" name="twelveStream" class="form-control" ng-required="ValCon >= 2">
+                                                <option value="">Stream</option>
+                                                <option ng-repeat="s in Stream|filter:filterByGenres" value="{{s.degree}}">{{s.degree}}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="position-relative form-group">
+
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" class="form-control" ng-model="Edu.twelveRno" numbers-only placeholder="Roll No" name="twelveRno" id="txt_twelveRno" ng-required="ValCon >= 2" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="position-relative form-group">
+                                        <div class="input-group input-group-sm">
+                                            <select id="txt_twelveBoard" ng-model="Edu.twelveBoard" name="twelveBoard" class="form-control" ng-required="ValCon >= 2">
+                                                <option value="">
+                                                    Board
+                                                </option>
+                                                <option ng-repeat="b in Board" value="{{b.Board}}">{{b.Board}}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="position-relative form-group">
+                                        <div class="input-group input-group-sm">
+                                            <select id="txt_twelveCountry" ng-model="Edu.twelveCountry" name="twelveCountry" class="form-control" ng-required="ValCon>= 2" ng-change="twelveCountry_Change();">
+                                                <option value="">
+                                                    School Country
+                                                </option>
+                                                <option ng-repeat="x in countrylist|unique:'Country'" value="{{x.Country}}">{{x.Country}}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="position-relative form-group">
+                                        <div class="input-group input-group-sm">
+                                            <select id="txt_twelveState" ng-model="Edu.twelveState" name="twelveState" class="form-control" ng-required="ValCon>= 2" ng-change="twelveState_Change()">
+                                                <option value="">
+                                                    School State
+                                                </option>
+                                                <option ng-repeat="b in statelistTwelve" value="{{b}}">{{b}}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="position-relative form-group">
+                                        <div class="input-group input-group-sm">
+                                            <select id="txt_twelveSchool" ng-model="Edu.twelveSchool" name="twelveSchool" class="form-control" ng-required="ValCon >= 2" ng-change="GettenthCBscList(Edu.twelveSchool,'12')">
+                                                <option value="">
+                                                    School District
+                                                </option>
+                                                <option ng-repeat="b in districtlistTwelve" value="{{b}}">{{b}}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="position-relative form-group">
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" class="form-control" list="cbcs12" ng-model="Edu.twelveSchName" placeholder="School Name" name="twelveSchName" id="txt_twelveSchName" ng-required="ValCon >= 2" />
+                                            <datalist name="cbcs12" id="cbcs12">
+                                                <option ng-repeat="x in cbsc12List" value="{{x}}"></option>
+                                            </datalist>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="position-relative form-group">
+                                        <div class="input-group input-group-sm">
+                                            <select id="txt_twelveYear" ng-model="Edu.twelveYear" name="twelveYear" ng-change="Edu.twelveYear=='Awaited'?(Edu.twelveMax=Edu.twelveObt=Edu.twelveAgre=Edu.Physics=Edu.Chemistry=Edu.Math=Edu.English=Edu.Other=Edu.PCM=Edu.OverAll=''):''" class="form-control" ng-required="ValCon >= 2">
+                                                <option value="">
+                                                    Passing Year
+                                                </option>
+                                                <option value="Awaited">Awaited</option>
+                                                <option ng-repeat="y in YearList" value="{{y}}">{{y}}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-1">
+                                    <div class="position-relative form-group">
+                                        <div class="input-group input-group-sm" title="Total Marks">
+                                            <input type="text" id="txt_twelveMax" class="form-control" numbers-only placeholder="Max" ng-blur="ChangeMarkValue(Edu.twelveMax,Edu.twelveObt,'twelve')" ng-model="Edu.twelveMax" name="twelveMax" ng-required="ValCon >= 2 && Edu.twelveYear!='Awaited'" ng-disabled="Edu.twelveYear=='Awaited'" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-1">
+                                    <div class="position-relative form-group">
+                                        <div class="input-group input-group-sm" title="Obtained Marks">
+                                            <input type="text" id="txt_twelveObt" placeholder="Obt" numbers-only class="form-control" ng-blur="ChangeMarkValue(Edu.twelveMax,Edu.twelveObt,'twelve')" ng-model="Edu.twelveObt" name="twelveObt" ng-required="ValCon>=2 && Edu.twelveYear!='Awaited'" ng-disabled="Edu.twelveYear=='Awaited'" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-1">
+                                    <div class="position-relative form-group">
+                                        <div class="input-group input-group-sm" title="Total Percentage">
+                                            <input type="text" id="txt_twelveAgre" class="form-control" only-digits placeholder="%Age" maxlength="6" ng-model="Edu.twelveAgre" ng-change="Edu.OverAll=Edu.twelveAgre" name="twelveAgre" ng-required="ValCon >= 2 && Edu.twelveYear!='Awaited'" ng-disabled="Edu.twelveYear=='Awaited'" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="position-relative form-group">
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" class="form-control" ng-model="Edu.twelveSubjects" placeholder="All Subjects (, Separated)" name="twelveSubjects" id="txt_twelveSubjects" ng-required="ValCon >= 2" />
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="row mt-2" ng-show="(SubCode<2000 || SubCode==4400) && lpersonal[0].Semester=='I'">
+                                <div class="col-md-12 bg-info text-white p-2">
+                                    <div class="text-center"> For B.Tech Exam (10+2 Subject Wise %Age)</div>
+                                </div>
+
+                                <div class="col-md-12 m-2">
+                                    <div class="row">
+                                        <div class="col-md-8">
+                                            <div class="row">
+                                                <div class="col-md-2">
+                                                    <div class="position-relative form-group">
+                                                        <div class="input-group input-group-sm">
+                                                            <input type="text" id="txt_Physics" class="form-control" placeholder="Physics" only-digits ng-model="Edu.Physics" maxlength="6" name="Physics" ng-change="ChangePCM()" ng-disabled="Edu.twelveYear=='Awaited'" ng-required="(SubCode<2000 || SubCode==4400) && lpersonal[0].Semester=='I' && Edu.twelveYear!='Awaited'" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-2">
+                                                    <div class="position-relative form-group">
+                                                        <div class="input-group input-group-sm">
+                                                            <input type="text" id="txt_Chemistry" class="form-control" placeholder="Chemistry" only-digits ng-model="Edu.Chemistry" maxlength="6" ng-change="ChangePCM()" name="Chemistry" ng-disabled="Edu.twelveYear=='Awaited'" ng-required="(SubCode<2000 || SubCode==4400) && lpersonal[0].Semester=='I' && Edu.twelveYear!='Awaited'" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-2">
+                                                    <div class="position-relative form-group">
+                                                        <div class="input-group input-group-sm">
+                                                            <input type="text" id="txt_Math" class="form-control" placeholder="Math" only-digits ng-model="Edu.Math" name="Math" maxlength="6" ng-change="ChangePCM()" ng-disabled="Edu.twelveYear=='Awaited'" ng-required="(SubCode<2000 || SubCode==4400) && lpersonal[0].Semester=='I' && Edu.twelveYear!='Awaited'" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-2">
+                                                    <div class="position-relative form-group">
+                                                        <div class="input-group input-group-sm">
+                                                            <input type="text" id="txt_English" class="form-control" placeholder="English" only-digits ng-model="Edu.English" maxlength="6" name="English" ng-disabled="Edu.twelveYear=='Awaited'" ng-required="SubCode<2000 && lpersonal[0].Semester=='I' && Edu.twelveYear!='Awaited'" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-2">
+                                                    <div class="position-relative form-group">
+                                                        <div class="input-group input-group-sm">
+                                                            <input type="text" id="txt_Other" class="form-control" placeholder="Other" only-digits ng-model="Edu.Other" maxlength="6" name="Other" ng-disabled="Edu.twelveYear=='Awaited'" ng-required="SubCode<2000 && lpersonal[0].Semester=='I' && Edu.twelveYear!='Awaited'" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="position-relative form-group">
+                                                        <div class="input-group input-group-sm" title="(Physics+Chemistry+Math)/3">
+                                                            <input type="text" id="txt_PCM" class="form-control" placeholder="PCM %Age" maxlength="6" only-digits ng-model="Edu.PCM" ng-disabled="Edu.twelveYear=='Awaited'" name="PCM" @*ng-required="SubCode='1500'"*@ />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="position-relative form-group">
+                                                        <div class="input-group input-group-sm" title="Overall Percentage">
+                                                            <input type="text" id="txt_OverAll" class="form-control" placeholder="OverAll" only-digits ng-model="Edu.OverAll" ng-disabled="true" maxlength="6" name="OverAll" @*ng-required="SubCode<2000 && lpersonal[0].Semester=='I'"*@ />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row mb-2" ng-show="ValCon>=3">
+                                <div class="col-md-12">
+                                    <div class="ribbon ribbon-bookmark ribbon-info" style="margin-left:-6px">Under Graduate</div><br />
+                                </div>
+                            </div>
+                            <div class="row pt-4" ng-show="ValCon>=3">
+                                <div class="col-md-3">
+                                    <div class="position-relative form-group">
+                                        <div class="input-group input-group-sm">
+                                            <select id="txt_UGStream" ng-model="Edu.UGStream" name="UGStream" class="form-control" ng-required="ValCon>=3">
+                                                <option value="">Degree</option>
+                                                <option ng-repeat="s in Stream|filter:{qualification_order:'UG - Under Graduate'}:true" value="{{s.degree}}">{{s.degree}}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="position-relative form-group">
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" class="form-control" ng-model="Edu.UGRno" numbers-only placeholder="Roll No" name="UGRno" id="txt_UGRno" ng-required="ValCon>=3" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="position-relative form-group">
+                                        <div class="input-group input-group-sm">
+                                            <select id="txt_UGBoard" ng-model="Edu.UGBoard" name="UGBoard" class="form-control" ng-required="ValCon>=3">
+                                                <option value="">
+                                                    University
+                                                </option>
+                                                <option ng-repeat="b in University" value="{{b.Board}}">{{b.Board}}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="position-relative form-group">
+                                        <div class="input-group input-group-sm">
+                                            <select id="txt_UGCountry" ng-model="Edu.UGCountry" name="UGCountry" class="form-control" ng-required="ValCon>= 3" ng-change="UGCountry_Change();">
+                                                <option value="">
+                                                    College Country
+                                                </option>
+                                                <option ng-repeat="x in countrylist|unique:'Country'" value="{{x.Country}}">{{x.Country}}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="position-relative form-group">
+                                        <div class="input-group input-group-sm">
+                                            <select id="txt_UGState" ng-model="Edu.UGState" name="UGState" class="form-control" ng-required="ValCon>= 3" ng-change="UGState_Change()">
+                                                <option value="">
+                                                    College State
+                                                </option>
+                                                <option ng-repeat="b in statelistUG" value="{{b}}">{{b}}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="position-relative form-group">
+                                        <div class="input-group input-group-sm">
+                                            <select id="txt_UGSchool" ng-model="Edu.UGSchool" name="UGSchool" class="form-control" ng-required="ValCon>=3">
+                                                <option value="">
+                                                    College District
+                                                </option>
+                                                <option ng-repeat="b in districtlistUG" value="{{b}}">{{b}}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="position-relative form-group">
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" class="form-control" ng-model="Edu.UGSchName" placeholder="College Name" name="UGSchName" id="txt_UGSchName" ng-required="ValCon>=3" />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="position-relative form-group">
+                                        <div class="input-group input-group-sm">
+                                            <select id="txt_UGYear" ng-model="Edu.UGYear" name="UGYear" ng-change="Edu.UGYear=='Awaited'?(Edu.UGMax=Edu.UGObt=Edu.UGAgre=''):''" class="form-control" ng-required="ValCon>=3">
+                                                <option value="">
+                                                    Passing Year
+                                                </option>
+                                                <option value="Awaited">Awaited</option>
+                                                <option ng-repeat="y in YearList" value="{{y}}">{{y}}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-1">
+                                    <div class="position-relative form-group">
+                                        <div class="input-group input-group-sm" title="Total Marks">
+                                            <input type="text" id="txt_UGMax" class="form-control" placeholder="Max" numbers_only ng-blur="ChangeMarkValue(Edu.UGMax,Edu.UGObt,'UG')" ng-model="Edu.UGMax" name="UGMax" ng-required="ValCon>=3 && Edu.UGYear!='Awaited'" ng-disabled="Edu.UGYear=='Awaited'" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-1">
+                                    <div class="position-relative form-group">
+                                        <div class="input-group input-group-sm" title="Obtained Marks">
+                                            <input type="text" id="txt_UGObt" placeholder="Obt" class="form-control" numbers_only ng-model="Edu.UGObt" ng-blur="ChangeMarkValue(Edu.UGMax,Edu.UGObt,'UG')" name="UGObt" ng-required="ValCon>=3 && Edu.UGYear!='Awaited'" ng-disabled="Edu.UGYear=='Awaited'" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-1">
+                                    <div class="position-relative form-group">
+                                        <div class="input-group input-group-sm" title="Total Percentage">
+                                            <input type="text" id="txt_UGAgre" class="form-control" placeholder="%Age" maxlength="6" only-digits ng-model="Edu.UGAgre" name="UGAgre" ng-required="ValCon>=3 && Edu.UGYear!='Awaited'" ng-disabled="Edu.UGYear=='Awaited'" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="position-relative form-group">
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" class="form-control" ng-model="Edu.UGSubjects" placeholder="All Subjects (, Separated)" name="UGSubjects" id="txt_UGSubjects" ng-required="ValCon>=3" />
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="row mb-2" ng-show="ValCon>=4">
+                                <div class="col-md-12">
+                                    <div class="ribbon ribbon-bookmark ribbon-info" style="margin-left:-6px">Post Graduate</div><br />
+                                </div>
+                            </div>
+                            <div class="row pt-4" ng-show="ValCon>=4">
+                                <div class="col-md-3">
+                                    <div class="position-relative form-group">
+                                        <div class="input-group input-group-sm">
+                                            <select id="txt_PGStream" ng-model="Edu.PGStream" name="PGStream" class="form-control" ng-required="ValCon>=4">
+                                                <option value="">Degree</option>
+                                                <option ng-repeat="s in Stream|filter:{qualification_order:'PG - Post Graduate'}:true" value="{{s.degree}}">{{s.degree}}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="position-relative form-group">
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" class="form-control" ng-model="Edu.PGRno" placeholder="Roll No" name="PGRno" id="txt_PGRno" ng-required="ValCon>=4" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="position-relative form-group">
+                                        <div class="input-group input-group-sm">
+                                            <select id="txt_PGBoard" ng-model="Edu.PGBoard" name="PGBoard" class="form-control" ng-required="ValCon>=4">
+                                                <option value="">
+                                                    University
+                                                </option>
+                                                <option ng-repeat="b in University" value="{{b.Board}}">{{b.Board}}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="position-relative form-group">
+                                        <div class="input-group input-group-sm">
+                                            <select id="txt_PGCountry" ng-model="Edu.PGCountry" name="PGCountry" class="form-control" ng-required="ValCon>= 4" ng-change="PGCountry_Change();">
+                                                <option value="">
+                                                    Post Graduate Country
+                                                </option>
+                                                <option ng-repeat="x in countrylist|unique:'Country'" value="{{x.Country}}">{{x.Country}}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="position-relative form-group">
+                                        <div class="input-group input-group-sm">
+                                            <select id="txt_PGState" ng-model="Edu.PGState" name="PGState" class="form-control" ng-required="ValCon>= 4" ng-change="PGState_Change()">
+                                                <option value="">
+                                                    Post Graduate State
+                                                </option>
+                                                <option ng-repeat="b in statelistPG" value="{{b}}">{{b}}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="position-relative form-group">
+                                        <div class="input-group input-group-sm">
+                                            <select id="txt_PGSchool" ng-model="Edu.PGSchool" name="PGSchool" class="form-control" ng-required="ValCon>=4">
+                                                <option value="">
+                                                    College/University District
+                                                </option>
+                                                <option ng-repeat="b in districtlistPG" value="{{b}}">{{b}}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="position-relative form-group">
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" class="form-control" ng-model="Edu.PGSchName" placeholder="College/University Name" name="PGSchName" id="txt_PGSchName" ng-required="ValCon>=4" />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="position-relative form-group">
+                                        <div class="input-group input-group-sm">
+                                            <select id="txt_PGYear" ng-model="Edu.PGYear" name="PGYear" ng-change="Edu.PGYear=='Awaited'?(Edu.PGMax=Edu.PGObt=Edu.PGAgre=''):''" class="form-control" ng-required="ValCon>=4">
+                                                <option value="">
+                                                    Passing Year
+                                                </option>
+                                                <option value="Awaited">Awaited</option>
+                                                <option ng-repeat="y in YearList" value="{{y}}">{{y}}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-1">
+                                    <div class="position-relative form-group">
+                                        <div class="input-group input-group-sm" title="Total Marks">
+                                            <input type="text" id="txt_PGMax" class="form-control" numbers-only ng-blur="ChangeMarkValue(Edu.PGMax,Edu.PGObt,'PG')" placeholder="Max" ng-model="Edu.PGMax" name="PGMax" ng-required="ValCon>=4 && Edu.PGYear!='Awaited'" ng-disabled="Edu.PGYear=='Awaited'" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-1">
+                                    <div class="position-relative form-group">
+                                        <div class="input-group input-group-sm" title="Obtained Marks">
+                                            <input type="text" id="txt_PGObt" placeholder="Obt" numbers-only class="form-control" ng-blur="ChangeMarkValue(Edu.PGMax,Edu.PGObt,'PG')" ng-model="Edu.PGObt" name="PGObt" ng-required="ValCon>=4 && Edu.PGYear!='Awaited'" ng-disabled="Edu.PGYear=='Awaited'" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-1">
+                                    <div class="position-relative form-group">
+                                        <div class="input-group input-group-sm" title="Total Percentage">
+                                            <input type="text" id="txt_PGAgre" class="form-control" placeholder="%Age" only-digits ng-model="Edu.PGAgre" maxlength="6" name="PGAgre" ng-required="ValCon>=4 && Edu.PGYear!='Awaited'" ng-disabled="Edu.PGYear=='Awaited'" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="position-relative form-group">
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" class="form-control" ng-model="Edu.PGSubjects" placeholder="All Subjects (, Separated)" name="PGSubjects" id="txt_PGSubjects" ng-required="ValCon>=4" />
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div ng-show="ValCon>=3">
+                                <div class="row">
+                                    <div class="col-md-12 bg-info text-white p-2">
+                                        <div class="text-center">
+                                            Year / Semester / Trimester Wise Graduation Details
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="row mt-2 mb-2">
+                                            <div class="col-md-5">
+                                                <div class="input-group input-group-sm">
+                                                    <select ng-model="semType" id="semType" class="form-control">
+                                                        <option value="">Type</option>
+                                                        <option value="Year">Year</option>
+                                                        <option value="Semester">Semester</option>
+                                                        <option value="Trimester">Trimester</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-2 text-bold text-center">-</div>
+                                            <div class="col-md-5">
+                                                <div class="input-group input-group-sm">
+                                                    <select ng-model="noSem" id="noSem" class="form-control" ng-change="noSem_Change()">
+                                                        <option value="">No Of {{semType}}</option>
+                                                        <option value="1">1</option>
+                                                        <option value="2">2</option>
+                                                        <option value="3">3</option>
+                                                        <option value="4">4</option>
+                                                        <option value="5">5</option>
+                                                        <option value="6">6</option>
+                                                        <option value="7">7</option>
+                                                        <option value="8">8</option>
+                                                        <option value="9">9</option>
+                                                        <option value="10">10</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row" ng-show="selList.length>0">
+                                    <div class="col-md-12">
+                                        <table class="table table-bordered table-responsive-sm" style="width:100%">
+                                            <tr class="bg-malibu-beach text-white text-center">
+                                                <th style="width:30px"></th>
+                                                <th style="width:100px">Category</th>
+                                                <th>{{z.Category}}</th>
+                                                <th style="width:100px">Max.Marks</th>
+                                                <th style="width:100px">Obt.Marks</th>
+                                            </tr>
+                                            <tr ng-repeat="z in selList">
+                                                <td align="center">{{$index+1}}</td>
+                                                <td>{{semType}}</td>
+                                                <td>{{z.Sem}}</td>
+                                                <td align="center">
+                                                    <div class="input-group input-group-sm"><input type="text" class="form-control" ng-model="z.Max" placeholder="{{semType}}-{{z.Sem}}" only-digits /></div>
+                                                </td>
+                                                <td align="center">
+                                                    <div class="input-group input-group-sm"><input type="text" class="form-control" ng-model="z.Obt" only-digits /></div>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-12 bg-info text-white p-2">
+                                    <div class="text-center"> Competitive Exam Details (Have You Appeared Any Competitive Exam ?)</div>
+                                </div>
+                                <div class="col-md-12 mt-2">
+                                    <div class="row">
+                                        <div class="col-md-2 mt-2">Exam Details :</div>
+                                        <div class="col-md-10">
+                                            <div class="wrapper1">
+                                                <div class="selected-items-box">
+                                                    --- Select ---
+                                                    <span class="dropdown-icon"></span>
+                                                </div>
+                                                <div class="list">
+                                                    <ul class="items-list">
+                                                        <li>
+                                                            <div class="input-group input-group-sm"><input type="text" ng-model="search" placeholder="Search Competitive Exam" class="form-control input-sm" /></div>
+                                                        </li>
+                                                        <li ng-repeat="job in CompExam|filter:search">
+                                                            <input type="checkbox" ng-model="job.selected" />
+                                                            <span>{{job.ComPExamTxt}}</span>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row" ng-show="(CompExam|filter:{selected:true}).length>0">
+                                        <table class="mb-0 table table-borderless">
+                                            <thead>
+                                                <tr>
+                                                    <th>#</th>
+                                                    <th>Category</th>
+                                                    <th>Exam Name</th>
+                                                    <th>Year</th>
+                                                    <th>Rank</th>
+                                                    <th>Supporting Document</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr ng-repeat="job in CompExam |filter:getSelectedItems">
+                                                    <th scope="row">{{$index+1}}</th>
+                                                    <td>{{job.ComPExamTxt.split(':')[0]}}</td>
+                                                    <td>{{job.ComPExamTxt.split(':')[1]}}</td>
+                                                    <td>
+                                                        <div class="input-group input-group-sm">
+                                                            <select id="txt_ExamYear{{$index}}" ng-model="job.ExamYear" name="ExamYear" class="form-control">
+                                                                <option value="">
+                                                                    Year
+                                                                </option>
+                                                                <option ng-repeat="y in YearList" value="{{y}}">{{y}}</option>
+                                                            </select>
+                                                        </div>
+                                                    </td>
+                                                    <td><div class="input-group input-group-sm"><input type="text" id="txt_ExamRank{{$index}}" ng-model="job.ExamRank" class="form-control" /></div></td>
+                                                    <td>
+
+                                                        <div style="display:flex" ng-show="job.UpDoc==0">
+                                                            <input type="file" accept="application/pdf" onchange="ValidateSize(this)" id="eFile{{$index}}" />
+                                                            <span class="badge bg-info" style="cursor:pointer" ng-click="EntranceDocUpload($index,job.ComPExamTxt.split(':')[1],job.ComPExamVal)">Upload</span>
+                                                        </div>
+                                                        <a ng-show="job.UpDoc==1" target="_blank" href="{{job.Url}}" style="cursor:pointer"><u>Download</u></a>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+
+                                    </div>
+
+                                </div>
+                            </div>
+                            <hr />
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <button class="btn sw-btn-prev btn-success btn-sm btn-wide pull-left" type="button"><i class="fa fa-backward"></i> Previous</button>
+                                    <button class="btn btn-hover-shine btn-success btn-sm btn-wide pull-right" type="submit">
+                                        <i class="fa fa-forward"></i> Save & Next
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div id="step-4" class="tab-pane" role="tabpanel" aria-labelledby="step-4">
+                <div class="main-card mb-1 card">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-12">
+
+
+                                <table class="table table-bordered table-responsive-sm" style="width:100%">
+                                    <tr class="bg-malibu-beach text-white text-center">
+                                        <th style="width:20px">SNo</th>
+                                        <th>Document Type</th>
+                                        <th style="width:110px">Doc.Category</th>
+                                        <th style="width:150px">Download/Upload</th>
+                                        <th style="width:90px">Approved</th>
+                                        <th style="width:110px">Status</th>
+                                        <th style="width:30px"><i class="fa fa-trash"></i></th>
+                                    </tr>
+                                    <tr ng-repeat="x in docList" ng-class="{'blink':getHighlight(x.DOCNAME)!=0, 'bacRequiredAndPending':x.IsRequiredForDetails==true && x.STATUS=='Pending' }">
+                                        <td align="center">{{$index+1}}</td>
+                                        <td>{{x.DOCNAME}}</td>
+                                        <td align="center">
+                                            <div class="input-group input-group-sm" ng-show="x.ID=='-1'">
+                                                <select id="type_{{$index}}">
+                                                    <option value=""></option>
+                                                    <option value="Photo State" ng-disabled="x.NoOption==1">Photo State</option>
+                                                    <option value="Internet Copy" ng-disabled="x.NoOption==1">Internet Copy</option>
+                                                    <option value="Original">Original</option>
+                                                </select>
+                                            </div>
+                                            <span ng-show="x.ID!='-1'" ng-class="{'text-danger':x.DOC!='Original','text-success':x.DOC=='Original'}">{{x.DOC}}</span>
+                                        </td>
+                                        <td>
+                                            <div class="row" ng-show="x.ID=='-1'">
+                                                <div class="col-md-8">
+                                                    <input ng-if="x.DOCTYPE!='PHOTO'" id="file_{{$index}}" type="file" accept="application/pdf" onchange="ValidateSize(this,'Other');" />
+                                                    <input ng-if="x.DOCTYPE=='PHOTO'" id="file_{{$index}}" type="file" accept=".jpg" onchange="ValidateSize(this,'PHOTO');" />
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <a class="badge bg-info text-white text-capitalize" style="cursor:pointer" ng-click="FileUploadToServer($index,x.DOCTYPE,x.DOCNAME,'original')" value="Upload">Upload</a>
+                                                </div>
+                                            </div>
+                                            <span ng-show="x.ID!='-1'" class="text-primary" style="cursor:pointer" ng-click="openP(x.DOCTYPE)"><u>Download </u> ({{x.UPLOADON}})</span>
+                                        </td>
+                                        <td align="center">{{x.APPON}}</td>
+                                        <td align="center"><span class="badge text-white text-capitalize" style="min-width:63px" ng-class="{'bg-warning':x.STATUS=='Not Approved','bg-success':x.STATUS=='Approved','bg-danger':x.STATUS=='Rejected','bg-primary':x.STATUS=='Pending','bg-info':x.STATUS=='Passed'}">{{x.STATUS}}</span></td>
+                                        <td align="center">
+                                            <i ng-show="x.STATUS=='Not Approved' && x.TYPE.split('#')[1]=='0'" class="fa fa-trash text-bold text-danger" style="cursor:pointer" ng-click="deleteDoc(x.DOCNAME,x.DOCTYPE,x.ID)"></i>
+                                        </td>
+                                    </tr>
+                                </table>
+                                <br />
+                                <center class="text-info text-bold">
+                                    Required Re-Upload {{docListRe.length>1?'Documents':'Document'}}  List (Previous Type : Internet Copy/Photo State)
+                                </center>
+                                <table class="table table-bordered table-responsive-sm" style="width:100%">
+                                    <tr class="bg-malibu-beach text-white text-center">
+                                        <th style="width:20px">SNo</th>
+                                        <th>Document Type</th>
+                                        <th style="width:110px">Prev.Category</th>
+                                        <th style="width:110px">Doc.Category</th>
+                                        <th style="width:150px">Download/Upload</th>
+                                        <th style="width:90px">Approved</th>
+                                        <th style="width:110px">Status</th>
+                                    </tr>
+                                    <tr ng-repeat="x in docListRe">
+                                        <td align="center">{{$index+1}}</td>
+                                        <td>{{x.DOCNAME}}</td>
+                                        <td align="center" class="text-danger">{{x.DOC}}</td>
+                                        <td align="center">
+                                            <div class="input-group input-group-sm" ng-show="x.ID=='-1'">
+                                                <select id="type1_{{$index}}" ng-disabled="true">
+                                                    <option value="Original" ng-selected="true">Original</option>
+                                                </select>
+                                            </div>
+                                            <span ng-show="x.ID!='-1'">{{x.DOC}}</span>
+                                        </td>
+                                        <td>
+                                            <div class="row" ng-show="x.ID=='-1'">
+                                                <div class="col-md-8">
+                                                    <input ng-if="x.DOCTYPE!='PHOTO'" id="file1_{{$index}}" type="file" accept="application/pdf" onchange="ValidateSize(this,'Other');" />
+                                                    <input ng-if="x.DOCTYPE=='PHOTO'" id="file1_{{$index}}" type="file" accept=".jpg" onchange="ValidateSize(this,'PHOTO');" />
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <a class="badge bg-info text-white text-capitalize" style="cursor:pointer" ng-click="FileUploadToServerReUload($index,x.DOCTYPE,x.DOCNAME,'re-upload')" value="Upload">Upload</a>
+                                                </div>
+                                            </div>
+                                            <span ng-show="x.ID!='-1'" class="text-primary" style="cursor:pointer" ng-click="openP(x.DOCTYPE)"><u>Download </u> ({{x.UPLOADON}})</span>
+                                        </td>
+                                        <td align="center">{{x.APPON}}</td>
+                                        <td align="center"><span class="badge text-white text-capitalize" style="min-width:63px" ng-class="{'bg-warning':x.STATUS=='Not Approved','bg-success':x.STATUS=='Approved','bg-danger':x.STATUS=='Rejected','bg-primary':x.STATUS=='Pending','bg-info':x.STATUS=='Passed'}">{{x.STATUS}}</span></td>
+                                    </tr>
+                                </table>
+                                <br />
+                                <center class="text-danger text-bold">
+                                    Rejected Document List
+                                </center>
+                                <table class="table table-bordered table-responsive-sm" style="width:100%">
+
+                                    <tr class="bg-malibu-beach text-white text-center">
+                                        <th style="width:30px">SNo</th>
+                                        <th>Document Type</th>
+                                        <th style="width:135px">Uploaded On</th>
+                                        <th style="width:135px">Rejected On</th>
+                                        <th>Reason</th>
+                                    </tr>
+
+                                    <tr ng-repeat="x in docRej">
+                                        <td align="center">{{$index+1}}</td>
+                                        <td>{{x.Name}}</td>
+                                        <td align="center">{{x.Uon}}</td>
+                                        <td align="center">{{x.Ron}}</td>
+                                        <td>{{x.Comment}}</td>
+                                    </tr>
+                                    <tr ng-show="docRej.length==0">
+                                        <td colspan="5">
+                                            <div class="alert alert-danger">Sorry !! No Record Found ...</div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                        <input type="text" id="rno" value="@Session["Student_RNO"].ToString().Replace("-","_")" style="display:none" />
+                        <input type="text" id="refno" value="@Session["Doc_ID"].ToString()" style="display:none" />
+                        <hr />
+                        <div class="row">
+                            <div class="col-md-12">
+                                <button class="btn sw-btn-prev btn-success btn-sm btn-wide pull-left" type="button"><i class="fa fa-backward"></i> Previous</button>
+                                <input type="button" class="btn btn-hover-shine btn-success btn-sm btn-wide pull-right" ng-click="FinalSubmitAndCheckDocs()" value="Save & Next">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="toolbar toolbar-bottom hide" role="toolbar" style="text-align: right;">
+            <button class="btn sw-btn-prev" type="button" id="prev">Previous</button>
+            <button class="btn sw-btn-next" type="button" id="next">Next</button>
+        </div>
+    </div>
+    <div class="loading" id="loading" ng-show="isLoading" style="z-index: 9999999"></div>
+</div>
+
+<script>
+    app.filter('unique', function ()
+    {
+        return function (items, filterOn)
+        {
+            if (filterOn === false)
+            {
+                return items;
+            }
+            if ((filterOn || angular.isUndefined(filterOn)) && angular.isArray(items))
+            {
+                var hashCheck = {}, newItems = [];
+
+                var extractValueToCompare = function (item)
+                {
+                    if (angular.isObject(item) && angular.isString(filterOn))
+                    {
+                        return item[filterOn];
+                    } else
+                    {
+                        return item;
+                    }
+                };
+
+                angular.forEach(items, function (item)
+                {
+                    var valueToCheck, isDuplicate = false;
+
+                    for (var i = 0; i < newItems.length; i++)
+                    {
+                        if (angular.equals(extractValueToCompare(newItems[i]), extractValueToCompare(item)))
+                        {
+                            isDuplicate = true;
+                            break;
+                        }
+                    }
+                    if (!isDuplicate)
+                    {
+                        newItems.push(item);
+                    }
+                });
+                items = newItems;
+            }
+            return items;
+        };
+    });
+    app.directive('numbersOnly', function ()
+    {
+        return {
+            require: 'ngModel',
+            link: function (scope, element, attr, ngModelCtrl)
+            {
+                function fromUser(text)
+                {
+                    if (text)
+                    {
+                        var transformedInput = text.replace(/[^0-9]/g, '');
+
+                        if (transformedInput !== text)
+                        {
+                            ngModelCtrl.$setViewValue(transformedInput);
+                            ngModelCtrl.$render();
+                        }
+                        return transformedInput;
+                    }
+                    return '';
+                }
+                ngModelCtrl.$parsers.push(fromUser);
+            }
+        };
+    });
+    app.directive('onlyDigits', function ()
+    {
+        return {
+            restrict: 'A',
+            require: '?ngModel',
+            link: function (scope, element, attr, ctrl)
+            {
+                function inputValue(val)
+                {
+                    if (val)
+                    {
+                        var digits = val.replace(/[^0-9\.\s]/g, '');
+                        digits = digits.replace(' ','');
+                        if (digits !== val)
+                        {
+                            ctrl.$setViewValue(digits);
+                            ctrl.$render();
+                        }
+                        return parseFloat(digits);
+                    }
+                    return '';
+                }
+                ctrl.$parsers.push(inputValue);
+            }
+        };
+    });
+    app.directive('number', function ()
+    {
+        return {
+            require: 'ngModel',
+            restrict: 'A',
+            link: function (scope, element, attrs, ctrl)
+            {
+                ctrl.$parsers.push(function (input)
+                {
+                    if (input == undefined) return ''
+                    var inputNumber = input.toString().replace(/[^0-9]/g, '');
+                    if (inputNumber != input)
+                    {
+                        ctrl.$setViewValue(inputNumber);
+                        ctrl.$render();
+                    }
+                    return inputNumber;
+                });
+            }
+        };
+    });
+    app.directive('numericonly', function () {
+        return {
+            require: 'ngModel',
+            link: function (scope, element, attr, ngModelCtrl) {
+                function fromUser(text) {
+                    var transformedInput = text.replace(/[^0-9]/g, '');
+                    if (transformedInput !== text) {
+                        ngModelCtrl.$setViewValue(transformedInput);
+                        ngModelCtrl.$render();
+                    }
+                    return transformedInput;
+                }
+                ngModelCtrl.$parsers.push(fromUser);
+            }
+        };
+    });
+
+    app.directive("panRegex", function () {
+        var regexp;
+        return {
+            restrict: "A",
+            link: function (scope, elem, attrs) {
+                //regexp = /^([a-zA-Z]){5}([0-9]){4}([a-zA-Z]){1}$/;
+                regexp = /^([a-zA-Z]([a-zA-Z]([a-zA-Z]([a-zA-Z]([a-zA-Z]([0-9]([0-9]([0-9]([0-9]([a-zA-Z])?)?)?)?)?)?)?)?)?)$/;
+                var char;
+                elem.bind("keypress", function (event) {
+                    char = String.fromCharCode(event.which)
+                    if (!regexp.test(elem.val() + char)) {
+                        document.getElementById('panMsg').style.display = 'block';
+                        event.preventDefault();
+                    } else {
+                        document.getElementById('panMsg').style.display = 'none';
+                    }
+                })
+            }
+        }
+
+    });
+    app.controller("step2", function ($scope, myService, $timeout)
+    {
+
+        $scope.ShowFirstBtn = false;
+        $scope.ShowOTP = false;
+        $scope.ShowOTPSend = true;
+
+        $scope.isOTPRequiredServer = true;
+        $scope.isOTPRequiredEmailServer = true;
+
+
+        $scope.ContactOTPValidated = false;
+        $scope.EmailOTPValidated = false;
+
+        $scope.lpersonal = [];
+        $scope.dd = {};
+        $scope.rr = {};
+        $scope.countrylist = [];
+        $scope.isEmp = "No";
+        $scope.isValidationDoneEmail ="NO";
+        $scope.isValidationDoneMob ="NO";
+        //Personal Details
+        {
+            $scope.loadPersonal = function ()
+            {
+                $('#load').show(); var User = "";
+                var Path2 = "/NewAdmission/GetPersonalEducation";
+                var getData2 = myService.UserLogin(User, Path2);
+                getData2.then(function (d)
+                {
+                    if (d.data.msg == "out")
+                    {
+                        window.location = "/Main/Index";
+                    }
+                    $scope.isValidationDoneEmail = d.data.isValidationDoneEmail;
+                    $scope.isValidationDoneMob = d.data.isValidationDoneMob;
+
+                
+
+                    if ($scope.isValidationDoneEmail == 'YES') {
+                        $scope.EmailOTPValidated = true;
+                        $scope.ShowOTPSendEmail = false;
+                        $scope.isOTPRequiredEmailServer = false;
+                    }
+                    if ($scope.isValidationDoneMob=='YES') {
+                        $scope.ContactOTPValidated = true;
+                        $scope.ShowOTPSend = false;
+                        $scope.isOTPRequiredServer = false;
+                    }
+
+
+                    $scope.lpersonal = d.data.list;
+                    $scope.countrylist = d.data.clist;
+                    $scope.isEmp = d.data.isEmp;
+                    //$scope.isOTPRequiredServer = d.data.isOTPRequired;
+
+                    $scope.dd.firstName = $scope.lpersonal[0].FirstName;
+                    $scope.dd.middleName = $scope.lpersonal[0].MiddleName;
+                    $scope.dd.lastName = $scope.lpersonal[0].LastName;
+
+                    var ff = $scope.lpersonal[0].DOB.split('/');
+                    $scope.dd.dob = new Date(ff[2] + "-" + ff[0] + "-" + ff[1]);
+                    // $scope.dd.dob = $scope.lpersonal[0].DOB;
+                    $scope.dd.ABCID = d.data.ABCID;
+                    $scope.dd.gender = $scope.lpersonal[0].Gender;
+                    $scope.dd.mobs = $scope.lpersonal[0].SMobile;
+                    $scope.dd.email = $scope.lpersonal[0].SEmail;
+                    $scope.dd.category = $scope.lpersonal[0].Category;
+                    $scope.dd.subCat = $scope.lpersonal[0].SubCategory;
+                    $scope.dd.blood = $scope.lpersonal[0].Blood;//
+                    $scope.dd.religion = $scope.lpersonal[0].Religion;//
+                    $scope.dd.adhar = $scope.lpersonal[0].Adhar;//
+                    $scope.dd.fname = $scope.lpersonal[0].FName;
+                    $scope.dd.foccupation = $scope.lpersonal[0].Foccupation;//
+                    $scope.dd.fqualification = $scope.lpersonal[0].Fqualification;//
+                    $scope.dd.femail = $scope.lpersonal[0].FEmail;//
+                    $scope.dd.fmob = $scope.lpersonal[0].FMobile;
+                    $scope.dd.mname = $scope.lpersonal[0].MName;//
+                    $scope.dd.moccupation = $scope.lpersonal[0].Moccupation;//
+                    $scope.dd.mqualification = $scope.lpersonal[0].Mqualification;//
+                    $scope.dd.memail = $scope.lpersonal[0].MEmail;//
+                    $scope.dd.mmob = $scope.lpersonal[0].MMobile;//
+                    $scope.dd.income = $scope.lpersonal[0].Income;//
+                    $scope.dd.pan = $scope.lpersonal[0].Pan;//
+
+                    $scope.dd.mdept = $scope.lpersonal[0].Mother_Department;
+                    $scope.dd.mdesg = $scope.lpersonal[0].Mother_Designation;
+                    $scope.dd.fdept = $scope.lpersonal[0].Father_Department;
+                    $scope.dd.fdesg = $scope.lpersonal[0].Father_Designation;
+
+                    //Residential
+                    $scope.rr.corCountry = $scope.lpersonal[0].Country;
+                    $scope.rr.corState = $scope.lpersonal[0].State;
+                    $scope.rr.corDist = $scope.lpersonal[0].District;
+                    $scope.rr.corAddres = $scope.lpersonal[0].Address1;
+                    $scope.rr.corTehsil = $scope.lpersonal[0].Tehsil;
+                    $scope.rr.corPin = $scope.lpersonal[0].Pin;
+                    if ($scope.lpersonal[0].Country != '') { $scope.corCountry_Change(); $scope.corState_Change(); }
+
+                    $scope.rr.perCountry = $scope.lpersonal[0].CountryPer;
+                    $scope.rr.perState = $scope.lpersonal[0].StatePer;
+                    $scope.rr.perDist = $scope.lpersonal[0].DistrictPer;
+                    $scope.rr.perAddres = $scope.lpersonal[0].Address1Per;
+                    $scope.rr.perTehsil = $scope.lpersonal[0].TehsilPer;
+                    $scope.rr.perPin = $scope.lpersonal[0].PinPer;
+                    if ($scope.lpersonal[0].CountryPer != '') { $scope.corCountry2_Change(); $scope.corState2_Change(); }
+
+                    $scope.rr.emgName = $scope.lpersonal[0].EmgName;
+                    $scope.rr.emgCity = $scope.lpersonal[0].EmgCity;
+                    $scope.rr.emgRel = $scope.lpersonal[0].EmgRelation;
+                    $scope.rr.empemgContact = $scope.lpersonal[0].EmgMobile;
+
+                    $timeout(function ()
+                    {
+                        $scope.rr.corCountry = $scope.lpersonal[0].Country.trim();
+                        $scope.rr.corState = $scope.lpersonal[0].State.trim();
+                        $scope.rr.corDistrict = $scope.lpersonal[0].District.trim();
+
+                        $scope.rr.perCountry = $scope.lpersonal[0].CountryPer.trim();
+                        $scope.rr.perState = $scope.lpersonal[0].StatePer.trim();
+                        $scope.rr.perDistrict = $scope.lpersonal[0].DistrictPer.trim();
+                    }, 2000);
+
+
+                    var step = d.data.step;
+
+
+
+                    //if (step != 1)
+                    //{
+                    //    for (var i = 1; i < parseInt(step); i++)
+                    //    {
+                    //        document.getElementById("next").click();
+                    //    }
+                    //}
+                    //$('#load').hide();
+                }, function error(d)
+                {
+                    console.log(d.data);
+                });
+
+            }
+            $scope.loadPersonal();
+            $scope.corCountry_Change = function ()
+            {
+                $scope.statelist = [];
+                $scope.districtlist = [];
+                var User = {Countr:$scope.rr.corCountry};
+                var Path2 = "/NewAdmission/GetState";
+                var getData2 = myService.UserLogin(User, Path2);
+                getData2.then(function (d)
+                {
+                    $scope.statelist = d.data;
+                }, function error(d)
+                {
+                    console.log(d.data);
+                });
+            }
+            $scope.corState_Change = function ()
+            {
+                $scope.districtlist = [];
+                var User = { Countr: $scope.rr.corCountry, State: $scope.rr.corState };
+                var Path2 = "/NewAdmission/GetDistrict";
+                var getData2 = myService.UserLogin(User, Path2);
+                getData2.then(function (d)
+                {
+                    $scope.districtlist = d.data;
+                }, function error(d)
+                {
+                    console.log(d.data);
+                });
+            }
+
+            $scope.corCountry2_Change = function ()
+            {
+                $scope.statelist2 = [];
+                $scope.districtlist2 = [];
+                var User = { Countr: $scope.rr.perCountry };
+                var Path2 = "/NewAdmission/GetState";
+                var getData2 = myService.UserLogin(User, Path2);
+                getData2.then(function (d)
+                {
+                    $scope.statelist2 = d.data;
+                }, function error(d)
+                {
+                    console.log(d.data);
+                });
+            }
+            $scope.corState2_Change = function ()
+            {
+                $scope.districtlist2 = [];
+                var User = { Countr: $scope.rr.perCountry, State: $scope.rr.perState };
+                var Path2 = "/NewAdmission/GetDistrict";
+                var getData2 = myService.UserLogin(User, Path2);
+                getData2.then(function (d)
+                {
+                    $scope.districtlist2 = d.data;
+                }, function error(d)
+                {
+                    console.log(d.data);
+                });
+            }
+        }
+
+        $scope.savePersonalStep2 = function ()
+        {
+            if ($scope.ShowFirstBtn || ($scope.isOTPRequiredServer == false && $scope.isOTPRequiredEmailServer == false)) {
+                if (document.getElementById('pancardDetails').value.length != 10) {
+                    swal("Error", 'Please provide pan card details properly ', 'error');
+                    return;
+                } else {
+                    var regexp = /^([a-zA-Z]([a-zA-Z]([a-zA-Z]([a-zA-Z]([a-zA-Z]([0-9]([0-9]([0-9]([0-9]([a-zA-Z])?)?)?)?)?)?)?)?)?)?$/;
+                    if (!regexp.test(document.getElementById('pancardDetails').value)) {
+                        swal("Error", 'Your pan number is not in valid format', 'error');
+                        return;
+                    }
+                }
+                if ($scope.dd.ABCID == undefined || $scope.dd.ABCID == null || $scope.dd.ABCID == "") {
+                    swal("Error", 'Please Enter ABC ID', 'error');
+                    $("#ABCID").focus();
+                    return;
+                }
+                if (isNaN($scope.dd.ABCID) || $scope.dd.ABCID.length != 12) {
+                    swal("Error", 'Please Enter Valid ABC ID', 'error');
+                    $("#ABCID").focus();
+                    return;
+                }
+
+                var User = $scope.dd;
+                var Path2 = "/NewAdmission/UpdatePersonalDetails";
+                var getData2 = myService.UserLogin(User, Path2);
+                getData2.then(function (d) {
+                    if (d.data.msg == "out") {
+                        window.location = "/Main/Index";
+                    }
+                    document.getElementById("next").click();
+                    swal("Success", 'Personal Details Updated Successfully', 'success');
+                    //$('#load').hide();
+                }, function error(d) {
+                    console.log(d.data);
+                });
+            }
+        }
+
+        //Personal Details End
+
+        //Residential Deails
+        {
+
+            $scope.checkboxClick = function ()
+            {
+                if ($scope.chk == 0 || $scope.chk==undefined)
+                {
+                    $scope.statelist2 = angular.copy($scope.statelist);
+                    $scope.districtlist2 = angular.copy($scope.districtlist);
+                    $scope.rr.perCountry = $scope.rr.corCountry;
+                    $scope.rr.perState = $scope.rr.corState;
+                    $scope.rr.perDistrict = $scope.rr.corDistrict;
+                    $scope.rr.perAddres = $scope.rr.corAddres;
+                    $scope.rr.perTehsil = $scope.rr.corTehsil;
+                    $scope.rr.perPin = $scope.rr.corPin;
+                } else
+                {
+                    $scope.rr.perCountry = "";
+                    $scope.rr.perState = "";
+                    $scope.rr.perDistrict = "";
+                    $scope.rr.perAddres = "";
+                    $scope.rr.perTehsil = "";
+                    $scope.rr.perPin = "";
+                }
+            }
+            $scope.saveResidential = function ()
+            {
+                if ($('#corDistrict').val().indexOf("?") >= 0) { alert('Please Select Present District '); $('#corDistrict').focus(); return; }
+                if ($('#perDistrict').val().indexOf("?") >= 0) { alert('Please Select Permanent District '); $('#perDistrict').focus(); return; }
+                $('#load').show();
+                var User = $scope.rr;
+                var Path2 = "/NewAdmission/UpdateResidentialDetails";
+                var getData2 = myService.UserLogin(User, Path2);
+                getData2.then(function (d)
+                {
+                    if (d.data.msg == "out")
+                    {
+                        window.location = "/Main/Index";
+                    }
+                    swal("Success", 'Residential Details Updated Successfully', 'success');
+                    document.getElementById("next").click();
+                    $scope.LoadStream();
+
+                    $('#load').hide();
+                }, function error(d)
+                {
+                    console.log(d.data);
+                });
+            }
+        }
+        //Residential End
+
+        // End Payment
+
+        //Educational Details
+        {
+            $('.selected-items-box').bind('click', function (e)
+            {
+                $('.wrapper1 .list').slideToggle('last');
+            });
+            // Load_ProfileDetails
+            $scope.ProfileD = [];
+            $scope.selList = [];
+            $scope.ExtranceDetails = [];
+            $scope.LoadProfileDetails=function()
+            {
+                $("#loadE").show();
+                var User="";
+                var Path2 = "/NewAdmission/Load_ProfileDetails";
+                var getData2 = myService.UserLogin(User, Path2);
+                getData2.then(function (d)
+                {
+                    $scope.ProfileD = d.data.list2;
+                    //console.log($scope.ProfileD);
+                    $scope.ExtranceDetails = d.data.list3;
+                    $scope.selList = d.data.exList;
+                    $scope.countrylist = d.data.csd;
+
+                    $timeout(function ()
+                    {
+                        angular.forEach($scope.ExtranceDetails, function (val, key)
+                        {
+                            let index = $scope.CompExam.findIndex(record => record.ComPExamVal === val.ExamDetail);
+                            $scope.CompExam[parseInt(index)].selected = true;
+                            $scope.CompExam[parseInt(index)].ExamYear = val.ExamYear;
+                            $scope.CompExam[parseInt(index)].ExamRank = val.ExamRank;
+                            $scope.CompExam[parseInt(index)].UpDoc = val.UpDoc;
+                            $scope.CompExam[parseInt(index)].Url = val.Url;
+                        })
+                    }, 2000);
+
+                    if ($scope.ProfileD.length > 0)
+                    {
+                        $scope.Edu.tenthStream = $scope.ProfileD[0].tenthStream;
+                        $scope.Edu.tenthRno = $scope.ProfileD[0].tenthRno;
+                        $scope.Edu.tenthBoard = $scope.ProfileD[0].tenthBoard;
+                        $scope.Edu.tenthYear = $scope.ProfileD[0].tenthYear;
+                        $scope.Edu.tenthSubjects = $scope.ProfileD[0].tenthSubjects;
+                        $scope.Edu.tenthAgre = $scope.ProfileD[0].tenthAgre;
+                        $scope.Edu.tenthMax = $scope.ProfileD[0].tenthMax;
+                        $scope.Edu.tenthObt = $scope.ProfileD[0].tenthObt;
+                        $scope.Edu.tenthSchName = $scope.ProfileD[0].tenthSchName;
+
+
+                        $scope.Edu.twelveStream = $scope.ProfileD[0].twelveStream;
+                        $scope.Edu.twelveRno = $scope.ProfileD[0].twelveRno;
+                        $scope.Edu.twelveBoard = $scope.ProfileD[0].twelveBoard;
+                        $scope.Edu.twelveYear = $scope.ProfileD[0].twelveYear;
+                        $scope.Edu.twelveSubjects = $scope.ProfileD[0].twelveSubjects;
+                        $scope.Edu.twelveAgre = $scope.ProfileD[0].twelveAgre;
+                        $scope.Edu.twelveMax = $scope.ProfileD[0].twelveMax;
+                        $scope.Edu.twelveObt = $scope.ProfileD[0].twelveObt;
+                        $scope.Edu.twelveSchName = $scope.ProfileD[0].twelveSchName;
+                        $scope.Edu.twelveSchool = $scope.ProfileD[0].twelveSchool;
+
+                        $scope.Edu.UGStream = $scope.ProfileD[0].UGStream;
+                        $scope.Edu.UGRno = $scope.ProfileD[0].UGRno;
+                        $scope.Edu.UGBoard = $scope.ProfileD[0].UGBoard;
+                        $scope.Edu.UGYear = $scope.ProfileD[0].UGYear;
+                        $scope.Edu.UGSubjects = $scope.ProfileD[0].UGSubjects;
+                        $scope.Edu.UGAgre = $scope.ProfileD[0].UGAgre;
+                        $scope.Edu.UGMax = $scope.ProfileD[0].UGMax;
+                        $scope.Edu.UGObt = $scope.ProfileD[0].UGObt;
+                        $scope.Edu.UGSchName = $scope.ProfileD[0].UGSchName;
+                        $scope.Edu.UGSchool = $scope.ProfileD[0].UGSchool;
+
+                        $scope.Edu.PGStream = $scope.ProfileD[0].PGStream;
+                        $scope.Edu.PGRno = $scope.ProfileD[0].PGRno;
+                        $scope.Edu.PGBoard = $scope.ProfileD[0].PGBoard;
+                        $scope.Edu.PGYear = $scope.ProfileD[0].PGYear;
+                        $scope.Edu.PGSubjects = $scope.ProfileD[0].PGSubjects;
+                        $scope.Edu.PGAgre = $scope.ProfileD[0].PGAgre;
+                        $scope.Edu.PGMax = $scope.ProfileD[0].PGMax;
+                        $scope.Edu.PGObt = $scope.ProfileD[0].PGObt;
+                        $scope.Edu.PGSchName = $scope.ProfileD[0].PGSchName;
+                        $scope.Edu.PGSchool = $scope.ProfileD[0].PGSchool;
+
+                        $scope.Edu.Physics = $scope.ProfileD[0].Physics;
+                        $scope.Edu.Chemistry = $scope.ProfileD[0].Chemistry;
+                        $scope.Edu.Math = $scope.ProfileD[0].Math;
+                        $scope.Edu.English = $scope.ProfileD[0].English;
+                        $scope.Edu.Other = $scope.ProfileD[0].Other;
+                        $scope.Edu.PCM = $scope.ProfileD[0].PCM;
+                        $scope.Edu.OverAll = $scope.ProfileD[0].OverAll;
+
+                        if ($scope.selList.length > 0)
+                        {
+                            $scope.semType = $scope.selList[0].Category;
+                            $scope.noSem = $scope.selList.length;
+
+                        }
+                        //console.log($scope.ProfileD[0].tenthSchool);
+                        //console.log($scope.ProfileD[0].twelveSchool);
+                        //console.log($scope.ProfileD[0].UGSchool);
+                        //console.log($scope.ProfileD[0].PGSchool);
+
+
+                        if ($scope.ProfileD[0].tenthSchool != "")
+                        {
+                            $scope.Edu.tenthSchool = $scope.ProfileD[0].tenthSchool.split('/')[0];
+                            $scope.Edu.tenthSchoolState = $scope.ProfileD[0].tenthSchool.split('/')[1];
+                            $scope.Edu.tenthSchoolCountry = $scope.ProfileD[0].tenthSchool.split('/')[2];
+                        }
+
+                        if ($scope.ProfileD[0].twelveSchool != "")
+                        {
+                            $scope.Edu.twelveSchool = $scope.ProfileD[0].twelveSchool.split('/')[0];
+                            $scope.Edu.twelveState = $scope.ProfileD[0].twelveSchool.split('/')[1];
+                            $scope.Edu.twelveCountry = $scope.ProfileD[0].twelveSchool.split('/')[2];
+                        }
+                        if ($scope.Edu.UGSchool != "")
+                        {
+                            $scope.Edu.UGSchool = $scope.ProfileD[0].UGSchool.split('/')[0];
+                            $scope.Edu.UGState = $scope.ProfileD[0].UGSchool.split('/')[1];
+                            $scope.Edu.UGCountry = $scope.ProfileD[0].UGSchool.split('/')[2];
+                        }
+                        if ($scope.Edu.PGSchool)
+                        {
+                            $scope.Edu.PGSchool = $scope.ProfileD[0].PGSchool.split('/')[0];
+                            $scope.Edu.PGState = $scope.ProfileD[0].PGSchool.split('/')[1];
+                            $scope.Edu.PGCountry = $scope.ProfileD[0].PGSchool.split('/')[2];
+                        }
+
+                        $timeout(function ()
+                        {
+                            if ($scope.ProfileD[0].tenthSchool != '') { $scope.tenCountry_Change(); $scope.tenState_Change(); }
+                            if ($scope.ProfileD[0].twelveSchool != '') { $scope.twelveCountry_Change(); $scope.twelveState_Change(); }
+                            if ($scope.ProfileD[0].UGSchool != '') { $scope.UGCountry_Change(); $scope.UGState_Change(); }
+                            if ($scope.ProfileD[0].PGSchool != '') { $scope.PGCountry_Change(); $scope.PGState_Change(); }
+
+                        }, 3000);
+
+                    }
+                    $("#loadE").hide();
+                }, function error(d)
+                {
+                    $("#loadE").hide();
+                    console.log(d.data);
+                })
+            }
+            //Country State District
+            $scope.tenCountry_Change = function ()
+            {
+                $scope.statelistTen = [];
+                $scope.districtlistTen = [];
+                var User = { Countr: $scope.Edu.tenthSchoolCountry };
+                var Path2 = "/NewAdmission/GetState";
+                var getData2 = myService.UserLogin(User, Path2);
+                getData2.then(function (d)
+                {
+                    $scope.statelistTen = d.data;
+
+                }, function error(d)
+                {
+                    console.log(d.data);
+                });
+            }
+            $scope.tenState_Change = function ()
+            {
+                $scope.districtlistTen = [];
+                var User = { Countr: $scope.Edu.tenthSchoolCountry, State: $scope.Edu.tenthSchoolState };
+                var Path2 = "/NewAdmission/GetDistrict";
+                var getData2 = myService.UserLogin(User, Path2);
+                getData2.then(function (d)
+                {
+                    $scope.districtlistTen = d.data;
+
+                }, function error(d)
+                {
+                    console.log(d.data);
+                });
+            }
+
+            $scope.twelveCountry_Change = function ()
+            {
+                $scope.statelistTwelve = [];
+                $scope.districtlistTwelve = [];
+                var User = { Countr: $scope.Edu.twelveCountry };
+                var Path2 = "/NewAdmission/GetState";
+                var getData2 = myService.UserLogin(User, Path2);
+                getData2.then(function (d)
+                {
+                    $scope.statelistTwelve = d.data;
+                }, function error(d)
+                {
+                    console.log(d.data);
+                });
+            }
+            $scope.twelveState_Change = function ()
+            {
+                $scope.districtlistTwelve = [];
+                var User = { Countr: $scope.Edu.twelveCountry, State: $scope.Edu.twelveState };
+                var Path2 = "/NewAdmission/GetDistrict";
+                var getData2 = myService.UserLogin(User, Path2);
+                getData2.then(function (d)
+                {
+                    $scope.districtlistTwelve = d.data;
+
+                }, function error(d)
+                {
+                    console.log(d.data);
+                });
+            }
+            $scope.UGCountry_Change = function ()
+            {
+                $scope.statelistUG = [];
+                $scope.districtlistUG = [];
+                var User = { Countr: $scope.Edu.UGCountry };
+                var Path2 = "/NewAdmission/GetState";
+                var getData2 = myService.UserLogin(User, Path2);
+                getData2.then(function (d)
+                {
+                    $scope.statelistUG = d.data;
+                }, function error(d)
+                {
+                    console.log(d.data);
+                });
+            }
+            $scope.UGState_Change = function ()
+            {
+
+                $scope.districtlistUG = [];
+                var User = { Countr: $scope.Edu.UGCountry, State: $scope.Edu.UGState };
+                var Path2 = "/NewAdmission/GetDistrict";
+                var getData2 = myService.UserLogin(User, Path2);
+                getData2.then(function (d)
+                {
+                    $scope.districtlistUG = d.data;
+
+                }, function error(d)
+                {
+                    console.log(d.data);
+                });
+            }
+
+            $scope.PGCountry_Change = function ()
+            {
+                $scope.statelistPG = [];
+                $scope.districtlistPG = [];
+                var User = { Countr: $scope.Edu.PGCountry };
+                var Path2 = "/NewAdmission/GetState";
+                var getData2 = myService.UserLogin(User, Path2);
+                getData2.then(function (d)
+                {
+                    $scope.statelistPG = d.data;
+                }, function error(d)
+                {
+                    console.log(d.data);
+                });
+            }
+            $scope.PGState_Change = function ()
+            {
+                $scope.districtlistPG = [];
+                var User = { Countr: $scope.Edu.PGCountry, State: $scope.Edu.PGState };
+                var Path2 = "/NewAdmission/GetDistrict";
+                var getData2 = myService.UserLogin(User, Path2);
+                getData2.then(function (d)
+                {
+                    $scope.districtlistPG = d.data;
+
+                }, function error(d)
+                {
+                    console.log(d.data);
+                });
+            }
+            //end of country state district
+
+            $scope.Edu = {};
+            $scope.ChangePCM = function ()
+            {
+                if ($scope.Edu.Physics != undefined && $scope.Edu.Chemistry != undefined && $scope.Edu.Math != undefined)
+                {
+                    $scope.Edu.PCM = (parseFloat(parseFloat($scope.Edu.Physics) + parseFloat($scope.Edu.Chemistry) + parseFloat($scope.Edu.Math)) / 3).toFixed(2);
+                    //$filter('number')(parseFloat(parseFloat($scope.Edu.Physics) + parseFloat($scope.Edu.Chemistry) + parseFloat($scope.Edu.Math)) / 3, 'Main'), function (val, key)
+                }
+                if ($scope.Edu.Physics == undefined || $scope.Edu.Chemistry== undefined || $scope.Edu.Math== undefined)
+                {
+                    $scope.Edu.PCM = '';
+                }
+            }
+
+            $scope.Submit = function (sss)
+            {
+
+                var myminqual = @Session["Details"].ToString().Split('#')[4];
+                var myminper =  @Session["Details"].ToString().Split('#')[5];
+                var myminpcm =  @Session["Details"].ToString().Split('#')[6];
+
+                var rlx = "0";
+                if (myminper != "0")
+                {
+                    var mycats = $scope.ProfileD[0].Category;
+                    if (mycats == "SC" || mycats == "ST")
+                    {
+                        rlx = @Session["Details"].ToString().Split('#')[7];
+                    }
+                    if (rlx != "" && rlx != "0")
+                    {
+                        myminper = (parseInt(myminper) - parseInt(rlx));
+                        if (parseInt(myminpcm) > 5)
+                        {
+                            myminpcm = (parseInt(myminpcm) - parseInt(rlx));
+                        }
+                    }
+                }
+                if (myminqual == 1 && parseInt(myminper) != 0 && $scope.Edu.tenthYear!='Awaited') {
+                    if (parseFloat($scope.Edu.tenthAgre) < parseInt(myminper)) {
+                        alert('Sorry! Your 10th Percentage Can Not Be  < ' + myminper);
+                        return false;
+                    }
+                }
+
+                if($scope.Edu.twelveYear!='Awaited'){
+                    if (myminqual == 2 && parseInt(myminper) != 0 && $scope.lpersonal[0].Semester=='I') {
+                        if (parseFloat($scope.Edu.twelveAgre) < parseInt(myminper)) {
+                            alert('Sorry! Your 12th Percentage Can Not Be  < ' + myminper);
+                            return false;
+                        }
+                    }
+                    if (myminpcm != "0" && $scope.lpersonal[0].Semester=='I') {
+                        if ($scope.Edu.PCM == "" || $scope.Edu.PCM==undefined) {
+                            alert('Sorry! Specify Your 12th PCM Percentage Details');
+                            return false;
+                        }
+                        if (parseFloat($scope.Edu.PCM) < parseFloat(myminpcm)) {
+                            alert('Sorry! Your 12th PCM Percentage Can Not Be  < ' + myminpcm);
+                            $scope.Edu.PCM= "";
+                            return false;
+                        }
+                    }
+                }
+                {
+                    if (myminqual == 3 && parseInt(myminper) != 0 && $scope.Edu.UGYear!='Awaited') {
+                        if (parseFloat($scope.Edu.UGAgre) < parseInt(myminper)) {
+                            alert('Sorry! Your Graduation Percentage Can Not Be  < ' + myminper);
+                            return false;
+                        }
+                    }
+                }
+                {
+                    if (myminqual == 4 && parseInt(myminper) != 0 && $scope.Edu.PGYear!='Awaited') {
+                        if (parseFloat($scope.Edu.PGAgre) < parseInt(myminper)) {
+                            alert('Sorry! Your Post Graduation Percentage Can Not Be  < ' + myminper);
+                            return false;
+                        }
+                    }
+                }
+                // var filExam=$scope.CompExam.filter(x=>x.selected==true);
+                for (var i = 0; i < $scope.CompExam.filter(x=>x.selected == true).length; i++)
+                {
+                    if ($("#txt_ExamYear" + i).val() == "")
+                    {
+                        alert("Please Fill Competive Exam Year");
+                        $("#txt_ExamYear" + i).focus();
+                        return false;
+                    }
+                    if ($("#txt_ExamRank" + i).val() == "")
+                    {
+                        alert("Please Fill Competive Exam Rank");
+                        $("#txt_ExamRank" + i).focus();
+                        return false;
+                    }
+                }
+
+
+                if ($scope.ValCon >= 3)
+                {
+                    if ($scope.semType == undefined || $scope.semType == '')
+                    {
+                        alert("Please Select Graduation Type");
+                        $('#semType').focus();
+                        return;
+                    }
+                    if ($scope.noSem == undefined || $scope.noSem == '')
+                    {
+                        alert("Please Select Number Of "+$scope.noSem);
+                        $('#noSem').focus();
+                        return;
+                    }
+                    var le = $scope.selList.filter(r=>(r.Max == '' || r.Obt == ''));
+                    if (le.length > 0)
+                    {
+                        alert("Please Enter All " + $scope.semType + "Details Of Graduation");
+                        return;
+                    }
+                }
+
+                var PushExam = [];
+                if ($scope.CompExam.filter(res=>res.selected == true).length > 0)
+                {
+                    var fff = $scope.CompExam.filter(res=>res.selected == true);
+                    angular.forEach(fff, function (val, key)
+                    {
+                        if (val.selected == true)
+                        {
+                            PushExam.push({ ExamType: val.ComPExamTxt.split(':')[0], ExamName: val.ComPExamTxt.split(':')[1], MyOrder: '', ExamYear: val.ExamYear, ExamRank: val.ExamRank, UpDoc: val.UpDoc });
+                        }
+                    })
+                }
+                sss.Examdetails = PushExam;
+                sss.SemD = $scope.selList;
+                //var user = { sss, Examdetails: $scope.PushExam }
+                //  $scope.Edu = { Examdetails: $scope.PushExam }
+
+                if (true)//confirm("Are You Sure To Submit Your Educational Details ?")
+                {
+                    var Path2 = "/NewAdmission/SubmitEducationDetails";
+                    var getData2 = myService.UserLogin(sss, Path2);
+                    getData2.then(function (d)
+                    {
+                        if (d.data.toString().indexOf("Ok:") != -1) {
+                            alert("Education Deatils Updated Successfully");
+                            window.location = d.data.toString().replace("Ok:", "");
+                        }
+                        else {
+                            document.getElementById("next").click();
+                            $scope.LoadDocument();
+                            swal("Success", d.data, "success");
+
+                        }
+                    }, function error(d)
+                    {
+                        console.log(d.data);
+                    });
+                }
+            }
+
+            $scope.getSelectedItems = function (item)
+            {
+                return item.selected;
+            };
+            $scope.ChangeMarkValue = function (max, Obt, stat)
+            {
+                if (max == "" || max == undefined)
+                {
+                    alert("Fill Maximum Marks First");
+                    BlankMarks1(stat);
+                    return false;
+                }
+                if (parseInt(max) < parseInt(Obt))
+                {
+                    alert("Sorry! Obtained Marks Can Not Be Greater Than Max Marks");
+                    BlankMarks(stat);
+                    return false;
+                }
+            }
+            $scope.CompExam = [];
+            function BlankMarks(type)
+            {
+                if (type == 'sec')
+                {
+                    $scope.tenthObt = "";
+                    $("txt_tenthObt").focus();
+                }
+                if (type == 'twelve')
+                {
+                    $scope.twelveObt = "";
+                    $("txt_twelveObt").focus();
+                }
+                if (type == 'UG')
+                {
+                    $scope.UGObt = "";
+                    $("txt_UGObt").focus();
+                }
+                if (type == 'PG')
+                {
+                    $scope.PGObt = "";
+                    $("txt_PGObt").focus();
+                }
+            }
+            function BlankMarks1(type)
+            {
+                if (type == 'sec')
+                {
+                    $scope.tenthMax = "";
+                    $("txt_tenthMax").focus();
+                }
+                if (type == 'twelve')
+                {
+                    $scope.twelveMax = "";
+                    $("txt_twelveMax").focus();
+                }
+                if (type == 'UG')
+                {
+                    $scope.UGMax = "";
+                    $("txt_UGMax").focus();
+                }
+                if (type == 'PG')
+                {
+                    $scope.PGMax = "";
+                    $("txt_PGMax").focus();
+                }
+            }
+            $scope.proDetails = "";
+            $scope.myFilter = function (item)
+            {
+                return item === '12th - Intermediate' || item === 'DIP - Diploma';
+            };
+            $scope.selectedGenres = ['12th - Intermediate', 'DIP - Diploma'];
+
+            $scope.filterByGenres = function (movie)
+            {
+                return ($scope.selectedGenres.indexOf(movie.qualification_order) !== -1);
+            };
+            $scope.YearList = [];
+            const currentYear = (new Date()).getFullYear();
+            const range = (start, stop, step) => Array.from({ length: (stop - start) / step + 1 }, (_, i) => start + (i * step));
+            $scope.YearList = range(currentYear, currentYear - 50, -1);
+            $scope.LoadStream = function ()
+            {
+                var User = "";
+                var Path2 = "/NewAdmission/load_stream";
+                var getData2 = myService.UserLogin(User, Path2);
+                getData2.then(function (d)
+                {
+                    $scope.Stream = d.data.list;
+                    $scope.Board = d.data.list1;
+                    $scope.University = d.data.list2;
+                    $scope.School = d.data.list3;
+                    //console.log($scope.School);
+                    $scope.CompExam = d.data.list4;
+                    $scope.proDetails = d.data.str;
+                    $scope.ValCon = parseInt($scope.proDetails.split('#')[4]);
+                    $scope.myminper = parseInt($scope.proDetails.split('#')[5]);
+                    $scope.myminpcm = parseInt($scope.proDetails.split('#')[6]);
+                    $scope.SubCode = parseInt($scope.proDetails.split('#')[3]);
+
+                    $scope.LoadProfileDetails();
+                }, function error(d)
+                {
+                    console.log(d.data);
+                });
+            }
+            var sem = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
+            $scope.selList = [];
+            $scope.noSem_Change = function ()
+            {
+                $scope.selList = [];
+                if ($scope.noSem != undefined && $scope.noSem != "")
+                {
+                    for (var i = 0; i < parseInt($scope.noSem); i++)
+                    {
+                        $scope.selList.push({Category:$scope.semType,Sem:sem[i],Max:'',Obt:''});
+                    }
+                } else
+                { $scope.selList = []; }
+            }
+
+            $scope.GettenthCBscList = function (school,type)
+            {
+                var ll = [];
+                if (type == '10')
+                {
+                    //District,'/',State,'/',Country
+                    school = $scope.Edu.tenthSchool + "/" + $scope.Edu.tenthSchoolState + "/" + $scope.Edu.tenthSchoolCountry
+                    ll = $scope.School.filter(r=>(r.Dist == $scope.Edu.tenthSchool && r.IsCbcs == 'CBSE'));
+
+                }
+                if (type == '12')
+                {
+                    //District,'/',State,'/',Country
+                    school = $scope.Edu.twelveSchool + "/" + $scope.Edu.twelveState + "/" + $scope.Edu.twelveCountry
+                    ll = $scope.School.filter(r=>(r.Dist == $scope.Edu.twelveSchool && r.IsCbcs == 'CBSE'));
+                }
+
+                if (ll.length > 0)
+                {
+                    var sss = { Text: school };
+                    var Path2 = "/NewAdmission/GetCBCSSchool";
+                    var getData2 = myService.UserLogin(sss, Path2);
+                    getData2.then(function (d)
+                    {
+                        if(type=='10')
+                            $scope.cbsc10List = d.data;
+                        else
+                            $scope.cbsc12List = d.data;
+                    }, function error(d)
+                    {
+                        console.log(d.data);
+                    });
+                } else
+                {
+                    if (type == '10')
+                        $scope.cbsc10List = [];
+                    else
+                        $scope.cbsc12List =[];
+                }
+            }
+
+            $scope.EntranceDocUpload = function (index, ename,eVal)
+            {
+                if ($("#eFile" + index).val() == '')
+                {
+                    swal('Alert', 'Please Upload ' + enam + ' Supporting Document');
+                    return;
+                }
+                swal({
+                    title: "Are You Sure To Upload This Supporting Document ?",
+                    text: "",
+                    icon: "warning",
+                    buttons: true,
+                    dangerMode: true,
+                })
+        .then((willDelete) =>
+        {
+            if (willDelete)
+            {
+
+                var fileUpload = $("#eFile"+index).get(0);
+                var files = fileUpload.files;
+                var test = new FormData();
+                for (var i = 0; i < files.length; i++)
+                {
+                    test.append(files[i].name, files[i]);
+                }
+
+                $.ajax({
+                    url: '/ImageUpload.ashx?type=CompetiveExam_' + ename,
+                    type: 'POST',
+                    data: test,
+                    contentType: false,
+                    processData: false,
+                    success: function (result)
+                    {
+                        swal("Success", 'Supporting Document Uploaded Successfully', "success");
+
+                        let Find = $scope.CompExam.findIndex(record => (record.ComPExamVal === eVal));
+                        $scope.CompExam[Find].UpDoc = "1";
+                        $("#eFile" + index).val('');
+
+                    },
+                    error: function (err)
+                    {
+                        alert(err.statusText);
+                    }
+                });
+
+            }
+        });
+            }
+
+        }
+
+
+        //End Of Educational Details
+
+        //OTP Verification
+
+        {
+            $scope.SendOtpMobileVerify = function (x) {
+                  $scope.setModalSetting();
+                 $scope.isLoading =true;
+                $scope.ShowOTP = false;
+                $scope.ShowOTPSend = true;
+
+                if (x == undefined || x == null || x == '') {
+                    swal('Alert', 'Please Enter Mobile Number');
+                    return;
+                }
+                if (x.length != 10) {
+                    swal('Alert', 'Please Enter Valid Mobile Number');
+                    return;
+                }
+                var sss = { no: x };
+                var User = sss;
+                var Path2 = "/NewAdmission/SendOTPDetailsUpdate";
+                var getData2 = myService.UserLogin(User, Path2);
+                getData2.then(function (d) {
+                    if (d.data.RStatus == "Success") {
+                        $scope.ShowOTP = true;
+                        $scope.ShowOTPSend = false;
+                          $scope.resetModalSetting();
+                            $scope.isLoading =false;
+                        swal("Success", 'OTP Sent Successfully.', 'success');
+                    }
+                    else {
+                            $scope.isLoading =false;
+                            $scope.resetModalSetting();
+                        swal("Alert", d.data.RMsg);
+                    }
+                }, function error(d ) {
+                    console.log(d.data);
+                });
+            }
+
+            $scope.VerifyOTP = function (x,no) {
+                if (x == undefined || x == null || x == '' || x.length != 6) {
+                    swal('Alert', 'Please Alert 6 Digit OTP First.');
+                    return;
+                }
+                var sss = { otp: x,no:no };
+                var User = sss;
+                var Path2 = "/NewAdmission/ValidateOTPUpdateDDetails";
+                var getData2 = myService.UserLogin(User, Path2);
+                getData2.then(function (d) {
+                    if (d.data.RStatus == "Success") {
+                        $scope.ShowOTP = false;
+                        $scope.ShowOTPSend = false;
+                        $scope.ShowFirstBtn = true;
+                        $scope.ContactOTPValidated = true;
+                        swal("Success", 'OTP Verified Successfully', 'success');
+                    }
+                    else {
+                        $scope.OTPMOBILE = '';
+                        swal("Alert", d.data.RMsg);
+                        return false;
+                    }
+                }, function error(d) {
+                    console.log(d.data);
+                });
+            }
+
+            $scope.ShowOTPSendEmail = true;
+            $scope.ShowOTPEmail = false;
+
+            $scope.OTPEMAIL = '';
+             
+            $scope.SendOtpEmailVerify = function (x)    {
+                $scope.setModalSetting();
+                $scope.isLoading =true;
+                $scope.ShowOTPEmail = false;
+                $scope.ShowOTPSendEmail = true;
+                if (x == undefined || x == null || x == '') {
+                    swal('Alert', 'Please Enter Email Id');
+                    return;
+                }
+
+                var sss = { no: x };
+                var User = sss;
+                var Path2 = "/NewAdmission/SendOTPDetailsUpdateEmail";
+                var getData2 = myService.UserLogin(User, Path2);
+                getData2.then(function (d) {
+                    if (d.data.RStatus == "Success") {
+                        $scope.ShowOTPEmail = true;
+                        $scope.ShowOTPSendEmail = false;
+                        $scope.isLoading =false;
+                        $scope.resetModalSetting();
+                        swal("Success", 'OTP Sent Successfully On Email.', 'success');
+
+                    }
+                    else {
+                        $scope.isLoading =false;
+                        $scope.resetModalSetting();
+                        swal("Alert", d.data.RMsg);
+                    }
+                }, function error(d) {
+                    console.log(d.data);
+                });
+            }
+
+            $scope.VerifyOTPMail = function (x,email) {
+                if (x == undefined || x == null || x == '' || x.length != 6) {
+                    swal('Alert', 'Please Alert 6 Digit OTP First.');
+                    return;
+                }
+                var sss = { otp: x, email: email };
+                var User = sss;
+                var Path2 = "/NewAdmission/ValidateOTPUpdateDDetailsEmail";
+                var getData2 = myService.UserLogin(User, Path2);
+                getData2.then(function (d) {
+                    if (d.data.RStatus == "Success") {
+                        $scope.ShowFirstBtn = true;
+                        $scope.ShowOTPEmail = false;
+                        $scope.ShowOTPSendEmail = false;
+                        $scope.EmailOTPValidated = true;
+                        swal("Success", 'OTP Verified Successfully', 'success');
+                    }
+                    else {
+                        $scope.OTPEMAIL = '';
+                        swal("Alert", d.data.RMsg);
+                        return false;
+                    }
+                }, function error(d) {
+                    console.log(d.data);
+                });
+            }
+        }
+
+        //OTP Verification
+
+
+        //Document Requirement
+
+        {
+            $scope.LoadDocument = function () {
+                var Path = "/MyAccount/GetAllDocument";
+                var User = "";
+                var getData = myService.UserLogin(User, Path);
+                getData.then(function success(d) {
+                    $scope.docList = d.data.list;
+                    $scope.baseurl = d.data.baseurl;
+                    $scope.highlight = d.data.highlight;
+                    $scope.LoadReUploaddDoc();
+                }, function error(d) {
+                    console.log(d);
+                    console.log("Error in MyProfile GetDocuments Function");
+                });
+
+            }
+            $scope.LoadReUploaddDoc = function () {
+                $('#load').show();
+                var Path = "/MyAccount/GetReUploadDocument";
+                var noP = "";
+                var feeSt = myService.UserLogin(noP, Path);
+                feeSt.then(function success(d) {
+                    $scope.docListRe = d.data;
+                    $('#load').hide();
+                    $scope.LoadRejectedDoc();
+                }, function error(d) {
+                    console.log(d.data);
+                });
+            }
+            $scope.LoadRejectedDoc = function () {
+                $('#load').show();
+                var Path = "/MyAccount/GetRejectedDocument";
+                var noP = "";
+                var feeSt = myService.UserLogin(noP, Path);
+                feeSt.then(function success(d) {
+                    $scope.docRej = d.data;
+                    $('#load').hide();
+                }, function error(d) {
+                    console.log(d.data);
+                });
+            }
+            $scope.deleteDoc = function (name, type, id) {
+                swal({
+                    title: "Are You Sure To Delete " + name + " Document ?",
+                    text: "",
+                    icon: "warning",
+                    buttons: true,
+                    dangerMode: true,
+                })
+                    .then((willDelete) => {
+                        if (willDelete) {
+                            var P3 = { P1: type, P2: id, P3: name };
+                            var Path = "/MyAccount/DeleteDocument";
+                            var getData3 = myService.UserLogin(P3, Path);
+                            getData3.then(function success(d) {
+                                if (d.data.toString().indexOf("Successfully") != -1) {
+                                    swal("Success", d.data, "success");
+                                    $scope.LoadDocument();
+                                } else {
+                                    swal("Alert", d.data);
+
+                                }
+                            }, function error(d) {
+                                console.log(d.data);
+                            });
+                        }
+                    });
+            }
+            $scope.FileUploadToServer = function (id, type, name, cat) {
+                if ($('#type_' + id).val() == '') {
+                    swal("Alert", "Please Select " + name + " Category")
+                    $('#type_' + id).focus();
+                    return;
+                }
+                if ($('#file_' + id).val() == '') {
+                    swal("Alert", "Please Upload " + name + "")
+                    $('#file_' + id).focus();
+                    return;
+                }
+                swal({
+                    title: "Are You Sure To Upload " + name + "?",
+                    text: "",
+                    icon: "warning",
+                    buttons: true,
+                    dangerMode: true,
+                })
+                    .then((willDelete) => {
+                        if (willDelete) {
+                            var fileUpload = $("#file_" + id).get(0);
+                            var files = fileUpload.files;
+                            var test = new FormData();
+                            for (var i = 0; i < files.length; i++) {
+                                test.append(files[i].name, files[i]);
+                            }
+                            $.ajax({
+                                url: "/ImageUpload.ashx?type=NewAdDoc$" + type + "$" + name + "$" + $('#type_' + id).val() + "$" + cat,
+                                type: 'POST',
+                                data: test,
+                                cache: false,
+                                contentType: false,
+                                processData: false,
+                                success: function (file) {
+                                    $('#file_' + id).val("");
+
+                                    $scope.LoadDocument();
+                                }
+                            });
+                        }
+                    });
+
+            }
+            $scope.FileUploadToServerReUload = function (id, type, name, cat) {
+                if ($('#type1_' + id).val() == '') {
+                    swal("Alert", "Please Select " + name + " Type")
+                    $('#type1_' + id).focus();
+                    return;
+                }
+                if ($('#file1_' + id).val() == '') {
+                    swal("Alert", "Please Upload " + name + "")
+                    $('#file1_' + id).focus();
+                    return;
+                }
+                swal({
+                    title: "Are You Sure To Upload " + name + "?",
+                    text: "",
+                    icon: "warning",
+                    buttons: true,
+                    dangerMode: true,
+                })
+                    .then((willDelete) => {
+                        if (willDelete) {
+                            var fileUpload = $("#file1_" + id).get(0);
+                            var files = fileUpload.files;
+                            var test = new FormData();
+                            for (var i = 0; i < files.length; i++) {
+                                test.append(files[i].name, files[i]);
+                            }
+                            $.ajax({
+                                url: "/ImageUpload.ashx?type=NewAdDoc$" + type + "$" + name + "$" + $('#type1_' + id).val() + "$" + cat,
+                                type: 'POST',
+                                data: test,
+                                cache: false,
+                                contentType: false,
+                                processData: false,
+                                success: function (file) {
+                                    $('#file1_' + id).val("");
+                                    swal("Success", name + ' Uploaded Successfully', "success");
+                                    $scope.LoadDocument();
+                                }
+                            });
+                        }
+                    });
+
+            }
+            $scope.openP = function (type) {
+                var rno = document.getElementById("rno").value;
+                var refno = document.getElementById("refno").value;
+                var docs_title = ["HIGHM", "HIGHC", "INTERM", "INTERC", "GRAD", "POST_GRAD", "TC", "CHAR_CERT", "AFF_A", "AFF_B", "UNDERTAKING", "MED_CERT", "GAP_CERT", "CAST_CERT", "OTHER", "PHOTO", "FORM", "UUID"];
+                var docs_inside = ["HIGHSCHOOL/MARKSHEET", "HIGHSCHOOL/CERTIFICATE", "INTERMEDIATE/MARKSHEET", "INTERMEDIATE/CERTIFICATE", "GRADUATION", "POST_GRADUATION", "TC", "CHARACTER_CERTIFICATE", "AFF_A", "AFF_B", "AFF_C", "AFF_D", "AFF_E", "CASTE_CERT", "OTHER", "PHOTOS", "ADD_FORM", "UUID"];
+
+                if (type.indexOf("SEM_") == -1) {
+                    var index = docs_title.indexOf(type);
+                    type = docs_inside[index];
+                }
+                else {
+                    type = "GRADUATION/" + type;
+                }
+                if (type != "PHOTOS") {
+                    url = $scope.baseurl + "/Students/office_docs/" + type + "/" + refno + ".pdf";
+                } else {
+                    url = $scope.baseurl + "/Students/office_docs/" + type + "/" + refno + ".jpg";
+                }
+                openMyPayPopUp(url, 800, 400);
+            }
+            $scope.popup = function (url) {
+                PopUpOpen(url, 0, 0);
+            }
+            $scope.getHighlight = function (docName) {
+                return $scope.highlight.filter(r => r == docName).length;
+            }
+            $scope.resetModalSetting = function () {
+                $('.app-main .app-sidebar').css('z-index', '11');
+                $('.fixed-header .app-header').css({ 'z-index': '' });
+            }
+            $scope.setModalSetting = function () {
+                $('.fixed-header .app-header').css('z-index', '8')
+                $('.app-main .app-sidebar').css('z-index', '9');
+            }
+            $scope.FinalSubmitAndCheckDocs = function () {
+                console.log("Doc List", $scope.docList);
+                var r = $scope.docList.filter(r => r.IsRequiredForDetails && r.STATUS == 'Pending');
+                var docNames = r.map(r => r.DOCNAME);
+                if (r.length > 0) {
+                    swal("Alert", "Please Upload All Pending Required Documents. ( " + docNames + " )");
+                    return;
+                }
+                if (r.length <= 0) {
+                    var Path = "/Home/SubmitFinalOldStudentSubmitDetails";
+                    var User = "";
+                    var getData = myService.UserLogin(User, Path);
+                    getData.then(function success(d) {
+
+                        if (d.data.RStatus == "Success") {
+                            swal("Success", "Deatils Updated Successfully", "success");
+                            window.location = d.data.LinkRedirect;
+                        }
+                        else {
+                            swal("Alert", d.data.RMsg);
+                        }
+
+                    }, function error(d) {
+                        console.log(d);
+                        console.log("Error in MyProfile GetDocuments Function");
+                    });
+                }
+
+            }
+        }
+
+        //End Of Document Requirement
+
+    });
+</script>
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>
+<script src="~/Scripts/jqueryLive.min.js"></script>
+<script>
+            $(document).ready(function ()
+            {
+
+                //Smart
+                // Toolbar extra buttons
+                var btnFinish = $('<button></button>').text('Finish')
+                                                 .addClass('btn btn-info')
+                                                 .on('click', function () { alert('Finish Clicked'); });
+                var btnCancel = $('<button></button>').text('Cancel')
+                                                 .addClass('btn btn-danger')
+                                                 .on('click', function () { $('#smartwizardME').smartWizard("reset"); });
+
+                // Step show event
+                $("#smartwizard").on("showStep", function (e, anchorObject, stepNumber, stepDirection, stepPosition)
+                {
+                    $("#prev-btn").removeClass('disabled');
+                    $("#next-btn").removeClass('disabled');
+                    if (stepPosition === 'first')
+                    {
+                        $("#prev-btn").addClass('disabled');
+                    } else if (stepPosition === 'last')
+                    {
+                        $("#next-btn").addClass('disabled');
+                    } else
+                    {
+                        $("#prev-btn").removeClass('disabled');
+                        $("#next-btn").removeClass('disabled');
+                    }
+                });
+
+                // Smart Wizard
+                $('#smartwizard').smartWizard({
+                    selected: 0,
+                    theme: 'arrows', // default, arrows, dots, progress
+                    // darkMode: true,
+                    transition: {
+                        animation: 'slide-horizontal', // Effect on navigation, none/fade/slide-horizontal/slide-vertical/slide-swing
+                    },
+                    toolbarSettings: {
+                        toolbarPosition: 'both', // both bottom
+                        toolbarExtraButtons: [btnFinish, btnCancel]
+                    },
+
+                    justified: true, // Nav menu justification. true/false
+                    darkMode: false, // Enable/disable Dark Mode if the theme supports. true/false
+                    autoAdjustHeight: true, // Automatically adjust content height
+                    cycleSteps: false, // Allows to cycle the navigation of steps
+                    backButtonSupport: true, // Enable the back button support
+
+                    keyboardSettings: {
+                        keyNavigation: false // Enable/Disable keyboard navigation(left and right keys are used if enabled)
+                    }
+                });
+
+                // External Button Events
+                $("#reset-btn").on("click", function ()
+                {
+                    // Reset wizard
+                    $('#smartwizard').smartWizard("reset");
+                    return true;
+                });
+
+                $("#prev-btn").on("click", function ()
+                {
+                    // Navigate previous
+                    $('#smartwizard').smartWizard("prev");
+                    return true;
+                });
+
+                $("#next-btn").on("click", function ()
+                {
+                    // Navigate next
+                    $('#smartwizard').smartWizard("next");
+                    return true;
+                });
+
+
+                // Demo Button Events
+                $("#got_to_step").on("change", function ()
+                {
+                    // Go to step
+                    var step_index = $(this).val() - 1;
+                    $('#smartwizard').smartWizard("goToStep", step_index);
+                    return true;
+                });
+
+
+                $("#dark_mode").on("click", function ()
+                {
+                    // Change dark mode
+                    var options = {
+                        darkMode: $(this).prop("checked")
+                    };
+
+                    $('#smartwizard').smartWizard("setOptions", options);
+                    return true;
+                });
+
+                $("#is_justified").on("click", function ()
+                {
+                    // Change Justify
+                    var options = {
+                        justified: $(this).prop("checked")
+                    };
+
+                    $('#smartwizard').smartWizard("setOptions", options);
+                    return true;
+                });
+
+                $("#animation").on("change", function ()
+                {
+                    // Change theme
+                    var options = {
+                        transition: {
+                            animation: $(this).val()
+                        },
+                    };
+                    $('#smartwizard').smartWizard("setOptions", options);
+                    return true;
+                });
+
+                $("#theme_selector").on("change", function ()
+                {
+                    // Change theme
+                    var options = {
+                        theme: $(this).val()
+                    };
+                    $('#smartwizard').smartWizard("setOptions", options);
+                    return true;
+                });
+            });
+            function ValidateSize(file)
+            {
+                var fileName = document.getElementById(file.id).value.toLowerCase();
+                if (!fileName.endsWith('.pdf'))
+                {
+                    alert('Please upload pdf file only.');
+                    $(file).val('');
+                    return false;
+                }
+                var FileSize = file.files[0].size / 1024 / 1024; // in MB
+                if (FileSize > 5)
+                {
+                    alert('Your File Should Not Larger Than 5 MB');
+                    $(file).val(''); //for clearing with Jquery
+                    return false;
+                }
+    }
+    function ValidateSize(file, type) {
+        var fileName = document.getElementById(file.id).value.toLowerCase();
+
+        if (type == "PHOTO") {
+            if ((fileName.endsWith('.JPG') || fileName.endsWith('.jpg'))) {
+            } else {
+                swal("Alert", 'Please upload Image(.jpg) file only.');
+                $(file).val('');
+                return false;
+            }
+        } else {
+            if (!fileName.endsWith('.pdf')) {
+                swal("Alert", 'Accept Only .pdf file.');
+            }
+        }
+        var FileSize = file.files[0].size / 1024 / 1024; // in MB
+        if (FileSize > 3) {
+            swal("Alert", 'Your file should not larger than 3 MB');
+            $(file).val(''); //for clearing with Jquery
+            return false;
+        }
+    }
+</script>
+
+
+<div class="sticky-container">
+
+    <ul class="sticky" style="padding:0px">
+        <li>
+            <img src="~/Content/Image/help.png" width="32" height="32" />
+            <p><b>Technical Help</b> <br><div style="font-size:11px; line-height:13px; font-weight:bold;"> +91 95208 70581<br />+91 95208 70581</div></p>
+        </li>
+
+    </ul>
+</div>

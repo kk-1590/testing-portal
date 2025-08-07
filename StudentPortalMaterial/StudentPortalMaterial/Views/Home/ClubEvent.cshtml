@@ -1,0 +1,727 @@
+﻿
+@{
+    ViewBag.Title = "ClubEvent";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<div ng-controller="ctrlClub" ng-cloak>
+    <div class="card mb-2">
+        <div class="card-header">
+            <i class="header-icon icon-gradient bg-malibu-beach lnr-bicycle"></i> Manage Club's Events
+            &nbsp;&nbsp; <div class="spinner-border text-info" id="load"></div>
+        </div>
+        <div class="card-body">
+           <div class="row">
+               <div class="col-md-4" ng-repeat="x in list">
+                   <div class="card-shadow-primary border mb-3 card card-body border-primary" >
+                       <h5 class="card-title" title="{{x.Description}}"><i class="pe-7s-helm header-icon icon-gradient bg-malibu-beach"></i> {{x.ClubName}}</h5>
+                       <div class="row">
+                           <div class="col-md-4">
+                               <img width="50" height="50" class="rounded-circle" ng-src="{{x.Logo}}" onerror="this.src = '../assets/images/avatars/noPhotoAvailable.jpg';" alt="">
+                           </div>
+                           <div class="col-md-8">
+                               Category : {{x.Category}}<br />
+                               {{x.OpenTime}}-{{x.CloseTime}}
+                           </div>
+                       </div>
+                       <hr />
+                       <div class="row">
+                           <div class="col-md-6">
+                               <a class="btn btn-primary btn-sm btn-hover-shine text-white" ng-click="Event(x.Id,x.ClubName,'Add',x.Category)"><i class="fa fa-plus"></i> Add Event</a>
+                           </div>
+                           <div class="col-md-6">
+                               <a class="btn btn-success btn-sm btn-hover-shine text-white" ng-click="Event(x.Id,x.ClubName,'Show',x.Category)"><i class="pe-7s-helm"></i> Show Event</a>
+                           </div>
+                       </div>
+                   </div>
+               </div>
+           </div>
+           
+           <div ng-show="panel=='Add'">
+               <div class="card-title"><i class="lnr-bicycle text-primary"></i> {{dd.club}}</div>
+               <hr />
+                    <form name="frm" ng-submit="Add() && $frm.valid">
+                        <div class="edit-profile m-b30">
+                            <input type="text" ng-model="dd.club" class="form-control hide" disabled />
+                            <div class="row">
+                               
+                                <div class="form-group col-md-3 col-lg-3">
+                                    <label class="col-form-label">Event Name</label>
+                                    <div class="input-group input-group-sm">
+                                        <input class="form-control" type="text" ng-model="dd.eventName" id="event" required>
+                                    </div>
+                                </div>
+                                <div class="form-group col-md-3 col-lg-3">
+                                    <label class="col-form-label">Venue</label>
+                                    <div class="input-group input-group-sm">
+                                        <input class="form-control input-sm" type="text" ng-model="dd.Venue" id="Venue">
+                                    </div>
+                                </div>
+                                <div class="form-group col-md-3 col-lg-3">
+                                    <label class="col-form-label">Event Start</label>
+                                    <div class="input-group input-group-sm">
+                                        <input class="form-control input-sm" type="date" ng-model="dd.estart" id="estart" required>
+                                    </div>
+                                </div>
+                                <div class="form-group col-md-3 col-lg-3">
+                                    <label class="col-form-label">Event End</label>
+                                    <div class="input-group input-group-sm">
+                                        <input class="form-control input-sm" type="date" ng-model="dd.eend" id="eend" required>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="row">
+                                
+                                <div class="form-group col-md-3 col-lg-3">
+                                    <label class="col-form-label">Registration Start</label>
+                                    <div class="input-group input-group-sm">
+                                        <input class="form-control input-sm" type="date" ng-model="dd.rstart" id="rstart" required>
+                                    </div>
+                                </div>
+                                <div class="form-group col-md-3 col-lg-3">
+                                    <label class="col-form-label">Registration End</label>
+                                    <div class="input-group input-group-sm">
+                                        <input class="form-control input-sm" type="date" ng-model="dd.rend" id="rend" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 col-lg-3">
+                                    <label class="col-form-label">Upload {{eventName}} Poster</label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="file" class="form-control bg-gray" id="file" accept="image/x-png,image/jpeg" onchage="ValidateSize(this);" required />
+                                    </div>
+                                </div>
+                                <div class="form-group col-md-3 col-lg-3">
+                                    <label class="col-form-label">Registration Fee</label>
+                                    <div class="input-group input-group-sm">
+                                        <select class="form-control" id="feeReq" ng-model="dd.feeReq" required>
+                                            <option value=""></option>
+                                            <option value="Yes">Yes</option>
+                                            <option value="No">No</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                               
+                                <div class="form-group col-md-3 col-lg-3" ng-show="dd.feeReq=='Yes'">
+                                    <label class="col-form-label">Fee Amount</label>
+                                    <div class="input-group input-group-sm">
+                                        <input class="form-control input-sm" type="text" ng-model="dd.entryFee" id="entryFee" number ng-required="dd.feeReq=='Yes'">
+                                    </div>
+                                </div>
+                                <div class="form-group col-md-3 col-lg-3">
+                                    <label class="col-form-label">Participants Category</label>
+                                    <div class="input-group input-group-sm">
+                                        <select class="form-control" id="pCat" ng-model="dd.pCat" required>
+                                            <option value=""></option>
+                                            <option value="Team">Team</option>
+                                            <option value="Individual">Individual</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group col-md-3 col-lg-3" ng-show="dd.pCat=='Team'">
+                                    <label class="col-form-label">Member In A Team</label>
+                                    <div class="input-group input-group-sm">
+                                        <input class="form-control input-sm" type="text" ng-model="dd.tMember" id="tMember" number ng-required="dd.pCat=='Team'">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-md-12">
+                                    <label class="col-form-label">{{eventName}} Description</label>
+                                    <textarea class="form-control" ng-model="dd.desc" style="height:50px" id="desc" required> </textarea>
+                                </div>
+                            </div>
+                            
+                            <div class="row form-group">
+                                <div class="col-md-3">
+                                    <b>Participants Type : </b>
+                                </div>
+                                <div ng-repeat="x in applyFor" class="mt-1 col-md-3">
+                                    <div class="custom-control custom-checkbox">
+                                        <input type="checkbox" id="idt_{{$index}}" class="custom-control-input" ng-true-value="true" ng-false-value="false" ng-model="x.Sel" ng-change="typeChange()">
+                                        <label class="custom-control-label" for="idt_{{$index}}">{{x.Text}}</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group row" ng-show="vStudent=='Yes'">
+                                <div class="col-md-12">
+                                    <b>Select All Courses </b>
+                                    <input type="checkbox" id="id_ys" ng-true-value="true" ng-false-value="false" ng-model="all" ng-change="selectAll()">
+                                    <hr />
+                                </div>
+                                <div ng-repeat="x in listcourse" class="mt-1 col-md-3">
+                                    <div class="custom-control custom-checkbox">
+                                        <input type="checkbox" id="id_{{$index}}" class="custom-control-input" ng-true-value="true" ng-false-value="false" ng-model="x.Sel">
+                                        <label class="custom-control-label" for="id_{{$index}}">{{x.Course}} ({{x.Sem}} Sem)</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-md-12">
+                                    <label class="col-form-label">{{eventName}} Rules</label>
+                                    <textarea class="form-control" ng-model="dd.rules" style="height:50px" id="rules" required> </textarea>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+
+                                <div class="col-md-3">
+                                    <label class="col-form-label">Member's University Roll</label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="text" class="form-control" ng-model="roll" id="roll" number />
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="col-form-label">Member Role</label>
+                                    <div class="input-group input-group-sm">
+                                        <select class="form-control" ng-model="role" id="role">
+                                            <option value=""></option>
+                                            <option ng-repeat="x in listrole" value="{{x}}">{{x}}</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="col-form-label">About Role</label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="text" class="form-control" ng-model="roleDesc" id="roleDesc" />
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <label class="col-form-label text-white">.</label><br />
+                                    <div class="input-group input-group-sm">
+                                        <input type="button" class="btn btn-sm btn-info pull-right" value="Add Member" ng-click="ValidateStudent()" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row form-group">
+                                <div class="col-md-12">
+                                    <table class="table table-bordered table-responsive-sm" style="width:100% !important">
+                                        <tr class="bg-malibu-beach text-white text-center">
+                                            <th style="width:25px">SNo</th>
+                                            <th style="width:150px">Roll No</th>
+                                            <th>Name</th>
+                                            <th style="width:200px">Course</th>
+                                            <th>Role</th>
+                                            <th>About Role</th>
+                                            <th style="width:25px"><i class="fa fa-trash"></i></th>
+                                        </tr>
+                                        <tr ng-repeat="x in listMember">
+                                            <td align="center">{{$index+1}}</td>
+                                            <td align="center">{{x.Code}}</td>
+                                            <td>{{x.Name}}</td>
+                                            <td>{{x.Course}}</td>
+                                            <td>{{x.Role}}</td>
+                                            <td>{{x.RoleDesc}}</td>
+                                            <td><i class="fa fa-trash text-danger" style="cursor:pointer" ng-click="delete($index)"></i></td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="spinner-border text-info hide" id="load2"></div>
+                                    <button type="submit" class="btn btn-success btn-hover-shine pull-right"><i class="fa fa-plus"></i> Create {{dd.eventName}}</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+           <div ng-show="panel=='Show'">
+               <div class="card-title"><i class="lnr-bicycle text-primary"></i> {{dd.club}}</div>
+               <hr />
+               <div class="row form-group">
+                   <div class="col-md-12">
+                       <div class="input-group input-group-sm pull-right">
+                           <select class="form-control" ng-model="search" style="width:150px !important">
+                               <option value="">All</option>
+                               <option value="Active">Active</option>
+                               <option value="Expired">Expired</option>
+                           </select>
+                       </div>
+                   </div>
+               </div>
+               
+                    <div class="row no-gutters mb-3" ng-repeat="x in listEvent |filter:{Flag:search}">
+                        <div class="col-sm-3">
+                            <img src="~/assets/images/avatars/4.jpg" style="border-radius:5px;width:100%;max-height:150px;" alt="...">
+                        </div>
+                        <div class="col-sm-9">
+                            <div style="padding:1px 0px 0px 15px">
+                                <div class="row">
+                                    <div class="col-md-7">
+                                        <h5 class="card-title">
+                                            {{x.EventName}}
+                                            <div class="btn-group dropdown">
+                                                <button data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false" class="btn-icon btn-icon-only btn btn-link">
+                                                    <span class="btn-icon-wrapper">
+                                                        <i class="icon ion-android-apps"></i>
+                                                    </span>
+                                                </button>
+                                                <div tabindex="-1" role="menu" aria-hidden="true" class="dropdown-menu-shadow dropdown-menu-hover-link dropdown-menu" x-placement="bottom-start" style="position: absolute; will-change: transform; top: 0px; left: 0px; transform: translate3d(0px, 45px, 0px);">
+                                                    <h6 tabindex="-1" class="dropdown-header">More Details</h6>
+                                                    <div tabindex="0" class="dropdown-item"><i class="dropdown-icon lnr-home"> </i><span class="text-capitalize">Venue : {{x.Venue}}</span></div>
+                                                    <did tabindex="0" class="dropdown-item"><i class="dropdown-icon lnr-user"> </i><span class="text-capitalize">Participants : {{x.pType}}</span></did>
+                                                    <did tabindex="0" class="dropdown-item"><i class="dropdown-icon lnr-user"> </i><span class="text-capitalize">Member In a Team : {{x.PlayerInTeam}}</span></did>
+                                                </div>
+                                            </div>
+                                        </h5>
+                                    </div>
+                                    <div class="col-md-5">
+                                        <div class="pull-right">  <i class="lnr-calendar-full"></i> {{x.EventDt}}</div>
+                                    </div>
+                                </div>
+
+                                <p class="card-text">{{x.Description}}</p>
+                                <div class="row">
+                                    <div class="col-md-7">
+                                        <div>  Reg. {{x.RegtDt}}</div>
+                                    </div>
+                                    <div class="col-md-5">
+                                        <div class="mb-2 mr-2 badge badge-primary pull-right">Fee : {{x.EntryFeeGlau}} Rs/.</div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <table class="table table-bordered table-striped table-responsive-sm" style="width:100%">
+                                            <tr class="bg-malibu-beach text-white text-center">
+                                                <th>Name</th>
+                                                <th>Course</th>
+                                                <th>Type</th>
+                                            </tr>
+                                            <tr ng-repeat="y in x.Member">
+                                                <td>{{y.Name}}</td>
+                                                <td>{{y.Course}}</td>
+                                                <td>{{y.Role}}</td>
+                                            </tr>
+                                        </table>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <hr />
+                        </div>
+
+                    </div>
+                    <div class="alert alert-danger mt-2" ng-show="listEvent.length==0">
+                        Sorry !! No Record Found ...
+                    </div>
+            </div>
+          
+        </div>
+    </div>
+
+    
+</div>
+<script>
+    app.filter('unique', function ()
+    {
+        return function (items, filterOn)
+        {
+            if (filterOn === false)
+            {
+                return items;
+            }
+            if ((filterOn || angular.isUndefined(filterOn)) && angular.isArray(items))
+            {
+                var hashCheck = {}, newItems = [];
+
+                var extractValueToCompare = function (item)
+                {
+                    if (angular.isObject(item) && angular.isString(filterOn))
+                    {
+                        return item[filterOn];
+                    } else
+                    {
+                        return item;
+                    }
+                };
+
+                angular.forEach(items, function (item)
+                {
+                    var valueToCheck, isDuplicate = false;
+
+                    for (var i = 0; i < newItems.length; i++)
+                    {
+                        if (angular.equals(extractValueToCompare(newItems[i]), extractValueToCompare(item)))
+                        {
+                            isDuplicate = true;
+                            break;
+                        }
+                    }
+                    if (!isDuplicate)
+                    {
+                        newItems.push(item);
+                    }
+                });
+                items = newItems;
+            }
+            return items;
+        };
+    });
+    app.directive('number', function ()
+    {
+        return {
+            require: 'ngModel',
+            restrict: 'A',
+            link: function (scope, element, attrs, ctrl)
+            {
+                ctrl.$parsers.push(function (input)
+                {
+                    if (input == undefined) return ''
+                    var inputNumber = input.toString().replace(/[^0-9]/g, '');
+                    if (inputNumber != input)
+                    {
+                        ctrl.$setViewValue(inputNumber);
+                        ctrl.$render();
+                    }
+                    return inputNumber;
+                });
+            }
+        };
+    });
+    app.controller("ctrlClub", function ($scope, myService)
+    {
+        $scope.list = [];
+        $scope.panel = "";
+        $scope.listEvent = [];
+        $scope.listMember = [];
+        $scope.dd = {};
+        $scope.vStudent = "No";
+        $scope.applyFor = [{ Text: 'Student', Sel: false }, { Text: 'Staff', Sel: false }, { Text: 'Other', Sel: false }];
+        $scope.typeChange = function ()
+        {
+            var ss = $scope.applyFor.filter(r=>(r.Text == 'Student' && r.Sel == true));
+            if (ss.length > 0) $scope.vStudent = "Yes";
+            else $scope.vStudent = "No";
+        }
+        $scope.selectAll = function ()
+        {
+          
+            if ($scope.all == true)
+            {
+                angular.forEach($scope.listcourse, function (value, key)
+                {
+                    value.Sel = true;
+                })
+            } else
+            {
+                angular.forEach($scope.listcourse, function (value, key)
+                {
+                    value.Sel = false;
+                })
+            }
+        }
+        $scope.GetClubs = function ()
+        {
+            var Path = "/Home/GetClub";
+            var noP = "";
+            var getData1 = myService.UserLogin(noP, Path);
+            getData1.then(function success(d)
+            {
+                $scope.list = d.data.list;
+                $('#load').hide();
+            }, function error(d)
+            {
+                console.log("Error in GetClub ->"+d.data);
+            });
+        }
+        $scope.GetClubs();
+        $scope.Event = function (id,name,type,eventTye)
+        {
+            $scope.panel = type;
+            $scope.dd.club = name;
+            $scope.Id = id;
+            $scope.eventType = eventTye;
+            if (type == "Add")
+            {
+                $scope.GetCourse();
+            } else
+            {
+                $scope.GetEvent();
+            }
+        }
+        $scope.GetCourse = function ()
+        {
+            $('#load').show();
+            var Path = "/Home/GetRoleCourse";
+            var noP = "";
+            var getData1 = myService.UserLogin(noP, Path);
+            getData1.then(function success(d)
+            {
+                $scope.listrole = d.data.role;
+                $scope.listcourse = d.data.course;
+                $('#load').hide();
+            }, function error(d)
+            {
+                console.log("Error in GetRoleCourse ->" + d.data);
+            });
+        }
+        $scope.ValidateStudent = function ()
+        {
+            if ($scope.roll == undefined || $scope.roll == '')
+            {
+                alert("Please Enter Admin University Roll Number");
+                $('#roll').focus();
+                return;
+            }
+            if ($scope.role == undefined || $scope.role == '')
+            {
+                alert("Please Select Number Role");
+                $('#role').focus();
+                return;
+            }
+            if ($scope.roleDesc == undefined || $scope.roleDesc == '')
+            {
+                alert("Please Enter About Role");
+                $('#roleDesc').focus();
+                return;
+            }
+            var User = {
+                P1: $scope.roll,
+            };
+            var Path = "/Home/ValidateStudent";
+            var getData = myService.UserLogin(User, Path);
+            getData.then(function (d)
+            {
+                if (d.data.msg.toString() != "")
+                {
+                    alert(d.data.msg.toString());
+                    return;
+                }
+                if (d.data.list.length == 0)
+                {
+                    alert("Invalid University Roll Number");
+                }
+                else
+                {
+                    var mem = d.data.list;
+                    $scope.listMember.push({ Code: mem[0].RNo, Name: mem[0].Name, Sem: mem[0].Sem, Course: mem[0].Course, Url: mem[0].Url, Role: $scope.role,RoleDesc:$scope.roleDesc });
+                    $scope.roll = "";
+                    $scope.role = '';
+                    $scope.roleDesc = '';
+                }
+            });
+
+        }
+        $scope.delete = function (index)
+        {
+            $scope.listMember.splice(index, 1);
+        }
+        $scope.Add = function ()
+        {
+            if ($('#file').val() == '')
+            {
+                alert("Please Upload " + $scope.club + " Event Poster");
+                $('#file').focus();
+                return;
+            }
+            var Start = GetFormattedDate($('#rstart').val());
+            var End = GetFormattedDate($("#rend").val());
+            if (End < Start)
+            {
+                alert('Sorry! Registration End Date To Must Be Greater Registration Start Date');
+                $("#rend").focus();
+                return;
+            }
+            var estart = GetFormattedDate($('#estart').val());
+            var eend = GetFormattedDate($("#eend").val());
+            if (estart < End)
+            {
+                alert('Sorry! Event Start Date To Must Be Greater Registration End Date');
+                $("#eend").focus();
+                return;
+            }
+            if (eend < estart)
+            {
+                alert('Sorry! Event End Date To Must Be Greater Event Start Date');
+                $("#eend").focus();
+                return;
+            }
+            if ($scope.listMember.length == 0)
+            {
+                alert('Please Add Member List Of ' + $scope.dd.eventName + ' Event');
+                $("#roll").focus();
+                return;
+            }
+            if ($scope.dd.feeReq == 'Yes')
+            {
+                if (parseInt($scope.dd.entryFee) <= 0)
+                {
+                    alert("Please Enter Registration Amount");
+                    return;
+                }
+            }
+            var ss = $scope.applyFor.filter(r=>(r.Sel == true));
+            var pType = "";
+            if (ss.length == 0)
+            {
+                alert("Please Select Participants Type");
+                return;
+            } else
+            {
+                angular.forEach($scope.applyFor, function (value,key)
+                {
+                    if (value.Sel == true)
+                    {
+                        pType = pType + value.Text + ",";
+                    }
+                })
+            }
+            ss = $scope.applyFor.filter(r=>(r.Text == 'Student' && r.Sel == true));
+            if (ss.length > 0)
+            {
+                var cc = $scope.listcourse.filter(r=>(r.Sel == true));
+                if (cc.length == 0)
+                {
+                    alert("Please Select Course");
+                    return;
+                }
+            }
+
+            if (confirm("Are You Sure To Add `" + $scope.dd.eventName + "` Event ?"))
+            {
+                $('#load2').show();
+                $scope.dd.Member = $scope.listMember;
+                $scope.dd.Course = $scope.listcourse;
+                $scope.dd.pType = pType;
+                $scope.dd.MasterId = $scope.Id;
+                $scope.dd.eventType = $scope.eventType;
+                var User = {
+                    pp: $scope.dd
+                };
+                var Path = "/Home/AddEvent";
+                var getData = myService.UserLogin(User, Path);
+                getData.then(function success(d)
+                {
+                    console.log(d.data);
+                    if (d.data.msg.toString() != "")
+                    {
+                        alert(d.data.msg.toString());
+                        $('#load2').hide();
+                        return;
+                    } else if (d.data.alt.toString() != '')
+                    {
+                        alert(d.data.alt.toString());
+                        $('#load2').hide();
+                        return;
+                    }
+                    else
+                    {
+                        FileUploadToServer(d.data.Id);
+                        alert($scope.dd.eventName + " Created Successfully");
+                        $scope.roll = '';
+                        $scope.role = '';
+                        $scope.dd = {};
+                        $scope.listMember = [];
+                        $scope.listcourse = [];
+                        $scope.panel = 'Show';
+                        $scope.GetEvent();
+                        $('#load2').hide();
+                        
+                    }
+
+                }, function error(d)
+                {
+                    console.log(d.data);
+                });
+            }
+        }
+        $scope.GetEvent = function ()
+        {
+            var User = {Text:$scope.Id};
+            var Path = "/Home/GetEventDetails";
+            var getData = myService.UserLogin(User, Path);
+            getData.then(function (d)
+            {
+                if (d.data.msg.toString() != "")
+                {
+                    alert(d.data.msg.toString());
+                    return;
+                }
+                else
+                {
+                    $scope.listEvent = d.data.list;
+                    console.log($scope.listEvent);
+                }
+            });
+        }
+        function FileUploadToServer(id)
+        {
+            var fileUpload = $("#file").get(0);
+            var files = fileUpload.files;
+            var test = new FormData();
+            for (var i = 0; i < files.length; i++)
+            {
+                test.append(files[i].name, files[i]);
+            }
+            $.ajax({
+                url: '/ImageUpload.ashx?type=EventPoster_' + id,
+                type: 'POST',
+                data: test,
+                cache: false,
+                contentType: false,
+                processData: false,
+                success: function (file)
+                {
+                    $('#file').val("");
+                }
+            });
+        }
+    });
+    function ValidateSize(file)
+    {
+        var fileName = document.getElementById(file.id).value.toLowerCase();
+
+        var FileSize = file.files[0].size / 1024 / 1024; // in MB
+        if (FileSize > 3)
+        {
+            alert('File size exceeds 3 MB');
+            $(file).val('');
+        }
+    }
+    function GetFormattedDate(str)
+    {
+        var parts = str.split('-');
+        var mydate = new Date(parts[0], parts[1] - 1, parts[2]);
+        return mydate;
+    }
+    function getFullDate(dt)
+    {
+        var today = new Date(dt);
+        var dd = today.getDate();
+        var mm = today.getMonth() + 1; //January is 0!
+        var yyyy = today.getFullYear();
+        if (dd < 10)
+        {
+            dd = '0' + dd
+        }
+        if (mm < 10)
+        {
+            mm = '0' + mm
+        }
+        today = yyyy + '-' + mm + '-' + dd;
+        return today;
+    }
+    var today = new Date();
+    var dd = today.getDate();
+    var mm = today.getMonth() + 1; //January is 0!
+    var yyyy = today.getFullYear();
+    if (dd < 10)
+    {
+        dd = '0' + dd
+    }
+    if (mm < 10)
+    {
+        mm = '0' + mm
+    }
+
+    today = yyyy + '-' + mm + '-' + dd;
+    document.getElementById("rstart").setAttribute("min", today);
+    document.getElementById("rend").setAttribute("min", today);
+    document.getElementById("estart").setAttribute("min", today);
+    document.getElementById("eend").setAttribute("min", today);
+</script>
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>

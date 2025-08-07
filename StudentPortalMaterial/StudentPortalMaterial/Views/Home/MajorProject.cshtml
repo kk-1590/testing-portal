@@ -1,0 +1,473 @@
+﻿
+@{
+    ViewBag.Title = "MajorProject";
+}
+<link href="~/Content/mycss.css" rel="stylesheet" />
+<div ng-controller="majorProject">
+
+    <div class="card mb-2" ng-cloak ng-show="att.length>0">
+        <div class="card-header">
+            <i class="header-icon icon-gradient bg-malibu-beach lnr-hand"></i>Major Project Attendance
+        </div>
+        <div class="card-body">
+            <div class="no-gutters row mb-2">
+                <div class="col-sm-6 col-md-4 col-xl-4">
+                    <div class="card no-shadow rm-border bg-transparent widget-chart text-left">
+                        <div class="icon-wrapper rounded-circle">
+                            <div class="icon-wrapper-bg opacity-10 bg-warning"></div>
+                            <i class="lnr-laptop-phone text-dark opacity-8"></i>
+                        </div>
+                        <div class="widget-chart-content">
+                            <div class="widget-subheading">Held Project Meeting</div>
+                            <div class="widget-numbers text-warning">{{att[0].Held}}</div>
+                        </div>
+                    </div>
+                    <div class="divider m-0 d-md-none d-sm-block"></div>
+                </div>
+                <div class="col-sm-6 col-md-4 col-xl-4">
+                    <div class="card no-shadow rm-border bg-transparent widget-chart text-left">
+                        <div class="icon-wrapper rounded-circle">
+                            <div class="icon-wrapper-bg opacity-9 bg-success"></div>
+                            <i class="lnr-hand text-white"></i>
+                        </div>
+                        <div class="widget-chart-content">
+                            <div class="widget-subheading">Attend Project Meeting</div>
+                            <div class="widget-numbers text-success"><span>{{att[0].Attend}}</span></div>
+
+                        </div>
+                    </div>
+                    <div class="divider m-0 d-md-none d-sm-block"></div>
+                </div>
+                <div class="col-sm-12 col-md-4 col-xl-4">
+                    <div class="card no-shadow rm-border bg-transparent widget-chart text-left">
+                        <div class="icon-wrapper rounded-circle">
+                            <div class="icon-wrapper-bg opacity-9 bg-primary"></div>
+                            <i class="lnr-layers text-white"></i>
+                        </div>
+                        <div class="widget-chart-content">
+                            <div class="widget-subheading">Attendance Percentage</div>
+                            <div class="widget-numbers text-primary"><span>{{att[0].Per}}%</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <table class="table table-bordered table-responsive-sm table-striped w-100">
+                <tr class="bg-success text-white">
+                    <th style="width:20px">#</th>
+                    <th style="width:100px">Date</th>
+                    <th style="width:50px">Status</th>
+                    <th>Comment</th>
+                </tr>
+                <tr ng-repeat="x in att">
+                    <td align="center">{{$index+1}}</td>
+                    <td align="center">{{x.Date}}</td>
+                    <td class="text-white text-bold" align="center" ng-class="{'bg-success':x.AP=='P','bg-danger':x.AP=='A'}">{{x.AP=='P'?'Present':'Absent'}}</td>
+                    <td>{{x.Comment}}</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="card mb-2" ng-cloak>
+        <div class="card-header">
+            <i class="header-icon icon-gradient bg-malibu-beach lnr-pilcrow"></i> Major Project
+        </div>
+        <div class="card-body">
+            <form name="frm" ng-submit="projectSubmit()" ng-show="submited=='No'">
+                <div class="row">
+                    <div class="col-sm-12 col-md-6 col-xl-6 mb-1">
+                        <label>Group Name <span class="text-primary text-bold">(Like G1,G2,G3 ...)</span><small></small></label>
+                        <div class="input-group input-group-sm">
+                            <input type="text" ng-model="Data.Group" ng-change="groupChange();Data.Group = (Data.Group | uppercase);" class="form-control input-sm" list="list1" id="Group" maxlength="5" ng-pattern-restrict="^[gG][0-9]*$" autocomplete="off" required />
+                            <datalist id="list1">
+                                <option ng-repeat="x in glist |unique:'Text'" value="{{x.Text}}" />
+                            </datalist>
+                            <span ng-show="frm.myfield.$error.pattern">Group Name Like G1,G2,G3 ...</span>
+                        </div>
+                    </div>
+                    <div class="col-sm-12 col-md-6 col-xl-6 mb-1">
+                        <label>Source</label>
+                        <div class="input-group input-group-sm">
+                            <select class="form-control input-sm" id="Source" ng-model="Data.Source" ng-disabled="block=='Yes'" required>
+                                <option value=""></option>
+                                <option value="Internal">Internal</option>
+                                <option value="External">External</option>
+                            </select>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-6 col-xl-6 mb-1">
+                        <label>Type</label>
+                        <div class="input-group input-group-sm">
+                            <select class="form-control input-sm" id="Type" ng-model="Data.Type" ng-disabled="block=='Yes'" required>
+                                <option value=""></option>
+                                <option value="Research">Research</option>
+                                <option value="Academic">Academic</option>
+                                <option value="Industry">Industry</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-sm-12 col-md-6 col-xl-6 mb-1">
+                        <label>Area</label>
+                        <div class="input-group input-group-sm">
+                            <select class="form-control input-sm" id="Area" ng-model="Data.ProjectArea" ng-disabled="block=='Yes'" required>
+                                <option value=""></option>
+                                <option ng-repeat="x in parea.split('#')" value="{{x}}">{{x}}</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div id="external" ng-show="Data.Source=='External'">
+                    <div class="row">
+                        <div class="col-sm-12 col-md-6 col-xl-6 mb-1">
+                            <label>Contact Person Name</label>
+                            <div class="input-group input-group-sm">
+                                <input type="text" rows="2" ng-model="Data.ContactPersonName" ng-disabled="block=='Yes'" class="form-control input-sm" id="ContactPersonName" autocomplete="off" ng-required="Data.Source=='External'" />
+                            </div>
+                        </div>
+                        <div class="col-sm-12 col-md-6 col-xl-6 mb-1">
+                            <label>Organization Contact Number </label>
+                            <div class="input-group input-group-sm">
+                                <input type="text" maxlength="10" ng-pattern-restrict="^[0-9]*$" ng-model="Data.ContactPersonNumber" ng-disabled="block=='Yes'" class="form-control input-sm" id="ContactPersonNumber" autocomplete="off" ng-minlength="10" ng-required="Data.Source=='External'" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12 mb-1">
+                            <label>Organization Name</label>
+                            <div class="input-group input-group-sm">
+                                <input type="text" rows="2" ng-model="Data.AgencyName" ng-disabled="block=='Yes'" class="form-control input-sm" id="AgencyName" autocomplete="off" ng-required="Data.Source=='External'" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-1">
+                    <div class="col-sm-12 col-md-6 col-xl-6 mb-1">
+                        <label>Project Duration</label>
+                        <div class="input-group input-group-sm">
+                            <select class="form-control input-sm" id="ProjectDuration" ng-model="Data.ProjectDuration" ng-disabled="block=='Yes'" required>
+                                <option value=""></option>
+                                <option value="One Sem">One Sem</option>
+                                <option value="Two Sem">Two Sem</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-sm-12 col-md-6 col-xl-6 mb-1">
+                        <label>Title</label>
+                        <div class="input-group input-group-sm">
+                            <input type="text" ng-model="Data.Title" ng-disabled="block=='Yes'" class="form-control input-sm" id="Title" autocomplete="off" required />
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-1">
+                    <div class="col-md-12">
+                        <label>Description</label>
+                        <div class="input-group input-group-sm">
+                            <input type="text" rows="2" ng-model="Data.Desc" ng-disabled="block=='Yes'" class="form-control input-sm" id="Desc" autocomplete="off" required />
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-1">
+                    <div class="col-md-12">
+                        <label>Supervisor/Guide Name</label>
+                        <div class="input-group input-group-sm">
+                            @*<input type="text" autocomplete="off" placeholder="Type to search `Supervisor/Guide Name`" ng-disabled="block=='Yes'" id="empName" class="form-control input-sm" list="list3" ng-model="Data.Guide" ng-change="GuideNameChange()" required />*@
+                            <select ng-disabled="block=='Yes'" id="empName" class="form-control input-sm" ng-model="Data.Guide" required>
+                                <option ng-repeat="x in Emp" value="{{x.Value}}">{{x.Text}}</option>
+                            </select>
+                            @*<datalist id="list3">
+                                    <option ng-repeat="x in Emp" value="{{x.Text}}" />
+                                </datalist>*@
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-1" ng-show="block=='No'">
+                    <div class="col-md-12">
+                        <label>Project Synopsis <span class="text-primary">(.pdf)</span></label>
+                        <div class="input-group input-group-sm">
+                            <input type="file" autocomplete="off" accept="application/pdf" id="doc" class="form-control input-sm" ng-model="Data.Attach" onchange="ValidateSize(this)" ng-required="block=='No'" />
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-2">
+                    <div class="col-md-12">
+                        <button type="submit" class="btn-wide btn-shadow btn btn-success pull-right">Submit</button>
+                    </div>
+                </div>
+            </form>
+
+            <div ng-repeat="x in plist">
+                <div class="card-shadow-primary mb-2 card card-body" ng-if="plist.length>0">
+                    <div class="widget-content">
+                        <div class="widget-content-left">
+                            <div class="ribbon ribbon-bookmark  ribbon-info">Major Project Details Of {{ x.Sem}} Sem</div><br>
+                            <div class="row">
+                                <div class="col-md-6 col-xl-6">
+                                    <div class="row">
+
+                                        <div class="col-md-12">
+                                            <div class="widget"><span class="pull-left ng-binding"><b>Project Source</b> : {{ x.Source}}</span></div>
+                                            <div class="widget-subheading ng-binding"> <b>Project Group</b> : {{ x.Group}} ({{x.ProjectArea}})</div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-xl-6">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="widget"><span class="pull-left ng-binding"><b>Project Type</b> : {{ x.Type}}</span> <span class="text-primary"> (<a style="cursor:pointer" ng-click="openP(x.Attach);">View Synopsis</a>)</span></div>
+                                            <div class="widget-subheading ng-binding"><b>Project Title</b> : {{ x.Title}}</div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 col-xl-6">
+                                    <div class="widget"><span class="pull-left ng-binding"><b> Semester </b> : {{ x.Sem}}</span></div>
+                                </div>
+                                <div class="col-md-6 col-xl-6">
+                                    <div class="widget"><span class="pull-left ng-binding"><b> Guide</b> : {{ x.Guide}}</span></div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="widget"><span class="pull-left ng-binding"><b> Description</b> : {{ x.Desc}}</span></div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    
+</div>
+
+<script>
+    app.filter('unique', function () {
+        return function (items, filterOn) {
+            if (filterOn === false) {
+                return items;
+            }
+            if ((filterOn || angular.isUndefined(filterOn)) && angular.isArray(items)) {
+                var hashCheck = {}, newItems = [];
+
+                var extractValueToCompare = function (item) {
+                    if (angular.isObject(item) && angular.isString(filterOn)) {
+                        return item[filterOn];
+                    } else {
+                        return item;
+                    }
+                };
+
+                angular.forEach(items, function (item) {
+                    var valueToCheck, isDuplicate = false;
+
+                    for (var i = 0; i < newItems.length; i++) {
+                        if (angular.equals(extractValueToCompare(newItems[i]), extractValueToCompare(item))) {
+                            isDuplicate = true;
+                            break;
+                        }
+                    }
+                    if (!isDuplicate) {
+                        newItems.push(item);
+                    }
+                });
+                items = newItems;
+            }
+            return items;
+        };
+    });
+    app.controller("majorProject", function ($scope, myService) {
+
+        $scope.Emp = [];
+        $scope.glist = [];
+        $scope.plist = [];
+        $scope.Data = {};
+        $scope.parea = "";
+        $scope.att = [];
+        $scope.Load = function () {
+            var Path = "/Home/LoadMajorProjectBasic";
+            var P = "";
+            var getData = myService.UserLogin(P, Path);
+            getData.then(function success(d) {
+                $scope.glist = d.data.blist;
+                $scope.plist = d.data.plist;
+                $scope.submited = d.data.sub;
+                $scope.parea = d.data.area;
+                $scope.Emp = d.data.lemp;
+                $scope.att = d.data.attendance;
+                        
+            }, function error(d) {
+                console.log("Error in ProjectMejor -> GetEmpName Function");
+            });
+        }
+        $scope.Load();
+        $scope.GuideNameChange = function () {
+            if ($("#empName").val() === "") {
+                $scope.Emp = [];
+            }
+            var Path = "/Home/GetEmpName";
+            var P2 = {
+                Text: $("#empName").val(),
+                Value: ""
+            }
+            var getData3 = myService.UserLogin(P2, Path);
+            getData3.then(function success(d) {
+                if (d.data.length > 0) {
+                    $scope.Emp = d.data;
+                }
+            }, function error(d) {
+                console.log("Error in ProjectMejor -> GetEmpName Function");
+            });
+        }
+        $scope.projectSubmit = function () {
+            //let count = $("#empName").val().split('#').length - 1
+            //if (count != 2) {
+            //    swal("Alert", "Please Select Valid Guide Name");
+            //    return false;
+            //}
+            if ($("#empName").val() == "? undefined:undefined ?" || $("#empName").val() == "") {
+                swal("Alert", "Please Select Guide Name");
+                return false;
+            }
+            swal({
+                title: "Are You Sure To Submit ?",
+                text: "",
+                icon: "warning",
+                buttons: true,
+                dangerMode: true,
+            })
+            .then((willDelete) => {
+                if (willDelete) {
+                    //if ($scope.Emp.length > 0) {
+                    //    var index = $scope.Emp.findIndex(record => record.Text === $("#empName").val());
+                    //    $scope.Data.GuideCode = $scope.Emp[index].Value;
+                    //}
+                    if ($scope.block == 'No') {
+                        var fileName = document.getElementById("doc").value.toLowerCase();
+                        if (!fileName.endsWith('.pdf')) {
+                            alert('Please upload pdf file only.');
+                            document.getElementById("doc").value = "";
+                            return false;
+                        }
+                    }
+
+                    $scope.Data.GuideCode = $("#empName option:selected").text();
+                    var P3 = $scope.Data;
+                    var Path = "/Home/SubmitMajorProject";
+                    var getData3 = myService.UserLogin(P3, Path);
+                    getData3.then(function success(d) {
+                        if (d.data.toString().indexOf("Successfully") != -1)
+                        {
+                            if ($scope.block == 'No') {
+                                $scope.FileUploadToServer();
+                            }
+                            swal("Success", d.data, "success");
+                            $scope.Data = {};
+                            $scope.Load();
+                        }
+                        else {
+                            swal("Alert", d.data);
+
+                        }
+                    }, function error(d) {
+                        console.log("Error in MajorProject -> SubmitMajorProject Function");
+                    });
+                }
+            });
+        }
+        $scope.block = "No";
+        $scope.groupChange = function () {
+            if ($scope.glist.length > 0) {
+                var ind = $scope.glist.findIndex(r=>r.Text === $("#Group").val());
+                if (parseInt(ind) >= 0) {
+                    //$scope.Emp=[];
+                    
+                    $("#Title").val($scope.glist[ind].Value);
+                    $("#empName").val($scope.glist[ind].GuideD);
+                    $("#Desc").val($scope.glist[ind].Desc);
+                    $("#Source").val($scope.glist[ind].Source);
+                    $scope.Data.Source = $scope.glist[ind].Source;
+                    $scope.Data.Type = $scope.glist[ind].SourceType;
+                    $scope.Data.ProjectArea = $scope.glist[ind].ProjectArea;
+                    $scope.Data.ProjectDuration = $scope.glist[ind].ProjectDuration;
+                    $scope.Data.ContactPersonName = $scope.glist[ind].ContactPersonName;
+                    $scope.Data.ContactPersonNumber = $scope.glist[ind].ContactPersonNumber;
+                    $scope.Data.AgencyName = $scope.glist[ind].AgencyName;
+                    $scope.Data.GuideCode = $scope.glist[ind].GuideD;
+                    $scope.Data.Title = $scope.glist[ind].Value;
+                    $scope.Data.Desc = $scope.glist[ind].Desc;
+                    $scope.Data.Guide = $scope.glist[ind].GuideCode;
+                    $scope.block = "Yes";
+                }
+                else {
+                    $scope.block = "No";
+                    $("#Title").val("");
+                    $("#empName").val("");
+                    $("#Desc").val("");
+                    $("#Source").val("");
+                    $("#Type").val("");
+                    $("#Area").val("");
+                    $("#ProjectDuration").val("");
+                    $("#ContactPersonName").val("");
+                    $("#ContactPersonNumber").val("");
+                    $("#AgencyName").val("");
+                }
+            }
+        }
+        $scope.upper = function () {
+            $scope.Data.Group = angular.uppercase($scope.Data.Group);
+        }
+        $scope.FileUploadToServer = function () {
+            var fileUpload = $("#doc").get(0);
+            var files = fileUpload.files;
+            var test = new FormData();
+            for (var i = 0; i < files.length; i++) {
+                test.append(files[i].name, files[i]);
+            }
+
+            $.ajax({
+                url: '/ImageUpload.ashx?type=MajorProject',
+                type: 'POST',
+                data: test,
+                contentType: false,
+                processData: false,
+                success: function (result) {
+                },
+                error: function (err) {
+                    alert(err.statusText);
+                }
+            });
+        }
+        $scope.openP = function (url) {
+            openMyPayPopUp(url, 800, 400);
+        }
+    });
+    function ValidateSize(file)
+    {
+        var fileName = document.getElementById(file.id).value.toLowerCase();
+        if (!fileName.endsWith('.pdf'))
+        {
+            alert('Please upload pdf file only.');
+            $(file).val('');
+            return false;
+        }
+        var FileSize = file.files[0].size / 1024 / 1024; // in MB
+        if (FileSize > 10)
+        {
+            alert('Your File Should Not Larger Than 10 MB');
+            $(file).val(''); //for clearing with Jquery
+            return false;
+        }
+    }
+</script>
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>

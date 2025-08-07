@@ -1,0 +1,1042 @@
+﻿
+@{
+    ViewBag.Title = "Admission";
+    Layout = "~/Views/Shared/_Home.cshtml";
+}
+
+<div ng-controller="Main_SetupAdmission" ng-cloak>
+    <!--SECTION START-->
+    <style>
+        @@media(max-width:991px){
+
+            .helpLineBox {
+                position: fixed;
+                height: 375px;
+                bottom: -375px;
+                transition: all ease-in-out 0.5s;
+                z-index: 999999;
+                background: rgb(31, 67, 99);
+                background: linear-gradient(0deg, #f16736 0%, #845400 100%);
+                right: 0;
+                padding: 20px;
+                border-top-left-radius: 20px;
+                box-shadow: 2px -6px 30px -11px #fff;
+                border-top-right-radius: 20px;
+            }
+        .helpCallButton {
+            display: block;
+            position: relative;            
+            background: #ff7623f0;
+            color: #fff;
+            width: 5rem;
+            height: 5rem;
+            bottom: 95px;
+            float:right;
+            z-index: 9999;
+            right: 0px;
+            border-radius: 50%;
+            font-size: 29px;
+            cursor: pointer;
+            text-align: center;
+            box-shadow: 0px 0px 9px 2px #f27927;
+            align-content: center;
+        }
+            .quote-title p{
+                color:black;
+            }
+            .marginTop60 {
+                margin-top: 35px;
+            }
+            .mobileW1{
+                display:none;
+            }
+            .mobileW {
+                padding: 0 15px;                
+                margin: 0 0px 25px 0px;
+                color: #fff;
+            }
+                .mobileW p {
+                    color: #cfcfcf;
+                }
+            .hideonmobile {
+                display:none;
+            }
+            .mobileW h2 {
+                text-align: center;
+                text-transform: uppercase;
+            }
+            .regLine{
+                text-align:center;
+            }
+            .regLine span{
+                 color:#fff;
+             }
+            .help-line-numbers {
+                text-align: center;                
+                position: absolute;
+                left: 0;
+                right: 0;
+            }
+            .help-line span{
+                display:inline-block;
+              
+            }
+            .help-line {
+                text-transform: uppercase;
+                font-size:17px;
+                /*font-size:17px;*/
+            }
+            
+            a .help-line{
+                padding:0;
+            }
+            .help-line-numbers{
+                margin-top:0 !important;
+            }
+
+            
+        }
+
+        @@media(min-width:991px) {
+            #helpLineBox{
+                bottom:0 !important;
+            }
+            .mobileW {
+                display: none;
+            }
+            
+        }
+        @@media(min-width:768px){
+            .regLine{
+                text-align:left
+            }
+        }
+        .help-line span{
+            display:inline-block;
+        }
+        .icon-class-success {
+            width: 3rem;
+            height: 3rem;
+            align-items: center;
+            border-radius: 50%;
+            background: green;
+            font-size: 16px !important;
+            line-height: 0 !important;
+            padding-top: 7px !important;
+        }
+
+        .icon-class-warning {
+            width: 3rem;
+            height: 3rem;
+            align-items: center;
+            border-radius: 50%;
+            background: orange;
+            font-size: 16px !important;
+            line-height: 0 !important;
+            padding-top: 7px !important;
+        }
+
+        .icon-class-info {
+            width: 3rem;
+            height: 3rem;
+            align-items: center;
+            border-radius: 50%;
+            background: skyblue;
+            font-size: 16px !important;
+            line-height: 0 !important;
+            padding-top: 7px !important;
+        }
+        .c-all .container {
+            margin: 0 auto;
+            max-width: 100%;
+            width:97%;
+        }
+        .help-line span{
+            font-size:22px;
+        }
+        hr {
+            margin-top: 10px;
+            margin-bottom: 20px;
+            border: 0;
+            border-top: 1px solid #8d969e;
+        }
+        .help-line{
+            text-transform:uppercase
+        }
+    </style>
+    <section class="c-all h-quote">
+        <div class="container">
+            
+            <div class="col-md-6 col-sm-12 col-xs-12 helpLineBox slideIn" id="helpLineBox">
+                <span class="text-orage helpCallButton" ng-click="showHelpBox()"><i class="fa fa-phone"></i></span>
+                <div class="all-title quote-title qu-new appQuery">
+                    @*<h2>Admission Request {{CurSes}}</h2>*@
+                    <div class="mobileW1">
+                        <h2>Request An Admission</h2>
+                        <p class="hideonmobile text-center">
+                            1. Your details must be same as 10th/Educational certificate.<br />
+                            2. You will receive your credentials on specified mobile no.<br />
+                            3. Check you eligibility from (ε) symbol at last before submit.
+                        </p>
+                    </div>
+                    <div class="help-line-numbers" style="margin-top: 60px;">
+                        <span class="help-line">Help Line</span>
+                        <hr/>
+                        <p class="help-line">Offline Courses</p>
+                        <a href="tel:7217069606"><p class="help-line"><span><span class="icon-class-success"><i class="fa fa-phone"></i></span>&nbsp;&nbsp;+91 76175 95613</span></p></a>
+                        @*<a href="tel:7217057715"><p class="help-line"><span>+91 72170 57715</span></p></a>*@
+                        @*<span style="margin-bottom:15px">+91 63990 20005</span>Technical Help Line <span>+91 95208 70581</span><span>+91 70174 81505</span>*@
+                        <p class="help-line">
+                            Online Courses
+                        </p>
+                        <a href="tel:9045954392"><p class="help-line"><span><span class="icon-class-warning"><i class="fa fa-phone"></i></span>&nbsp;&nbsp;+91 90459 54392</span></p></a>
+                        <a href="tel:9045954396"><p class="help-line"><span><span class="icon-class-info"><i class="fa fa-phone"></i></span>&nbsp;&nbsp;+91 90459 54396</span></p></a>
+                    </div>
+                    @*Technical Help Line <span>+91 95208 70581</span><span>+91 70174 81505</span>*@
+
+                    <span class="help-arrow pulse"><i class="fa fa-angle-right" aria-hidden="true"></i></span>
+                </div>
+            </div>
+            <div class="col-md-6 col-sm-12 col-xs-12 marginTop60">
+                <div class="mobileW">
+                    @*<h2>Admission Request {{CurSes}}</h2>*@
+                    <h2>Request An Admission</h2>
+                    <p class="hideonmobile text-left">
+                        1. Your details must be same as 10th/Educational certificate.<br />
+                        2. You will receive your credentials on specified mobile no.<br />
+                        3. Check you eligibility from (ε) symbol at last before submit.
+                    </p>
+                </div>
+                <div class="form-group mar-bot-0 appQuery">
+                    <div class="col-sm-offset-3 col-sm-9">
+                        <p class="regLine"><span class="txet-white" style=" font-weight: 600;">Registered User, Click Here To</span> <a id="loginBTN" style="color:#e66030; font-weight:bold;" href="#!" data-toggle="modal" data-target="#modal1" ng-click="ShowSign()">Login</a></p>
+                        <hr />
+                    </div>
+                </div>
+
+
+                <div ng-show="AllowSignUp=='Yes'">
+
+                    @*<div class="home-top-cour" ng-click="regDiv('Offline','')" ng-show="SignupForm==''">
+                    <!--POPULAR COURSES IMAGE-->
+                    <div class="col-md-3"> <img src="/Static/images/logog.jpg" onerror="this.onerror = null; this.src = '/Static/images/h-cam1.jpg';" alt="Club Logo"> </div>
+                    <!--POPULAR COURSES: CONTENT-->
+                    <div class="col-md-9 home-top-cour-desc">
+                        <a href="#">
+                            <h3 class="ng-binding">Register For Offline Courses</h3>
+                        </a>
+                        <h5 class="ng-binding">Help Line : <span style="font-weight:bold;color:blue">+91 90270 68068</span></h5>
+
+                        <input type="button" class="btn btn-info text-white" style="width:100%;margin-top:8px" value="Click To Register" />
+
+                    </div>
+                </div>
+
+                <div class="home-top-cour" ng-click="regDiv('Online','Online')" ng-show="SignupForm==''">
+                    <!--POPULAR COURSES IMAGE-->
+                    <div class="col-md-3"> <img src="/Static/images/logog.jpg" onerror="this.onerror = null; this.src = '/Static/images/h-cam1.jpg';" alt="Club Logo"> </div>
+                    <!--POPULAR COURSES: CONTENT-->
+                    <div class="col-md-9 home-top-cour-desc">
+                        <a href="#">
+                            <h3 class="ng-binding">Register For Online Courses</h3>
+                        </a>
+                        <h5 class="ng-binding">Help Line :<span style="font-weight:bold;color:blue"> +91 90459 54392</span> Or <span style="font-weight:bold;color:blue">+91 90459 54393</span></h5>
+                        <input type="button" class="btn btn-info text-white" style="width:100%;margin-top:8px" value="Click To Register" />
+                    </div>
+                </div>*@
+
+
+                    <div class="n-form-com admiss-form">
+                        <div class="col s12">
+                            <form class="form-horizontal" id="signupform" autocomplete="off">
+                                <div>
+                                    <div class="form-group">
+                                        <label class="control-label col-sm-3">Select Campus:</label>
+                                        <div class="col-sm-9">
+                                            <select id="campus" ng-model="campus" ng-change="campusChange()" required>
+                                                <option value="">-- Select Campus --</option>
+                                                <option ng-repeat="x in CampusMain" value="{{x.CampusName}}#{{x.CampusCode}}">{{x.CampusName}}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-sm-3">Admission In:</label>
+                                        <div class="col-sm-9">
+                                            <select id="subSession" ng-model="subSession" ng-change="subSessionChange()" required>
+                                                <option value="">-- Select Admission In --</option>
+                                                <option ng-repeat="x in SubSessionList.split(',')" value="{{x}}">{{x.split('#')[0]}}</option>
+                                            </select>
+                                            <small ng-if="subSession!=''" class="text-bold" style="color:red;text-decoration:underline">Note : Academic classes will be started from  {{subSession.indexOf('Summer')>-1?'August':'January'}}, {{subSession.split('#')[1].split('-')[0]}} onwards &nbsp;</small>
+                                            <i ng-if="subSession!=''" class="fa fa-info-circle" title="Academic classes will be started from  {{subSession.indexOf('Summer')>-1?'August':'January'}}, {{subSession.split('#')[1].split('-')[0]}} onwards " style="cursor:pointer;color:red"></i>
+
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-sm-3">Full Name:</label>
+                                        <div class="col-sm-9">
+                                            <input type="text" id="ForName" maxlength="50" class="form-control alphaonly" placeholder="Enter your name" autocomplete="off" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-sm-3">Father's Name:</label>
+                                        <div class="col-sm-9">
+                                            <input type="text" id="ForFName" maxlength="50" class="form-control alphaonly" placeholder="Enter your father's name" autocomplete="off" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-sm-3">Mother's Name:</label>
+                                        <div class="col-sm-9">
+                                            <input type="text" id="ForMName" maxlength="50" class="form-control alphaonly" placeholder="Enter your mother's name" autocomplete="off" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-sm-3">Phone:</label>
+                                        <div class="col-sm-9">
+                                            <input type="text" class="form-control numberonly" id="ForPhone" maxlength="10" placeholder="Enter your phone number" autocomplete="off" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-sm-3">Email:</label>
+                                        <div class="col-sm-9">
+                                            <input type="text" class="form-control emailname" id="ForEmail" placeholder="Enter your email-id" autocomplete="off" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-sm-3">Country:</label>
+                                        <div class="col-sm-9">
+                                            <select select2 id="countryname" ng-model="countryname" required>
+                                                <option value="">-- Select Country --</option>
+                                                <option ng-repeat="C in Country|unique:'Country'" value="{{C.Country}}">{{C.Country}}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-sm-3">State:</label>
+                                        <div class="col-sm-9">
+                                            <select select2 id="statename" ng-model="statename" required>
+                                                <option value="">-- Select State --</option>
+                                                <option ng-repeat="C in Country|filter:{Country:countryname}:true|unique:'State'|orderBy:'State'" ng-if="countryname!=''" value="{{C.State}}">{{C.State}}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-sm-3">District:</label>
+                                        <div class="col-sm-9">
+                                            <select select2 id="districtname" ng-model="districtname" required>
+                                                <option value="">-- Select District --</option>
+                                                <option ng-repeat="C in Country|filter:{Country:countryname}:true|filter:{State:statename}:true|unique:'District'|orderBy:'District'" ng-if="countryname!='' && statename!=''" value="{{C.District}}">{{C.District.split('#')[2]}}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-sm-3">Course:</label>
+                                        <div class="col-sm-9">
+                                            <select select2 id="coursename" ng-model="coursename" ng-change="CourseChange('C')" required>
+                                                <option value="">-- Select Course --</option>
+                                                <option ng-repeat="C in MyCourses" value="{{C}}">{{C}}</option>
+                                            </select>
+
+                                        </div>
+                                    </div>
+                                    <div class="form-group" ng-show="MyBranches.length>0 && MyBranches[0]!='-1'">
+                                        <label class="control-label col-sm-3">Branch:</label>
+                                        <div class="col-sm-9">
+                                            <select select2 id="branchname" ng-model="branchname" ng-change="CourseChange('B')" required>
+                                                <option value="">-- Select Branch --</option>
+                                                <option ng-repeat="B in MyBranches" value="{{B}}">{{B}}</option>
+                                            </select>
+                                        </div>
+
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-sm-3">Level &amp; Mode :</label>
+                                        <div class="col-sm-3">
+                                            <select id="modename" ng-model="modename" ng-change="CourseChange('M')" required>
+                                                <option value="">-- Level --</option>
+                                                <option ng-repeat="M in MyModes" value="{{M}}">{{M}}</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-sm-4">
+                                            <select id="typename" ng-model="typename" ng-change="CourseChange('L')" required>
+                                                <option value="">-- Mode --</option>
+                                                <option ng-repeat="L in MyLevel" value="{{L}}">{{L.split('#')[3]}}</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-sm-2" ng-show="typename!=''">
+                                            <div id="anim">
+                                                <span class="tooltip ext" data-tooltip="{{elg}}">ε</span>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="form-group" ng-show="campus!='Online Campus#103' && coursename.indexOf('Diploma')==-1">
+                                        <label class="control-label col-sm-3">10<sup>th</sup> Percentage:</label>
+                                        <div class="col-sm-9">
+                                            <input type="text" class="form-control numberonlywithdot" id="tenthPer" ng-model="tenthPer" maxlength="4" placeholder="Enter 10th Percentage" autocomplete="off" ng-required="campus!=103 && coursename.indexOf('Diploma')==-1">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-sm-3">Captcha :</label>
+                                        <div class="col-sm-6">
+                                            <input type="text" id="NCaptcha" class="form-control alphanumberonly" placeholder="Enter Captcha" pattern="[A-Za-z0-9]{4}" maxlength="4" autocomplete="off" required>
+                                            <i class="fa fa-refresh new-captcha" onclick="RefreshCaptcha('N')"></i>
+                                        </div>
+                                        <div class="col-sm-3">
+                                            <div class="form-control for-captcha">
+                                                <img id="NImgCaptcha" src="/Login/CreateCaptchaImage?Mode=N&New=1" title="Captcha" style="height: 31px;" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group mar-bot-0">
+                                        <div class="col-sm-offset-3 col-sm-9">
+                                            <i class="waves-effect waves-light light-btn waves-input-wrapper" style="" ng-click="ValidateSubmit()"><input type="button" value="APPLY NOW" class="waves-button-input text-white"></i>
+                                        </div>
+                                    </div>
+                                    <div class="form-group mar-bot-0 appQuery">
+                                        <div class="col-sm-offset-3 col-sm-9">
+                                            <p>Registered User, Click Here To <a style="color:#e66030; font-weight:bold;" href="#!" data-toggle="modal" data-target="#modal1" ng-click="ShowSign()">Login</a></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center" style="margin-top:auto;" ng-show="AllowSignUp=='No'">
+                    <img src="/Static/images/soon1.png" />
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!--SECTION END-->
+</div>
+<script>
+    app.filter('unique', function () {
+        return function (items, filterOn) {
+            if (filterOn === false) {
+                return items;
+            }
+            if ((filterOn || angular.isUndefined(filterOn)) && angular.isArray(items)) {
+                var hashCheck = {}, newItems = [];
+                var extractValueToCompare = function (item) {
+                    if (angular.isObject(item) && angular.isString(filterOn)) {
+                        return item[filterOn];
+                    } else {
+                        return item;
+                    }
+                };
+                angular.forEach(items, function (item) {
+                    var valueToCheck, isDuplicate = false;
+
+                    for (var i = 0; i < newItems.length; i++) {
+                        if (angular.equals(extractValueToCompare(newItems[i]), extractValueToCompare(item))) {
+                            isDuplicate = true;
+                            break;
+                        }
+                    }
+                    if (!isDuplicate) {
+                        newItems.push(item);
+                    }
+                });
+                items = newItems;
+            }
+            return items;
+        };
+    });
+    app.controller("Main_SetupAdmission", function ($scope, myService, $location){
+
+        $scope.subSession = "";
+        $scope.countryname = "";
+        $scope.statename = "";
+        $scope.districtname = "";
+
+        $scope.CurSes = "";
+        $scope.AllowSignUp = "";
+        
+
+        $scope.coursename = "";
+        $scope.branchname = "";
+
+        $scope.modename = "";
+        $scope.typename = "";
+
+        $scope.elg = "";
+        $scope.tenthPer = "";
+
+        $scope.MyCourses = [];
+        $scope.MyBranches = [];
+        $scope.MyModes = [];
+        $scope.MyLevel = [];
+        $scope.CampusMain = [];
+        $scope.Campus = [];
+
+        $scope.CheckSignupAllow = function () {
+            $("#MyLoader").show();
+            var User = '';
+            var Path = "/Main/CheckAllowSignUp";
+            var getData = myService.UserLogin(User, Path);
+            getData.then(function (d) {
+                if (d.data.RStatus.toString() != "" && d.data.RStatus.toString() != "Error") {
+                    $scope.AllowSignUp = d.data.AllowSignUp;
+                    $scope.CampusMain = d.data.Campus;
+                   
+                    if ($scope.AllowSignUp == 'Yes') {
+                        $scope.SetExist();
+                    }
+                    $scope.HideWait();
+                    
+                    if($scope.CampusMain.length==1)
+                    {
+                        $scope.campus = "Mathura Campus#101";
+                        $("#campus").val("Mathura Campus#101");
+                        
+                        $scope.SubSessionList = angular.copy($scope.CampusMain.filter(r => r.CampusName == $scope.campus.split('#')[0])[0].SubSession);
+                        
+                        if ($scope.SubSessionList != undefined && $scope.SubSessionList.length > 0 && $scope.SubSessionList.indexOf(',') == -1) {
+
+                            $scope.subSession = $scope.SubSessionList.split(',')[0];
+                            $scope.Setup($scope.campus.split('#')[1], $scope.subSession);
+                        }
+                    }
+                }
+                else {
+
+                    $scope.HideWait();
+                    CallSwal('Oops..', 'error', d.data.RMsg, '', ''); return false;
+                }
+            });
+        }
+        $scope.CheckSignupAllow();
+
+       
+
+        $scope.ShowSign = function ()
+        {
+            $("#username").val('');
+            $("#userpass").val('');
+            $("#username").focus();
+            if ($scope.CurSes != "") {
+                $("#username").val("GLA" + ($scope.SignupForm=='Online'?'O':'') + $scope.CurSes.toString().split('-')[0] + "-");
+                $("#username").focus();
+            }
+        }
+
+        $scope.MinAge = function (yr) {
+            var today = new Date();
+            var dd = today.getDate();
+            var mm = today.getMonth() + 1;
+            var yyyy = today.getFullYear() - yr;
+            if (dd < 10) {
+                dd = '0' + dd
+            }
+            if (mm < 10) {
+                mm = '0' + mm
+            }
+            today = yyyy + '-' + mm + '-' + dd;
+            return today;
+        }
+
+        $scope.SetExist = function () {
+            if (!(localStorage.getItem("V_ForName") === null)) {
+                $("#ForName").val(localStorage.getItem("V_ForName"));
+                localStorage.removeItem("V_ForName");
+            }
+            if (!(localStorage.getItem("V_ForFName") === null)) {
+                $("#ForFName").val(localStorage.getItem("V_ForFName"));
+                localStorage.removeItem("V_ForFName");
+            }
+            if (!(localStorage.getItem("V_ForPhone") === null)) {
+                $("#ForPhone").val(localStorage.getItem("V_ForPhone"));
+                localStorage.removeItem("V_ForPhone");
+            }
+            if (!(localStorage.getItem("V_dob") === null)) {
+                $("#dob").val(localStorage.getItem("V_dob"));
+                localStorage.removeItem("V_dob");
+                $("#gender").focus();
+            }
+        }
+
+        $scope.SubSessionList = '';
+        $scope.campusChange = function () {
+            $scope.Courses = [];
+           
+            $scope.subSession = '';
+            if ($('#campus').val() != '') {
+                $scope.SubSessionList = angular.copy($scope.CampusMain.filter(r => r.CampusName == $('#campus').val().split('#')[0])[0].SubSession);
+                //console.log($scope.SubSessionList);
+                if ($scope.SubSessionList != undefined && $scope.SubSessionList.length > 0 && $scope.SubSessionList.indexOf(',') == -1) {
+
+                    $scope.subSession = $scope.SubSessionList.split(',')[0];
+                    $scope.Setup($('#campus').val().split('#')[1], $scope.subSession);
+                }
+            } 
+        }
+        $scope.subSessionChange = function () {
+            $scope.Courses = [];
+            if ($scope.subSession != '') {
+                $scope.Setup($('#campus').val().split('#')[1], $scope.subSession.split(',')[0].split('#')[0]);
+            }
+        }
+        $scope.Setup = function (type,subSess) {
+            $scope.MyCourses = [];
+            $("#MyLoader").show();
+            var User = { 'AdmitMode': type, 'SubSession': subSess };
+            var Path = "/Main/SetupAdmission";
+            var getData = myService.UserLogin(User, Path);
+            getData.then(function (d) {
+                if (d.data.RStatus.toString() != "" && d.data.RStatus.toString() != "Error") {
+                    $scope.Courses = d.data.Courses;
+                    $scope.Country = d.data.Country;
+                    //$scope.CurSes = d.data.CurSes;
+                    $scope.AllowSignUp =d.data.AllowSignUp;
+                    if ($scope.Courses.length > 0) $scope.MyCourses = angular.copy([...new Set($scope.Courses.map(item => item.Course))]).sort();
+                    $scope.HideWait();
+                    
+                    if ($scope.AllowSignUp == 'Yes') {
+                        //document.getElementById("dob").setAttribute("max", $scope.MinAge(13));
+                        $scope.SetExist();
+                    }
+                }
+                else {
+                    
+                    $scope.HideWait();
+                    CallSwal('Oops..', 'error', d.data.RMsg, '', ''); return false;                    
+                }
+            });
+        }
+       
+        $scope.HideWait = function () {
+            $("#MyLoader").hide();
+        }
+        
+        $scope.CourseChange = function (Mode) {
+            $scope.elg = "";
+            if (Mode == 'C') {
+                $scope.MyBranches = [];
+                $scope.MyModes = [];
+                $scope.MyLevel = [];
+
+                $scope.branchname = "";
+                $scope.modename = "";
+                $scope.typename = "";
+
+                if ($scope.coursename != "") {
+                    if ($scope.Courses.filter(item => item.Course == $scope.coursename).length > 0) {
+                        $scope.MyBranches = angular.copy([...new Set($scope.Courses.filter(item => item.Course == $scope.coursename).map(item => item.Branch))]).sort();
+                        if ($scope.MyBranches.length == 1) {
+                            $scope.branchname = angular.copy($scope.MyBranches[0]);
+
+                            $scope.MyModes = angular.copy([...new Set($scope.Courses.filter(item => item.Course == $scope.coursename && item.Branch == $scope.branchname).map(item => item.Mode))]).sort();
+                            if ($scope.MyModes.length == 1) {
+                                $scope.modename = angular.copy($scope.MyModes[0]);
+
+                                $scope.MyLevel = angular.copy([...new Set($scope.Courses.filter(item => item.Course == $scope.coursename && item.Branch == $scope.branchname && item.Mode == $scope.modename).map(item => item.Value))]).sort();
+                                if ($scope.MyLevel.length == 1) {
+                                    $scope.typename = angular.copy($scope.MyLevel[0]);
+                                    $scope.elg = $scope.GetElg($scope.Courses.filter(item => item.Course == $scope.coursename && item.Branch == $scope.branchname && item.Mode == $scope.modename)[0].Eligibility);
+                                }
+                            }
+                        }
+
+                        $scope.CurSes = $scope.Courses.filter(item => item.Course == $scope.coursename)[0].Value.split('#')[5];
+                    }
+                }
+            }
+
+            if (Mode == 'B') {
+                $scope.MyModes = [];
+                $scope.MyLevel = [];
+
+                $scope.modename = "";
+                $scope.typename = "";
+
+                if ($scope.branchname != "") {
+                    $scope.MyModes = angular.copy([...new Set($scope.Courses.filter(item => item.Course == $scope.coursename && item.Branch == $scope.branchname).map(item => item.Mode))]).sort();
+                    if ($scope.MyModes.length == 1) {
+                        $scope.modename = angular.copy($scope.MyModes[0]);
+
+                        $scope.MyLevel = angular.copy([...new Set($scope.Courses.filter(item => item.Course == $scope.coursename && item.Branch == $scope.branchname && item.Mode == $scope.modename).map(item => item.Value))]).sort();
+                        if ($scope.MyLevel.length == 1) {
+                            $scope.typename = angular.copy($scope.MyLevel[0]);
+                            $scope.elg = $scope.GetElg($scope.Courses.filter(item => item.Course == $scope.coursename && item.Branch == $scope.branchname && item.Mode == $scope.modename)[0].Eligibility);
+                        }
+                    }
+                }
+            }
+
+            if (Mode == 'M') {
+                $scope.MyLevel = [];
+                $scope.typename = "";
+
+                if ($scope.modename != "") {
+                    $scope.MyLevel = angular.copy([...new Set($scope.Courses.filter(item => item.Course == $scope.coursename && item.Branch == $scope.branchname && item.Mode == $scope.modename).map(item => item.Value))]).sort();
+                    if ($scope.MyLevel.length == 1) {
+                        $scope.typename = angular.copy($scope.MyLevel[0]);
+                        $scope.elg = $scope.GetElg($scope.Courses.filter(item => item.Course == $scope.coursename && item.Branch == $scope.branchname && item.Mode == $scope.modename)[0].Eligibility);
+                    }
+                }
+            }
+
+            if (Mode == 'L') {
+                $scope.elg = "Hello";
+            }
+        }
+
+
+        $scope.GetElg = function (ElgList) {
+            var List = "";
+            for (i = 0; i < ElgList.length; i++) {
+                List = List + " Qualification - " + ElgList[i].MinQual + " \n";
+                List = List + " Stream - " + ElgList[i].Qualification + " \n";
+                if (parseFloat(ElgList[i].OverPer) > 0)
+                    List = List + " Overall % (Min.) - " + ElgList[i].OverPer + "% \n";
+                if (parseFloat(ElgList[i].PCMPer) > 0)
+                    List = List + " PCM % (Min.) - " + ElgList[i].PCMPer + "% \n";
+                if (parseFloat(ElgList[i].Relax) > 0)
+                    List = List + " Relaxation % (SC/ST) - " + ElgList[i].Relax + "% \n";
+                if (parseFloat(ElgList[i].Age) > 0)
+                    List = List + " Age as On (Min.) - " + ElgList[i].Age + " \n";
+
+                if (i < (ElgList.length - 1))
+                    List = List + "───────────── Or ────────────\n";
+            }
+            return List;
+        }
+
+
+        $scope.ValidateSubmit = function () {
+
+            if ($("#campus").val().toString().trim()=="") {
+                CallSwal('Oops..', 'error', 'Please Select University Campus', 'campus', ''); return false;
+            }
+            if ($("#subSession").val().toString().trim() == "") {
+                CallSwal('Oops..', 'error', 'Please Select Admission In', 'subSession', ''); return false;
+            }
+            if ($("#ForName").val().trim().length < 2) {
+                CallSwal('Oops..', 'error', 'Please Enter Your Name As Per 10th Marksheet', 'ForName', ''); return false;                
+            }
+
+            if ($("#ForFName").val().trim().length < 2) {                
+                CallSwal('Oops..', 'error', 'Please Enter Your Father`s Name As Per 10th Marksheet', 'ForFName', ''); return false;                
+            }
+            if ($("#ForMName").val().trim().length < 2) {
+                CallSwal('Oops..', 'error', 'Please Enter Your Mother`s Name As Per 10th Marksheet', 'ForMName', ''); return false;
+            }
+
+            //if (document.getElementById("gender").value == "") {
+            //    CallSwal('Oops..', 'error', 'Please Select Your Gender', 'gender', ''); return false;                
+            //}
+
+            //if (document.getElementById("dob").value.toString().trim() == "") {                
+            //    CallSwal('Oops..', 'error', 'Please Enter Your Date of Birth As Per 10th Marksheet', 'dob', ''); return false;
+            //}
+            //else {
+            //    if ((new Date($("#dob").val())) > (new Date($scope.MinAge(13)))) {
+            //        CallSwal('Oops..', 'error', 'Please Enter Valid Date of Birth As Per 10th Marksheet From Calender', 'dob', ''); return false;
+            //    }
+            //}
+
+            if (document.getElementById("ForPhone").value.toString().trim().length < 10) {                
+                CallSwal('Oops..', 'error', 'Please Enter Valid Mobile No.', 'ForPhone', ''); return false;
+            }
+            if ($("#ForEmail").val().trim().length <= 0)
+            {
+                CallSwal('Oops..', 'error', 'Please Enter Your Email-ID', 'ForEmail', ''); return false;
+            }
+            else
+            {
+                if (isEmailAddress($("#ForEmail").val()) == false)
+                {
+                    CallSwal('Oops..', 'error', 'Please Enter Valid Email-ID', 'ForEmail', ''); return false;
+                }
+            }
+            if (document.getElementById("countryname").value.toString().trim() == "") {                
+                CallSwal('Oops..', 'error', 'Please Select Country', 'countryname', ''); return false;
+            }
+
+
+            if (document.getElementById("statename").value.toString().trim() == "") {
+                CallSwal('Oops..', 'error', 'Please Select State', 'statename', ''); return false;
+            }
+
+            if (document.getElementById("districtname").value.toString().trim() == "") {                
+                CallSwal('Oops..', 'error', 'Please Select District', 'districtname', ''); return false;
+            }
+
+            if (document.getElementById("coursename").value.toString().trim() == "") {                
+                CallSwal('Oops..', 'error', 'Please Select Course Applied For', 'coursename', ''); return false;
+            }
+
+            if (document.getElementById("branchname").value.toString().trim() == "") {                
+                CallSwal('Oops..', 'error', 'Please Select Branch Applied For', 'branchname', ''); return false;                
+            }
+
+            if (document.getElementById("modename").value.toString().trim() == "") {                
+                CallSwal('Oops..', 'error', 'Please Select Level Applied For', 'modename', ''); return false;
+            }
+
+            if (document.getElementById("typename").value.toString().trim() == "") {                
+                CallSwal('Oops..', 'error', 'Please Select Mode (Full Time / Part Time)', 'typename', ''); return false;
+            }
+
+            if ($scope.campus != 'Online Campus#103' && $scope.coursename.indexOf('Diploma') == -1) {
+                if ($scope.tenthPer.toString().trim() == "" || parseInt($scope.tenthPer.toString().trim()) <= 0) {
+                    CallSwal('Oops..', 'error', 'Please Enter 10th Percentage', 'tenthPer', ''); return false;
+                }
+            }
+            else {
+                $scope.tenthPer = "";
+            }
+
+            if (document.getElementById("NCaptcha").value.toString().trim().length < 4) {                
+                CallSwal('Oops..', 'error', 'Please Enter Valid Captcha', 'NCaptcha', ''); return false;
+            }            
+
+            swal({
+                title: 'Confirmation ?',
+                text: 'Are You Sure To Register `' + document.getElementById("ForName").value + '` ' + $scope.SignupForm + ' Course With Mobile. No. `' + document.getElementById("ForPhone").value + '`',
+                icon: 'warning',
+                buttons: true
+            }).then((isConfirmed) => {
+                if (isConfirmed) {
+
+                    var NF = {};
+                    NF.Session = $scope.CurSes;
+                    NF.Type = 'Student';
+                    NF.Name = $("#ForName").val();
+                    NF.FName = $("#ForFName").val();
+                    NF.MName = $("#ForMName").val();
+                    NF.Gender = $("#gender").val();
+                    NF.DOB = formatDate(new Date($("#dob").val()));
+                    NF.ContactNo = $("#ForPhone").val();
+
+                    NF.Country = $("#countryname").val();
+                    NF.State = $("#statename").val();
+                    NF.District = $("#districtname").val();
+                    NF.Course = $("#coursename").val();
+                    NF.Branch = ($("#branchname").val() == '-1' ? '' : $("#branchname").val());
+
+                    NF.Level = $("#modename").val();
+                    NF.Mode = $("#typename").val();
+
+                    NF.Value = $("#typename").val();
+                    NF.Captcha = $("#NCaptcha").val();
+                    NF.Email = document.getElementById("ForEmail").value.toString().trim();
+                    NF.Campus = $("#campus").val();
+                    NF.TenthPercantage = $scope.tenthPer;
+                    NF.RedirectFrom = $scope.RedirectFrom;
+                    NF.SubSession = $("#subSession").val().split('#')[0];
+
+                    $("#MyLoader").show();
+                    var User = {
+                        NF: NF,
+                    };
+                    //console.log(NF);
+
+                    var Path = "/Main/SignUpForm";
+                    var getData = myService.UserLogin(User, Path);
+                    getData.then(function (d) {
+                        if (d.data.RStatus.toString() != "" && d.data.RStatus.toString() != "Error") {
+                            
+
+                            var User = {
+                                Username: btoa(d.data.Direct.toString()),
+                                Password: "",
+                                LoginType: btoa("Login"),
+                                Image: "",
+                                UserType: btoa("New Admission"),
+                                RedirectFrom: btoa($scope.RedirectFrom)
+                            };
+
+                            $scope.Credential = d.data.RMsg;
+
+                            var Path = "/Login/NewLoginFunction";
+                            var getData = myService.UserLogin(User, Path);
+                            getData.then(function (d) {
+                                if (d.data.toString().indexOf("Ok:") != -1) {
+                                    //$scope.HideWait();
+                                    CallSwal('User Verified', 'success', 'Please Note Your Credentials. ' + $scope.Credential + '. Click Ok To Continue With Login', '', d.data.toString().replace("Ok:", "")); return false;
+                                }
+                                else {
+                                    $scope.HideWait();
+                                    $scope.ResetSubmit();
+                                    CallSwal('Success', 'success', 'Please Note Your Credentials For Login. ' + $scope.Credential, '', '');
+                                }
+                            });                                                  
+                            return false;
+                        }
+                        else {
+                            $scope.HideWait();
+                            RefreshCaptcha('N');
+                            CallSwal('Error', 'error', d.data.RMsg, 'NCaptcha', ''); return false;
+                        }
+                    });
+                } else {                    
+                }
+            });
+
+            /*
+            if (confirm('Are You Sure To Register `' + document.getElementById("ForName").value + '` With Mobile. No. `' + document.getElementById("ForPhone").value + '`')) {
+
+                
+            }*/
+        }
+
+        $scope.ResetSubmit = function () {
+            $("#ForName").val('');
+            $("#ForFName").val('');
+            $("#gender").val('');
+            $("#dob").val('');
+            $("#ForPhone").val('');
+
+            $("#countryname").val('');
+            $scope.countryname = '';
+
+            $scope.coursename = '';
+            $("#coursename").val('');
+            $("#campus").val('');
+            $scope.campus = '';
+            $scope.CourseChange('C');
+            RefreshCaptcha('N');
+        }
+
+        $scope.SignupForm = '';
+        $scope.regDiv = function (type,camp) {
+            $scope.MyCourses = [];
+            $scope.MyBranches = [];
+            $scope.MyModes = [];
+            $scope.MyLevel = [];
+            $('#campus').val('');
+            $scope.campus = '';
+            $scope.SignupForm = type;
+            
+            if ($scope.CampusMain.length > 0) {
+                $scope.Campus = angular.copy($scope.CampusMain.filter(r=>r.CampusMode == type));
+            }
+            //console.log($scope.CampusMain);
+            if (camp != '') {
+                if (camp == 'Online') {
+                    $scope.campus = 'Online Campus#103';
+                    $('#campus').val('Online Campus#103');
+                    $scope.Setup('103');
+                }
+                if (camp == 'Mathura') {
+                    $scope.campus = "Mathura Campus#101";
+                    $('#campus').val('Mathura Campus#101');
+                }
+                if (camp == 'Noida') {
+                    $scope.campus = 'Noida Campus#102';
+                    $('#campus').val('Noida Campus#102');
+                }
+            }
+        }
+        setTimeout(QueryStringCheck, 2000);
+        $scope.RedirectFrom = '';
+
+        function QueryStringCheck() {
+            $scope.RedirectFrom = '';
+
+            var ur = $location.$$absUrl.split('?');
+            if (ur.length > 0) {
+                if (ur[1] != undefined) {
+                    
+
+                    if (ur[1].indexOf("from=app") != -1) {
+                        $scope.RedirectFrom = "App";
+                        $(".appQuery").hide();
+                        $(".ed-mob-menu").hide();
+                    }
+
+                    //var qParam = ur[1].split('=')[1];
+                    if (ur[1].indexOf("Login") != -1) {
+                        $scope.ShowSign();
+                        $('#loginBTN').click();
+                    }
+                    else if (ur[1].indexOf("Online") != -1) {
+                        $scope.SignupForm = 'Online';
+                        $scope.campus = "Online Campus#103";
+                        $('#campus').val('Online Campus#103');
+                        $scope.Setup('103');
+                    }
+                   else if (ur[1].indexOf("Mathura") != -1) {
+                       $scope.SignupForm = 'Mathura';
+                        $scope.campus = "Mathura Campus#101";
+                        $('#campus').val('Mathura Campus#101');
+                        $scope.Setup('101');
+                    }
+                   else if (ur[1].indexOf("Noida") != -1) {
+                       $scope.SignupForm = 'Noida';
+                       $scope.campus = "Noida Campus#102";
+                       $('#campus').val('Noida Campus#102');
+                       $scope.Setup('102');
+                    }
+                }
+            }
+        }
+
+
+        $scope.showHelpBox = function () {
+            if ($('#helpLineBox').hasClass('slideIn')) {
+                $('#helpLineBox').css('bottom', '0px');
+                $('#helpLineBox').removeClass('slideIn');
+            } else {
+                $('#helpLineBox').css('bottom', '-375px');
+                $('#helpLineBox').addClass('slideIn');
+            }
+            
+        }
+    });
+    
+    //var source = "", medium = "", campaign = "";
+    //var url = window.location.href;
+    //if (url.indexOf('?') != -1) {
+    //    var spUrl = url.split('?')[1].split('&');
+    //    for (var i = 0; i < spUrl.length; i++) {
+    //        if (spUrl[i].indexOf('_source') != -1) {
+    //            source = spUrl[i].split('=')[1];
+    //        }
+    //        if (spUrl[i].indexOf('_medium') != -1) {
+    //            medium = spUrl[i].split('=')[1];
+    //        }
+    //        if (spUrl[i].indexOf('_campaign') != -1) {
+    //            campaign = spUrl[i].split('=')[1];
+    //        }
+    //    }
+    //    console.log(source+"/"+medium+"/"+campaign);
+    //}
+
+    
+</script>
+<script src="/Scripts/MyAngularScript/MyService.js"></script>
+<style>
+    .form-group {
+        margin-bottom: 10px;
+    }
+
+    
+</style>
+
+<script>
+    function getParameterByName(name, url)
+    {
+        if (!url) url = window.location.href;
+        name = name.replace(/[\[\]]/g, "\\$&");
+        var regex = new RegExp("[?&]" + name + "(=([^&#]*)|&|#|$)"),
+            results = regex.exec(url);
+        if (!results) return null;
+        if (!results[2]) return '';
+        return decodeURIComponent(results[2].replace(/\+/g, " "));
+    }
+
+    window.onload = function ()
+    {
+        if (getParameterByName("Req") != null && getParameterByName("Req") != '' && getParameterByName("Req") == 'NewAdmission')
+        {
+            document.getElementById("webmenu").style.display = "none";
+            document.getElementById("mobmenu").style.display = "none";            
+        }
+    }
+</script>

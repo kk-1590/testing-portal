@@ -1,0 +1,120 @@
+﻿
+@{
+    ViewBag.Title = "GLA University / Contact Us";
+    Layout = "~/Views/Shared/_Home.cshtml";
+}
+
+<!--SECTION START-->
+<section>
+    <style>
+
+        .new-con span {
+            padding: 5px;
+            border: 1px solid #8080804a; display: block;
+            box-shadow: 10px 8px 21px 4px #e1e1e1;
+            border-radius: 6px;
+            background: #f5f5f5;
+            margin: 10px;
+            cursor: pointer;
+        }
+        .new-con span:hover {
+            background: #d5d5d5;
+        }
+            .new-con span:hover ~ span p {
+                color: black;
+            }
+    </style>
+    <span class="hide">@Request.Headers["Referer"]?.ToString()</span>
+    <div class="container com-sp" style="padding-bottom:35px;">
+        <div class="row" style="border-bottom:1px solid #e0e0e0; padding-bottom:35px">
+            <div class="cor about-sp">
+                <div class="ed-about-tit">
+                    <div class="con-title">
+                        <h2>Contact <span> Us</span></h2>
+                        <p>Feel free to contact us.</p>
+                    </div>
+                </div>
+                <div class="pg-contact">
+                    <div class="col-md-4 col-sm-6 col-xs-12 new-con new-con1">
+                        <span>
+                            <img src="img/contact/1.html" alt="">
+                            <h4>Address</h4>
+                            <p>
+                                17km Stone, NH-2, Mathura-Delhi Road P.O. Chaumuhan, Mathura-281 406 (U.P.), INDIA
+                                <br>Landmark : 17km From Mathura
+                            </p>
+                        </span>                       
+                    </div>
+                    <div class="col-md-4 col-sm-6 col-xs-12 new-con new-con3">
+                        <span>
+                            <img src="img/contact/2.html" alt="">
+                            <h4>CONTACT INFO:</h4>
+                            <p>
+                                <a href="tel://915662250900" class="contact-icon">Phone: +91-5662-250900</a>
+                                <br> <a href="tel://919927064017" class="contact-icon">Mobile: +91-9927064017</a>
+                                <br> <a href="mailto:glauniversity@gla.ac.in" class="contact-icon">Email: glauniversity@gla.ac.in</a>
+                            </p>
+                        </span>
+                    </div>
+                    <div class="col-md-4 col-sm-6 col-xs-12 new-con new-con4">
+                        <span>
+                            <img src="img/contact/3.html" alt="">
+                            <h4>Website</h4>
+                            <p>
+                                <a href="https://www.gla.ac.in/" target="_NEW">Website: www.gla.ac.in</a>
+                                <br> <a href="https://www.facebook.com/glauniv" target="_NEW">Facebook: facebook.com/glauniv</a>
+                                <br> <a href="http://blog.gla.ac.in/">Blog: blog.gla.ac.in</a>
+                            </p>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!--SECTION END-->
+<!--<section id="map">
+    <div class="row contact-map pad-bot-70">
+        <div class="ed-about-tit">
+            <div class="con-title">
+                <h2>Reach <span> To Us</span></h2>
+                <p>Feel free to reach us.</p>
+            </div>
+        </div>-->
+        <!-- IFRAME: GET YOUR LOCATION FROM GOOGLE MAP -->
+        <!--<iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d1810230.5297902753!2d77.83120423860949!3d27.605726729749986!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0xfe5fc3da92c6341!2sGLA%20University!5e0!3m2!1sen!2sin!4v1613017988703!5m2!1sen!2sin"
+                allowfullscreen=""></iframe>
+        <div class="container hide">
+            <div class="overlay-contact footer-part footer-part-form">
+                <div class="map-head">
+                    <p>Send Us Now</p>
+                    <h2>GetIn Touch</h2> <span class="footer-ser-re">Service Request Form</span>
+                </div>-->
+                <!-- ENQUIRY FORM -->
+                <!--<form id="contact_form" name="contact_form" action="http://rn53themes.net/themes/demo/education-master/send.php">
+                    <ul>
+                        <li class="col-md-6 col-sm-6 col-xs-12 contact-input-spac">
+                            <input type="text" id="f1" value="" name="f1" placeholder="Name" required="">
+                        </li>
+                        <li class="col-md-6 col-sm-6 col-xs-12 contact-input-spac">
+                            <input type="text" id="f2" value="" name="f2" placeholder="Phone" required="">
+                        </li>
+                        <li class="col-md-6 col-sm-6 col-xs-12 contact-input-spac">
+                            <input type="text" id="f3" value="" name="f3" placeholder="City" required="">
+                        </li>
+                        <li class="col-md-6 col-sm-6 col-xs-12 contact-input-spac">
+                            <input type="text" id="f4" value="" name="f4" placeholder="Country" required="">
+                        </li>
+                        <li class="col-md-12 col-sm-12 col-xs-12 contact-input-spac">
+                            <textarea id="f5" name="f5" required=""></textarea>
+                        </li>
+                        <li class="col-md-6">
+                            <input type="submit" value="SUBMIT">
+                        </li>
+                    </ul>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>-->
+

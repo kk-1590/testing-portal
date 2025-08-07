@@ -1,0 +1,551 @@
+﻿
+@{
+    ViewBag.Title = "Policy";
+}
+<style>
+    .tree, .tree ul {
+        margin: 0;
+        padding: 0;
+        list-style: none
+    }
+
+        .tree ul {
+            margin-left: 1em;
+            position: relative
+        }
+
+            .tree ul ul {
+                margin-left: .5em
+            }
+
+            .tree ul:before {
+                content: "";
+                display: block;
+                width: 0;
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                left: 0;
+                border-left: 1px solid
+            }
+
+        .tree li {
+            margin: 0;
+            padding: 0 1em;
+            padding-right: 0em;
+            line-height: 2em;
+            color: #369;
+            font-weight: 700;
+            position: relative
+        }
+
+        .tree ul li:before {
+            content: "";
+            display: block;
+            width: 10px;
+            height: 0;
+            border-top: 1px solid;
+            margin-top: -1px;
+            position: absolute;
+            top: 1em;
+            left: 0
+        }
+
+        .tree ul li:last-child:before {
+            background: #fff;
+            height: auto;
+            top: 1em;
+            bottom: 0
+        }
+
+    .indicator {
+        margin-right: 5px;
+    }
+
+    .tree li a {
+        text-decoration: none;
+        color: #369;
+    }
+
+    .tree li button, .tree li button:active, .tree li button:focus {
+        text-decoration: none;
+        color: #369;
+        border: none;
+        background: transparent;
+        margin: 0px 0px 0px 0px;
+        padding: 0px 0px 0px 0px;
+        outline: 0;
+    }
+</style>
+
+<style>
+    .modal-backdrop {
+        display: none;
+    }
+    /*.modal-backdrop {
+        z-index:8;
+    }*/
+
+    /*.modal {
+        z-index:9;
+    }*/
+
+</style>
+<style>
+    ::-webkit-scrollbar-track {
+        -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,0.3);
+        background-color: #F5F5F5;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    ::-webkit-scrollbar {
+        width: 4px;
+        background-color: #F5F5F5;
+        cursor: pointer;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        border-radius: 10px;
+        background: #46aef7;
+        cursor: pointer;
+    }
+
+    .tree, .tree ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        margin-left: 10px;
+    }
+
+        .tree ul {
+            margin-left: 1em;
+            position: relative;
+        }
+
+            .tree ul ul {
+                margin-left: .5em;
+            }
+
+            .tree ul:before {
+                content: "";
+                display: block;
+                width: 0;
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                left: 0;
+                border-left: 1px solid;
+            }
+
+        .tree li {
+            margin: 0;
+            padding: 0 1em;
+            line-height: 2em;
+            color: #369;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .tree ul li:before {
+            content: "";
+            display: block;
+            width: 10px;
+            height: 0;
+            border-top: 1px solid;
+            margin-top: -1px;
+            position: absolute;
+            top: 1em;
+            left: 0;
+        }
+
+        .tree ul li:last-child:before {
+            background: #fff;
+            height: auto;
+            top: 1em;
+            bottom: 0;
+        }
+
+    .indicator {
+        margin-right: 5px;
+    }
+
+    .tree li a {
+        text-decoration: none;
+        color: #369;
+    }
+
+    .tree li button, .tree li button:active, .tree li button:focus {
+        text-decoration: none;
+        color: #369;
+        border: none;
+        background: transparent;
+        margin: 0px 0px 0px 0px;
+        padding: 0px 0px 0px 0px;
+        outline: 0;
+    }
+
+    .mycontent-left {
+        /*border-left: 1px solid #32a1ce;*/
+        /*  position: sticky;
+        height: 850px;*/
+    }
+
+    .navbar {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        background: #0f8783;
+    }
+
+    .content-div {
+        /*height: 700px;*/
+        height: 59vh;
+        overflow-y: scroll;
+    }
+
+    #treeview-code li {
+        cursor: pointer;
+        transition: 2s;
+    }
+
+        #treeview-code li span {
+            cursor: pointer;
+            padding: 0 5px;
+            font-weight: 500;
+        }
+
+            #treeview-code li span + span {
+                font-weight: 700;
+            }
+
+            #treeview-code li span:hover {
+                cursor: pointer;
+                background: #87ceeb4d;
+                padding: 0 5px;
+                border-radius: 5px;
+            }
+
+    table {
+        border-collapse: collapse;
+        width: 99%;
+        border: 0;
+    }
+
+        table tr:first-child td u {
+            text-decoration: none;
+            align-items: center;
+        }
+
+        table tr td {
+            padding: 0 8px;
+            text-align: center;
+        }
+
+    #closeButton {
+        display: none;
+    }
+
+    @@media (max-width:991px) {
+        .mobileViewPolicy {
+            position: fixed;
+            background: #00000082;
+            max-width: 100%;
+            height: 100%;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            z-index: 999;
+        }
+
+        .mobileViewSmall {
+            max-width: 100%;
+            flex: unset;
+        }
+
+        #closeButton {
+            background: red;
+            color: #fff;
+            border-radius: 50%;
+            display: block;
+            position: absolute;
+            top: 65px;
+            width: 24px;
+            right: 5px;
+            cursor: pointer;
+            height: 25px;
+            z-index: 9999;
+        }
+    }
+</style>
+
+
+
+@*<script src="//code.jquery.com/jquery-1.11.1.min.js"></script>*@
+<div ng-controller="policyCtrl">
+    <div ng-cloak>
+        <div class="card mb-3">
+            <div class="card-header">
+                <i class="header-icon lnr-indent-increase icon-gradient bg-malibu-beach"></i> University Policy
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-sm-4 mt-2 mobileViewSmall">
+                        <ul id="tree1" class="tree">
+                            <li ng-repeat="node in treeData">
+                                <span class="indicator" ng-click="toggleNode(node)">
+                                    <i ng-class="{'fa fa-minus-circle': node.isOpen, 'fa fa-plus-circle': !node.isOpen}"></i>
+                                </span>
+                                <span ng-click="selectNode(node);selectedNodes()">{{node.name}}</span>
+                                <ul ng-if="node.isOpen" id="treeview-code">
+                                    <li ng-repeat="child in node.children">
+                                        <span class="indicator" ng-if="child.children.length > 0" ng-click="toggleNode(child)">
+                                            <i ng-class="{'fa fa-minus-circle': child.isOpen, 'fa fa-plus-circle': !child.isOpen}"></i>
+                                        </span>
+                                        <span ng-click="selectNode(child);selectedNodes()">{{child.name}}</span>
+                                        <ul ng-if="child.isOpen">
+                                            <li ng-repeat="grandChild in child.children">
+                                                <span ng-click="selectNode(grandChild)">{{grandChild.name}}</span>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col-sm-8  mycontent-left text-center align-content-center justify-content-center mobileViewPolicy">
+                        <div class=""><span id="closeButton">x</span></div>
+                        <div class="card mt-2 " ng-if="isSelected">
+                            <div class="card-header text-center">
+                                <div class="col-md-12 row">
+                                    <div class="col-md-11 text-center">
+                                        <span class="card-title text-center" ng-bind-html="selectedCaption"> </span>
+                                    </div>
+                                    <div class="col-md-1 text-right" style="margin:0;padding:0">
+                                        <span class="btn btn-xs btn-info" ng-click="downloadFile()"><a href="https:glauniversity.in/{{File_Name}}" target="_blank" class="text-white"><i class="fa fa-file-download"></i></a></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body text-center">
+                                <div class=" content-div" ng-bind-html="selectedDescription"></div>
+                            </div>
+                            <div class="card-footer">
+                                <span class="">Last Updated On:{{Updated_On}}</span>
+                            </div>
+
+                        </div>
+                        <div class="alert alert-primary mt-4" ng-if="noDataFunc" role="alert">
+                            Coming Soon!!
+                        </div>
+                        <div class="alert alert-warning mt-4" ng-if="parentsNodeHaveChild" role="alert">
+                            Please Expand and Click the items which are inside this !!
+                        </div>
+                        <div class="alert alert-success mt-4" ng-if="(!parentsNodeHaveChild && !noDataFunc) && (!isSelected)" role="alert">
+                            <i class="fa fa-info-circle text-info"></i>&nbsp;You can check the policy of respective department by clicking on leaf in left.
+                        </div>
+                    </div>
+                </div>
+
+
+                @*<ul id="tree1" class="tree">
+                        @Html.Raw(ViewBag.Tree)
+                    </ul>*@
+            </div>
+        </div>
+    </div>
+    <a href="javascript:void(0);" id="idM" data-toggle="modal" data-target="#exampleModal" class="btn-lg btn btn-link hide">Show Modal</a>
+    <div class="modal fade bd-example-modal-lg" id="exampleModal" style="margin-top:3%" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-capitalize" id="exampleModalLabel"> <i class="fa fa-hand-point-right"></i> {{ll[0].Text}}</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div style="position: relative; overflow: auto; max-height: 300px;overflow-y:auto" class="scrollbar-container">
+                        <center style="position: relative; overflow: auto; max-height: 300px;overflow-y:auto">
+                            <p class="table-responsive w-100" ng-bind-html="ll[0].Value"></p>
+                        </center>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div class="pull-left">
+                        <button type="button" class="btn btn-danger pull-left" id="closeM" data-dismiss="modal">Close</button>
+                    </div>
+                    <div class="pull-right" ng-if="att!=''">
+                        <button type="button" class="btn btn-warning text-white pull-left" id="closeM" ng-click="showAttachment(att)"><i class="fa fa-file-pdf text-danger"></i> View Attachment</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+</div>
+
+
+<script>
+    document.getElementById('closeButton').onclick = function () {
+        document.getElementsByClassName('mobileViewPolicy')[0].style.display = 'none';
+    }
+</script>
+
+<script>
+    //app.controller("policyCtrl", function ($scope, myService) {
+
+    //    $scope.ll = [];
+    //    $scope.att = "";
+    //    $scope.getD = function (id) {
+    //        $scope.att = "";
+    //        var Path = "/Home/GetPolicyDeatls";
+    //        var noP = {'Value':id};
+    //        var getData = myService.UserLogin(noP, Path);
+    //        getData.then(function success(d) {
+    //            $scope.ll = d.data.list;
+    //            $scope.att = d.data.file;
+    //            console.log($scope.att);
+    //            document.getElementById("idM").click();
+    //        }, function error(d) {
+    //            console.log("Error in OtherExam -> LoadExam Function");
+    //        });
+    //    }
+
+    //    $scope.showAttachment = function (fname) {
+    //        openMyPayPopUp(fname, 640, 480);
+    //    }
+    //});
+    //const app = angular.module('myApp', ['ngSanitize']);
+
+
+    app.controller('policyCtrl', function ($scope, myService, $sce) {
+        let queryResult = [];
+        $scope.isSelected = false;
+        $scope.noDataFunc = false;
+        $scope.selectedNodeData = {};
+        $scope.File_Name = '';
+        function buildTree(queryResult) {
+            const nodes = {};
+            const tree = [];
+
+            queryResult.forEach(row => {
+                nodes[row.Child_Id] = nodes[row.Child_Id] || {
+                    id: row.Child_Id,
+                    name: row.Node_Name,
+                    caption: row.Caption,
+                    description: row.Description,
+                    fileName: row.File_Name,
+                    Updated_On: row.Updated_On,
+                    children: [],
+                    isOpen: false
+                };
+            });
+
+            queryResult.forEach(row => {
+                if (row.Parent_Id === 0) {
+                    tree.push(nodes[row.Child_Id]);
+                    nodes[row.Child_Id].isOpen = true;
+                } else if (nodes[row.Parent_Id]) {
+                    nodes[row.Parent_Id].children.push(nodes[row.Child_Id]);
+                }
+            });
+
+            console.log('Tree ', tree);
+            return tree;
+        }
+
+        $scope.treeData = [];
+        $scope.selectedCaption = "";
+        $scope.selectedDescription = "";
+
+        $scope.selectNode = function (node) {
+            document.getElementsByClassName('mobileViewPolicy')[0].style.display = 'block';
+            $scope.selectedCaption = node.caption;
+            $scope.selectedDescription = node.description;
+            $scope.selectedNodeData = node;
+            $scope.File_Name = node.fileName;
+            $scope.Updated_On = node.Updated_On;
+
+            if (node.id == 1) {
+                console.log('.....')
+                $scope.isSelected = false;
+                $scope.noDataFunc = false;
+                $scope.parentsNodeHaveChild = true;
+            }
+            else {
+                if (node.children.length > 0) {
+                    $scope.parentsNodeHaveChild = true;
+                    $scope.noDataFunc = false;
+                }
+                else {
+
+                    $scope.parentsNodeHaveChild = false
+                }
+            }
+            $scope.isSelected = (node.caption != '' ? true : false);
+            $scope.noDataFunc = false;
+
+        };
+        $scope.selectedNodes = function () {
+            console.log($scope.selectedNodeData)
+
+            if ($scope.selectedNodeData.children.length == 0) {
+                if ($scope.selectedNodeData.caption != '') {
+                    $scope.noDataFunc = false;
+                }
+                else {
+                    $scope.noDataFunc = true;
+                }
+            }
+            else {
+                $scope.noDataFunc = false;
+            }
+        }
+
+        $scope.toggleNode = function (node) {
+
+            if (node.id == 1) {
+                node.isOpen = node.isOpen;
+            }
+            else {
+
+            }
+            node.isOpen = !node.isOpen;
+        };
+        $scope.downloadFile = function () {
+            console.log('Download File');
+            window.location = '####';
+        };
+
+        $scope.getTreeData1 = function () {
+            console.log("Df");
+            myService.UserLogin({}, "/Home/policyDetails").then(function success(response) {
+                if (response.data.Success) {
+                    queryResult = response.data.DataList;
+                    queryResult.forEach(function (data) {
+                        if (data.Parent_Id != '') {
+                            data.Parent_Id = parseInt(data.Parent_Id);
+                            data.Child_Id = parseInt(data.Child_Id);
+                        } else {
+                            data.Parent_Id = 0;
+                            data.Child_Id = parseInt(data.Child_Id);
+                        }
+                    });
+                    console.log('Processed Data:', queryResult);
+
+                    $scope.treeData = buildTree(queryResult);
+                }
+            }).catch(function (error) {
+                console.error(error);
+            });
+        };
+
+        $scope.getTreeData1();
+    });
+</script>
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>
+<script src="~/Scripts/MyAngularScript/MyPopup.js"></script>
+
+

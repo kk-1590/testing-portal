@@ -1,0 +1,601 @@
+﻿
+@{
+    ViewBag.Title = "LeaveOutingRequest";
+}
+<link href="~/assets/clockpicker/dist/jquery-clockpicker.min.css" rel="stylesheet" />
+<link href="~/assets/bootstrap-datepicker/bootstrap-datepicker.min.css" rel="stylesheet" />
+<link href="~/assets/bootstrap-daterangepicker/daterangepicker.css" rel="stylesheet" />
+
+<div ng-controller="leaveCtrl">
+    <div class="card mb-2" ng-cloak>
+        <div class="card-header">
+            <i class="header-icon lnr-bicycle icon-gradient bg-malibu-beach"> </i>
+            Leave / Outing Request
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-12">
+                    @*<div class="main-card mb-3 card">
+                        <div class="card-body">*@
+                            <form name="personForm" ng-submit="hostelLeave()">
+                                <div class="row form-group">
+                                    <div class="col-md-3">
+                                        <label for="exampleEmail" class="">Leave Type</label>
+                                        <div class="input-group input-group-sm">   
+                                            <select id="leaveType" ng-model="nghosleavetype" class="form-control" required>
+                                                <option value=""></option>
+                                                <option value="Leave">Leave</option>
+                                                <option value="Outing">Outing</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label for="exampleEmail" class="">Outing Place</label>
+                                        <div class="input-group input-group-sm">
+                                            <input id="outingPlace" ng-model="ngplace" type="text" class="form-control" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label>From Date</label>
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" ng-model="nghosfromadte" id="hostelfromdate" autocomplete="off" data-autoclose="true" placeholder="mm/dd/yyyy" class="form-control" required>
+                                            @*<span class="input-group-addon"><i class="fa fa-clock-o"></i></span>*@
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text">
+                                                    <i class="fa fa-calendar-alt"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label>From Time</label>
+                                        <div class="input-group input-group-sm clockpicker " data-placement="bottom" data-align="top" data-autoclose="true">
+                                            <input type="text" class="form-control" id="fromTime" placeholder="hh:mm" autocomplete="off" required>
+                                            <div class="input-group-prepend input-group-addon">
+                                                <div class="input-group-text">
+                                                    <i class="fa fa-clock"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                               
+                                <div class="row form-group">
+                                    <div class="col-md-3">
+                                        <div class="position-relative">
+                                            <label for="exampleEmail" class="">To Date</label>
+                                            <div class="input-group input-group-sm">
+                                                <input id="hosteltodate" ng-model="nghostodate" type="text" autocomplete="off" placeholder="mm/dd/yyyy" data-autoclose="true" class="form-control" required>
+                                                <div class="input-group-prepend input-group-addon">
+                                                    <div class="input-group-text">
+                                                        <i class="fa fa-calendar-alt"></i>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label>To Time</label>
+                                        <div class="input-group input-group-sm clockpicker " data-placement="bottom" data-align="top" placeholder="hh:mm" data-autoclose="true">
+                                            <input type="text" id="toTime" class="form-control" placeholder="hh:mm" autocomplete="off" required>
+                                            <div class="input-group-prepend input-group-addon">
+                                                <div class="input-group-text">
+                                                    <i class="fa fa-clock"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label for="exampleEmail" class="">Purpose</label>
+                                        <div class="input-group input-group-sm">
+                                            <input id="purpose" ng-model="ngpurpose" type="text" class="form-control" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label for="exampleEmail" class="">Local Guardian Contact No</label>
+                                        <div class="input-group input-group-sm">
+                                            <input id="localGContactNo" ng-model="ngmobile" type="number" pattern="/^-?\d+\.?\d*$/" onKeyPress="if(this.value.length==10) return false;" name="Phone" class="form-control" required>
+                                        </div>
+                                    </div>
+                                </div>
+                               
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="position-relative">
+                                            <label for="Subject" class="">Local Guardian Address</label>
+                                            <textarea name="localGAddress" id="txt_subject" ng-model="ngaddress" ng-trim="false" cols="20" rows="1" maxlength="100" class="form-control" required></textarea>
+                                            <span>{{100 - ngaddress.length}} Left</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="position-relative">
+                                            <label for="Subject">Application</label>
+                                            <textarea name="text" id="application" ng-model="ngApplication" ng-trim="false" cols="20" rows="1" maxlength="200" placeholder="Write your Application" ng-pattern-restrict="^[A-Za-z0-9,.\s-]*$" class="form-control" required></textarea>
+                                            <span>{{200 - ngApplication.length}} Left</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="row pull-right">
+                                    <div class="spinner-border text-info hide" role="status" id="loadS">
+                                        <span class="sr-only">Loading...</span>
+                                    </div>&nbsp;
+                                    <div class="position-relative">
+                                        <button class="mb-1 mr-3 border-0 btn-success btn btn-shadow-danger" type="submit" id="txt_button"><i class="lnr-location btn-icon-wrapper"> Apply Leave </i></button>
+                                    </div>
+                                </div>
+                            </form>
+                        @*</div>
+                    </div>*@
+
+                </div>
+                
+            </div>
+
+            
+        </div>
+    </div>
+    <div class="main-card mb-3 card" ng-cloak>
+        <div class="card-header">
+            <i class="header-icon lnr-screen icon-gradient bg-malibu-beach"> </i> Hostel Leave Status
+        </div>
+        <div class="list-group list-group-flush">
+            <div class="widget-content">
+                <div class="list-group-item" ng-repeat="x in LeaveH">
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="widget-content-left">
+                                <div class="widget-heading"> Type : {{x.LeaveType}}</div>
+                                <div class="widget-subheading"><i class="fa fa-calendar icon-gradient bg-malibu-beach"></i> From: {{x.DateFrom}}</div>
+                                <div class="widget-subheading"><i class="fa fa-calendar icon-gradient bg-malibu-beach"></i> To: {{x.DateTo}}</div>
+                                <div class="widget-subheading"><b>Outing Place :</b> {{x.Place}}</div>
+                            </div>
+                        </div>
+                        <div class="col-md-7">
+                            <div class="widget-content-left">
+                                <div class="widget-heading">Application</div>
+                                <div class="widget-subheading">{{x.Application}}</div>
+                                <div class="widget-subheading"><b>Purpose : </b> {{x.Purpose}}</div>
+                            </div>
+                        </div>
+                        <div class="col-md-1">
+                            <div ng-if="x.WardenSt=='Request' || x.HostelSt=='Request'">
+                                <div>
+                                    <button class="border-0 btn-transition btn btn-outline-danger pull-right" ng-click="deleteHostelLeave(x.Id)">
+                                        <i class="fa fa-trash-o"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <br />
+                            <div class="spinner-border text-info pull-right hide" role="status" id="loadD">
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <ul class="forms-wizard nav nav-tabs step-anchor">
+                        <li class="nav-item" ng-class="{'done':x.WardenSt=='Permitted'}">
+                            <a href="" class="nav-link">
+                                <em>1</em><span style="font-size:small">Warden</span>
+                            </a>
+                        </li>
+                        <li class="nav-item" ng-class="{'done':x.HostelSt=='Permitted'}">
+                            <a href="" class="nav-link">
+                                <em>2</em><span style="font-size:small">Hostel Security</span>
+                            </a>
+                        </li>
+                        <li class="nav-item" ng-class="{'done':x.MainGateSt=='Permitted'}">
+                            <a href="" class="nav-link">
+                                <em>3</em><span style="font-size:small">Main Gate</span>
+                            </a>
+                        </li>
+                        <li class="nav-item" ng-class="{'done':x.MainGateRSt=='Permitted'}">
+                            <a href="" class="nav-link">
+                                <em>4</em><span style="font-size:small">Returning Main Gate</span>
+                            </a>
+                        </li>
+                        <li class="nav-item" ng-class="{'done':x.HostelRSt=='Permitted'}">
+                            <a href="" class="nav-link">
+                                <em>5</em><span style="font-size:small">Returning Hostel</span>
+                            </a>
+                        </li>
+                    </ul>
+
+                    <span ng-if="x.WardenRemark!=''" class="text-bold" ng-class="{'text-success':x.HostelRSt=='Permitted','text-danger':x.HostelRSt!='Permitted'}">{{x.WardenRemark}}</span>
+
+                    @*<div class="row">
+                            <div class="col-md-3">
+                                <div class="widget-content-left">
+                                    <div class="widget-heading"> Hostel Security</div>
+                                    <div class="widget-subheading"><span class="badge ml-1" ng-class="{'badge-success':x.HostelSt=='Permitted','badge-danger':x.HostelSt!='Permitted'}">{{x.HostelSt}}</span></div>
+                                    <div class="widget-subheading">Name : {{x.Hostel}}</div>
+                                    <div class="widget-subheading text-success">On : {{x.HostelOn}}</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="widget-content-left">
+                                    <div class="widget-heading"> Main Gate</div>
+                                    <div class="widget-subheading"><span class="badge ml-1" ng-class="{'badge-success':x.MainGateSt=='Permitted','badge-danger':x.MainGateSt!='Permitted'}">{{x.MainGateSt}}</span></div>
+                                    <div class="widget-subheading">Name : {{x.MainGate}}</div>
+                                    <div class="widget-subheading text-success">On : {{x.MainGateOn}}</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="widget-content-left">
+                                    <div class="widget-heading"> Returning Main Gate</div>
+                                    <div class="widget-subheading"><span class="badge ml-1" ng-class="{'badge-success':x.MainGateRSt=='Permitted','badge-danger':x.MainGateRSt!='Permitted'}">{{x.MainGateRSt}}</span></div>
+                                    <div class="widget-subheading">Name : {{x.MainGateR}}</div>
+                                    <div class="widget-subheading text-success">On : {{x.MainGateROn}}</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="widget-content-left">
+                                    <div class="widget-heading"> Returning Hostel</div>
+                                    <div class="widget-subheading"><span class="badge ml-1" ng-class="{'badge-success':x.HostelRSt=='Permitted','badge-danger':x.HostelRSt!='Permitted'}">{{x.HostelRSt}}</span></div>
+                                    <div class="widget-subheading">Name : {{x.HostelR==''?'Wait':x.HostelR}}</div>
+                                    <div class="widget-subheading text-success">On : {{x.HostelROn==''?'Wait':x.HostelROn}}</div>
+                                </div>
+                            </div>
+                        </div>*@
+                </div>
+            </div>
+        </div>
+
+
+
+
+        <div class="spinner-border text-info ml-2 hide" role="status" id="load">
+            <span class="sr-only">Loading...</span>
+        </div>
+        <div class="mbg-3 alert alert-info alert-dismissible fade show mt-2 ml-1 mr-1" role="alert" ng-if="LeaveH.length==0" ng-cloak>
+            <span class="text-bold"> Sorry !! No Pending Hostel Leave Details Found</span>
+        </div>
+    </div>
+</div>
+
+<script src="~/Scripts/jqueryLive.min.js"></script>
+<script src="~/assets/clockpicker/dist/jquery-clockpicker.min.js"></script>
+<script src="~/assets/bootstrap-datepicker/bootstrap-datepicker.min.js"></script>
+<script src="~/assets/bootstrap-daterangepicker/daterangepicker.js"></script>
+
+
+@*<script src="~/Scripts/MyAngularScript/HostelLeave.js"></script>*@
+<script>
+    app.filter('unique', function ()
+    {
+        return function (items, filterOn)
+        {
+            if (filterOn === false)
+            {
+                return items;
+            }
+            if ((filterOn || angular.isUndefined(filterOn)) && angular.isArray(items))
+            {
+                var hashCheck = {}, newItems = [];
+
+                var extractValueToCompare = function (item)
+                {
+                    if (angular.isObject(item) && angular.isString(filterOn))
+                    {
+                        return item[filterOn];
+                    } else
+                    {
+                        return item;
+                    }
+                };
+
+                angular.forEach(items, function (item)
+                {
+                    var valueToCheck, isDuplicate = false;
+
+                    for (var i = 0; i < newItems.length; i++)
+                    {
+                        if (angular.equals(extractValueToCompare(newItems[i]), extractValueToCompare(item)))
+                        {
+                            isDuplicate = true;
+                            break;
+                        }
+                    }
+                    if (!isDuplicate)
+                    {
+                        newItems.push(item);
+                    }
+                });
+                items = newItems;
+            }
+            return items;
+        };
+    });
+    app.controller("leaveCtrl", function ($scope, myService)
+    {
+        $scope.Ltype = [];
+        $scope.Lvalided = [];
+        $scope.msg = "";
+        $scope.submit = true;
+        $scope.summery = [];
+        $scope.LeaveDetails = [];
+        $scope.LeaveH = [];
+
+        document.getElementById("leaveType").onchange = function ()
+        {
+            if (document.getElementById("leaveType").value === 'Outing')
+            {
+                document.getElementById('hosteltodate').value = "";
+                document.getElementById('hosteltodate').value = document.getElementById('hostelfromdate').value;
+                document.getElementById('hosteltodate').disabled = true;
+            } else
+            {
+                document.getElementById('hosteltodate').disabled = false;
+            }
+        }
+        $scope.checkHostel = function ()
+        {
+            $("#load").show();
+            var User = "";
+            var Path = "/Hostel/checkHosteler";
+            var getData = myService.UserLogin(User, Path);
+            getData.then(function (d)
+            {
+                $scope.chHostel = d.data.isH;
+                if (d.data.isH.toString() == "Yes")
+                {
+                    $("#hostel").show();
+                    $scope.LeaveH = d.data.listh;
+                }
+                $("#load").hide();
+            });
+        }
+        $scope.checkHostel();
+        $scope.hostelLeave = function ()
+        {
+
+            var user = {
+                LeaveType: $scope.nghosleavetype,
+                Place: $("#outingPlace").val(),
+                DateFrom: $("#hostelfromdate").val(),
+                DateTo: $("#hosteltodate").val(),
+                Purpose: $("#purpose").val(),
+                LocalGNo: $("#localGContactNo").val(),
+                LocalGAdd: $("#txt_subject").val(),
+                Application: $("#application").val(),
+                TimeFrom: $("#fromTime").val(),
+                TimeTo: $("#toTime").val()
+            }
+            swal({
+                title: "Are You Sure To Apply ?",
+                text: "",
+                icon: "warning",
+                buttons: true,
+                dangerMode: true,
+            })
+            .then((willDelete) =>
+            {
+                if (willDelete)
+                {
+                    $("#loadS").show();
+                    var Path = "/Hostel/HostelLeaveApply";
+                    var getData = myService.UserLogin(user, Path);
+                    getData.then(function (d)
+                    {
+                        if (d.data.toString().indexOf("Sorry") != -1)
+                        {
+                            swal("Alert", d.data.split('#')[0]);
+                            console.log(d.data.split('#')[1]);
+                        }
+                        else
+                        {
+                            swal("Success", d.data, "success");
+                            $scope.checkHostel();
+                            $scope.nghosleavetype = "";
+                            $("#outingPlace").val(""),
+                            $("#hostelfromdate").val(""),
+                            $("#hosteltodate").val(""),
+                            $("#purpose").val(""),
+                            $("#localGContactNo").val(""),
+                            $("#txt_subject").val(""),
+                            $("#application").val(""),
+                            $("#fromTime").val(""),
+                            $("#toTime").val("")
+                        }
+                        $("#loadS").hide();
+                    });
+                }
+            });
+
+        }
+
+        $scope.showLeaveEntry = function ()
+        {
+            var User = "";
+            var Path = "/Hostel/RequestDetails";
+            var getData = myService.UserLogin(User, Path);
+            getData.then(function (d)
+            {
+                $scope.LeaveDetails = d.data;
+            });
+        },
+        $scope.showLeaveEntry();
+
+        $scope.deleteHostelLeave = function (id)
+        {
+
+            swal({
+                title: "Are you sure to delete ?",
+                text: "",
+                icon: "warning",
+                buttons: true,
+                dangerMode: true,
+            })
+         .then((willDelete) =>
+         {
+             if (willDelete)
+             {
+                 var P2 = {
+                     Text: id
+                 };
+                 $("#loadD").show();
+                 var Path = "/Hostel/DeleteHostelLeaveFn";
+                 var getData3 = myService.UserLogin(P2, Path);
+                 getData3.then(function (d)
+                 {
+                     if (d.data.toString().indexOf("Sorry") != -1)
+                     {
+                         swal("Alert", d.data);
+                     }
+                     else
+                     {
+                         swal("Success", d.data, "success");
+                         $scope.checkHostel();
+                     }
+                     $("#loadD").hide();
+                 });
+             }
+         });
+        }
+
+    });
+
+
+    function daterg(from, to)
+    {
+        alert(from + "    " + to);
+        d_range_s.datepicker("setStartDate", from);
+        d_range_e.datepicker("setStartDate", from);
+
+        d_range_s.datepicker("setEndDate", to);
+        d_range_e.datepicker("setEndDate", to);
+    }
+    var today = new Date();
+    var start = (today.getMonth() + 1) + "/" + today.getDate() + "/" + (today.getFullYear() - 3);
+    var start2 = (today.getMonth() + 1) + "/" + today.getDate() + "/" + today.getFullYear();
+
+    var d_range = $('#date-range').datepicker({
+        toggleActive: true,
+        autoclose: true,
+        startDate: start,
+        endDate: start,
+        pickTime: true,
+        todayHighlight: true
+    });
+
+    var d_rangefrom_hostel = $('#hostelfromdate').datepicker({
+        toggleActive: true,
+        autoclose: true,
+        startDate: start2,
+        todayHighlight: true
+    });
+    var d_rangeto_hostel = $('#hosteltodate').datepicker({
+        toggleActive: true,
+        autoclose: true,
+        startDate: start2,
+        todayHighlight: true
+    });
+
+
+    document.getElementById("hostelfromdate").onchange = function ()
+    {
+        if (document.getElementById("leaveType").value === 'Outing')
+        {
+            document.getElementById('hosteltodate').value = document.getElementById('hostelfromdate').value;
+            document.getElementById('hosteltodate').disabled = true;
+        } else
+        {
+            document.getElementById('hosteltodate').disabled = false;
+            calHostel();
+        }
+
+
+    };
+    document.getElementById("hosteltodate").onchange = function ()
+    {
+
+        calHostel();
+    }
+    document.getElementById("fromTime").onchange = function ()
+    {
+        var ss = document.getElementById("fromTime").value.split(':');
+        if (parseInt(ss[0]) <= 3 || parseInt(ss[0]) > 19)
+        {
+            swal('Time Allow For Leave/Outing In Between 3:59 To 19:59');
+            document.getElementById("fromTime").value = "";
+            document.getElementById("fromTime").focus();
+        } else
+        {
+            calTime();
+        }
+    }
+    document.getElementById("toTime").onchange = function ()
+    {
+        var ss1 = document.getElementById("toTime").value.split(':');
+        if (parseInt(ss1[0]) <= 3 || parseInt(ss1[0]) > 19)
+        {
+            swal('Time Allow For Leave/Outing In Between 3:59 To 19:59');
+            document.getElementById("toTime").value = "";
+            document.getElementById("toTime").focus();
+        } else
+        {
+            calTime();
+        }
+    }
+    function calTime()
+    {
+        if (document.getElementById("leaveType").value === "Outing")
+        {
+            if (document.getElementById("fromTime").value != "" && document.getElementById("toTime").value != "")
+            {
+                var ss = document.getElementById("fromTime").value.split(':');
+                var ss1 = document.getElementById("toTime").value.split(':');
+                if (parseInt(ss[0]) > parseInt(ss1[0]))
+                {
+                    swal("To Time Less Than From Time. Please Select Valid Time Period");
+                    document.getElementById("toTime").value = "";
+                }
+            }
+        }
+
+    }
+    function calHostel()
+    {
+        var fromdt = document.getElementById("hostelfromdate").value;
+        var todt = document.getElementById("hosteltodate").value;
+        if (fromdt != '' && todt != '')
+        {
+            var d1 = new Date(fromdt);
+            var d2 = new Date(todt);
+            var dy = (d2 - d1) / (1000 * 60 * 60 * 24);
+
+            if (parseInt(dy) <= 0)
+            {
+                swal('To Date Always Be Greater Than To Date. Please Select Valid Date');
+                document.getElementById("hosteltodate").value = "";
+            }
+        }
+    }
+
+
+</script>
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>
+<script src="~/Scripts/MyAngularScript/MyPopup.js"></script>
+
+<script>
+    // Clock pickers
+    $('#single-input').clockpicker({
+        placement: 'bottom',
+        align: 'left',
+        autoclose: true,
+        'default': 'now'
+    });
+    $('.clockpicker').clockpicker({
+        placement: 'top',
+        align: 'left',
+        donetext: 'Done',
+    }).find('input').change(function () {
+        console.log(this.value);
+    });
+
+  
+
+</script>

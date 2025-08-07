@@ -1,0 +1,1699 @@
+﻿
+@{
+    ViewBag.Title = "FormRequest";
+}
+
+@*<link href="~/Content/Js/select2.min.css" rel="stylesheet" />
+    <script src="~/Content/Js/select2.min.js"></script>*@
+@*changes By Jay*@
+<link href="~/Content/mycss.css" rel="stylesheet" />
+<link href="~/Content/cropper.min.css" rel="stylesheet" />
+<script src="~/Content/Js/cropper.min.js"></script>
+
+<style>
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    /* Firefox */
+    input[type=number] {
+        -moz-appearance: textfield;
+    }
+
+    .patternError {
+        background: #ffdcdc;
+        padding: 2px;
+        font-size: 12px;
+        border-radius: 5px;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .drag-text {
+        text-align: center;
+    }
+
+        .drag-text h3 {
+            font-weight: 100;
+            text-transform: uppercase;
+            color: #15824B;
+            padding: 60px 0;
+        }
+
+    .file-upload-input {
+        position: absolute;
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        outline: none;
+        opacity: 0;
+        cursor: pointer;
+        left: 0
+    }
+
+    .image-upload-wrap {
+        margin-top: 20px;
+        border: 4px dashed #1FB264;
+        position: relative;
+    }
+
+        .image-dropping,
+        .image-upload-wrap:hover {
+            background-color: #1FB264;
+            border: 4px dashed #ffffff;
+        }
+
+    .image-title-wrap {
+        padding: 0 15px 15px 15px;
+        color: #222;
+    }
+
+    .crop-container {
+        width: 100%;
+        max-width: 300px;
+        max-height: 300px;
+        overflow: hidden;
+        position: relative;
+    }
+
+    #image-to-crop {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        width: 170px;
+        height: 200px;
+        margin: 0 auto;
+    }
+</style>
+<div ng-controller="FormRequestCtrl" ng-cloak>
+    <div class="mb-3 card">
+        <div class="card-header-tab card-header">
+            <div class="card-header-title">
+                <i class="header-icon lnr-inbox icon-gradient bg-malibu-beach"> </i>
+                Online Service Request
+                &nbsp;
+                <div class="spinner-border text-info" role="status" id="load">
+                    <span class="sr-only">Loading...</span>
+                </div>
+            </div>
+
+            <ul class="nav">
+                <li class="d-flex align-items-center" ng-show="filterDropdown">
+                    <label for="finalStatus" class="m-0" style="text-transform: capitalize;">Status: &nbsp;</label>
+                    <select id="finalStatus" name="finalStatus" ng-model="selectedStatus" style="background-color:gray; color: white; padding:3px; border-radius:3px">
+                        <option value="Pending">Pending</option>
+                        <option value="Rejected">Rejected</option>
+                        <option value="Approved">Approved</option>
+                    </select>
+                </li>
+                <li class="nav-item"><a data-toggle="tab" href="#tab-eg5-0" ng-click="clickNavigationApply()" class="active nav-link">Apply</a></li>
+                <li class="nav-item" id="two"><a data-toggle="tab" id="second" href="#tab-eg5-1" ng-click="getStatus()" class="nav-link">Status</a></li>
+            </ul>
+        </div>
+        <div class="card-body">
+            <div class="tab-content">
+                <div class="tab-pane active" id="tab-eg5-0" role="tabpanel">
+
+                    <div id="mainDiv">
+                        <form name="personForm" novalidate ng-submit="personForm.$valid && sendForm()">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="position-relative form-group">
+                                        <label for="exampleEmail" class="">Request Type</label>
+                                        <div class="input-group input-group-sm">
+                                            <select id="txt_ngrequesttype" ng-model="ngrequesttype" class="form-control" ng-change="changeType($index)" required>
+                                                <option ng-repeat="item in Getdata|unique:'RequestType'">{{item.RequestType}}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="position-relative form-group">
+                                        <label for="exampleEmail" class="">Sub Type</label>
+                                        <div class="input-group input-group-sm">
+                                            <select id="txt_ngsibtype" ng-model="ngsubtype" ng-change="SubTypeChange();" class="form-control select2" required>
+                                                <option ng-repeat="x in Array">{{x.Stype}}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    @*changes by Jay*@
+                                    <div class="position-relative form-group" ng-show="Reason!=''">
+                                        <label for="Subject" class="">{{subSubType}}</label>
+                                        <div class="input-group input-group-sm">
+                                            <select id="txt_reason" ng-model="ngreason" class="form-control" ng-change="reasonChange()" ng-required="ngsubtype=='ID Card'">
+                                                <option ng-repeat="x in Reason.split('#')">{{x}}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    @*changes by Jay*@
+                                </div>
+                            </div>
+                            <div ng-show="ngreason!==''">
+                                <div class="position-relative form-group" ng-show="ngreason === 'Change Personal Contact No'">
+
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="personalNumber" class="">Current Phone Number</label>
+                                            <div>
+                                                <input name="personalnumber" type="number" id="txt_personal_number" ng-model="SMobile" ng-trim="false" cols="20" rows="2" maxlength="10" class="form-control" required ng-disabled="true" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="updatepersonalnumber" class=""><span class="text-danger text-bold">*</span> New Phone Number</label>
+                                            <div class="mb-1">
+                                                <input name="updatepersonalnumber" ng-model="updatepersonalnumber" ng-pattern="ph_numbr" type="number" id="txt_update_personal_number" onKeyPress="if(this.value.length>9) return false;" ng-trim="false" cols="20" rows="2" maxlength="10" class="form-control" required />
+                                            </div>
+                                            <span class="text-danger patternError" ng-show="personForm.updatepersonalnumber.$error.required && personForm.updatepersonalnumber.$dirty"><i class="fa fa-info-circle fa-1"></i> Phone Number Required</span>
+                                            <span class="text-danger patternError" ng-show="personForm.updatepersonalnumber.$dirty && personForm.updatepersonalnumber.$invalid && !personForm.updatepersonalnumber.$error.required"><i class="fa fa-info-circle fa-1"></i> Invalid Phone Number</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="position-relative form-group" ng-show="ngreason === 'Change Official Email Id'">
+
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="officialEmail" class="">Change Official Email Id</label>
+                                            <div>
+                                                <input name="officialEmail" type="email" id="txt_official_email" ng-model="SOemail" ng-trim="false" cols="20" rows="2" maxlength="50" class="form-control" ng-disabled="true" required />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="updateofficialemail" class=""><span class="text-danger text-bold">*</span> New Official Email Id</label>
+                                            <div class="mb-1">
+                                                <input name="updateofficialemail" ng-model="updateofficialemail" ng-pattern="off_eml_add" ng-trim="false" cols="20" rows="2" maxlength="50" class="form-control" required />
+                                            </div>
+                                            <span class="text-danger patternError" ng-show="personForm.updateofficialemail.$error.required && personForm.updateofficialemail.$dirty"><i class="fa fa-info-circle fa-1"></i> Email Required</span>
+                                            <span class="text-danger patternError" ng-show="personForm.updateofficialemail.$dirty && personForm.updateofficialemail.$invalid && !personForm.updateofficialemail.$error.required"><i class="fa fa-info-circle fa-1"></i> Invalid Email (Must End With <b class="text-bold text-info"> gla.ac.in</b>)</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="position-relative form-group" ng-show="ngreason === 'Change Father\'s Contact No'">
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="fatherNumber" class="">Current Father's Phone Number</label>
+                                            <div>
+                                                <input name="fathernumber" type="number" id="txt_father_number" ng-model="FMobile" ng-trim="false" cols="20" rows="2" maxlength="10" class="form-control" ng-disabled="true" required />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="updatefathernumber" class=""><span class="text-danger text-bold">*</span> New Father's Phone Number</label>
+                                            <div class="mb-1">
+                                                <input name="updatefathernumber" ng-model="updatefathernumber" type="number" id="txt_update_father_number" ng-pattern="ph_numbr" onKeyPress="if(this.value.length>9) return false;" ng-trim="false" cols="20" rows="2" maxlength="10" class="form-control" ng-required="true" required />
+                                            </div>
+                                            <span class="text-danger patternError" ng-show="personForm.updatefathernumber.$error.required && personForm.updatefathernumber.$dirty"><i class="fa fa-info-circle fa-1"></i> Phone Number Required</span>
+                                            <span class="text-danger patternError" ng-show="personForm.updatefathernumber.$dirty && personForm.updatefathernumber.$invalid && !personForm.updatefathernumber.$error.required"><i class="fa fa-info-circle fa-1"></i> Invalid Phone Number</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="position-relative form-group" ng-show="ngreason === 'Change Personal Email Id'">
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="personalEmail" class="">Current Personal Email Id</label>
+                                            <div>
+                                                <input name="personalemail" type="email" id="txt_personal_email" ng-model="SPemail" ng-trim="false" cols="20" rows="2" maxlength="50" class="form-control" ng-disabled="true" required />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="updatepersonalemail" class=""><span class="text-danger text-bold">*</span> New Personal Email Id</label>
+                                            <div class="mb-1">
+                                                <input name="updatepersonalemail" type="email" id="txt_update_personal_email" ng-model="updatepersonalemail" ng-pattern="eml_add" ng-trim="false" cols="20" rows="2" maxlength="50" class="form-control" required />
+                                            </div>
+                                            <span class="text-danger patternError" ng-show="personForm.updatepersonalemail.$error.required && personForm.updatepersonalemail.$dirty"><i class="fa fa-info-circle fa-1"></i> Email Required</span>
+                                            <span class="text-danger patternError" ng-show="personForm.updatepersonalemail.$dirty && personForm.updatepersonalemail.$invalid && !personForm.updatepersonalemail.$error.required"><i class="fa fa-info-circle fa-1"></i> Invalid Email</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="position-relative form-group" ng-show="ngreason === 'Change Address'">
+
+                                    <div class="d-flex justify-content-center" ng-show="loadAddress">
+                                        <div class="spinner-border text-info text-center" role="status" id="load">
+                                            <span class="sr-only">Loading...</span>
+                                        </div>
+                                    </div>
+
+                                    <div ng-show="!loadAddress">
+
+
+                                        <div class="card mt-4 mb-3">
+                                            <div class="card-header-tab card-header">
+                                                <div class="card-header-title">
+                                                    <i class="fa fa-home text-primary mr-2"> </i>
+                                                    Current Details
+                                                    &nbsp;
+                                                </div>
+                                            </div>
+
+                                            <div class="card-body">
+                                                <div class="row form-group">
+                                                    <div class="col-md-3">
+                                                        <div class="ribbon ribbon-bookmark ribbon-info" style="margin-left:-6px">Present Address</div><br />
+                                                    </div>
+                                                </div>
+
+                                                <div class="row">
+                                                    <div class="col-md-9 mt-2">
+                                                        <label><span class="text-danger text-bold">*</span> Address</label>
+                                                        <div class="input-group input-group-sm">
+                                                            <input type="text" class="form-control" ng-model="CAddressL1" name="corAddres" ng-disabled="true" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3 mt-2">
+                                                        <label>Tehsil/Administration Division</label>
+                                                        <div class="input-group input-group-sm">
+                                                            <input type="text" class="form-control" ng-model="CTehsil" name="corTehsil" ng-disabled="true" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-md-3 mt-2">
+                                                        <label><span class="text-danger text-bold">*</span> Country</label>
+                                                        <div class="input-group input-group-sm">
+                                                            <input type="text" class="form-control" ng-model="CCountry" name="corCountry" ng-disabled="true" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3 mt-2">
+                                                        <label><span class="text-danger text-bold">*</span> State</label>
+                                                        <div class="input-group input-group-sm">
+                                                            <input type="text" class="form-control" ng-model="CState" name="corState" ng-disabled="true" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3 mt-2">
+                                                        <label><span class="text-danger text-bold">*</span> District</label>
+                                                        <div class="input-group input-group-sm">
+                                                            <input type="text" class="form-control" ng-model="CDistrict" id="corDistrict" name="corDistrict" ng-disabled="true" />
+
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3 mt-2">
+                                                        <label><span class="text-danger text-bold">*</span> Pin</label>
+                                                        <div class="input-group input-group-sm">
+                                                            <input type="text" class="form-control" ng-model="CPin" name="corPin" ng-disabled="true" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="row form-group">
+                                                    <div class="col-md-3">
+                                                        <div class="ribbon ribbon-bookmark ribbon-info" style="margin-left:-6px">Permanent Address</div> <br />
+                                                    </div>
+                                                </div>
+
+                                                <div class="row mt-2">
+                                                    <div class="col-md-9 mt-2">
+                                                        <label><span class="text-danger text-bold">*</span> Address</label>
+                                                        <div class="input-group input-group-sm">
+                                                            <input type="text" class="form-control" ng-model="PAddressL1" name="perAddres" ng-disabled="true" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3 mt-2">
+                                                        <label>Tehsil/Administration Division</label>
+                                                        <div class="input-group input-group-sm">
+                                                            <input type="text" class="form-control" ng-model="PTehsil" name="perTehsil" ng-disabled="true" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-md-3 mt-2">
+                                                        <label><span class="text-danger text-bold">*</span> Country</label>
+                                                        <div class="input-group input-group-sm">
+                                                            <input type="text" class="form-control" ng-model="PCountry" name="perCountry" ng-disabled="true" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3 mt-2">
+                                                        <label><span class="text-danger text-bold">*</span> State</label>
+                                                        <div class="input-group input-group-sm">
+                                                            <input type="text" class="form-control" ng-model="PState" name="perState" ng-disabled="true" />
+
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3 mt-2">
+                                                        <label><span class="text-danger text-bold">*</span> District</label>
+                                                        <div class="input-group input-group-sm">
+                                                            <input type="text" class="form-control" ng-model="PDistrict" id="perDistrict" name="perDistrict" ng-disabled="true" />
+
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3 mt-2">
+                                                        <label><span class="text-danger text-bold">*</span> Pin</label>
+                                                        <div class="input-group input-group-sm">
+                                                            <input type="text" class="form-control" ng-model="PPin" ng-pattern="/^[0-9]{5,5}$/" name="perPin" ng-disabled="true" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="row form-group">
+                                                    <div class="col-md-4">
+                                                        <div class="ribbon ribbon-bookmark ribbon-info" style="margin-left:-6px">Emergency Contact</div> <br />
+                                                    </div>
+                                                </div>
+                                                <div class="row mt-3">
+                                                    <div class="col-md-3 mt-2">
+                                                        <label><span class="text-danger text-bold">*</span> Name</label>
+                                                        <div class="input-group input-group-sm">
+                                                            <input type="text" class="form-control" ng-model="EName" name="emgName" ng-disabled="true" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3 mt-2">
+                                                        <label> City</label>
+                                                        <div class="input-group input-group-sm">
+                                                            <input type="text" class="form-control" ng-model="ECity" name="emgCity" ng-disabled="true" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3 mt-2">
+                                                        <label><span class="text-danger text-bold">*</span> Relationship</label>
+                                                        <div class="input-group input-group-sm">
+                                                            <input type="text" class="form-control" ng-model="ERelation" name="emgRel" ng-disabled="true" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3 mt-2">
+                                                        <label><span class="text-danger text-bold">*</span> Mobile Number</label>
+                                                        <div class="input-group input-group-sm">
+                                                            <input type="text" class="form-control" ng-model="EContact" ng-pattern="/^[0-9]{10,10}$/" name="emgContact" ng-disabled="true" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="card mt-4">
+                                            <div class="card-header-tab card-header ">
+                                                <div class="card-header-title">
+                                                    <i class="fa fa-home  mr-2"> </i>
+                                                    New Details
+                                                    &nbsp;
+                                                </div>
+                                            </div>
+
+                                            <div class="card-body">
+                                                <div class="row form-group">
+                                                    <div class="col-md-3">
+                                                        <div class="ribbon ribbon-bookmark ribbon-warning" style="margin-left:-6px">Present Address</div><br />
+                                                    </div>
+                                                </div>
+
+                                                <div class="row">
+                                                    <div class="col-md-9 mt-2">
+                                                        <label><span class="text-danger text-bold">*</span> Address</label>
+                                                        <div class="input-group input-group-sm">
+                                                            <input type="text" class="form-control" ng-model="updateCAddressL1" name="corAddres" ng-required="true" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3 mt-2">
+                                                        <label>Tehsil/Administration Division</label>
+                                                        <div class="input-group input-group-sm">
+                                                            <input type="text" class="form-control" ng-model="updateCTehsil" name="corTehsil" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-md-3 mt-2">
+                                                        <label><span class="text-danger text-bold">*</span> Country</label>
+                                                        <div class="input-group input-group-sm">
+                                                            <select class="form-control" ng-model="updatecorCountry" name="corCountry" ng-change="corCountry_Change()" required>
+                                                                <option value=""></option>
+                                                                <option ng-repeat="x in countrylist|unique:'Country'" value="{{x.Country}}" ng-selected="x.Country==updatecorCountry">{{x.Country}}</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3 mt-2">
+                                                        <label><span class="text-danger text-bold">*</span> State</label>
+                                                        <div class="input-group input-group-sm">
+                                                            <select class="form-control" ng-model="updatecorState" name="corState" ng-change="corState_Change()" required>
+                                                                <option value=""></option>
+                                                                <option ng-repeat="x in statelist" value="{{x}}">{{x}}</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3 mt-2">
+                                                        <label><span class="text-danger text-bold">*</span> District</label>
+                                                        <div class="input-group input-group-sm">
+                                                            <select class="form-control" ng-model="updatecorDistrict" id="corDistrict" name="corDistrict" required>
+                                                                <option value=""></option>
+                                                                <option ng-repeat="x in districtlist" value="{{x}}">{{x}}</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3 mt-2">
+                                                        <label><span class="text-danger text-bold">*</span> Pin</label>
+                                                        <div class="input-group input-group-sm mb-1">
+                                                            <input type="number" class="form-control" ng-model="updateCPin" name="updateCPin" ng-pattern="pin_code" onKeyPress="if(this.value.length>5) return false;" ng-required="true" />
+                                                        </div>
+                                                        <span class="text-danger patternError" ng-show="personForm.updateCPin.$error.required && personForm.updateCPin.$dirty"><i class="fa fa-info-circle fa-1"></i> Pin Code Required</span>
+                                                        <span class="text-danger patternError" ng-show="personForm.updateCPin.$dirty && personForm.updateCPin.$invalid && !personForm.updateCPin.$error.required"><i class="fa fa-info-circle fa-1"></i> Invalid Pin Code</span>
+                                                    </div>
+                                                </div>
+
+                                                <div class="row form-group">
+                                                    <div class="col-md-3">
+                                                        <div class="ribbon ribbon-bookmark ribbon-warning" style="margin-left:-6px">Permanent Address</div> <br />
+                                                    </div>
+                                                </div>
+
+                                                <div class="row mt-2">
+                                                    <div class="col-md-9 mt-2">
+                                                        <label><span class="text-danger text-bold">*</span> Address</label>
+                                                        <div class="input-group input-group-sm">
+                                                            <input type="text" class="form-control" ng-model="updatePAddressL1" name="perAddres" ng-required="true" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3 mt-2">
+                                                        <label>Tehsil/Administration Division</label>
+                                                        <div class="input-group input-group-sm">
+                                                            <input type="text" class="form-control" ng-model="updatePTehsil" name="perTehsil" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-md-3 mt-2">
+                                                        <label><span class="text-danger text-bold">*</span> Country</label>
+                                                        <div class="input-group input-group-sm">
+                                                            <select class="form-control" ng-model="updateperCountry" name="perCountry" ng-change="corCountry2_Change()" required>
+                                                                <option value=""></option>
+                                                                <option ng-repeat="x in countrylist|unique:'Country'" value="{{x.Country}}">{{x.Country}}</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3 mt-2">
+                                                        <label><span class="text-danger text-bold">*</span> State</label>
+                                                        <div class="input-group input-group-sm">
+                                                            <select class="form-control" ng-model="updateperState" name="perState" ng-change="corState2_Change()" required>
+                                                                <option value=""></option>
+                                                                <option ng-repeat="x in statelist2" value="{{x}}">{{x}}</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3 mt-2">
+                                                        <label><span class="text-danger text-bold">*</span> District</label>
+                                                        <div class="input-group input-group-sm">
+                                                            <select class="form-control" ng-model="updateperDistrict" id="perDistrict" name="perDistrict" required>
+                                                                <option value=""></option>
+                                                                <option ng-repeat="x in districtlist2" value="{{x}}">{{x}}</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3 mt-2">
+                                                        <label><span class="text-danger text-bold">*</span> Pin</label>
+                                                        <div class="input-group input-group-sm mb-1">
+                                                            <input type="number" class="form-control" name="updatePPin" ng-model="updatePPin" ng-pattern="pin_code" onKeyPress="if(this.value.length>5) return false;" ng-required="true" />
+                                                        </div>
+                                                        <span class="text-danger patternError" ng-show="personForm.updatePPin.$error.required && personForm.updatePPin.$dirty"><i class="fa fa-info-circle fa-1"></i> Pin Code Required</span>
+                                                        <span class="text-danger patternError" ng-show="personForm.updatePPin.$dirty && personForm.updatePPin.$invalid && !personForm.updatePPin.$error.required"><i class="fa fa-info-circle fa-1"></i> Invalid Pin Code</span>
+                                                    </div>
+                                                </div>
+
+                                                <div class="row form-group">
+                                                    <div class="col-md-4">
+                                                        <div class="ribbon ribbon-bookmark ribbon-warning" style="margin-left:-6px">Emergency Contact</div> <br />
+                                                    </div>
+                                                </div>
+                                                <div class="row mt-3">
+                                                    <div class="col-md-3 mt-2">
+                                                        <label><span class="text-danger text-bold">*</span> Name</label>
+                                                        <div class="input-group input-group-sm">
+                                                            <input type="text" class="form-control" ng-model="updateEName" name="emgName" ng-required="true" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3 mt-2">
+                                                        <label> City</label>
+                                                        <div class="input-group input-group-sm">
+                                                            <input type="text" class="form-control" ng-model="updateECity" name="emgCity" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3 mt-2">
+                                                        <label><span class="text-danger text-bold">*</span> Relationship</label>
+                                                        <div class="input-group input-group-sm">
+                                                            <input type="text" class="form-control" ng-model="updateERelation" name="emgRel" ng-required="true" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3 mt-2">
+                                                        <label><span class="text-danger text-bold">*</span> Mobile Number</label>
+                                                        <div class="input-group input-group-sm mb-1">
+                                                            <input type="number" class="form-control" name="updateEContact" ng-model="updateEContact" ng-pattern="ph_numbr" onKeyPress="if(this.value.length>9) return false;" ng-required="true" />
+                                                        </div>
+                                                        <span class="text-danger patternError" ng-show="personForm.updateEContact.$error.required && personForm.updateEContact.$dirty"><i class="fa fa-info-circle fa-1"></i> Mobile Number Required</span>
+                                                        <span class="text-danger patternError" ng-show="personForm.updateEContact.$dirty && personForm.updateEContact.$invalid && !personForm.updateEContact.$error.required"><i class="fa fa-info-circle fa-1"></i> Invalid Mobile Number</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                                <div class="position-relative form-group" ng-show="ngreason === 'Change Father\'s Name'">
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="fathername" class="">Current Father's Name</label>
+                                            <div>
+                                                <input name="fathername" type="text" id="txt_father_name" ng-model="FName" ng-trim="false" cols="20" rows="2" maxlength="100" class="form-control" ng-disabled="true" required />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="updatefathername" class=""><span class="text-danger text-bold">*</span> Update Father's Name</label>
+                                            <div>
+                                                <input name="updatefathername" type="text" id="txt_update_father_name" ng-model="updateFName" ng-trim="false" cols="20" rows="2" maxlength="100" class="form-control" required />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="position-relative form-group" ng-show="ngreason === 'Change Photograph'">
+                                    <div class="row">
+                                        <div class="col-md-6 text-center mb-3">
+                                            <div>
+                                                <label for="photograph">Current Photograph</label>
+                                                <div>
+                                                    <img name="photograph" style="margin:0 auto;height:200px; width:170px" id="txt_photograph" src="@HttpContext.Current.Session["Student_Photo"].ToString()" onerror="this.src = '../assets/images/avatars/noPhotoAvailable.jpg';" class="" ng-disabled="true" required />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 text-center justify-content-center align-items-center" style="margin:0 auto;">
+                                            <label for="photograph"><span class="text-danger text-bold">*</span> New Photograph</label>
+                                            <div class="image-upload-wrap d-flex justify-content-center align-items-center" style="margin: 0 auto; height: 198px; width: 170px;" ng-if="!previewSrc">
+                                                <div class="justify-content-center align-items-center">
+                                                    <!-- File upload input -->
+                                                    <input class="file-upload-input" type='file' id="txt_photograph" accept="image/*" onchange="angular.element(this).scope().previewImage(this)" />
+                                                    <!-- Default drag and drop text -->
+                                                    <div class="drag-text p-1" ng-if="!previewSrc">
+                                                        <h6>Drag and Drop or Select Image</h6>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Image preview and crop section -->
+                                            <div ng-if="previewSrc" class="d-flex flex-column justify-content-center align-items-center">
+                                                <div class="crop-container">
+                                                    <img name="photograph" ng-src="{{previewSrc}}" alt="Image Preview" id="image-to-crop" class="img-thumbnail mb-3" />
+                                                </div>
+                                                <div class="d-flex justify-content-between">
+                                                    <button type="button" class="btn btn-danger mt-2" ng-click="removeImage()">Remove</button>
+                                                    <button type="button" ng-show="cropImageButton" class="btn btn-success mt-2 ml-2" ng-click="cropImage()">&nbsp;Done&nbsp;</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+
+                            </div>
+                            <div class="position-relative form-group">
+                                <label for="Subject"><span class="text-danger text-bold">*</span> Remarks</label>
+                                <div>
+                                    <textarea name="text" id="txt_subject" ng-model="ngpurpose" ng-trim="false" cols="20" rows="2" maxlength="100" class="form-control" required></textarea> <span>{{100 - ngpurpose.length}} Left</span>
+                                </div>
+                            </div>
+                            <div class="position-relative form-group" ng-show="ins.split('#').length>0 && ins.length>5">
+                                <div ng-repeat="y in ins.split('#')">
+                                    <span ng-class="{'text-success':$index%2==0,'text-danger':$index%2!=0}">{{$index+1}}. {{y}}</span>
+                                </div>
+                            </div>
+                            <div class="position-relative form-group" ng-show="doc=='Yes'">
+                                <label for="Subject" class="">Supporting Document</label><br />
+                                
+                                <div class="d-flex">
+                                    <input type="text" name="uril" id="uril" style="display:none" />
+                                    <input class="btn btn-primary" style="width:240px" value="Browse" type="file" accept=".pdf" onchange="ValidateSize(this);" id="FileUpload1" required />
+                                    <button class="btn btn-success ml-2" id="showDocumentPreviewButton" ng-click="showDocumentPreview()"><i class="lnr-file-empty"></i></button>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="position-relative form-group">
+                                        <label></label>
+                                        @*changes by Jay*@
+                                        <input type="Submit" class="btn btn-success pull-right" value="Submit Request" ng-click="Submit()" />
+                                    </div>
+                                </div>
+
+                            </div>
+                        </form>
+                    </div>
+                    <div class="mb-3 mt-2 card card-body card-border border-info" ng-show="dis=='Yes'">
+                        <h5 class="card-title">OTP Verification</h5>
+                        <span class="text-bold"> Please enter your OTP received on Mobile number <span class="text-bold text-success">{{mob}}</span> </span><br />
+                        <div class="row">
+                            <div class="col-md-6 col-lg-6">
+                                <div class="input-group input-group-sm">
+                                    <input type="number" maxlength="6" id="otp" class="form-control text-center mt-2" placeholder="Enter 6 Digits OTP Here " />
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-6">
+                                <button class="btn btn-primary mt-2 text-center" ng-click="proceed();">Validate OTP</button>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+                <div class="tab-pane" id="tab-eg5-1" role="tabpanel">
+                    <div class="alert alert-danger mt-2" ng-show="GetStatus.length==0">
+                        Sorry !! No Record Found ...
+                    </div>
+                    <style>
+                        .requestFor {
+                            border-bottom: 1px solid #cbcbcb;
+                        }
+
+                            .requestFor thead tr {
+                                background-image: radial-gradient(circle 248px at center, #16d9e3 0%, #30c7ec 47%, #46aef7 100%) !important;
+                                color: #fff
+                            }
+
+                            .requestFor tr td {
+                                /*padding:0.1rem 0.55rem;*/
+                            }
+
+                            .requestFor tr th {
+                                font-weight: 500;
+                            }
+
+                        .cursorPointer {
+                            cursor: pointer
+                        }
+
+                        .onlyMobile {
+                            display: none;
+                        }
+
+                        /*  .onlyDesktop {
+                            display: block;
+                        }*/
+
+                        @@media (max-width:600px) {
+                            .onlyMobile {
+                                display: block;
+                            }
+
+                            .onlyDesktop {
+                                display: none;
+                            }
+                        }
+                    </style>
+
+
+                    <table class="table table-striped requestFor onlyDesktop" ng-show="GetStatus.length!=0">
+                        <thead>
+                            <tr style="background:gray;text-align:center;">
+                                <th style="text-align:left">Request For</th>
+                                <th align="center">Final Status</th>
+                                <th align="center">Payment</th>
+                                <th align="center">Applied On</th>
+                                <th align="center">Approved On</th>
+                                <th align="center">Approved By</th>
+                                <th ng-if="selectedStatus == 'Rejected'" align="center">Remark</th>
+                                <th align="center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-if="(GetStatus | filter:{Status: selectedStatus}).length === 0">
+                                <td colspan="8" class="text-center">No Records Found</td>
+                            </tr>
+                            <tr ng-repeat="x in GetStatus | filter:{Status: selectedStatus}" style="text-align:center">
+                                <td style="text-align:left">
+                                    <span ng-show="x.SubType!='Contact Info' && x.SubType!='Other Info'"> {{x.SubType}}</span>
+                                    <span ng-show="x.SubType=='Contact Info' || x.SubType=='Other Info'"> {{x.Reason}}</span>
+                                </td>
+                                <td> <span class="widget-heading text-bold" ng-class="{'text-success':x.Status=='Approved','text-primary':x.Status!='Approved','text-danger': x.Status=='Rejected'}">{{x.Status}}</span></td>
+                                <td>
+                                    <button ng-show="(x.PaymentStatus=='Pending' && x.Amount!='' && x.Amount!='0')" ng-click="otherDuesPayment(x.Id,x.Amount,x.SubType)" class="btn btn-hover-shine btn-info btn-sm" title="Click Here To Payment">
+                                        Pay Now {{x.Amount}}
+                                    </button>
+                                    <span ng-show="x.PaymentStatus=='Approved'" class="text-bold">{{x.Amount}}</span>
+                                    <span ng-show="selectedStatus!='Pending'">NA</span>
+                                </td>
+                                <td><span>{{x.ApplyOn}}</span></td>
+                                <td> {{x.DoneOn}}</td>
+                                <td>  <span ng-show="x.Status == 'Approved'">{{x.personalDetailsUpdate[$index].approvedByName}}</span><span ng-show="x.Status != 'Approved'">NA</span></td>
+                                <td ng-if="selectedStatus == 'Rejected'"><span>{{x.Remark}}</span></td>
+                                <td>
+
+                                    <span class='mr-1 cursorPointer' ng-show="x.DocType!=''" ng-click="openUrl(x.DocType)" title="Click here to view document">
+                                        <i class="fa fa-file-pdf text-primary"></i>
+                                    </span>
+                                    
+                                    <span ng-show="x.Amount>0 && x.PaymentStatus=='Pending'">
+                                        <i class="fa fa-trash text-danger" title="Click here to delete the request" ng-click="deleteRecordf(x.Id)"></i>
+                                    </span>
+                                    <span class='mr-1 cursorPointer' ng-if="x.Amount==0 && x.Status=='Pending'" title="Click here to delete the request" ng-click="deleteRecordf(x.Id)">
+                                        <i class="fa fa-trash text-danger"></i>
+                                    </span>
+                                    <span class='mr-1 cursorPointer' ng-if="x.Status=='Approved' && x.Mode=='Upload'" title="Click here to download document" ng-click="openUrl(x.Download)">
+                                        <i class="fa fa-download text-info"></i>
+                                    </span>
+                                    @*<button ng-show="x.DocType!=''" ng-click="openUrl(x.DocType)" class="border-0  btn btn-secondary" title="Click here to view document">
+            <i class="fa fa-file-pdf text-primary"></i>
+        </button>*@
+                                    @*<button ng-if="x.Status=='Pending'" title="Click here to delete the request" ng-click="deleteRecordf(x.Id)" class="border-0  btn btn-danger">
+            <i class="fa fa-trash"></i>
+        </button>*@
+                                    @*<button ng-if="x.Status=='Approved' && x.Mode=='Upload'" class="border-0  btn btn-success" title="Click here to download document">
+            <i class="fa fa-download" title="" ng-click="openUrl(x.Download)"></i>
+        </button>*@
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="main-card mb-2 onlyMobile" ng-show="GetStatus.length!=0">
+                        <div ng-if="(GetStatus | filter:{Status: selectedStatus}).length === 0">
+                            <h6 colspan="8" class="text-center">No Records Found</h6>
+                        </div>
+                        <div class="card-body border mt-2" ng-repeat="x in GetStatus | filter:{Status: selectedStatus}" style="box-shadow: 4px 3px 7px 4px #00000012; ">
+                            <div class="row">
+                                <div class="col-md-2">
+                                    <span ng-show="x.SubType!='Contact Info' && x.SubType!='Other Info'"> <b>Request For : </b> {{x.SubType}}</span>
+                                    <span ng-show="x.SubType=='Contact Info' || x.SubType=='Other Info'"> <b>Request For : </b> {{x.Reason}}</span>
+                                </div>
+
+                                <div class="col-md-1"><span><b>Applied On : </b>{{x.ApplyOn}}</span></div>
+                                <div class="col-md-2" ng-if="x.DoneOn">
+                                    <span><b>Approved On : </b>{{x.DoneOn}}</span>
+                                </div>
+                                <div class="col-md-2">
+                                    <span ng-show="x.Status == 'Approved'"><b>Approved By : </b>{{x.personalDetailsUpdate[$index].approvedByName}}</span>
+                                </div>
+                                <div class="col-md-2" ng-if="selectedStatus == 'Rejected'"><span><b>Remark : </b>{{x.Remark}}</span></div>
+                                <div class="col-md-1 mt-2">
+                                    <button ng-show="x.PaymentStatus=='Pending' && x.Amount!='' && x.Amount!='0'" ng-click="otherDuesPayment(x.Id,x.Amount,x.SubType)" class="btn btn-hover-shine btn-rounded btn-info btn-sm" title="Click Here To Payment">
+                                        Pay Now {{x.Amount}}
+                                    </button>
+                                    <span ng-show="x.PaymentStatus=='Approved'" class="text-bold">{{x.Amount}}</span>
+                                    <span ng-show="selectedStatus!='Pending'">NA</span>
+                                </div>
+                                <div class="col-md-1">
+                                    <button ng-show="x.DocType!=''" ng-click="openUrl(x.DocType)" class="border-0 btn-transition btn btn-outline-secondary" title="Click here to view document">
+                                        <i class="fa fa-file-pdf text-primary"></i>
+                                    </button>
+                                    <button ng-if="x.Status=='Pending'" title="Click here to delete the request" ng-click="deleteRecordf(x.Id)" class="border-0 btn-transition btn btn-outline-danger">
+                                        <i class="fa fa-trash"></i>
+                                    </button>
+                                    <button ng-if="x.Status=='Approved' && x.Mode=='Upload'" class="border-0 btn-transition btn btn-outline-success" title="Click here to download document">
+                                        <i class="fa fa-download" title="" ng-click="openUrl(x.Download)"></i>
+                                    </button>
+                                </div>
+                                <div class="col-md-12 text-right">
+                                    <span class="widget-heading text-bold" ng-class="{'text-success':x.Status=='Approved','text-primary':x.Status!='Approved','text-danger': x.Status=='Rejected'}">{{x.Status}}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+
+
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+
+    app.filter('unique', function () {
+        return function (items, filterOn) {
+            if (filterOn === false) {
+                return items;
+            }
+            if ((filterOn || angular.isUndefined(filterOn)) && angular.isArray(items)) {
+                var hashCheck = {}, newItems = [];
+
+                var extractValueToCompare = function (item) {
+                    if (angular.isObject(item) && angular.isString(filterOn)) {
+                        return item[filterOn];
+                    } else {
+                        return item;
+                    }
+                };
+
+                angular.forEach(items, function (item) {
+                    var valueToCheck, isDuplicate = false;
+
+                    for (var i = 0; i < newItems.length; i++) {
+                        if (angular.equals(extractValueToCompare(newItems[i]), extractValueToCompare(item))) {
+                            isDuplicate = true;
+                            break;
+                        }
+                    }
+                    if (!isDuplicate) {
+                        newItems.push(item);
+                    }
+                });
+                items = newItems;
+            }
+            return items;
+        };
+    });
+    app.filter('capitalize', function () {
+        return function (input) {
+            if (input.indexOf(' ') !== -1) {
+                var inputPieces,
+                    i;
+
+                input = input.toLowerCase();
+                inputPieces = input.split(' ');
+
+                for (i = 0; i < inputPieces.length; i++) {
+                    inputPieces[i] = capitalizeString(inputPieces[i]);
+                }
+
+                return inputPieces.toString().replace(/,/g, ' ');
+            }
+            else {
+                input = input.toLowerCase();
+                return capitalizeString(input);
+            }
+
+            function capitalizeString(inputString) {
+                return inputString.substring(0, 1).toUpperCase() + inputString.substring(1);
+            }
+        };
+    });
+
+    //changes by Jay
+    app.service("myService", function ($http) {
+        this.UserLogin = function (User, Path) {
+            var response = $http({
+                method: "post",
+                url: Path,
+                data: JSON.stringify(User),
+                dataType: "json"
+            });
+            return response;
+        }
+    });
+
+
+    //changes by Jay ---myservice in controller
+    app.controller('FormRequestCtrl', function ($scope, myService, $http, $window, factoryservice) {
+        $scope.getCertificategen = [];
+        $scope.pushcertificate = [];
+        $scope.Message = "StudentRequestForm";
+        $scope.ngreason = '';
+        $scope.users = {
+            isValid: true
+        };
+
+        //changes By Jay
+        //changes By Jay
+        document.getElementById('showDocumentPreviewButton').style.display = 'none';
+        $scope.fileURL = '';
+
+        $scope.subSubType = '';
+        $scope.SOemail = '';
+
+        $scope.SMobile = '';
+        $scope.FMobile = '';
+        $scope.SPemail = '';
+
+        $scope.CAddressL1 = '';
+        $scope.CTehsil = '';
+        $scope.CCountry = '';
+        $scope.CDistrict = '';
+        $scope.CPin = '';
+        $scope.CState = '';
+
+        $scope.PAddressL1 = '';
+        $scope.PTehsil = '';
+        $scope.PCountry = '';
+        $scope.PDistrict = '';
+        $scope.PPin = '';
+        $scope.PState = '';
+
+        $scope.FName = '';
+
+        $scope.ECity = '';
+        $scope.EContact = '';
+        $scope.EName = '';
+        $scope.ERelation = '';
+
+        $scope.enableSubmitButton = false;
+        $scope.cropImageButton = true;
+
+
+
+        $scope.ph_numbr = /^\+?\d{10}$/;
+        $scope.eml_add = /^[^\s@@]+@@[^\s@@]+\.[^\s@@]{2,}$/;
+        $scope.off_eml_add = /^[^\s@@]+@@gla\.ac\.in$/;
+        $scope.pin_code = /^\+?\d{6}$/;
+
+        $scope.filterDropdown = false;
+
+        $scope.corCountry_Change = function () {
+            $scope.statelist = [];
+            $scope.districtlist = [];
+            var User = { Countr: $scope.updatecorCountry };
+            var Path2 = "/NewAdmission/GetState";
+            var getData2 = myService.UserLogin(User, Path2);
+            getData2.then(function (d) {
+                $scope.statelist = d.data;
+            }, function error(d) {
+                console.log(d.data);
+            });
+        }
+        $scope.corState_Change = function () {
+            $scope.districtlist = [];
+            var User = { Countr: $scope.updatecorCountry, State: $scope.updatecorState };
+            var Path2 = "/NewAdmission/GetDistrict";
+            var getData2 = myService.UserLogin(User, Path2);
+            getData2.then(function (d) {
+                $scope.districtlist = d.data;
+            }, function error(d) {
+                console.log(d.data);
+            });
+        }
+
+        $scope.corCountry2_Change = function () {
+            $scope.statelist2 = [];
+            $scope.districtlist2 = [];
+            var User = { Countr: $scope.updateperCountry };
+            var Path2 = "/NewAdmission/GetState";
+            var getData2 = myService.UserLogin(User, Path2);
+            getData2.then(function (d) {
+                $scope.statelist2 = d.data;
+            }, function error(d) {
+                console.log(d.data);
+            });
+        }
+        $scope.corState2_Change = function () {
+            $scope.districtlist2 = [];
+            var User = { Countr: $scope.updateperCountry, State: $scope.updateperState };
+            var Path2 = "/NewAdmission/GetDistrict";
+            var getData2 = myService.UserLogin(User, Path2);
+            getData2.then(function (d) {
+                $scope.districtlist2 = d.data;
+            }, function error(d) {
+                console.log(d.data);
+            });
+        }
+
+
+        $scope.FileUploadToServer = function (idd) {
+            var fileUpload = $("#FileUpload1").get(0);
+            var files = fileUpload.files;
+            var test = new FormData();
+            for (var i = 0; i < files.length; i++) {
+                test.append(files[i].name, files[i]);
+            }
+
+            $.ajax({
+                url: '/ImageUpload.ashx?type=Certificate-' + idd,
+                type: 'POST',
+                data: test,
+                contentType: false,
+                processData: false,
+                success: function (result) {
+                },
+                error: function (err) {
+                    alert(err.statusText);
+                }
+            });
+        }
+        $scope.Getdata = [];
+        $scope.Array = [];
+        $scope.GetStatus = [];
+        $scope.Reason = '';
+        $scope.OTPRequired = 'No';
+        $scope.getValue = function () {
+            factoryservice.getrecord().then(function (d) {
+                $scope.Getdata = d.data.list;
+                $scope.contactno = d.data.contact;
+                $("#load").hide();
+            })
+        },
+            $scope.getValue();
+
+        //changes by Jay
+        $scope.showDocumentPreview = function () {
+            //$scope.setModalSetting();
+            //$('#openDocumentPreview').show();
+            window.open(document.getElementById('uril').value);
+        };
+        $scope.getStudentBasicDetails = function () {
+            document.getElementById('showDocumentPreviewButton').style.display = 'none';
+            document.getElementById('FileUpload1').value = "";
+
+            if ($scope.ngreason === 'Change Address') {
+                $scope.loadAddress = true;
+                $scope.corCountry_Change();
+                $scope.corState_Change();
+                $scope.corCountry2_Change();
+                $scope.corState2_Change();
+            }
+
+            factoryservice.studentBasicDetails().then(function (d) {
+                $scope.studentBasicDetails = d.data.list;
+
+                $scope.SMobile = parseInt($scope.studentBasicDetails[0].SMobile);
+                $scope.FMobile = parseInt($scope.studentBasicDetails[0].FMobile);
+                $scope.SPemail = $scope.studentBasicDetails[0].SPemail;
+                $scope.SOemail = $scope.studentBasicDetails[0].SOemail;
+
+                $scope.CAddressL1 = $scope.studentBasicDetails[0].CAddressL1;
+                $scope.CTehsil = $scope.studentBasicDetails[0].CTehsil;
+                $scope.CCountry = $scope.studentBasicDetails[0].CCountry;
+                $scope.CDistrict = $scope.studentBasicDetails[0].CDistrict;
+                $scope.CPin = $scope.studentBasicDetails[0].CPin;
+                $scope.CState = $scope.studentBasicDetails[0].CState;
+
+                $scope.PAddressL1 = $scope.studentBasicDetails[0].PAddressL1;
+                $scope.PTehsil = $scope.studentBasicDetails[0].PTehsil;
+                $scope.PCountry = $scope.studentBasicDetails[0].PCountry;
+                $scope.PDistrict = $scope.studentBasicDetails[0].PDistrict;
+                $scope.PPin = $scope.studentBasicDetails[0].PPin;
+                $scope.PState = $scope.studentBasicDetails[0].PState;
+
+                $scope.FName = $scope.studentBasicDetails[0].FName;
+
+
+                $scope.ECity = $scope.studentBasicDetails[0].ECity;
+                $scope.EContact = $scope.studentBasicDetails[0].EContact;
+                $scope.EName = $scope.studentBasicDetails[0].EName;
+                $scope.ERelation = $scope.studentBasicDetails[0].ERelation;
+
+                $scope.updateCAddressL1 = $scope.CAddressL1;
+                $scope.updateCTehsil = $scope.CTehsil;
+                $scope.updatecorCountry = $scope.CCountry.toUpperCase();
+                $scope.updatecorState = $scope.CState;
+                $scope.updatecorDistrict = $scope.CDistrict;
+                $scope.updateCPin = parseInt($scope.CPin);
+
+                $scope.updatePAddressL1 = $scope.PAddressL1;
+                $scope.updatePTehsil = $scope.PTehsil;
+                $scope.updateperCountry = $scope.PCountry.toUpperCase();
+                $scope.updateperState = $scope.PState;
+                $scope.updateperDistrict = $scope.PDistrict;
+                $scope.updatePPin = parseInt($scope.PPin);
+
+                $scope.updateFName = '';
+
+
+                $scope.updateECity = $scope.ECity;
+                $scope.updateEContact = parseInt($scope.EContact);
+                $scope.updateEName = $scope.EName;
+                $scope.updateERelation = $scope.ERelation;
+            })
+
+            setTimeout(function () {
+                $scope.loadAddress = false;
+            }, 3500);
+
+            $scope.updatefathernumber = '';
+            $scope.updatepersonalemail = '';
+            $scope.updatepersonalnumber = '';
+            $scope.updateofficialemail = '';
+
+            $scope.previewSrc = null;
+            $scope.cropImageButton = true;
+
+        },
+            $scope.getStudentBasicDetails();
+
+        $scope.getCountry = function () {
+            var User = "";
+            var Path2 = "/MyAccount/GetCountry";
+            var getData2 = myService.UserLogin(User, Path2);
+            getData2.then(function (d) {
+                $scope.countrylist = d.data.clist;
+            }, function error(d) {
+                console.log(d.data);
+            });
+        },
+            $scope.getCountry();
+
+
+        $scope.previewSrc = null;
+        let cropper = null;
+
+        $scope.previewImage = function (input) {
+            var maxSizeInMB = 2; // Set the maximum file size in MB
+            var maxSizeInBytes = maxSizeInMB * 1024 * 1024; // Convert to bytes
+
+            if (input.files && input.files[0]) {
+                var file = input.files[0];
+                var fileName = file.name;
+                var fileExtension = fileName.split('.').pop().toLowerCase(); // Get the file extension
+
+                // Check if the file size exceeds the maximum allowed size
+                if (file.size > maxSizeInBytes) {
+                    alert("File should not be greater than 2 mb");
+                    document.getElementById('txt_photograph').value = ''; // Clear the file input
+                    return;
+                }
+
+                // Check if the file is a jpg
+                if (fileExtension !== 'jpg' && fileExtension !== 'jpeg') {
+                    alert("Only JPG files are allowed.");
+                    document.getElementById('txt_photograph').value = ''; // Clear the file input
+                    return;
+                }
+
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                    $scope.$apply(function () {
+                        $scope.previewSrc = e.target.result; // Set the preview image source
+                        // Initialize the cropper (as mentioned in previous implementations)
+                        setTimeout(function () {
+                            var image = document.getElementById('image-to-crop');
+                            cropper = new Cropper(image, {
+                                aspectRatio: 1,
+                                viewMode: 1,
+                                autoCropArea: 1,
+                            });
+                        }, 100);
+                    });
+                };
+                reader.readAsDataURL(file);
+            }
+        };
+
+
+        $scope.cropImage = function () {
+            if (cropper) {
+                // Get the cropped canvas from the cropper
+                var croppedCanvas = cropper.getCroppedCanvas({
+                    width: 300, // Set the width for the cropped image
+                    height: 300, // Set the height for the cropped image
+                });
+
+                // Convert the canvas to a Data URL
+                var croppedImageDataURL = croppedCanvas.toDataURL('image/png');
+
+                // Safely apply the changes to $scope
+                if (!$scope.$$phase) {  // Check if a digest cycle is not in progress
+                    $scope.$apply(function () {
+                        $scope.previewSrc = croppedImageDataURL;
+                    });
+                } else {
+                    $scope.previewSrc = croppedImageDataURL;
+                }
+
+                // Destroy the cropper instance to clean up
+                cropper.destroy();
+                cropper = null; // Reset the cropper variable
+                $scope.cropImageButton = false;
+            }
+        };
+
+
+        $scope.removeImage = function () {
+            $scope.cropImageButton = true;
+            $scope.previewSrc = null; // Clear the image preview
+            document.getElementById('txt_photograph').value = ''; // Reset the file input
+            if (cropper) {
+                cropper.destroy(); // Destroy the cropper instance if it exists
+                cropper = null; // Reset the cropper variable
+            }
+        };
+
+
+
+
+        $('.image-upload-wrap').bind('dragover', function () {
+            $('.image-upload-wrap').addClass('image-dropping');
+        });
+        $('.image-upload-wrap').bind('dragleave', function () {
+            $('.image-upload-wrap').removeClass('image-dropping');
+        });
+
+
+
+
+        var date = new Date();
+        var month = date.getMonth() + 1;
+        var day = date.getDate();
+        var year = date.getFullYear();
+        $scope.CurrentDate = day + "-" + month + "-" + year;
+        $scope.changeType = function (index) {
+            var type = $scope.ngrequesttype;
+            $scope.ins = "";
+            $scope.Array = [];
+            angular.forEach($scope.Getdata, function (value) {
+                if (value.RequestType == type) {
+                    $scope.Array.push({ "Stype": value.SubType });
+                }
+
+            })
+            $("#txt_ngsibtype").focus();
+
+            //Changes by Jay
+            if ($scope.ngrequesttype == 'Personal Details Update') {
+                $scope.subSubType = 'Select Info'
+            }
+            else {
+                $scope.subSubType = 'Reason';
+            }
+            $scope.Reason = '';
+        }
+        $scope.doc = "No";
+        $scope.ins = "";
+        $scope.dis = 'No';
+        $scope.SubTypeChange = function () {
+            $scope.ngreason = '';
+            var ind = $scope.Getdata.findIndex(x => x.SubType === $scope.ngsubtype);
+            if (ind != -1) {
+                if ($scope.Getdata[ind].DocumentRequired === 'Yes') {
+                    $scope.doc = "Yes";
+                } else {
+                    $scope.doc = "No";
+                }
+                $scope.ins = $scope.Getdata[ind].Ins;
+                $scope.Reason = $scope.Getdata[ind].Reason;
+                $scope.OTPRequired = $scope.Getdata[ind].OTPRequired;
+            }
+            //change by Jay
+            $scope.getStudentBasicDetails();
+        }
+
+        //change by Jay
+        $scope.reasonChange = function () {
+            $scope.getStudentBasicDetails();
+
+            $scope.personForm.$setPristine();
+            $scope.personForm.$setUntouched();
+        }
+        $scope.clickNavigationApply = function () {
+            $scope.filterDropdown = false;
+        }
+
+        $scope.Submit = function () {
+            //changes by Jay
+            if ($scope.ngrequesttype != 'Personal Details Update') {
+                if ($scope.Reason != '') {
+                    if ($scope.ngreason == '' || $scope.ngreason == undefined) {
+                        alert("Please Fill All Required Details");
+                        $scope.enableSubmitButton = false;
+                        return;
+                    }
+                }
+                if ($scope.ngpurpose == '' || $scope.ngpurpose == undefined) {
+                    alert("Please Fill All Required Details");
+                    $scope.enableSubmitButton = false;
+                    return;
+                }
+                else {
+                    $scope.enableSubmitButton = true;
+                }
+            }
+
+            if ($scope.ngrequesttype == 'Personal Details Update') {
+                if ($scope.ngsubtype == 'Contact Info') {
+                    if ($scope.ngreason == '' || $scope.ngreason == undefined) {
+                        alert("Please Select the Field First");
+                        $scope.enableSubmitButton = false;
+                        return;
+                    }
+                    if ($scope.ngreason == 'Change Personal Contact No') {
+                        if ($scope.updatepersonalnumber == '' || $scope.updatepersonalnumber == undefined || $scope.ngpurpose == '' || $scope.ngpurpose == undefined) {
+                            alert("Please Fill All Required Details");
+                            $scope.enableSubmitButton = false;
+                            return;
+                        }
+                        else {
+                            $scope.enableSubmitButton = true;
+                        }
+                    }
+                    if ($scope.ngreason == 'Change Personal Email Id') {
+                        if ($scope.updatepersonalemail == '' || $scope.updatepersonalemail == undefined || $scope.ngpurpose == '' || $scope.ngpurpose == undefined) {
+                            alert("Please Fill All Required Details");
+                            $scope.enableSubmitButton = false;
+                            return;
+                        }
+                        else {
+                            $scope.enableSubmitButton = true;
+                        }
+                    }
+                    if ($scope.ngreason == 'Change Official Email Id') {
+                        if ($scope.updateofficialemail == '' || $scope.updateofficialemail == undefined || $scope.ngpurpose == '' || $scope.ngpurpose == undefined) {
+                            alert("Please Fill All Required Details");
+                            $scope.enableSubmitButton = false;
+                            return;
+                        }
+                        else {
+                            $scope.enableSubmitButton = true;
+                        }
+                    }
+                }
+                else if ($scope.ngsubtype == 'Other Info') {
+                    if ($scope.ngreason == '' || $scope.ngreason == undefined) {
+                        alert("Please Select the Field First");
+                        $scope.enableSubmitButton = false;
+                        return;
+                    }
+                    if ($scope.ngreason == 'Change Father\'s Contact No') {
+                        if ($scope.updatefathernumber == '' || $scope.updatefathernumber == undefined || $scope.ngpurpose == '' || $scope.ngpurpose == undefined) {
+                            alert("Please Fill All Required Details");
+                            $scope.enableSubmitButton = false;
+                            return;
+                        }
+                        else {
+                            $scope.enableSubmitButton = true;
+                        }
+                    }
+                    if ($scope.ngreason == 'Change Address') {
+                        if ($scope.updateCAddressL1 == '' || $scope.updatecorCountry == '' || $scope.updatecorState == '' || $scope.updatecorDistrict == '' || $scope.updateCPin == '' || $scope.updateCPin == undefined || $scope.updatePAddressL1 == '' || $scope.updateperCountry == '' || $scope.updateperState == '' || $scope.updateperDistrict == '' || $scope.updatePPin == '' || $scope.updatePPin == undefined || $scope.updateEName == '' || $scope.updateERelation == '' || $scope.updateEContact == '' || $scope.updateEContact == undefined || $scope.ngpurpose == undefined || $scope.ngpurpose == '' || $scope.updateCAddressL1 == undefined || $scope.updatecorCountry == undefined || $scope.updatecorState == undefined || $scope.updatecorDistrict == undefined || $scope.updatePAddressL1 == undefined || $scope.updateperCountry == undefined || $scope.updateperState == undefined || $scope.updateperDistrict == undefined || $scope.updateEName == undefined || $scope.updateERelation == undefined) {
+                            alert("Please Fill All Required Details");
+                            $scope.enableSubmitButton = false;
+                            return;
+                        }
+                        else {
+                            $scope.enableSubmitButton = true;
+                        }
+                    }
+                    if ($scope.ngreason == 'Change Father\'s Name') {
+                        if ($scope.updateFName == '' || $scope.updateFName == undefined || $scope.ngpurpose == '' || $scope.ngpurpose == undefined) {
+                            alert("Please Fill All Required Details");
+                            $scope.enableSubmitButton = false;
+                            return;
+                        }
+                        else {
+                            $scope.enableSubmitButton = true;
+                        }
+                    }
+                    if ($scope.ngreason == 'Change Photograph') {
+                        if ($scope.previewSrc == '' || $scope.previewSrc == undefined || $scope.previewSrc == null || $scope.ngpurpose == '' || $scope.ngpurpose == undefined) {
+                            alert("Please Fill All Required Details");
+                            $scope.enableSubmitButton = false;
+                            return;
+                        }
+                        else if ($scope.cropImageButton == true) {
+                            alert("Please Crop the Image First Accordingly.");
+                            $scope.enableSubmitButton = false;
+                            return;
+                        }
+                        else {
+                            $scope.enableSubmitButton = true;
+                        }
+                    }
+                }
+                else {
+                    alert("Please Fill All Required Details");
+                    $scope.enableSubmitButton = false;
+                    return;
+                }
+            }
+
+            if ($scope.enableSubmitButton == true) {
+
+                var ind = $scope.Getdata.findIndex(x => x.SubType === $scope.ngsubtype);
+                var fileExtension = "";
+                if ($scope.Getdata[ind].DocumentRequired === 'Yes') {
+                    if (document.getElementById("FileUpload1").value == "") {
+                        swal("Please Attach Request Letter Scan Copy(.pdf)");
+                        document.getElementById("FileUpload1").focus();
+                        $("#load").hide();
+                        return false;
+                    } else {
+                        var fileName = document.getElementById("FileUpload1").value;
+                        fileExtension = fileName.substr((fileName.lastIndexOf('.') + 1));
+                    }
+                }
+
+
+                swal({
+                    title: "Are You Sure To Apply For This Request ?",
+                    text: "",
+                    icon: "warning",
+                    buttons: true,
+                    dangerMode: true,
+                })
+                    .then((willDelete) => {
+                        if (willDelete) {
+                            $("#load").show();
+                            $scope.PreparedBy = $scope.Getdata[ind].PreparedBy;
+                            $scope.ID = $scope.Getdata[ind].ID;
+                            $scope.fileExtension = fileExtension;
+                            if ($scope.OTPRequired == 'Yes') {
+
+                                $scope.mob = $scope.contactno.toString().replace(/^.{6}/g, '******');
+                                factoryservice.sendotp($scope.contactno, $scope.ngrequesttype, $scope.ngsubtype, $scope.ngreason).then(function (d) {
+                                    if (d.data.toString().indexOf("myK") != -1) {
+                                        $scope.dis = "Yes";
+                                        $("#mainDiv").hide();
+                                        $scope.conta = d.data.toString().split(":")[1];
+                                    } else {
+                                        swal("Alert", d.data);
+                                    }
+                                    $("#load").hide();
+                                })
+                            }
+                            else {
+                                //changes by Jay
+                                if ($scope.previewSrc) {
+                                    var base64String = $scope.previewSrc.split(',')[1]
+
+                                    var User = { PreviewSrc: base64String };
+                                    var Path2 = "/MyAccount/UploadImage";
+                                    var getData2 = myService.UserLogin(User, Path2);
+                                    getData2.then(function (d) {
+                                        if (d.data.success == true) {
+                                            $scope.datatSubmitFn($scope.ngrequesttype, $scope.ngsubtype, $scope.ngpurpose, $scope.Getdata[ind].PreparedBy, $scope.Getdata[ind].ID, $scope.fileExtension, $scope.ngreason, $scope.updatepersonalnumber, $scope.updatefathernumber, $scope.updatepersonalemail, $scope.updateCAddressL1, $scope.updateCTehsil, $scope.updatecorCountry, $scope.updatecorDistrict, $scope.updateCPin, $scope.updatecorState, $scope.updatePAddressL1, $scope.updatePTehsil, $scope.updateperCountry, $scope.updateperDistrict, $scope.updatePPin, $scope.updateperState, $scope.updateECity, $scope.updateEContact, $scope.updateEName, $scope.updateERelation, $scope.updateFName, $scope.updateofficialemail);
+                                        }
+                                        else {
+                                            alert("Please Upload a Valid File");
+                                        }
+                                    }, function error(d) {
+                                        console.log(d.data);
+                                    });
+                                }
+                                else {
+                                    $scope.datatSubmitFn($scope.ngrequesttype, $scope.ngsubtype, $scope.ngpurpose, $scope.Getdata[ind].PreparedBy, $scope.Getdata[ind].ID, $scope.fileExtension, $scope.ngreason, $scope.updatepersonalnumber, $scope.updatefathernumber, $scope.updatepersonalemail, $scope.updateCAddressL1, $scope.updateCTehsil, $scope.updatecorCountry, $scope.updatecorDistrict, $scope.updateCPin, $scope.updatecorState, $scope.updatePAddressL1, $scope.updatePTehsil, $scope.updateperCountry, $scope.updateperDistrict, $scope.updatePPin, $scope.updateperState, $scope.updateECity, $scope.updateEContact, $scope.updateEName, $scope.updateERelation, $scope.updateFName, $scope.updateofficialemail);
+                                }
+                            }
+
+                        }
+                    });
+
+            }
+            else {
+                return;
+            }
+        }
+        $scope.proceed = function () {
+            if ($("#otp").val() == "") {
+                swal("Alert", "Please Enter OTP");
+                return false;
+            }
+            if ($("#otp").val().length != 6) {
+                swal("Alert", "Please Enter Valid OTP");
+                return false;
+            }
+
+            factoryservice.validateOTPFn($("#otp").val()).then(function (d) {
+                if (d.data.toString() == "Success") {
+                    if ($scope.previewSrc) {
+                        var base64String = $scope.previewSrc.split(',')[1]
+                        var User = { PreviewSrc: base64String };
+                        var Path2 = "/MyAccount/UploadImage";
+                        var getData2 = myService.UserLogin(User, Path2);
+                        getData2.then(function (d) {
+                            if (d.data.success == true) {
+                                $scope.datatSubmitFn($scope.ngrequesttype, $scope.ngsubtype, $scope.ngpurpose, $scope.PreparedBy, $scope.ID, $scope.fileExtension, $scope.ngreason, $scope.updatepersonalnumber, $scope.updatefathernumber, $scope.updatepersonalemail, $scope.updateCAddressL1, $scope.updateCTehsil, $scope.updatecorCountry, $scope.updatecorDistrict, $scope.updateCPin, $scope.updatecorState, $scope.updatePAddressL1, $scope.updatePTehsil, $scope.updateperCountry, $scope.updateperDistrict, $scope.updatePPin, $scope.updateperState, $scope.updateECity, $scope.updateEContact, $scope.updateEName, $scope.updateERelation, $scope.updateFName, $scope.updateofficialemail);
+                            }
+                            else {
+                                alert("Please Upload a Valid File");
+                            }
+                        }, function error(d) {
+                            console.log(d.data);
+                        });
+                    }
+                    else {
+                        $scope.datatSubmitFn($scope.ngrequesttype, $scope.ngsubtype, $scope.ngpurpose, $scope.PreparedBy, $scope.ID, $scope.fileExtension, $scope.ngreason, $scope.updatepersonalnumber, $scope.updatefathernumber, $scope.updatepersonalemail, $scope.updateCAddressL1, $scope.updateCTehsil, $scope.updatecorCountry, $scope.updatecorDistrict, $scope.updateCPin, $scope.updatecorState, $scope.updatePAddressL1, $scope.updatePTehsil, $scope.updateperCountry, $scope.updateperDistrict, $scope.updatePPin, $scope.updateperState, $scope.updateECity, $scope.updateEContact, $scope.updateEName, $scope.updateERelation, $scope.updateFName, $scope.updateofficialemail);
+                    }
+                }
+                else {
+                    swal("Alert", "Please Enter Valid OTP");
+                    return false;
+                }
+            })
+
+            //if ($scope.conta == $("#otp").val())
+            //{
+            //    $scope.datatSubmitFn($scope.ngrequesttype, $scope.ngsubtype, $scope.ngpurpose, $scope.PreparedBy, $scope.ID, $scope.fileExtension, $scope.ngreason);
+            //} else
+            //{
+            //    swal("Alert", "Please Enter Valid OTP");
+            //    return false;
+            //}
+        }
+
+        //changes by Jay
+        $scope.datatSubmitFn = function (ngrequesttype, ngsubtype, ngpurpose, PreparedBy, ID, fileExtension, ngreason, updatepersonalnumber, updatefathernumber, updatepersonalemail, updateCAddressL1, updateCTehsil, updatecorCountry, updatecorDistrict, updateCPin, updatecorState, updatePAddressL1, updatePTehsil, updateperCountry, updateperDistrict, updatePPin, updateperState, updateECity, updateEContact, updateEName, updateERelation, updateFName, updateofficialemail) {
+            factoryservice.Insertrecord(ngrequesttype, ngsubtype, ngpurpose, PreparedBy, ID, fileExtension, ngreason, updatepersonalnumber, updatefathernumber, updatepersonalemail, updateCAddressL1, updateCTehsil, updatecorCountry, updatecorDistrict, updateCPin, updatecorState, updatePAddressL1, updatePTehsil, updateperCountry, updateperDistrict, updatePPin, updateperState, updateECity, updateEContact, updateEName, updateERelation, updateFName, updateofficialemail).then(function (d) {
+                $("#load").show();
+                if (document.getElementById("FileUpload1").value != "") {
+                    $scope.FileUploadToServer(ID);
+                }
+                if (d.data.toString().indexOf("Sorry") == -1) {
+                    swal("Success", d.data, "success");
+                    document.getElementById("second").click();
+                } else {
+                    swal("Alert", d.data);
+                }
+                $scope.dis = 'No';
+                $("#mainDiv").show();
+                $("#txt_subject").val("");
+                $("#txt_ngrequesttype").val("");
+                $("#txt_ngsibtype").val("");
+                $("#two").click();
+                $("#load").hide();
+
+                //changes by Jay
+                $scope.Array = [];
+                $scope.ngrequesttype = '';
+                $scope.Reason = '';
+                $scope.ngsubtype = '';
+                $scope.ngpurpose = '';
+                $scope.doc = "No";
+                $scope.ins = "";
+                $scope.dis = 'No';
+                $("#FileUpload1").val("");
+                $("#txt_reason").val("");
+                $("#otp").val("");
+                $scope.reasonChange();
+            });
+        }
+
+        $scope.otherDuesPayment = function (TID, Balance, Type) {
+            factoryservice.paynow(TID, Balance, Type).then(function (d) {
+                if (d.data.toString().indexOf("Ok:") != -1) {
+                    openMyPayPopUp(d.data.toString().replace("Ok:", ""), 0, 0);
+                    window.location = "/FeeSubmit/RedirectRequest";
+                }
+                else {
+                    swal("Alert", d.data);
+                }
+            })
+        }
+        $scope.getStatus = function () {
+            $("#load").show();
+            $scope.GetStatus = [];
+            $scope.selectedStatus = "Pending";
+            factoryservice.getStatusrecord().then(function (d) {
+                $scope.GetStatus = d.data;
+                //changes by Jay
+                $scope.filterDropdown = true;
+                $("#load").hide();
+            })
+        },
+            $scope.deleteRecordf = function (id) {
+                swal({
+                    title: "Are you sure to delete ?",
+                    text: "Once deleted, you will not be able to recover this record!",
+                    icon: "warning",
+                    buttons: true,
+                    dangerMode: true,
+                })
+                    .then((willDelete) => {
+                        if (willDelete) {
+                            factoryservice.deleterecord(id).then(function (d) {
+                                swal("Deleted!", "Your request deleted successfully.", "success");
+                                //changes by Jay
+                                $scope.getStatus();
+                            });
+                            swal("Your requested deleted successfully !", {
+                                icon: "success",
+                            });
+
+                        }
+                    });
+            },
+            $scope.openUrl = function (ur) {
+                openMyPayPopUp(ur, 640, 480)
+            }
+    })
+        .factory('factoryservice', function ($http) {
+            var fac = {};
+            fac.getrecord = function () {
+                return $http({
+                    url: '/MyAccount/StudentCertificateRequest'
+                })
+            },
+                //Changes By Jay
+                fac.studentBasicDetails = function () {
+                    return $http({
+                        url: '/MyAccount/GetStudentBasicDetails'
+                    })
+                },
+                fac.Insertrecord = function (param1, param2, param3, param4, param5, param6, param7, param8, param9, param10, param11, param12, param13, param14, param15, param16, param17, param18, param19, param20, param21, param22, param23, param24, param25, param26, param27, param28) {
+                    return $http({
+                        url: '/MyAccount/InsertStudentRequest',
+                        params: { requestype: param1, subtype: param2, purpose: param3, type: param4, reqId: param5, doctype: param6, reason: param7, updatepersonalnumber: param8, updatefathernumber: param9, updatepersonalemail: param10, updateCAddressL1: param11, updateCTehsil: param12, updatecorCountry: param13, updatecorDistrict: param14, updateCPin: param15, updatecorState: param16, updatePAddressL1: param17, updatePTehsil: param18, updateperCountry: param19, updateperDistrict: param20, updatePPin: param21, updateperState: param22, updateECity: param23, updateEContact: param24, updateEName: param25, updateERelation: param26, updateFName: param27, updateofficialemail: param28 }
+                    })
+                },
+                fac.deleterecord = function (param1) {
+                    return $http({
+                        url: '/MyAccount/DeleteStudentRequest',
+                        params: { rId: param1 }
+                    })
+                },
+                fac.sendotp = function (param1, param2, param3, param4) {
+                    return $http({
+                        url: '/MyAccount/SendOtpWithparam',
+                        params: { no: param1, type: param2, subtype: param3, reason: param4 }
+                    })
+                },
+                fac.paynow = function (param1, param2, param3) {
+
+                    return $http({
+                        url: '/MyAccount/PaymentIdCard',
+                        params: { tid: param1, amt: param2, type: param3 }
+                    })
+                },
+                fac.getStatusrecord = function () {
+                    return $http({
+                        url: '/MyAccount/FormRequestStatusF'
+                    })
+                },
+                fac.validateOTPFn = function (motp) {
+
+                    return $http({
+                        url: '/MyAccount/ValidateOTP',
+                        params: { otp: motp }
+                    })
+                }
+            return fac;
+        })
+
+
+
+
+    function ValidateSize(file) {
+
+        var fileName = document.getElementById(file.id).value.toLowerCase();
+        if (!fileName.endsWith('.pdf')) {
+            alert('Please upload pdf file only.');
+            $(file).val('');
+            return false;
+        }
+        var FileSize = file.files[0].size / 1024 / 1024; // in MB
+        if (FileSize > 3) {
+            alert('Your file should not larger than 3 MB');
+            $(file).val(''); //for clearing with Jquery
+            return false;
+        }
+
+        var uploadedfile = file.files[0];
+        var fileURL = URL.createObjectURL(uploadedfile);
+        document.getElementById('uril').value = fileURL;
+        document.getElementById('showDocumentPreviewButton').style.display = 'block';
+    }
+</script>
+@*<script src="~/Scripts/MyAngularScript/FormRequestJ.js"></script>*@
+<script src="~/Scripts/MyAngularScript/MyPopup.js"></script>
+
+
+
+
+
+
+
+
+
+

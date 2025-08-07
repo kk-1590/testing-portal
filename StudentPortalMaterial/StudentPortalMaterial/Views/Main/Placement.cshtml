@@ -1,0 +1,69 @@
+﻿
+@{
+    ViewBag.Title = "GLA Universiyt / Placement Activity";
+    Layout = "~/Views/Shared/_Home.cshtml";
+}
+
+<div ng-controller="Main_SetupPlacement" ng-cloak>
+    <section class="pop-cour">
+        <div class="container com-sp pad-bot-50">
+            <div class="row">
+                <div class="con-title">
+                    <h2>Placement Activities / <span>Upcoming All </span></h2>
+                    <p>Find all upcoming placement related activities in GLA University.</p>
+                </div>
+            </div>
+            <div class="row" style="margin-top:20px;">
+                <div class="cor about-sp">
+                    <div class="s18-age-event l-info-pack-days">
+                        <ul>
+                            <li ng-repeat="E in Placement">
+                                <div class="age-eve-com age-eve-1">
+                                    <img ng-src="{{E.SubType=='A'?'/Static/images/icon/awa/5.png':'/Static/images/icon/awa/2.png'}}" alt="">
+                                </div>
+                                <div class="s17-eve-time">
+                                    <div class="s17-eve-time-tim">
+                                        <span>{{E.VisitFromM}}</span>
+                                    </div>
+                                    <div class="s17-eve-time-msg">
+                                        <h4><a href="#">{{E.CompanyName}}&nbsp;<sup class="label label-success label-sm text-white" style="line-height:15px;" ng-class="{'label-success':E.EveStatus=='U','label-warning':E.EveStatus=='C','label-info':E.EveStatus=='O'}">{{(E.EveStatus=='U'?'Upcoming':(E.EveStatus=='O'?'Today':'Visited'))}}</sup></a></h4>
+                                        <p>{{E.RecuitmentType}}</p>
+                                    </div>
+                                </div>
+                                <div ng-if="$last && HideWait()"></div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="ed-about-sec1">
+                        <div class="col-md-6"></div>
+                        <div class="col-md-6"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script>
+    app.controller("Main_SetupPlacement", function ($scope, myService) {
+        $scope.Setup = function () {
+            $("#MyLoader").show();
+            var User = '';
+            var Path = "/Main/SetupPlacement";
+            var getData = myService.UserLogin(User, Path);
+            getData.then(function (d) {
+                if (d.data.RStatus.toString() != "" && d.data.RStatus.toString() != "Error") {
+                    $scope.Placement = d.data.Placement;                    
+                }
+                else {
+                    CallSwal('Oops..', 'error', d.data.RMsg, '', ''); return false;
+                }
+            });
+        }
+        $scope.Setup();
+        $scope.HideWait = function () {
+            $("#MyLoader").hide();
+        }
+    });
+</script>
+<script src="/Scripts/MyAngularScript/MyService.js"></script>

@@ -1,0 +1,69 @@
+﻿
+@{
+    ViewBag.Title = "LibraryAccount";
+}
+
+<div ng-controller="libraryCntr">
+    <div ng-cloak ng-if="val==true">
+        <div class="card">
+            <div class="card-header">
+                <i class="header-icon lnr-book icon-gradient bg-love-kiss"> </i>  Library Account
+            </div>
+            <div class="card-body">
+                <button class="btn-icon-vertical btn-transition-text btn-transition btn-transition-alt pt-2 pb-2 btn" ng-class="{'btn-outline-success':Message.indexOf('Department')==-1,'btn-outline-danger':Message.indexOf('Department')!=-1}" style="width:100%">
+                    <i class="lnr-alarm opacity-7 btn-icon-wrapper"> </i>
+                      <span ng-bind-html="Message"></span>
+                </button>
+                <hr />
+                <div class="widget-content-wrapper" ng-show="mList.length>0">
+                    <div class="card-title">
+                        My Library Account (Books)
+                    </div>
+                    <table class="table table-bordered table-hover table-responsive-md" cellspacing="3">
+                        <thead>
+                            <tr class="bg-arielle-smile">
+                                <th class="text-center text-white">#</th>
+                                <th class="text-center text-white">Title</th>
+                                <th class="text-center text-white">Auther</th>
+                                <th class="text-center text-white">Pub. Yr.</th>
+                                <th class="text-center text-white">Issued On</th>
+                                <th class="text-center text-white">Due Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="x in mList">
+                                <td class="text-center" style="width:40px" scope="row">{{$index+1}} </td>
+                                <td >{{x.Title}}</td>
+                                <td class="text-center">{{x.Author}}</td>
+                                <td class="text-center">{{x.Pub}}</td>
+                                <td class="text-center">{{x.Issued}}</td>
+                                <td class="text-center"><span style="min-width:38px !important" ng-class="{'badge badge-danger':x.Status=='Nok','badge badge-success':x.Status=='Ok'}">{{x.Due}}</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    app.controller("libraryCntr", function ($scope, myService) {
+        $scope.mList = [];
+        $scope.val = true;
+        $scope.Message = "";
+        $scope.LibraryDetailsLoad = function () {
+            var Path = "/MyAccount/GetLibraryDEtails";
+            var User = "";
+            var getData = myService.UserLogin(User, Path);
+            getData.then(function success(d) {
+                $scope.mList = d.data.libList;
+                $scope.Message = d.data.msg;
+            }, function error(d) {
+                console.log("Error in Library Account -> LibraryDetailsLoad Function");
+            });
+        }
+        $scope.LibraryDetailsLoad();
+    });
+</script>
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>
+

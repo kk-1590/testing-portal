@@ -1,0 +1,112 @@
+﻿
+@{
+    ViewBag.Title = "Hierarchy";
+}
+
+
+<div >
+    
+    <div class="card-header-tab card-header-tab-animation card-header">
+        <div class="card-header-title font-size-lg text-capitalize font-weight-normal"><i class="header-icon lnr-users icon-gradient bg-malibu-beach"> </i> Hierarchy</div>
+        <ul class="nav">
+            <li class="nav-item"><a data-toggle="tab" href="#tab-eg8-0" class="active nav-link" onclick="LoadHierarchy('Academic'); return false;">Academic Hierarchy</a></li>
+            @{
+                if (ViewBag.IsHostelers == "Yes")
+                {
+                    <li class="nav-item"><a data-toggle="tab" href="#tab-eg8-1" class="nav-link" onclick="LoadHierarchy('Hostel'); return false;"> Hostel Hierarchy</a></li>
+                }
+            }
+            
+        </ul>
+    </div>
+    <div class="mb-3 card">
+        <div class="card-body" id="mainbody">
+            <div class="row">
+                <div class="col-xl-3 col-md-6">
+                    <div>
+                        <table class="w-100">
+                            <tr>
+                                <td align="center" valign="middle" style="width:70px">
+                                    <i class="fa-4x lnr-users icon-gradient bg-malibu-beach"></i>
+                                </td>
+                                <td>
+                                    <span class="ml-1 text-bold">Students </span><br />
+                                    <span class="ml-1 text-bold fa-2x text-md-center text-primary">@ViewBag.student</span>
+                                </td>
+                            </tr>
+                            
+                            
+                        </table> 
+                    </div>
+                </div>
+                <div class="col-xl-3 col-md-6">
+                    <table class="w-100">
+                        <tr>
+                            <td align="center" valign="middle" style="width:70px">
+                                <i class="fa-4x lnr-user icon-gradient bg-arielle-smile"></i>
+                            </td>
+                            <td>
+                                <span class="ml-1 text-bold">Employees </span><br />
+                                <span class="ml-1 text-bold fa-2x  text-md-center text-info">@ViewBag.employee</span>
+                            </td>
+                        </tr>
+
+
+                    </table>
+                </div>
+                <div class="col-xl-3 col-md-6">
+                    <table class="w-100">
+                        <tr>
+                            <td align="center" valign="middle" style="width:70px">
+                                <i class="fa-4x lnr-bus icon-gradient bg-amy-crisp"></i>
+                            </td>
+                            <td>
+                                <span class="ml-1 text-bold">Day-Scholars </span><br />
+                                <span class="ml-1 text-bold fa-2x text-md-center text-success">@ViewBag.DayScholers</span>
+                            </td>
+                        </tr>
+
+
+                    </table>
+                </div>
+                <div class="col-xl-3 col-md-6">
+                    <table class="w-100">
+                        <tr>
+                            <td align="center" valign="middle" style="width:70px">
+                                <i class="fa-4x lnr-home icon-gradient bg-sunny-morning"></i>
+                            </td>
+                            <td>
+                                <span class="ml-1 text-bold">Hostelers </span><br />
+                                <span class="ml-1 text-bold fa-2x text-md-center text-warning">@ViewBag.Hostelers</span>
+                            </td>
+                        </tr>
+
+
+                    </table>
+                </div>
+            </div>    
+            <div id="orgmain" style="overflow-x:auto;overflow-y:hidden">
+                <div id="chart-container"></div>
+            </div>                  
+            </div>
+        </div>
+
+   
+
+   </div>
+
+<link rel="stylesheet" href="~/Scripts/Chart/css/orgchart.css">
+
+<script src="~/Scripts/jquery-1.10.2.js"></script>
+    
+
+<script>
+
+    
+   
+</script>
+
+
+<script type="text/javascript" src="~/Scripts/Chart/js/html2canvas.js"></script>
+<script type="text/javascript" src="~/Scripts/Chart/js/jquery.orgchart.js"></script>
+<script type="text/javascript" src="~/Scripts/Chart/js/scripts.js"></script>

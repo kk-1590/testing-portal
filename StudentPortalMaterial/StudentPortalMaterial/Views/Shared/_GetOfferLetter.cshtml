@@ -1,0 +1,273 @@
+﻿<link href="~/Content/mycss.css" rel="stylesheet" />
+<div ng-controller="covidCtrl">
+
+    <div class="card mb-3" ng-cloak>
+        <div class="card-header-tab card-header">
+            <div class="card-header-title">
+                <i class="header-icon fa fa-user-check icon-gradient bg-malibu-beach"> </i>
+                Upload Offer Letter
+            </div>
+
+        </div>
+        <div class="card-body">
+            <div class="row mb-4">
+                <div class="col-md-2">
+                    <label><b>Placed Company : </b></label>
+                </div>
+                <div class="col-md-10">
+                    <select id="cmp" class="form-control input-sm" ng-model="cmp" ng-change="cmp_chnage()">
+                        <option value="">Select Company</option>
+                        <option ng-repeat="x in list" value="{{x.CId}}">{{x.cName}}</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row alert alert-success ml-1 mr-1" ng-show="MainList.length>0">
+                <div class="col-md-12  mb-2">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <b>Placed Company : </b>{{MainList[0].cName}}
+                        </div>
+                        <div class="col-md-6">
+                            <b>Drive Type : </b> {{MainList[0].Type}}
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <b>Drive Date : </b> {{MainList[0].Date}}
+                        </div>
+                        <div class="col-md-6">
+                            <b>Salary : </b> {{MainList[0].Sal}} Rs./ Per Month
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="row">
+                        <div class="col-md-2 mt-2">
+                            <b>Offer Letter(<small class="text-danger">.pdf</small>)</b>
+                        </div>
+                        <div class="col-md-4 mt-2">
+                            <input type="file" id="file1" onchange="ValidateSize(this);" accept=".pdf" />
+                        </div>
+                        <div class="col-md-6 pull-right mt-2">
+                            <a class="btn btn-success btn-sm text-white" ng-click="FileUploadToServer()"><i class="fa fa-spinner fa-spin" id="load" style="display:none"></i> Submit Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <table class="table table-bordered table-striped" ng-if="slist.length>0">
+                <tr class="bg-malibu-beach text-white text-center">
+                    <th style="width:15px">SNo</th>
+                    <th>Company</th>
+                    <th style="width:100px">Offer Letter</th>
+                    <th style="width:100px">Uploaded On</th>
+                    <th style="width:250px">Status</th>
+                </tr>
+                <tr ng-repeat="x in slist">
+                    <td align="center">{{$index+1}}</td>
+                    <td>{{x.cName}} <span style="color:red">{{x.rejectreason}}</span></td>
+                    <td align="center"><a href="{{x.Url}}" target="_blank"><u>Offer Letter</u></a></td>
+                    <td align="center">{{x.On}}</td>
+                    <td align="center" ng-class="{'text-success':x.status=='Approved','text-danger':x.status=='Rejected','text-info':x.status=='Pending'}">
+                        App 1 : {{x.AppName}}<br />
+                       <b> {{x.status}}&nbsp; {{x.verifiedon}}</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="4" ng-show="slist.length==0">
+                        <div class="alert alert-danger">
+                            Sorry! No Record Found .....
+                        </div>
+                    </td>
+                </tr>
+
+            </table>
+
+        </div>
+    </div>
+</div>
+<script>
+
+    app.controller("covidCtrl", function ($scope, myService, $location)
+    {
+        
+        var ur = '', qParam = '';
+        if ($location.$$absUrl.indexOf('?') != -1) {
+            ur = $location.$$absUrl.split('?');
+            qParam = ur[1].split('=')[1];
+        }
+
+        $scope.MainList = [];
+        $scope.pageLoad = function () {
+
+
+            var Path = "/Home/getPlacedCompanyName";
+            var User = "";
+            var getData = myService.UserLogin(User, Path);
+            getData.then(function success(d) {
+                $scope.list = d.data.list;
+                $scope.slist = d.data.slist;
+                
+                if (qParam === 'No' && $scope.list.length == $scope.slist.length) {
+                    window.location = "/Home/Index";
+                }
+            }, function error(d) {
+                console.log(d);
+            });
+        }
+        $scope.pageLoad();
+        $scope.cmp_chnage = function () {
+
+            if ($scope.cmp != null && $scope.cmp != undefined && $scope.cmp != '') {
+              
+                if (($scope.slist.filter(x => x.cId == $scope.cmp)).length == 0) {
+                    $scope.MainList = angular.copy($scope.list.filter(x => x.CId == $scope.cmp));
+                }
+                else {
+                    $scope.MainList = ($scope.slist.filter(x => x.cId == $scope.cmp));
+                    
+                    if ($scope.MainList[0].status == 'Rejected') {
+                        if ($scope.slist.filter(x => x.status == 'Pending').length > 0) {
+                            $scope.cmp = '';
+                            //  $('#cmp').val('');
+                            swal('Alert', 'Details Already Uploaded');
+                            $scope.MainList = [];
+                        }
+
+                        console.log($scope.MainList);
+                    }
+                    else {
+                        $scope.cmp = '';
+                        //  $('#cmp').val('');
+                        swal('Alert', 'Details Already Uploaded');
+                        $scope.MainList = [];
+                    }
+
+
+
+                }
+            } else {
+                $scope.MainList = [];
+            }
+        }
+
+
+        $scope.FileUploadToServer = function () {
+            if ($("#file1").val() == '') {
+                swal('Alert', 'Please Upload Offer Letter (.pdf) Formate');
+                $("#file1").focus();
+                return;
+            }
+
+            swal({
+                title: "Are you sure to submit this details ?",
+                text: "",
+                icon: "warning",
+                buttons: true,
+                dangerMode: true,
+            })
+                .then((willDelete) => {
+                    if (willDelete) {
+                        var fileUpload = $("#file1").get(0);
+                        var files = fileUpload.files;
+                        var test = new FormData();
+                        for (var i = 0; i < files.length; i++) {
+                            test.append(files[i].name, files[i]);
+                        }
+                        $('#load').show();
+                        $.ajax({
+                            url: '/ImageUpload.ashx?type=OfferLetter$' + $scope.MainList[0].CId + '$' + $scope.MainList[0].cName + '$' + $scope.MainList[0].currSession + '$' + $scope.MainList[0].relativePersion + '$' + $scope.MainList[0].RefNo,
+                            type: 'POST',
+                            data: test,
+                            contentType: false,
+                            processData: false,
+                            success: function (result) {
+                                if (result.name == "Success") {
+                                    swal("Success", ($scope.MainList[0].cName + ' Details Uploaded Successfully'), "success").then(function () {
+                                        if (qParam === 'No' && $scope.list.length == $scope.slist.length) {
+                                            window.location = "/Home/Index";
+                                        } else {
+                                            $scope.pageLoad();
+                                            $scope.MainList = [];
+                                            $scope.cmp = '';
+                                            $('#cmp').val('');
+                                            $("#file1").val('');
+                                            $('#load').hide();
+                                        }
+                                    });
+                                }
+                                else {
+                                    console.log(result);
+                                    alert('Some Error Occured During Operation ');
+                                }
+                            },
+                            error: function (err) {
+                                alert(err.statusText);
+                                $('#load').hide();
+                            }
+                        });
+                    }
+                });
+
+        }
+
+        $scope.openP = function (url) {
+            openMyPopUp("http://glauniversity.in/Students/Covid19/" + url + '.pdf', 800, 400);
+        }
+        function openMyPopUp(popUrl, w, h) {
+
+            var width = 0;
+            var height = 0;
+            var left = 0;
+            var top = 0;
+            if (w == 0) {
+                width = screen.width;
+                height = screen.height;
+                left = 0;
+                top = 0;
+            }
+            else {
+                width = w;
+                height = h;
+                left = (screen.width - width) / 2;
+                top = (screen.height - height) / 2;
+            }
+            var params = 'width=' + width + ', height=' + height;
+            params += ', top=' + top + ', left=' + left;
+            params += ', directories=no';
+            params += ', fullscreen=no';
+            params += ', addressbar = no';
+            params += ', location=no';
+            params += ', menubar=no';
+            params += ', resizable=no';
+            params += ', scrollbars=yes';
+            params += ', titlebar = no';
+            params += ', status=no';
+            params += ', toolbar=no';
+            var openWindow = window.open(popUrl, null, params);
+            openWindow.focus();
+
+        }
+
+
+
+    });
+    function ValidateSize(file)
+    {
+        var fileName = document.getElementById(file.id).value.toLowerCase();
+        if (!fileName.endsWith('.pdf'))
+        {
+            alert('Please upload pdf file only.');
+            $(file).val('');
+            return false;
+        }
+        var FileSize = file.files[0].size / 1024 / 1024; // in MB
+        if (FileSize > 10)
+        {
+            alert('Your File Should Not Larger Than 10 MB');
+            $(file).val(''); //for clearing with Jquery
+            return false;
+        }
+    }
+
+</script>
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>

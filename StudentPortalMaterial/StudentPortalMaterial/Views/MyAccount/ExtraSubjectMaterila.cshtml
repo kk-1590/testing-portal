@@ -1,0 +1,1648 @@
+﻿
+@{
+    ViewBag.Title = "Subject Materila";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+
+    .modal {
+        background: rgba(0, 0, 0, 0.77);
+        display: block;
+    }
+
+    .modal-backdrop {
+        display: none;
+    }
+
+    .modal .modal-lg {
+        width: 95%;
+        margin: 30px 2.5%;
+    }
+
+    #modal2 .modal-header {
+        padding: 10px 0px;
+        display: flex;
+    }
+
+    #modal2 .modal-body {
+        background: #cdd1d538;
+        max-height: 80vh;
+        overflow: auto;
+        /*width:50%;*/
+        margin: 0 auto;
+    }
+
+    .modal-body {
+        padding: 5px;
+    }
+    /* Hover effect for the card */
+    /*.card {
+        background: white;
+        box-shadow: 0px 0px 0px grey;
+        -webkit-transition: box-shadow .6s ease-out;
+        box-shadow: .8px .9px 3px grey;
+    }*/
+
+    .car:hover {
+        box-shadow: 1px 8px 20px grey;
+        -webkit-transition: box-shadow .6s ease-in;
+    }
+
+    .postClass {
+        background: #fff;
+        border: 1px solid #cbcbcb73;
+        /*border:1px solid #3c8dbc;*/
+        /*padding: 25px;*/
+        padding: 15px 15px;
+        margin-bottom: 15px;
+    }
+
+    .text-yellow {
+        color: #f39c12 !important;
+    }
+
+    .TopicContent {
+        max-height: 300px;
+        opacity: 1;
+        visibility: visible;
+        overflow: hidden;
+    }
+</style>
+
+<style>
+    /* The Modal (background) */
+    .modal {
+        display: none; /* Hidden by default */
+        position: fixed; /* Stay in place */
+        left: 0;
+        top: 0;
+        width: 100%; /* Full width */
+        height: 100%; /* Full height */
+        overflow: auto; /* Enable scroll if needed */
+        background-color: rgb(0,0,0); /* Fallback color */
+        background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+    }
+
+    /* Modal Content */
+    .modal-content {
+        background-color: #fefefe;
+        margin: 15% auto; /* 15% from the top and centered */
+        padding: 0px;
+        border: 1px solid #888;
+        width: 80%; /* Could be more or less, depending on screen size */
+    }
+
+    /* The Close Button */
+    .close {
+        color: #aaa;
+        float: right;
+        font-size: 28px;
+        font-weight: bold;
+    }
+
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+    .btn-clipboard {
+        font-size: .65em;
+        color: #59cced;
+        background-color: #fff;
+        border: 1px solid;
+        border-radius: .25rem;
+    }
+
+    .custom-btn {
+        background-color: #7febef;
+        border-radius: 10px;
+        padding: 5px;
+        padding-left: 10px;
+        padding-right: 10px;
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+    .modal-footer {
+        background: none !important;
+        padding: 15px !important;
+    }
+</style>
+
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    /* body {
+        font: 16px Arial;
+    }*/
+
+    .autocomplete {
+        /*the container must be positioned relative:*/
+        position: relative;
+        display: inline-block;
+    }
+
+    input {
+        border: 1px solid transparent;
+        /*background-color: #f1f1f1;*/
+        padding: 0px;
+        font-size: 16px;
+    }
+
+        input[type=text] {
+            background-color: #f1f1f1;
+            width: 100%;
+        }
+
+        input[type=submit] {
+            background-color: DodgerBlue;
+            color: #fff;
+        }
+
+    .autocomplete-items {
+        position: absolute;
+        border: 1px solid #d4d4d4;
+        border-bottom: none;
+        border-top: none;
+        z-index: 99;
+        /*position the autocomplete items to be the same width as the container:*/
+        top: 100%;
+        left: 0;
+        right: 0;
+    }
+
+        .autocomplete-items div {
+            padding: 3px;
+            cursor: pointer;
+            background-color: #fff;
+            border-bottom: 1px solid #d4d4d4;
+        }
+
+            .autocomplete-items div:hover {
+                /*when hovering an item:*/
+                background-color: #e9e9e9;
+            }
+
+    .autocomplete-active {
+        /*when navigating through the items using the arrow keys:*/
+        background-color: DodgerBlue !important;
+        color: #ffffff;
+    }
+
+    #SearchFiltertagautocomplete-list {
+        padding: 0 15px;
+        border: unset;
+    }
+
+        #SearchFiltertagautocomplete-list div {
+            border: 1px solid grey;
+            border-top: unset !important;
+            border-bottom: unset;
+        }
+
+            #SearchFiltertagautocomplete-list div:last-child {
+                border-bottom: 1px solid grey;
+            }
+
+
+    .radio-group {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+
+    input[type="radio"] {
+        display: none;
+    }
+
+    label {
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        border: 2px solid transparent;
+        padding: 5px;
+        border-radius: 5px;
+        transition: border-color 0.3s, color 0.3s;
+    }
+
+        label .emoji {
+            margin-right: 10px;
+            transition: color 0.3s;
+        }
+
+    input[type="radio"]:checked + label {
+        border-color: #007bff;
+        color: #007bff;
+    }
+
+        input[type="radio"]:checked + label .emoji {
+            color: #007bff;
+        }
+
+    .radio-group.success label {
+        background-color: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+    }
+
+    .radio-group.danger label {
+        background-color: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+    }
+
+    .radio-group input[type="radio"]:checked + label {
+        box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+    }
+</style>
+
+<style type="text/css">
+    /* Absolute Center Spinner */
+    .loading {
+        position: fixed;
+        z-index: 999;
+        height: 2em;
+        width: 2em;
+        overflow: show;
+        margin: auto;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        right: 0;
+    }
+
+        /* Transparent Overlay */
+        .loading:before {
+            content: '';
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(rgba(20, 20, 20,.8), rgba(0, 0, 0, .8));
+            background: -webkit-radial-gradient(rgba(20, 20, 20,.8), rgba(0, 0, 0,.8));
+        }
+
+        /* :not(:required) hides these rules from IE9 and below */
+        .loading:not(:required) {
+            /* hide "loading..." text */
+            font: 0/0 a;
+            color: transparent;
+            text-shadow: none;
+            background-color: transparent;
+            border: 0;
+        }
+
+            .loading:not(:required):after {
+                content: '';
+                display: block;
+                font-size: 10px;
+                width: 1em;
+                height: 1em;
+                margin-top: -0.5em;
+                -webkit-animation: spinner 150ms infinite linear;
+                -moz-animation: spinner 150ms infinite linear;
+                -ms-animation: spinner 150ms infinite linear;
+                -o-animation: spinner 150ms infinite linear;
+                animation: spinner 150ms infinite linear;
+                border-radius: 0.5em;
+                -webkit-box-shadow: rgba(255,255,255, 0.75) 1.5em 0 0 0, rgba(255,255,255, 0.75) 1.1em 1.1em 0 0, rgba(255,255,255, 0.75) 0 1.5em 0 0, rgba(255,255,255, 0.75) -1.1em 1.1em 0 0, rgba(255,255,255, 0.75) -1.5em 0 0 0, rgba(255,255,255, 0.75) -1.1em -1.1em 0 0, rgba(255,255,255, 0.75) 0 -1.5em 0 0, rgba(255,255,255, 0.75) 1.1em -1.1em 0 0;
+                box-shadow: rgba(255,255,255, 0.75) 1.5em 0 0 0, rgba(255,255,255, 0.75) 1.1em 1.1em 0 0, rgba(255,255,255, 0.75) 0 1.5em 0 0, rgba(255,255,255, 0.75) -1.1em 1.1em 0 0, rgba(255,255,255, 0.75) -1.5em 0 0 0, rgba(255,255,255, 0.75) -1.1em -1.1em 0 0, rgba(255,255,255, 0.75) 0 -1.5em 0 0, rgba(255,255,255, 0.75) 1.1em -1.1em 0 0;
+            }
+
+    /* Animation */
+
+    @@-webkit-keyframes spinner {
+        0% {
+            -webkit-transform: rotate(0deg);
+            -moz-transform: rotate(0deg);
+            -ms-transform: rotate(0deg);
+            -o-transform: rotate(0deg);
+            transform: rotate(0deg);
+        }
+
+        100% {
+            -webkit-transform: rotate(360deg);
+            -moz-transform: rotate(360deg);
+            -ms-transform: rotate(360deg);
+            -o-transform: rotate(360deg);
+            transform: rotate(360deg);
+        }
+    }
+
+    @@-moz-keyframes spinner {
+        0% {
+            -webkit-transform: rotate(0deg);
+            -moz-transform: rotate(0deg);
+            -ms-transform: rotate(0deg);
+            -o-transform: rotate(0deg);
+            transform: rotate(0deg);
+        }
+
+        100% {
+            -webkit-transform: rotate(360deg);
+            -moz-transform: rotate(360deg);
+            -ms-transform: rotate(360deg);
+            -o-transform: rotate(360deg);
+            transform: rotate(360deg);
+        }
+    }
+
+    @@-o-keyframes spinner {
+        0% {
+            -webkit-transform: rotate(0deg);
+            -moz-transform: rotate(0deg);
+            -ms-transform: rotate(0deg);
+            -o-transform: rotate(0deg);
+            transform: rotate(0deg);
+        }
+
+        100% {
+            -webkit-transform: rotate(360deg);
+            -moz-transform: rotate(360deg);
+            -ms-transform: rotate(360deg);
+            -o-transform: rotate(360deg);
+            transform: rotate(360deg);
+        }
+    }
+
+    @@keyframes spinner {
+        0% {
+            -webkit-transform: rotate(0deg);
+            -moz-transform: rotate(0deg);
+            -ms-transform: rotate(0deg);
+            -o-transform: rotate(0deg);
+            transform: rotate(0deg);
+        }
+
+        100% {
+            -webkit-transform: rotate(360deg);
+            -moz-transform: rotate(360deg);
+            -ms-transform: rotate(360deg);
+            -o-transform: rotate(360deg);
+            transform: rotate(360deg);
+        }
+    }
+    @@media(max-width:767px){
+        mobileMargin:first-child{
+            margin-top:15px;
+        }
+        .mobileMargin {
+            margin-top: 7px;
+        }
+    }
+</style>
+
+
+
+<div ng-controller="Notes" ng-cloak>
+    <div class="loading" ng-show="isLoading" style="z-index: 9999999"></div>
+    <ul class="body-tabs body-tabs-layout tabs-animated body-tabs-animated nav" style="margin-top:-30px">
+        <li class="nav-item">
+            <a role="tab" class="nav-link active" id="tab-0" data-toggle="tab" href="#tab-content-0">
+                <span>Read Content</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a role="tab" class="nav-link" id="tab-1" data-toggle="tab" href="#tab-content-1" ng-click="GetSubjectDetails();">
+                <span>Upload Content</span>
+            </a>
+        </li>
+    </ul>
+
+
+    <div class="tab-content">
+        <div class="tab-pane tabs-animation active" id="tab-content-0" role="tabpanel">
+            <div class="main-card card card-border">
+                <div class="card-header">
+                    <div class="row col-lg-12">
+                        <div class="col-md-4 text-left mobileMargin">
+                            <i class="header-icon lnr-briefcase icon-gradient bg-love-kiss"> </i>
+                            Subject Notes
+                        </div>
+                        <!--<div class="col-md-2">-->
+                        @*<input type="text" name="SearchFiltersub" class="form-control form-control-sm" id="SearchFiltersub" placeholder="Search By Subject Name" ng-model="SearchFiltersub" />*@
+                        @*<div autocomplete="off" >
+                                <div class="" >
+                                    <input id="myInput" type="text" name="myCountry" placeholder="Country">
+                                </div>
+
+                            </div>*@
+                        <!--</div>-->
+                        @*<div class="col-md-1 no-margin text-right " style="padding-left: 0px;padding-right: 0px;">
+                                <select class="form-control-sm bg-primary" style="color:white">
+                                    <option value="Topic">Topic</option>
+                                    <option value="Topic">Subject</option>
+                                </select>
+                            </div>*@
+                        <div class="col-md-4 mobileMargin" style="">
+
+                            <input type="text" name="SearchFiltertag" class="form-control form-control-sm" id="SearchFiltertag" (keyup.enter)="SearchRecords()" placeholder="Search Like DSA ..." ng-model="SearchFiltertag" />
+
+
+                        </div>
+
+
+
+                        <div class="col-md-4 no-margin text-right mobileMargin" >
+                            <button class="btn btn-primary btn-sm" >
+                                <i class="fa fa-search input-sm" style="cursor:pointer;" ng-click="SearchRecords()"></i>&nbsp;Search
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div ng-show="SearchList.length>0">
+                        <div class="no-margin" ng-repeat="xa in SearchList.slice(((currentPage - 1) * entryLimit), ((currentPage) * entryLimit))" id="">
+                            <ul class="no-margin" style="padding-left:0px;">
+                                <li class="card postClass" data-toggle="modal" data-target="#modal" id="">
+                                    <div clas="box box-primary">
+                                        <div class="box-header" style="display: flex">
+
+
+                                            <div class="col-md-8 col-sm-8 col-xs-9" style="padding-left: 8px;display:inline-flex;">
+                                                <div class="">
+                                                    <img src="~/assets/images/glalogo.png" height="40" width="40" style=" border-radius: 50%;" alt="Alternate Text" />
+                                                </div>
+                                                <div style=" margin-left: 10px;">
+                                                    <h6 class="no-padding no-margin text-primary text-active titlePost "><b><a data-target="#NotesPPT" data-toggle="modal" style="cursor:pointer" ng-click="openModel1('open',xa.AttachmentType,xa.FileName,xa.Helpful,xa.NotHelpful,((currentPage - 1) * entryLimit)+$index,xa.id)">{{xa.Subject_Name}} </a></b></h6>
+                                                    <small style="font-size: 11px;">Content Provider - <span class="">{{xa.Rperson==''?'GLAUADMIN':xa.Rperson}}</span> </small>
+                                                    <small class="">&nbsp;&nbsp;<u style="color: #0e6dff; cursor: pointer " ng-click="openModel('open',xa.AttachmentType,xa.FileName)"></u></small>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4 col-sm-4 col-xs-3 text-right pull-right" style="padding:0;">
+                                                <small style="line-height: 1.5">
+                                                    <span></span>Provided On: <b>{{xa.AddedOn}}</b>&nbsp;&nbsp;<strong><i class="fa fa-star ratingStar text-yellow" ng-repeat="r in [].constructor(5) track by $index"></i></strong>
+                                                </small>
+                                            </div>
+                                        </div>
+                                        <div class="box-body" style="margin-top: 3px">
+                                            <hr style="margin-top:0rem;margin-bottom:0rem" />
+                                            <div class="row" style=" padding: 0px 0 !important;">
+                                                <div class="col-md-11">
+                                                    <div class="" style="margin-bottom: unset !important;  padding-top: 15px!important; ">
+                                                        <span ng-show="xa.feedback != ''">{{xa.feedback != ''?xa.feedback:'--'}}</span>
+                                                        @*<span class="custom-btn ">{{k}}</span>*@
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="box-footer">
+                                            <hr style="margin-bottom: 5px">
+                                            <div class="row ">
+                                                <div class="col-lg-5">
+                                                    <span>Related Topic : </span>
+                                                    <span class="" style="" ng-repeat="k in xa.Tag.split('#')">
+                                                        <span class="badge" ng-click="SearchByTag(k)" ng-class="{'badge-primary':($index % 2) == 0,'badge-success':($index % 2) != 0}" style="font-size:11px;cursor:pointer">{{k}}</span>
+                                                    </span>
+                                                </div>
+                                                <div class="col-lg-7">
+                                                    <div class=" pull-right" style="display:flex">
+                                                        <small style="margin-right:21px;margin-top:3px;font-size:12px"> {{xa.Helpfulfound}} Student Found Helpful This content   </small>
+
+
+                                                        <div ng-show="xa.AttachmentType=='Link'">
+                                                            <i class="fa fa-video" style="color:red;cursor:pointer" ng-click="openModel1('open',xa.AttachmentType,xa.FileName,xa.Helpful,xa.NotHelpful,((currentPage - 1) * entryLimit)+$index,xa.id)"></i>
+                                                        </div>
+                                                        <div ng-show="xa.AttachmentType=='.pdf'">
+                                                            <i class="fa fa-file-pdf" style="color:red;cursor:pointer" ng-click="openModel1('open',xa.AttachmentType,xa.FileName,xa.Helpful,xa.NotHelpful,((currentPage - 1) * entryLimit)+$index,xa.id)"></i>
+                                                        </div>
+                                                        <div ng-show="xa.AttachmentType!='Link' && xa.AttachmentType!='.pdf'">
+                                                            <i class="fa fa-image" style="color:blue;cursor:pointer" ng-click="openModel1('open',xa.AttachmentType,xa.FileName,xa.Helpful,xa.NotHelpful,((currentPage - 1) * entryLimit)+$index,xa.id)"></i>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="modal-footer hide">
+                                            <div>
+                                                View :
+                                            </div>
+                                            <div ng-show="xa.AttachmentType=='Link'">
+                                                <i class="fa fa-video" style="color:green;cursor:pointer" ng-click="openModel1('open',xa.AttachmentType,xa.FileName)"></i>
+                                            </div>
+                                            <div ng-show="xa.AttachmentType=='.pdf'">
+                                                <i class="fa fa-file-pdf" style="color:green;cursor:pointer" ng-click="openModel1('open',xa.AttachmentType,xa.FileName)"></i>
+                                            </div>
+                                            <div ng-show="xa.AttachmentType!='Link' && xa.AttachmentType!='.pdf'">
+                                                <i class="fa fa-image" style="color:green;cursor:pointer" ng-click="openModel1('open',xa.AttachmentType,xa.FileName)"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!--<div class="box-footer">
+                                    <hr style="margin-bottom: 5px" />
+                                    <div class="col-lg-12 row">
+                                        <div class="col-md-6">-->
+                                    @*Status:&nbsp;<span ng-class="{'text-success':xa.Status !='Expired','text-danger':xa.Status =='Expired'}" ng-show="xa.Status =='Expired'">{{xa.Status}}</span><span ng-show="xa.Status !='Expired'" ng-class="{'text-success':xa.NewStatus =='Submitted','text-danger':xa.NewStatus =='Rejected'}">{{xa.NewStatus == ''?'Not Submitted':xa.NewStatus}}</span>&nbsp;&nbsp;&nbsp;Score :&nbsp;<span class="badge badge-info">{{xa.obtMarks == ''?'NA':xa.obtMarks}}</span>&nbsp;&nbsp;&nbsp;Max Marks :<span class="badge badge-primary">&nbsp;{{xa.MaxMarks==''?'NA':xa.MaxMarks}}</span>&nbsp;&nbsp;&nbsp;Overall Status :<span ng-show="xa.obtMarks =='' || xa.MaxMarks =='' ">NA</span><span ng-show="xa.obtMarks !='' && xa.MaxMarks !='' "><span ng-show="(xa.obtMarks/xa.MaxMarks)*100 > 90" class="text-success">Excellent</span><span ng-show="(xa.obtMarks/xa.MaxMarks)*100 < 90 && (xa.obtMarks/xa.MaxMarks)*100 >60" class="text-warning">Avarage</span><span ng-show="(xa.obtMarks/xa.MaxMarks)*100 < 60" class="text-danger">Not Satisfactory</span></span>*@
+                                    <!--Status:&nbsp;<span ng-class="{'text-success':xa.Status !='Expired','text-danger':xa.Status =='Expired','text-info':xa.Status =='Active'}">{{xa.Status}}</span>&nbsp;&nbsp;&nbsp;Score :&nbsp;<span class="badge badge-info">&nbsp;{{xa.obtMarks == ''?'NA':xa.obtMarks}}</span>&nbsp;&nbsp;&nbsp;Max Marks :&nbsp;<span class="badge badge-primary">&nbsp;{{xa.MaxMarks==''?'NA':xa.MaxMarks}}</span>&nbsp;&nbsp;&nbsp;Overall Status :&nbsp;<span ng-show="xa.obtMarks =='' || xa.MaxMarks =='' ">NA</span><span ng-show="xa.obtMarks !='' && xa.MaxMarks !='' "><span ng-show="(xa.obtMarks/xa.MaxMarks)*100 > 90" class="text-success">Excellent</span><span ng-show="(xa.obtMarks/xa.MaxMarks)*100 < 90 && (xa.obtMarks/xa.MaxMarks)*100 >60" class="text-warning">Avarage</span><span ng-show="(xa.obtMarks/xa.MaxMarks)*100 < 60" class="text-danger">Not Satisfactory</span></span>
+                                            </div>
+                                            <div class="col-md-6 text-right" style="padding-right:0;">
+                                                <span>Submitted On:&nbsp;<span class="badge bg-green">{{xa.Ass_SubmittedOn == ''?'NA':xa.Ass_SubmittedOn}}</span></span>
+                                                <span>Evaluated:&nbsp;<span class="badge text-center" ng-class="{'badge-success':xa.isEvaluated =='Yes','badge-danger':xa.isEvaluated =='No','badge-primary':xa.isEvaluated ==''}">{{xa.isEvaluated==''?'NA':xa.isEvaluated}}</span></span>
+                                                &nbsp;<span class="" style="cursor:pointer" ng-class="{'text-success':xa.NewStatus =='Submitted','text-danger':xa.NewStatus =='Rejected','text-info':xa.NewStatus ==''}" data-modal="modal" data-target="#viewReply" ng-click="viewReply(xa.Feedback, xa.isEvaluated)">View Reply</span>
+                                            </div>
+                                        </div>
+                                    </div>-->
+
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-md-12">
+                            <pagination class="pagination-sm pull-right" page="currentPage" max-size="noOfPages" total-items="totalItems" items-per-page="entryLimit" boundary-links="true" rotate="false"></pagination>
+                        </div>
+                    </div>
+
+                    <div ng-show="SearchList.length==0">
+                        <div class="alert alert-warning"> No Record Found</div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div id="viewReply1" class="modal fadeInUp" role="dialog" data-backdrop="static" data-keyboard="false" aria-labelledby="exampleModalLabel" aria-hidden="true" style="background: #000000c4;">
+            <div class="modal-dialog modal-xl">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h6 class="modal-title"><i class="fa fa-user-edit iconColor"></i>&nbsp;&nbsp;Content</h6>
+                        <div class="">
+                            <button type="button" class="close" data-dismiss="modal" ng-click="closeodal1()">&times;</button>
+                        </div>
+                    </div>
+                    <div class="modal-body" style="text-align:center">
+                        <iframe width="100%" height="600" id="contentFrame1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        <hr />
+                        <div class="feedback-row" style="display:none">
+                            <small class="mb-2">This Content Is helpful : </small>
+
+
+                            <div class="radio-group success">
+                                <input type="radio" id="helpful" name="feedback" value="1" ng-model="feedback">
+                                <label for="helpful"><span class="emoji">😊</span> Yes</label>
+                            </div>
+                            <div class="radio-group danger">
+                                <input type="radio" id="not-helpful" name="feedback" value="0" ng-model="feedback">
+                                <label for="not-helpful"><span class="emoji">😞</span> No</label>
+                            </div>
+
+                            @*<div class="radio-group">
+                                    <small>
+                                        <input type="radio" id="helpful" name="feedback" value="1" ng-model="feedback">
+                                        <label for="helpful"><span class="emoji">😊</span> Yes</label>
+                                    </small>
+                                </div>
+                                <div class="radio-group">
+                                    <small>
+                                        <input type="radio" id="not-helpful" name="feedback" value="0" ng-model="feedback">
+                                        <label for="not-helpful"><span class="emoji">😞</span> No</label>
+                                    </small>
+                                </div>*@
+                        </div>
+
+                        <style>
+                            .feedback-row {
+                                display: flex;
+                                align-items: center;
+                            }
+
+                                .feedback-row small {
+                                    margin-right: 10px;
+                                }
+
+                                .feedback-row .radio-group {
+                                    margin-right: 10px;
+                                    margin-bottom: 0px;
+                                }
+                        </style>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-danger btn-sm" data-dismiss="modal" ng-click="closeodal1()">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div id="viewReply" class="modal fadeInUp" role="dialog" data-backdrop="static" data-keyboard="false" aria-labelledby="exampleModalLabel" aria-hidden="true" style="background: #000000c4;">
+            <div class="modal-dialog modal-xl">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h6 class="modal-title"><i class="fa fa-user-edit iconColor"></i>&nbsp;&nbsp;Content</h6>
+                        <div class="">
+                            <button type="button" class="close" data-dismiss="modal" ng-click="openModel('close','','')">&times;</button>
+                        </div>
+                    </div>
+                    <div class="modal-body" style="text-align:center">
+                        <iframe width="100%" height="600" id="contentFrame" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-danger btn-sm" data-dismiss="modal" ng-click="openModel('close','','')">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-pane tabs-animation fade" id="tab-content-1" role="tabpanel">
+            <div class="main-card card card-border">
+                <div class="card-header">
+                    <i class="header-icon lnr-briefcase icon-gradient bg-love-kiss"> </i>
+                    Upload Your Notes
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-12 alert alert-success" style="background-color: #3fd8c152;">
+                            <ul>
+                                <li>Share your notes to save your peers' time, circulate knowledge, and contribute to collective academic success.</li>
+                                <li>Add tags to make them easier to search and access.</li>
+                                <li>Once approved by the authority, they will be displayed on the GLA Portal.</li>
+                                <li>If the subject and tags do not exist, please contact your faculty.</li>
+                                <li>Do not add any extraneous or illegal information to this content, as the university will take strict action otherwise.</li>
+                            </ul>
+
+
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-1 ">
+                            <label class="text-bold"> Subject :</label>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="input-group input-group-sm">
+                                <select class="form-control select2" ng-model="SubjectCode" id="SubjectCode" ng-change="LoadTag()">
+                                    <option value="" disabled>Select Subject</option>
+                                    <option ng-repeat="x in SubjectList1" value="{{x.subjectCode}}">{{x.subjectName}} [{{x.subjectCode}}]</option>
+                                </select>
+                            </div>
+
+                        </div>
+                        <div class="col-md-1">
+                            <label class="text-bold"> Type :</label>
+                        </div>
+                        <div class="col-md-2 input-sm">
+                            <div class="input-group input-group-sm">
+                                <select class="form-control input-sm " ng-model="ContentType" id="ContentType" ng-change="ChangeContentType()">
+                                    <option value="">Select Type</option>
+                                    <option value="PDF">PDF</option>
+                                    <option value="Image">Image</option>
+                                    <option value="Link">Link</option>
+                                </select>
+                            </div>
+
+                        </div>
+                        <div class="col-md-3 ">
+                            <div ng-show="ContentType=='PDF'" class="form-control input-sm">
+                                <input type="file" name="ContentPdf" id="ContentPdf" ng-model="ContentPdf" accept=".pdf" />
+                            </div>
+                            <div ng-show="ContentType=='Image'" class="form-control input-sm">
+                                <input type="file" name="ContentImg" id="ContentImg" ng-model="ContentImg" accept=".jpg, .jpeg" />
+                            </div>
+                            <div ng-show="ContentType=='Link'" class="">
+                                <input type="text" name="YouLink" class="form-control input-sm" id="YouLink" ng-model="YouLink" placeholder="Please Paste Your Live Video Link" />
+                                <small class="text-danger">Accept Only Live Video Url</small>
+                            </div>
+                        </div>
+                        <div class="col-md-1" ng-show="YouLink!='' || ContentImg!='' || ContentPdf!=''">
+                            <i class="fa fa-eye"></i>
+                        </div>
+                    </div>
+                    <div class="row" ng-show="Tag.length>0" style="margin-top:13px;">
+
+                        <div class="col-md-1">
+                            <label> Select Tag :</label>
+                        </div>
+                        <div class="col-md-11">
+                            <div class="" style="margin-bottom: unset !important;  padding: 0px!important;">
+                                <span class="badge badge-secondary" style="margin-left: 5px; padding: 8px; background: darkcyan!important" ng-repeat="x in Tag track by $index">
+                                    <span style="cursor: pointer" ng-click="selectTag($index)"><i ng-if="x.IsSelected==true" class="fa fa-check"></i> {{x.Tag}}</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-md-12 mt-5">
+                            <textarea style="width:100%;height:250px;" placeholder="Please Write One line Comments" id="remarkArea" required></textarea>
+                        </div>
+                        <div class="col-md-12">
+                            <br />
+                            <input type="checkbox" name="Discla" id="Disclaimer" value="1" /><b>{{Disclaimer1}}</b>
+                        </div>
+                        <div class="col-md-12">
+                            <button type="button" class="btn btn-primary pull-right" ng-click="UploadContent();"><i class="fa fa-upload"></i>&nbsp; Upload</button>
+                        </div>
+                    </div>
+
+                    <div ng-show="Tag!=null &&  SubjectCode!=''" style="margin-top:13px;">
+                        <div ng-show="Tag.length==0">
+                            <div class="alert alert-warning">
+                                Tag Not Found
+                            </div>
+                        </div>
+                    </div>
+                    <hr />
+                    <div class="row" ng-show="DataList.length>0">
+                        <div class="col-md-10">
+                        </div>
+                        <div class="col-md-2 ">
+                            <div class="input-group input-group-sm">
+                                <select class="form-control input-sm " style="margin-bottom:8px;" id="uploadstatus" ng-model="uploadstatus" ng-change="filterstatus()">
+                                    <option value="All">All</option>
+                                    <option value="Pending">Pending</option>
+                                    <option value="Approved">Approved</option>
+                                    <option value="Rejected">Rejected</option>
+                                    <option value="Published">Published</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12" ng-show="DataList.length>0">
+                        <table class="table table-bordered table-striped " id="tableID">
+                            <tr style="text-align: center">
+                                <th style="width: 25px; text-align: center">#</th>
+                                <th style="width:124px;text-align:center">Subject Code</th>
+                                <th style="">Subject Name</th>
+                                <th>Tag</th>
+                                <th style="width: 95px;">Attachment</th>
+
+                                <th style="width:35px">Status</th>
+                                <th style="width:25px">View</th>
+                                <th style="width:25px"><i class="fa fa-trash" style="color:red;"></i></th>
+                            </tr>
+                            <tr ng-repeat="x in DataList.slice(((currentPage1 - 1) * entryLimit1), ((currentPage1) * entryLimit1))" style="text-align:center">
+                                <td>{{((currentPage1 - 1) * entryLimit1)+$index+1}}</td>
+                                <td>{{x.SubjectCode}}</td>
+                                <td style="text-align:left">{{x.SubjectName}}</td>
+                                <td style="text-align:left">{{x.Tag}}</td>
+                                <td>{{x.AttachmentType}}</td>
+                                <td>
+                                    <span ng-class="{'text-warning':x.AppStatus=='Pending','text-success':x.AppStatus=='Approved','text-danger':x.AppStatus=='Rejected','text-success':x.AppStatus=='Published'}">{{x.AppStatus}}</span>
+                                </td>
+                                <td>
+                                    <span class="hover-container">
+                                        <i class="fa fa-eye" style="cursor:pointer" ng-click="openModel('open',x.AttachmentType,x.FileName)"></i>
+                                        <span class="hover-text">{{x.Reason}}</span>
+                                    </span>
+                                </td>
+                                <td><i class="fa fa-trash" ng-show="x.AppStatus!='Published'" style="color:red;cursor:pointer" ng-click="DeleteContent(x.id)"></i></td>
+                            </tr>
+                        </table>
+                        <div class="col-md-12">
+                            <pagination class="pagination-sm pull-right" page="currentPage1" max-size="noOfPages1" total-items="totalItems1" items-per-page="entryLimit1" boundary-links="true" rotate="false"></pagination>
+                        </div>
+                    </div>
+                    <div class="col-md-12" ng-show="DataList.length==0">
+                        <div class="alert alert-warning">Uploaded Data Not Found</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<script>
+
+</script>
+
+<script>
+    var modal = document.getElementById("myModal");
+
+    // Get the button that opens the modal
+    var btn = document.getElementById("openModalBtn");
+
+    // Get the <span> element that closes the modal
+    var span = document.getElementsByClassName("close")[0];
+
+    // When the user clicks the button, open the modal
+    btn.onclick = function () {
+        modal.style.display = "block";
+    }
+
+    // When the user clicks on <span> (x), close the modal
+    span.onclick = function () {
+        modal.style.display = "none";
+    }
+
+    // When the user clicks anywhere outside of the modal, close it
+    window.onclick = function (event) {
+        if (event.target == modal) {
+            modal.style.display = "none";
+        }
+    }
+</script>
+<script src="~/Scripts/sweetalert2.js"></script>
+<style>
+    .radio-group {
+        display: inline-block;
+        margin-right: 20px;
+    }
+
+        .radio-group input[type="radio"] {
+            display: none;
+        }
+
+        .radio-group label {
+            display: inline-block;
+            cursor: pointer;
+            padding: 5px 10px;
+            border: 2px solid transparent;
+            border-radius: 5px;
+            transition: border-color 0.3s;
+        }
+
+        .radio-group input[type="radio"]:checked + label {
+            border-color: #007bff; /* Add your preferred color */
+        }
+
+        .radio-group .emoji {
+            margin-right: 5px;
+        }
+</style>
+
+<script>
+    //var App = angular.module('myApp', []);
+
+
+
+
+
+
+    app.controller("Notes", function ($scope, $timeout, myService) {
+        var CourseTag = [];
+
+        $scope.Disclaimer1 = "   Disclaimer: I have prepared all the information to the best of my knowledge and have not copied it from anywhere else. All the contents are legal and are intended to help other students.";
+        function autocomplete(inp, arr) {
+            console.log("automatic");
+
+            /*the autocomplete function takes two arguments,
+            the text field element and an array of possible autocompleted values:*/
+            var currentFocus;
+
+            /*execute a function when someone focuses on the text field:*/
+            inp.addEventListener("focus", function (e) {
+                onTextInput(e.target.value);
+            });
+
+            /*execute a function when someone writes in the text field:*/
+            inp.addEventListener("input", function (e) {
+                var a, b, i, val = this.value;
+
+                // Call the additional function here
+                onTextInput(val);
+
+                /*close any already open lists of autocompleted values*/
+                closeAllLists();
+                if (!val) { return false; }
+                currentFocus = -1;
+                /*create a DIV element that will contain the items (values):*/
+                a = document.createElement("DIV");
+                a.setAttribute("id", this.id + "autocomplete-list");
+                a.setAttribute("class", "autocomplete-items col-md-12");
+                /*append the DIV element as a child of the autocomplete container:*/
+                this.parentNode.appendChild(a);
+                /*for each item in the array...*/
+                for (i = 0; i < arr.length; i++) {
+                    /*check if the item starts with the same letters as the text field value:*/
+                    if (arr[i].substr(0, val.length).toUpperCase() == val.toUpperCase()) {
+                        /*create a DIV element for each matching element:*/
+                        b = document.createElement("DIV");
+                        /*make the matching letters bold:*/
+                        b.innerHTML = "<span>" + arr[i].substr(0, val.length) + "</span>";
+                        b.innerHTML += arr[i].substr(val.length);
+                        /*insert an input field that will hold the current array item's value:*/
+                        b.innerHTML += "<input type='hidden' value='" + arr[i] + "'>";
+                        /*execute a function when someone clicks on the item value (DIV element):*/
+                        b.addEventListener("click", function (e) {
+                            /*insert the value for the autocomplete text field:*/
+                            inp.value = this.getElementsByTagName("input")[0].value;
+                            /*close the list of autocompleted values,
+                            (or any other open lists of autocompleted values:*/
+                            closeAllLists();
+                        });
+                        a.appendChild(b);
+                    }
+                }
+            });
+            /*execute a function when a key is pressed on the keyboard:*/
+            inp.addEventListener("keydown", function (e) {
+                var x = document.getElementById(this.id + "autocomplete-list");
+                if (x) x = x.getElementsByTagName("div");
+                if (e.keyCode == 40) {
+                    /*If the arrow DOWN key is pressed,
+                    increase the currentFocus variable:*/
+                    currentFocus++;
+                    /*and and make the current item more visible:*/
+                    addActive(x);
+                } else if (e.keyCode == 38) { //up
+                    /*If the arrow UP key is pressed,
+                    decrease the currentFocus variable:*/
+                    currentFocus--;
+                    /*and and make the current item more visible:*/
+                    addActive(x);
+                } else if (e.keyCode == 13) {
+                    /*If the ENTER key is pressed, prevent the form from being submitted,*/
+                    e.preventDefault();
+                    if (currentFocus > -1) {
+                        /*and simulate a click on the "active" item:*/
+                        if (x) x[currentFocus].click();
+                    }
+                }
+            });
+            function addActive(x) {
+                /*a function to classify an item as "active":*/
+                if (!x) return false;
+                /*start by removing the "active" class on all items:*/
+                removeActive(x);
+                if (currentFocus >= x.length) currentFocus = 0;
+                if (currentFocus < 0) currentFocus = (x.length - 1);
+                /*add class "autocomplete-active":*/
+                x[currentFocus].classList.add("autocomplete-active");
+            }
+            function removeActive(x) {
+                /*a function to remove the "active" class from all autocomplete items:*/
+                for (var i = 0; i < x.length; i++) {
+                    x[i].classList.remove("autocomplete-active");
+                }
+            }
+            function closeAllLists(elmnt) {
+                /*close all autocomplete lists in the document,
+                except the one passed as an argument:*/
+                var x = document.getElementsByClassName("autocomplete-items");
+                for (var i = 0; i < x.length; i++) {
+                    if (elmnt != x[i] && elmnt != inp) {
+                        x[i].parentNode.removeChild(x[i]);
+                    }
+                }
+            }
+            /*execute a function when someone clicks in the document:*/
+            document.addEventListener("click", function (e) {
+                closeAllLists(e.target);
+            });
+        }
+
+        // Define the additional function to call
+        function autocomplete(inp, arr) {
+            console.log("automatic");
+
+            /*the autocomplete function takes two arguments,
+            the text field element and an array of possible autocompleted values:*/
+            var currentFocus;
+
+            /*execute a function when someone writes in the text field:*/
+            inp.addEventListener("input", function (e) {
+                var a, b, i, val = this.value;
+
+                /*close any already open lists of autocompleted values*/
+                closeAllLists();
+                if (!val) { return false; }
+                currentFocus = -1;
+                /*create a DIV element that will contain the items (values):*/
+                a = document.createElement("DIV");
+                a.setAttribute("id", this.id + "autocomplete-list");
+                a.setAttribute("class", "autocomplete-items");
+                /*append the DIV element as a child of the autocomplete container:*/
+                this.parentNode.appendChild(a);
+                /*for each item in the array...*/
+                for (i = 0; i < arr.length; i++) {
+                    /*check if the item starts with the same letters as the text field value:*/
+                    if (arr[i].substr(0, val.length).toUpperCase() == val.toUpperCase()) {
+                        /*create a DIV element for each matching element:*/
+                        b = document.createElement("DIV");
+                        /*make the matching letters bold:*/
+                        b.innerHTML = "<strong>" + arr[i].substr(0, val.length) + "</strong>";
+                        b.innerHTML += arr[i].substr(val.length);
+                        /*insert an input field that will hold the current array item's value:*/
+                        b.innerHTML += "<input type='hidden' value='" + arr[i] + "'>";
+                        /*execute a function when someone clicks on the item value (DIV element):*/
+                        b.addEventListener("click", function (e) {
+                            /*insert the value for the autocomplete text field:*/
+                            inp.value = this.getElementsByTagName("input")[0].value;
+                            /*close the list of autocompleted values,
+                            (or any other open lists of autocompleted values:*/
+                            closeAllLists();
+                        });
+                        a.appendChild(b);
+                    }
+                }
+            });
+
+            /*execute a function when a key is pressed on the keyboard:*/
+            inp.addEventListener("keydown", function (e) {
+                var x = document.getElementById(this.id + "autocomplete-list");
+                if (x) x = x.getElementsByTagName("div");
+                if (e.keyCode == 40) {
+                    /*If the arrow DOWN key is pressed,
+                    increase the currentFocus variable:*/
+                    currentFocus++;
+                    /*and make the current item more visible:*/
+                    addActive(x);
+                } else if (e.keyCode == 38) { //up
+                    /*If the arrow UP key is pressed,
+                    decrease the currentFocus variable:*/
+                    currentFocus--;
+                    /*and make the current item more visible:*/
+                    addActive(x);
+                } else if (e.keyCode == 13) {
+                    /*If the ENTER key is pressed, prevent the form from being submitted,*/
+                    e.preventDefault();
+                    if (currentFocus > -1) {
+                        /*and simulate a click on the "active" item:*/
+                        if (x) { x[currentFocus].click(); onTextInput(inp.value); }
+                    } else {
+                        // Call the additional function here when Enter is pressed
+                        onTextInput(inp.value);
+                    }
+                }
+            });
+
+            function addActive(x) {
+                /*a function to classify an item as "active":*/
+                if (!x) return false;
+                /*start by removing the "active" class on all items:*/
+                removeActive(x);
+                if (currentFocus >= x.length) currentFocus = 0;
+                if (currentFocus < 0) currentFocus = (x.length - 1);
+                /*add class "autocomplete-active":*/
+                x[currentFocus].classList.add("autocomplete-active");
+            }
+            function removeActive(x) {
+                /*a function to remove the "active" class from all autocomplete items:*/
+                for (var i = 0; i < x.length; i++) {
+                    x[i].classList.remove("autocomplete-active");
+                }
+            }
+            function closeAllLists(elmnt) {
+                /*close all autocomplete lists in the document,
+                except the one passed as an argument:*/
+                var x = document.getElementsByClassName("autocomplete-items");
+                for (var i = 0; i < x.length; i++) {
+                    if (elmnt != x[i] && elmnt != inp) {
+                        x[i].parentNode.removeChild(x[i]);
+                    }
+                }
+            }
+            /*execute a function when someone clicks in the document:*/
+            document.addEventListener("click", function (e) {
+                console.log("document clicked");
+                closeAllLists(e.target);
+            });
+        }
+
+
+        function onTextInput() {
+            $scope.SearchRecords();
+            console.log("Click Enter");
+
+
+        }
+
+
+
+        $scope.isLoading = false;
+
+
+
+        $scope.showNewModal = function () {
+            $('#viewReply').show();
+        }
+        $scope.currentPage = 1;
+        $scope.totalItems = 0;
+        $scope.entryLimit = 10;
+        $scope.noOfPages = 10;
+        $scope.currentPage1 = 1;
+        $scope.totalItems1 = 0;
+        $scope.entryLimit1 = 5;
+        $scope.noOfPages1 = 10;
+        $scope.HideModalBackdrop = function () {
+            $('.modal-backdrop').hide();
+        }
+        $scope.resetModalsetting = function () {
+            $('.app-main .app-sidebar').css('z-index', '11');
+            $('.fixed-header .app-header').css({ 'z-index': '' });
+        }
+        $scope.setModalSetting = function () {
+            $('.fixed-header .app-header').css('z-index', '8')
+            $('.app-main .app-sidebar').css('z-index', '9');
+        }
+        $scope.isModalOpen = false;
+        $scope.openModal = function () {
+            $scope.isModalOpen = true;
+        };
+        $scope.closeModal = function () {
+            $scope.isModalOpen = false;
+        };
+        window.onclick = function (event) {
+            var modal = document.getElementsByClassName('modal')[0];
+            if (event.target == modal) {
+                $scope.$apply(function () {
+                    $scope.isModalOpen = false;
+                });
+            }
+        };
+        $("#ContentPdf").val("");
+        $("#ContentImg").val("");
+        $("#YouLink").val("");
+        $scope.ContentPdf = "";
+        $scope.ContentImg = "";
+        $scope.YouLink = "";
+        $scope.uploadstatus = "All";
+        console.log($("#YouLink").val());
+        /* $scope.Tag = [];*/
+        $scope.GetSubjectDetails = function () {
+            var feeType = {};
+            var Path = "/MyAccount/LoadSubject";
+            var getData3 = myService.UserLogin(feeType, Path);
+            getData3.then(function success(d) {
+                if (d.data.Status == "Success") {
+                    $scope.SubjectList1 = d.data.SubjectList;
+                }
+                else {
+                    console.log("Error in FeeSubmit -> LoadSubject");
+                }
+            }, function error(d) {
+                console.log("Error in FeeSubmit -> LoadSubject");
+            });
+        }
+        $scope.GetSubjectTags = function () {
+            $scope.resetModalsetting();
+            $scope.isLoading = true;
+            var feeType = {};
+            var Path = "/MyAccount/GetSubjectTag";
+            var getData3 = myService.UserLogin(feeType, Path);
+            getData3.then(function success(d) {
+                if (d.data.Status == "Success") {
+                    CourseTag = d.data.Tags;
+                    console.log(CourseTag);
+                    autocomplete(document.getElementById("SearchFiltertag"), CourseTag);
+
+                    $scope.isLoading = false;
+                }
+                else {
+                    console.log("Error in FeeSubmit -> LoadSubject");
+                }
+            }, function error(d) {
+                console.log("Error in FeeSubmit -> LoadSubject");
+            });
+        }
+
+
+        $scope.GetSubjectTags();
+
+        $scope.resetModalsetting = function () {
+            $('.app-main .app-sidebar').css('z-index', '11');
+            $('.fixed-header .app-header').css({ 'z-index': '' });
+        }
+        $scope.setModalSetting = function () {
+            $('.fixed-header .app-header').css('z-index', '8')
+            $('.app-main .app-sidebar').css('z-index', '9');
+        }
+        $scope.IShelpFull = false;
+        $scope.ChangeFeed = function () {
+            console.log("change");
+
+
+
+            var helpfulRadio = document.getElementById('helpful');
+            var notHelpfulRadio = document.getElementById('not-helpful');
+            if (helpfulRadio.checked) {
+                $scope.SearchList[$scope.CurIndex].Helpful = "1";
+                $scope.SearchList[$scope.CurIndex].NotHelpful = "0";
+            }
+            if (notHelpfulRadio.checked) {
+                $scope.SearchList[$scope.CurIndex].Helpful = "0";
+                $scope.SearchList[$scope.CurIndex].NotHelpful = "1";
+            }
+            var yesNO = helpfulRadio.checked ? "Yes" : "No";
+            var feeType = { 'ContentId': $scope.contentid, HelpFulOrNot: yesNO };
+            var Path = "/MyAccount/SetHelpFul";
+            var getData3 = myService.UserLogin(feeType, Path);
+            getData3.then(function success(d) {
+                if (d.data.Status == "Success") {
+
+                }
+                else {
+                    console.log("Error in FeeSubmit -> LoadSubject");
+                }
+            }, function error(d) {
+                console.log("Error in FeeSubmit -> LoadSubject");
+            });
+
+        }
+
+        $scope.closeodal1 = function () {
+            var helpfulRadio = document.getElementById('helpful');
+            var notHelpfulRadio = document.getElementById('not-helpful');
+            Swal.fire({
+                title: 'This Content Is Helpful:',
+                html: `
+                        <div class="radio-group success">
+                            <input type="radio" id="helpful1" name="feedback1" value="1">
+                            <label for="helpful1"><span class="emoji">😊</span> Yes</label>
+                        </div>
+                        <div class="radio-group danger">
+                            <input type="radio" id="not-helpful1" name="feedback1" value="0">
+                            <label for="not-helpful1"><span class="emoji">😞</span> No</label>
+                        </div>
+                `,
+
+                showConfirmButton: false,
+                showCancelButton: false,
+                onOpen: () => {
+                    // Add event listeners to radio buttons to close the alert on selection
+                    document.getElementById('helpful1').addEventListener('click', function () {
+                        if (this.checked) {
+                            console.log("HelpFul");
+
+                            notHelpfulRadio.checked = false;
+                            helpfulRadio.checked = true;
+                            $scope.ChangeFeed();
+                            Swal.close();
+                            $scope.resetModalsetting();
+                            $('#contentFrame').attr('src', '');
+                            $("#viewReply1").hide();
+                        }
+                    });
+
+                    document.getElementById('not-helpful1').addEventListener('click', function () {
+                        if (this.checked) {
+                            console.log("Not HelpFul");
+
+                            notHelpfulRadio.checked = true;
+                            helpfulRadio.checked = false;
+                            $scope.ChangeFeed();
+                            Swal.close();
+                            $scope.resetModalsetting();
+                            $('#contentFrame').attr('src', '');
+                            $("#viewReply1").hide();
+                        }
+                    });
+                }
+            });
+        }
+
+        $scope.openModel1 = function (opr, type, link, contentRead, ContentNotRead, ind, contid) {
+
+            console.log(contentRead, ContentNotRead, ind);
+            console.log(link);
+            console.log($scope.SearchList);
+            $scope.CurIndex = ind;
+            $scope.contentid = contid;
+            var helpfulRadio = document.getElementById('helpful');
+            var notHelpfulRadio = document.getElementById('not-helpful');
+            helpfulRadio.checked = false;
+            notHelpfulRadio.checked = false;
+            if (opr == 'open') {
+
+                if (contentRead == "1") {
+                    console.log("YES");
+                    helpfulRadio.checked = true;
+                    notHelpfulRadio.checked = false;
+                    console.log(helpfulRadio.checked, notHelpfulRadio.checked);
+
+                }
+                if (ContentNotRead == "1") {
+                    console.log("No");
+                    notHelpfulRadio.checked = true;
+                    helpfulRadio.checked = false;
+
+                }
+
+
+
+                $scope.uriforframe = link;
+                var iframe = document.getElementById('contentFrame1');
+                var src;
+                console.log(type);
+                if (type == "Link") {
+                    console.log('under link');
+                    src = "https://www.youtube.com/embed/";
+                    link = src + link.split('=')[1];
+                }
+                src = link;
+                iframe.src = src;
+                $scope.setModalSetting();
+                $('#viewReply1').show();
+                //$("#ContentModel").show();
+            }
+            if (opr == 'close') {
+
+            }
+        }
+        $scope.openModel = function (opr, type, link, contentRead) {
+
+            if (contentRead == "Yes") {
+                $scope.IShelpFull = true;
+            }
+            else {
+                $scope.IShelpFull = false;
+            }
+
+            if (opr == 'open') {
+                $scope.setModalSetting();
+                $scope.uriforframe = link;
+                var iframe = document.getElementById('contentFrame');
+                var src;
+                console.log(type);
+                if (type == "Link") {
+                    console.log('under link');
+                    src = "https://www.youtube.com/embed/";
+                    link = src + link.split('=')[1];
+                }
+                src = link;
+                iframe.src = src;
+                $('#viewReply').show();
+                //$("#ContentModel").show();
+            }
+            if (opr == 'close') {
+                $scope.resetModalsetting();
+                $('#contentFrame').attr('src', '');
+                $("#viewReply").hide();
+            }
+        }
+        $scope.LoadTag = function () {
+            var feeType = { SubjectCode: $("#SubjectCode").val() };
+            var Path = "/MyAccount/LoadTags";
+            var getData3 = myService.UserLogin(feeType, Path);
+            getData3.then(function success(d) {
+                if (d.data.Status == "Success") {
+                    $scope.Tag = d.data.SubjectList;
+                    console.log($scope.Tag);
+                }
+                else {
+                    console.log("Error in  -> LoadSubject");
+                }
+            }, function error(d) {
+                console.log("Error in  -> LoadSubject");
+            });
+        }
+        $scope.selectTag = function (ind) {
+            if ($scope.Tag[ind].IsSelected == true) {
+                $scope.Tag[ind].IsSelected = false;
+            }
+            else {
+                $scope.Tag[ind].IsSelected = true;
+            }
+
+        }
+        $scope.ChangeContentType = function () {
+            $("#ContentPdf").val("");
+            $("#ContentImg").val("");
+            $("#YouLink").val("");
+        }
+        $scope.UploadContent = function () {
+            if ($("#SubjectCode").val() == "") {
+                alert('Please Select Subject');
+                return;
+            }
+            var m = document.getElementById("Disclaimer");
+            var files;
+            if ($("#ContentType").val() == '' || $("#ContentType").val() == undefined || $("#ContentType").val() == null) {
+                alert('Please Select Content Type');
+                return;
+            }
+
+            if ($("#ContentType").val() == 'PDF') {
+                file = $("#ContentPdf").get(0).files;
+                files = 'ContentPdf';
+                if (file.length == 0) {
+                    alert('Please Select Valid Pdf File');
+                    return;
+                }
+            };
+            if ($("#ContentType").val() == 'Image') {
+                file = $("#ContentImg").get(0).files;
+                files = 'ContentImg';
+                if (file.length == 0) {
+                    alert('Please Select Image File');
+                    return;
+                }
+            }
+
+            if ($("#ContentType").val() == "Link") {
+                var l = $("#ContentType").val();
+                if ($("#YouLink").val() == "" || !$("#YouLink").val().includes("http") || !$("#YouLink").val().includes("://")) {
+                    alert('Please Enter Valid URL');
+                    return;
+                }
+            }
+            var k = $scope.Tag.filter(item => item.IsSelected);
+
+            if (k.length == 0) {
+                alert('Please Select AtLeast One Tage');
+                return;
+            }
+            if ($('#remarkArea').val() == "" || $('#remarkArea').val() == undefined || $('#remarkArea').val() == null) {
+                alert("Please write one line comment at least about the content");
+                return;
+            }
+            if (!m.checked) {
+                alert("Please read Disclaimer and check the box");
+                return;
+            }
+
+            const tags = k.map(item => item.Tag);
+            const ids = k.map(item => item.id);
+            console.log(tags);
+            console.log(ids);
+            $scope.Tag.forEach(item => item.IsSelected = false);
+            if ($("#ContentType").val() != "Link") {
+                if (confirm("Are You Sure To Upload This " + $("#ContentType").val())) {
+                    FileUploadToServer(files, ids, tags);
+                    //var fileUpload = $("#ContentPdf").get(0);
+                    //var files2 = fileUpload.files;
+                    //var test = new FormData();
+                    //for (var i = 0; i < files2.length; i++) {
+                    //    test.append(files2[i].name, files[i]);
+                    //}
+
+                    //$.ajax({
+                    //    url: '/ImageUpload.ashx?type=UploadExtraContent',
+                    //    type: 'POST',
+                    //    data: test,
+                    //    cache: false,
+                    //    contentType: false,
+                    //    processData: false,
+                    //    success: function (file) {
+
+                    //        alert($("#ContentType").val()+" Upload Successfully");
+                    //        return;
+                    //    }
+                    //});
+                }
+            }
+            else {
+                if (confirm("s Are You Sure To Upload This " + $("#ContentType").val())) {
+
+                    var r = $("#ContentType").val() + '_' + $("#SubjectCode").val() + '_' + tags.join(",") + '_' + ids.join(",");
+
+
+                    var feeType = { info: r, link: $("#YouLink").val(), remark: $('#remarkArea').val() };
+                    var Path = "/MyAccount/SaveLink";
+                    var getData3 = myService.UserLogin(feeType, Path);
+                    getData3.then(function success(d) {
+                        if (d.data.Status == "Success") {
+                            $("#ContentType").val("");
+                            $("#SubjectCode").val("");
+
+                            $scope.Tag = [];
+                            $scope.LoadContent();
+                            alert('Link Upload Successfully');
+                            $scope.ChangeContentType();
+                            return;
+                        }
+                        else {
+                            alert('Some Error Occured During This Operation');
+
+                        }
+                    }, function error(d) {
+                        console.log("Error in  -> upload");
+                    });
+                }
+            }
+            document.getElementById("Disclaimer").checked = false;
+
+        }
+        function FileUploadToServer(filename, tagid, tagname) {
+            var fileUpload = $("#" + filename).get(0);
+            var files = fileUpload.files;
+            var test = new FormData();
+            for (var i = 0; i < files.length; i++) {
+                test.append(files[i].name, files[i]);
+            }
+            test.append("ids", tagid);
+            test.append("TagName", tagname);
+            test.append("Code", $("#SubjectCode").val());
+            test.append("Remarks", $("#remarkArea").val());
+            $.ajax({
+                url: '/ImageUpload.ashx?type=UploadExtraContent',
+                type: 'POST',
+                data: test,
+                cache: false,
+                contentType: false,
+                processData: false,
+                success: function (file) {
+                    $scope.ChangeContentType();
+                    $("#ContentType").val("");
+                    $("#SubjectCode").val("");
+                    $scope.LoadContent();
+                    $scope.Tag = [];
+                    alert('File Upload Successfully');
+
+                    //$("#fileProgress").hide();
+                    //$("#lblMessage").html("<b>" + file.name + "</b> has been uploaded.");
+
+                }
+            });
+        }
+        $scope.DataList = [];
+        $scope.LoadContent = function () {
+            console.log("LOad Content Function");
+
+            $scope.resetModalsetting();
+            $scope.isLoading = true;
+            var feeType = {};
+            var Path = "/MyAccount/GetContentDetails";
+            var getData3 = myService.UserLogin(feeType, Path);
+            getData3.then(function success(d) {
+                $scope.DataList = d.data.list;
+                $scope.orignalList = d.data.list;
+                $scope.totalItems1 = $scope.DataList.length;
+
+                $scope.isLoading = false;
+            }, function error(d) {
+                console.log("Error in  -> LoadSubject");
+            });
+        }
+        $scope.LoadContent();
+        $scope.filterstatus = function () {
+            var v = $("#uploadstatus").val();
+            //console.log(v);
+            //console.log($scope.orignalList);
+            // $scope.DataList = $scope.orignalList.find(x => x.AppStatus === v);
+            if ($("#uploadstatus").val() == "All") {
+                $scope.DataList = angular.copy($scope.orignalList);
+            }
+            else {
+                $scope.DataList = $scope.orignalList.filter(item => item.AppStatus === $("#uploadstatus").val());
+            }
+            $scope.totalItems1 = $scope.DataList.length;
+        }
+        $scope.DeleteContent = function (id) {
+            if (confirm("Are You Sure To Delete This Content")) {
+                var feeType = { id: id };
+                var Path = "/MyAccount/DeleteContent";
+                var getData3 = myService.UserLogin(feeType, Path);
+                getData3.then(function success(d) {
+                    if (d.data.Status == "Success") {
+                        $scope.LoadContent();
+                        alert("Record Delete SuccessFully");
+                        return;
+                    }
+                    else {
+                        alert("Some Error Occured");
+                        return;
+                    }
+                }, function error(d) {
+                    console.log("Error in  -> LoadSubject");
+                });
+            }
+        }
+
+        $scope.SearchList = [];
+
+        $scope.SearchByTag = function (val) {
+            console.log(val);
+            $("#SearchFiltertag").val(val);
+            $scope.SearchRecords();
+            console.log("jsdgf");
+        }
+
+
+        $scope.SearchRecords = function () {
+
+
+            //if (($("#SearchFiltersub").val() == "" || $("#SearchFiltersub").val() == undefined || $("#SearchFiltersub").val() == null) && ($("#SearchFiltertag").val() == "" || $("#SearchFiltertag").val() == undefined || $("#SearchFiltertag").val() == null)) {
+            //    alert('Please Fill Atleast One Field');
+            //    return;
+            //}
+            $scope.resetModalsetting();
+            $scope.isLoading = true;
+            var feeType = { SubName: $("#SearchFiltersub").val(), TagName: $("#SearchFiltertag").val() };
+
+            var Path = "/MyAccount/SearchNotes";
+            var getData3 = myService.UserLogin(feeType, Path);
+            getData3.then(function success(d) {
+                if (d.data.Status == "Success") {
+                    $scope.SearchList = d.data.lst;
+                    $scope.totalItems = $scope.SearchList.length;
+
+                    $scope.isLoading = false;
+                    return;
+                }
+                else {
+                    alert("Some Error Occured");
+                    return;
+                }
+
+
+                console.log($scope.DataList);
+
+            }, function error(d) {
+                console.log("Error in  -> LoadSubject");
+            });
+        };
+        $scope.SearchRecords();
+
+        $scope.PrintTR = function (ref) {
+            console.log(ref);
+            window.open(ref);
+        }
+    });
+</script>
+
+

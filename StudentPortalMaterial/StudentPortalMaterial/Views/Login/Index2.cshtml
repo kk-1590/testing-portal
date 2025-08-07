@@ -1,0 +1,1086 @@
+﻿@using StudentPortalMaterial.Models;
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1">
+    <title>Login - Student Corner</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no" />
+    <meta name="description" content="GLA University, Mathura">
+    <link rel="shortcut icon" type="image/x-icon" href="~/Content/Image/logo.ico" />
+
+    <link href="~/assets/css/font-awesome.min.css" rel="stylesheet" />
+    <link href="~/assets/Boostrap/css/bootstrap.min.css" rel="stylesheet" />
+    <script src="~/Scripts/jqueryLive.min.js"></script>
+    <script src="~/assets/Boostrap/js/bootstrap.min.js"></script>
+    <script src="~/assets/scripts/jquery2.js"></script>
+    <script src="~/Scripts/angular.min.js"></script>
+    <script src="~/Scripts/ng-pattern-restrict.min.js"></script>
+    <link href="~/assets/bootstrap-datepicker/bootstrap-datepicker.min.css" rel="stylesheet" />
+    <link href="~/assets/bootstrap-daterangepicker/daterangepicker.css" rel="stylesheet" />
+    <script src="~/assets/scripts/DemoSec.js"></script>
+    <script>
+        if (typeof document.onselectstart != "undefined") {
+        document.onselectstart = new Function("return false");
+    }
+    else {
+        document.onmousedown = new Function("return false");
+        document.onmouseup = new Function("return true");
+    }
+    </script>
+    <style type="text/css">
+        body, html {
+            -webkit-background-size: cover;
+            -moz-background-size: cover;
+            -o-background-size: cover;
+            background-size: cover;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-image: url(../../Content/Image/Front2.jpg);
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-position: center;
+            overflow: hidden;
+            margin: 0px;
+            padding: 0px;
+            background-position-y:-50px;
+        }
+
+        img {
+            border: 0px;
+        }
+
+        a {
+            text-decoration: none;
+            color: White;
+        }
+
+        .blue_bg {
+            /*opacity: 0.9;*/
+            border-top: solid 994px #2d9637;
+            margin-left: 37%;
+            float: right;
+            width: 100%;
+            border-left: solid 789px transparent;
+            top: 0px;
+            position: fixed;
+        }
+
+        .yellow_bg {
+            border-bottom: solid 564px #a1a1a1;
+            margin-left: 57%;
+            margin-left: 100%;
+            float: right;   
+            width: 100%;
+            border-left: solid 597px transparent;
+            bottom: 0px;
+            position: fixed;
+        }
+
+        .de_logo {
+            /*width: 40%;*/
+            right: 0;
+            margin-right: 14px;
+            position: fixed;
+            bottom: 10px;
+        }
+
+        .econnect_logo {
+            width: 314px;
+            float: left;
+        }
+
+        .icon {
+            width: 250px;
+            float: right;
+            padding-right: 128px;
+        }
+
+        .logo_bg {
+            background: rgba(0, 0, 0, 0.6);
+            background-repeat: no-repeat;
+            height: 300px;
+            margin-left: 27px;
+            margin-top: 45px;
+            padding: 8px;
+            width: 48%;
+            border-radius: 10px;
+            line-height: 28px;
+        }
+
+        .box {
+            -webkit-box-shadow: inset 3px 3px 3px 0px #dddddd;
+            -moz-box-shadow: inset 3px 3px 3px 0px #dddddd;
+            box-shadow: inset 3px 3px 3px 0px #dddddd;
+            border: 1px solid #a1a1a1;
+            border-radius: 3px;
+            background-image: url(imgs/username_img.png);
+            background-position: 13px 0px;
+            background-color: #eeecec;
+            background-repeat: no-repeat;
+            padding-left: 38px;
+            padding-bottom: 9px;
+            padding-top: 6px;
+            border-radius: 5px;
+            width: 203px;
+        }
+
+            .box:focus:hover {
+                box-shadow: 2px 1px 5px #ffc17c;
+                border-radius: 5px;
+            }
+
+        .box1 {
+            -webkit-box-shadow: inset 3px 3px 3px 0px #dddddd;
+            -moz-box-shadow: inset 3px 3px 3px 0px #dddddd;
+            box-shadow: inset 3px 3px 3px 0px #dddddd;
+            border: 1px solid #a1a1a1;
+            border-radius: 3px;
+            background-image: url(imgs/password.png);
+            background-position: 13px 0px;
+            background-color: #eeecec;
+            background-repeat: no-repeat;
+            padding-left: 38px;
+            padding-bottom: 9px;
+            padding-top: 6px;
+            border-radius: 5px;
+            width: 203px;
+        }
+
+            .box1:focus:hover {
+                box-shadow: 2px 1px 5px #ffc17c;
+                border-radius: 5px;
+            }
+
+        .login_table {
+            color: White;
+            font-family: "Trebuchet MS";
+            font-size: 15px;
+        }
+
+        .blue_bottom {
+            border-bottom: solid 40px #2d9637;
+            float: left;
+            width: 75%;
+            border-right: solid 40px transparent;
+            bottom: 0px;
+            position: fixed;
+        }
+
+        .news_text {
+            width: 540px;
+            color: White;
+            float: left;
+            margin-top: 20px;
+            margin-left: 10px;
+            background-image: url(imgs/line_org_color.png);
+            background-repeat: no-repeat;
+            background-position: bottom;
+            padding-bottom: 5px;
+            height: 40px;
+        }
+
+        .bottom_content {
+            bottom: 0px;
+            position: relative;
+            width: 999px;
+        }
+
+        #container {
+            width: 100%;
+            top: 0;
+            left: 0;
+        }
+
+        .hightlight {
+            float: right;
+            padding-left: 3px;
+        }
+        /* Quotes*/ #promo-container {
+            font-size: 18px;
+            line-height: 25px;
+            height: 30px;
+            width: 200px;
+            padding-left: 40px;
+        }
+
+        div.rotator {
+            display: block !important;
+        }
+
+        a:link {
+            font-size: 13px;
+            text-transform: none;
+        }
+
+        a:hover {
+            color: #47d4e1;
+            text-decoration: none;
+        }
+
+        .icon_space {
+            height: 10px;
+            margin-right: 5px;
+            float: left;
+        }
+
+        .boxLogin {
+            padding: 1.5rem;
+            box-sizing: border-box;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 0.625rem;
+            height: 300px;
+            /*margin-left: 27px;*/
+            margin:auto;
+            margin-top: 45px;
+            width: 68%;
+        }
+
+            .boxLogin h2 {
+                margin: 0 0 1.875rem;
+                padding: 0;
+                color: #fff;
+                text-align: center;
+            }
+
+            .boxLogin .inputBox {
+                position: relative;
+            }
+
+                .boxLogin .inputBox input {
+                    width: 100%;
+                    padding: 0.625rem 0;
+                    font-size: 1rem;
+                    color: #fff;
+                    letter-spacing: 0.062rem;
+                    margin-bottom: 1.1rem;
+                    border: none;
+                    border-bottom: 0.065rem solid #fff;
+                    outline: none;
+                    background: transparent;
+                }
+
+                .boxLogin .inputBox label {
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    padding: 0.625rem 0;
+                    font-size: 1rem;
+                    color: #fff;
+                    pointer-events: none;
+                    transition: 0.5s;
+                }
+
+                .boxLogin .inputBox input:focus ~ label,
+                .boxLogin .inputBox input:valid ~ label,
+                .boxLogin .inputBox input:not([value=""]) ~ label {
+                    top: -1.125rem;
+                    left: 0;
+                    color: #03a9f4;
+                    font-size: 0.75rem;
+                }
+
+                
+            .boxLogin input[type="submit"] {
+                border: none;
+                outline: none;
+                color: #fff;
+                background-color: #03a9f4;
+                padding: 0.625rem 1.25rem;
+                cursor: pointer;
+                border-radius: 0.312rem;
+                font-size: 1rem;
+            }
+
+                .boxLogin input[type="submit"]:hover {
+                    background-color: #1cb1f5;
+                }
+    </style>
+
+
+    <script src="~/assets/scripts/responsiveslides.min.js" type="text/javascript"></script>
+    
+    <style type="text/css">
+        /* Banner Rotator*/ .rslides {
+            position: relative;
+            list-style: none;
+            overflow: hidden;
+            width: 300px;
+            height: 300px;
+            padding: 0;
+            margin-right:15px;
+        }
+
+            .rslides li {
+                -webkit-backface-visibility: hidden;
+                position: absolute;
+                display: none;
+                width: 100%;
+                left: 0;
+                top: 0;
+            }
+
+                .rslides li:first-child {
+                    position: relative;
+                    display: block;
+                    float: left;
+                }
+
+            .rslides img {
+                display: block;
+                height: auto;
+                float: left;
+                border: 0;
+            }
+        /* Banner Rotator*/ .style2 {
+            height: 39px;
+        }
+        .headText{
+          
+        }
+        .msColor{
+            color:#268592;
+        }
+        .subText{
+            color:#053e0b;
+        }
+        @@media screen and (max-width: 768px) {
+            .msColor{
+            color:white;
+            }
+            .subText{
+                display:none;
+            }
+            .boxLogin {
+                width: 80%;
+            }
+            .de_logo{
+                display:none;
+            }
+            .MyHide{
+                display:none;
+            }
+            .divMargineHide{
+                padding-right:-15px !important;
+                padding-left:-15px !important;
+            }
+            .MyShow{
+            display:block !important;
+          }
+        }
+       .MyShow{
+            display:none;
+          }
+        .rotateme {
+             font-style:italic;            
+            -webkit-transform: rotate(325deg);
+            -moz-transform: rotate(325deg);
+            -o-transform: rotate(325deg);
+            writing-mode: rl-tb;
+            display: inline-block;
+            margin-right:10px;
+        }
+
+        .middlelayer {
+            position: fixed;
+            bottom: 0;
+            right: 0;
+            float: right;
+            /* border: 1px dotted green; */
+            height: 90px;
+            /* background-color: white; */
+            /* margin-left: 37%; */
+            width: 100%;
+            margin-left: 37%;
+            background: url(../Scripts/Js/bg5.jpg) repeat;
+            background-color: white !important;
+            background-attachment: fixed;
+            background-position: center;
+            opacity: .9;
+            background-position-y: -29px;
+        }
+        
+    </style>
+
+    <script type="text/javascript">
+        // You can also use "$(window).load(function() {"
+        $(function () {
+            $("#Login1_UserName").focus();
+            // Slideshow 1
+            $("#slider1").responsiveSlides({
+                maxwidth: 800,
+                speed: 100
+            });
+            // Slideshow 4
+            //     setInterval(
+            //        function(){
+            //        alert("hello");
+            //        $("#TickerVertical").removeClass();
+            //        $("#TickerVertical").addClass("white");
+            //        alert("hello2");
+            //        },3000);
+        });
+
+        $('iframe').load(function () {
+            $("iframe").contents().find(".edit").css('color', '#00000');
+        });
+    </script>
+    <link href="~/Scripts/Js/colorbox.css" rel="stylesheet" />
+    <script src="~/Scripts/Js/jquery.colorbox.js"></script>
+    <script>
+        $(document).ready(function () {
+            $(".group4").colorbox({ rel: 'group4', open: true, slideshow: true, slideshowAuto: true });
+        });
+    </script>
+
+
+    @*<link href="~/assets/Slider/3D Slider/demo/demo.css" rel="stylesheet" />
+    <link href="~/assets/Slider/3D Slider/dist/jquery.flipster.min.css" rel="stylesheet" />
+    <script src="~/assets/Slider/3D Slider/dist/jquery.flipster.min.js"></script>*@
+    
+    
+    @*<script src="~/assets/Slider/TextSlider/jquery.bxslider.min.js"></script>
+    <script src="~/assets/Slider/TextSlider/jquery.easing.1.3.js"></script>
+    <script src="~/assets/Slider/TextSlider/jquery.fitvids.js"></script>
+    <link href="~/assets/Slider/TextSlider/jquery.bxslider.min.css" rel="stylesheet" />*@
+    <style>
+        #wrapper {
+  margin: auto;
+}
+.bx-viewport {
+  height: 50px !important;
+  padding: 0 30px;
+  box-sizing: border-box;
+  text-align: center;
+}
+    </style>
+    <script>
+        $(function () {
+  $('#nav').bxSlider({
+    pager: false,
+    minSlides: 2,
+    maxSlides: 2,
+    slideWidth: 280,
+    slideMargin: 25
+  });
+});
+    </script>
+</head>
+<body @*onload="if (history.length > 0) history.go(+1); createCaptcha();"*@ ng-app="myApp" ng-controller="myController" ng-cloak>
+    
+        <div id="container" align="center">
+            <div class="blue_bg">
+            </div>
+            <div class="middlelayer"> 
+                @{ 
+                    var str = "";
+                    foreach (var person in ViewBag.Slider)
+                    {
+                        str += person.Title + " | ";
+                    }
+                    str = str.Substring(0, str.Length - 2);
+                }
+                <marquee @*onmouseover="this.stop();" onmouseout="this.start();"*@ scrolldelay="100" style="color:crimson;font-weight:bold;background-color:white;height:23px">@str</marquee>                          
+            </div>
+            <div class="yellow_bg">
+                <div class="de_logo">
+                    <br />
+                    <br />
+                    <br />
+
+                    <img src="~/Content/Image/gla-footer-logo.png" alt="GLAU" style="height:75px;width:160px" />
+                </div>
+            </div>
+            
+            
+            <div class="row">
+                <div class="col-xl-6 col-md-6 col-sm-12 pull-left" style="margin-top:15px">
+                    <div class="headText">
+                        <img src="~/Content/Image/logo.png" />
+                         &nbsp;<a class="MyShow" href="https://play.google.com/store/apps/details?id=glau.com&hl=en" target="_blank"><i class="fa-2x fa fa-android"></i></a>
+                        <br />
+                    </div>
+                    <span class="subText">A Learning Management System</span>
+                </div>
+                <div class="col-xl-6 col-md-6 col-sm-12 MyHide" style="margin-top:10px">
+                    <div>
+                        <span style="color:white;font-size:x-large">Mobile app</span>
+                        <span style="color:white;font-size:medium">available on <a href="https://play.google.com/store/apps/details?id=glau.com&hl=en" target="_blank"><i class="fa-2x fa fa-android"></i></a></span>
+                    </div>
+                    @*<div id="wrapper" style="background-color:#2d9637" >
+                        <ul id="nav" style="background-color:#2d9637">
+                           @foreach (var itm in ViewBag.Header)
+                           {
+                               <li style="color:white;">@itm.Text</li>
+                           }
+                        </ul>
+                    </div>*@
+                    
+
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xl-6 col-md-6 col-sm-12 pull-left divMargineHide" style="margin-top:-20px">
+                    <form id="form1">
+
+                        <div class="boxLogin">
+                            <h2><i class="fa fa-lock"></i>&nbsp;<div class="rotateme">e</div>-Login</h2>
+
+                            <div class="form-control-sm" style="width:100%;display:none" >
+                                <select id="uType" onchange="uTypeChange()">
+                                    <option selected>Regular Student</option>
+                                    @*<option>New Admission</option>*@
+                                </select>
+                            </div>
+                            <div class="inputBox">
+                                <input type="text" name="password" required value="" id="exampleEmail" ng-model="uid" ng-keydown="$event.keyCode === 13 && login()"
+                                       onkeyup="this.setAttribute('value', this.value);">
+                                <label><i class="fa fa-user"></i>&nbsp;User ID</label>
+                            </div>
+                            <div class="inputBox">
+                                <input type="password" name="password" required value="" ng-model="pass" ng-keydown="$event.keyCode === 13 && login()" id="examplePassword"
+                                       onkeyup="this.setAttribute('value', this.value);">
+                                <label><i class="fa fa-key"></i>&nbsp;Password</label>
+                            </div>
+                            <input type="submit" name="sign-in" id="login" ng-click="login()" ng-disabled="!(pass && uid)" value="Login">
+                            <div class="float-left"><a href="javascript:void(0);" data-toggle="modal" data-target="#exampleModal" class="btn-link text-bold text-white">Recover Password</a></div>
+                        </div>
+
+                        </form>
+                   </div>
+                <div class="col-xl-6 col-md-6 col-sm-12 MyHide">
+                    @*<input type="button" value="Detail" id="buttonId" />
+                    <article id="demo-carousel" class="demo">
+                        <h2>Flipster Carousel</h2>
+                        <div id="carousel2">
+                            <ul class="flip-items">
+                                @{ 
+                                    List<DropdownTextValue> list = (List<DropdownTextValue>)Session["FrontSlider"];
+                                    foreach (var person in list)
+                                    {
+                                        <li data-flip-title="Razzmatazz" data-flip-category="Purples">
+                                            <img ng-src="@person.Text" height="200px" width="200px">
+                                        </li>
+                                    }
+
+                                    }                      
+                            </ul>
+                        </div>
+                        
+
+                    </article>
+                    <script>
+                            var carousel = $("#carousel2").flipster({
+                                style: 'carousel',
+                                spacing: -0.5,
+                                nav: false,
+                                buttons:   false,
+                            });
+                    </script>*@
+
+                    <div style="width: 70%; float: right; padding-right: 25px;margin-top:35px;">
+                        <div class="hightlight" style="float: left; padding-bottom: 20px">
+                            <span style="color:white;font-size:large;text-align:center;margin-right:150px">Our recruiters</span>
+                            <ul class="rslides" id="slider1">
+                                <li>
+                                    <img src="~/assets/Requiter/recruiters-1.png" />
+                                </li>
+                                <li>
+                                    <img src="~/assets/Requiter/recruiters-0.jpg" />
+                                </li>
+                                <li>
+                                    <img src="~/assets/Requiter/recruiters-01.jpg" />
+                                </li>
+                                <li>
+                                    <img src="~/assets/Requiter/recruiters-2.png" />
+                                </li>
+                                <li>
+                                    <img src="~/assets/Requiter/recruiters-3.png" />
+                                </li>
+                                <li>
+                                    <img src="~/assets/Requiter/recruiters-4.png" />
+                                </li>
+                                <li>
+                                    <img src="~/assets/Requiter/recruiters-5.png" />
+                                </li>
+                                <li>
+                                    <img src="~/assets/Requiter/recruiters-6.png" />
+                                </li>
+                                <li>
+                                    <img src="~/assets/Requiter/recruiters-7.png" />
+                                </li>
+                                <li>
+                                    <img src="~/assets/Requiter/recruiters-8.png" />
+                                </li>
+                                <li>
+                                    <img src="~/assets/Requiter/recruiters-9.png" />
+                                </li>
+                                <li>
+                                    <img src="~/assets/Requiter/recruiters-10.png" />
+                                </li>
+                                <li>
+                                    <img src="~/assets/Requiter/recruiters-11.png" />
+                                </li>
+                                <li>
+                                    <img src="~/assets/Requiter/recruiters-12.png" />
+                                </li>
+                                <li>
+                                    <img src="~/assets/Requiter/recruiters-13.png" />
+                                </li>
+                                <li>
+                                    <img src="~/assets/Requiter/recruiters-14.png" />
+                                </li>
+                            </ul>
+                        </div>
+
+
+                    </div>
+            </div>
+            
+            <center>
+                <div class="blue_bottom">
+                    
+                </div>
+                <div class="bottom_content">
+                    
+                    <div style="left: 0; position: fixed; bottom: 10px; font-size: 14px;">
+                        <div style="height: 10px; margin-bottom: 10px;text-align:left">
+                            @*<a href="http://www.lpu.in/NewsreleaseHome.aspx"
+                                style="text-decoration: none;" target="_blank">
+                                <i class="fa fa-accessible-icon"></i>
+                                News & Events
+                            </a>*@
+                           
+                            <a href="https://www.facebook.com/glauniv" target="_blank">&nbsp;&nbsp;<i class="fa fa-facebook"></i></a>
+                            <a href="https://twitter.com/gla_mathura" target="_blank">&nbsp; | &nbsp;<i class="fa fa-twitter"></i></a>
+                            <a href="https://www.youtube.com/user/OfficialGLAuniv" target="_blank">&nbsp; | &nbsp;<i class="fa fa-youtube"></i></a>
+                            <a href="https://www.linkedin.com/in/gla-university-26bb396a" target="_blank">&nbsp; | &nbsp;<i class="fa fa-linkedin"></i> &nbsp;&nbsp;&nbsp;</a>
+                            <a class="MyHide" href="https://www.gla.ac.in/" style="color:white">Address : 17km Stone, NH-2, Mathura-Delhi Road P.O. Chaumuhan, Mathura-281 406 (U.P.)INDIA</a>
+                        </div>
+                       
+                    </div>
+                </div>
+            </center>
+        </div>
+
+            </div>
+        
+   
+    @foreach (var person in ViewBag.Slider)
+    {
+        <p><a class="group4" href="@person.Url" title=""></a></p>
+    }
+
+    <div class="modal fade" id="exampleModal" style="margin-top:1%" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel"> <i class="fa fa-hand-point-right"></i> Recover Password</h5>
+                    <button type="button" class="close" id="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div style="position: relative; overflow: hidden; width: auto;" class="scrollbar-container">
+                        <div class="row form-group mr-1 ml-1 mt-2">
+                            <div class="col-md-12">
+                                <div class="position-relative">
+                                    <div class="input-group input-group-sm">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text bg-arielle-smile" id="basic-addon12"><i class="lnr-tag"></i></span>
+                                        </div>
+                                        <select class="form-control" id="type" onchange="typeChange()" aria-label="type" aria-describedby="basic-addon12">
+                                            <option value="Regular Student" selected>Regular Student</option>
+                                            <option value="New Admission">New Admission</option>
+                                        </select>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                        <form name="mF" ng-submit="RecoverP()" id="regular">
+                            <div class="row form-group mr-1 ml-1">
+                                <div class="col-md-12">
+                                    <div class="input-group input-group-sm">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text bg-arielle-smile" id="basic-addon13"><i class="lnr-user"></i></span>
+                                        </div>
+                                        <input type="text" placeholder="University Roll Number" autocomplete="off" aria-label="rU" aria-describedby="basic-addon13" class="form-control" ng-model="rollno" required />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row form-group mr-1 ml-1">
+                                <div class="col-md-12">
+                                    <div class="input-group input-group-sm">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text bg-arielle-smile" id="basic-addon14"><i class="lnr-lock"></i></span>
+                                        </div>
+                                        <input type="email" placeholder="Official Email(...gla.ac.in)" class="form-control" ng-model="email" aria-label="rP" aria-describedby="basic-addon14" required />
+                                        <br />
+                                        <span class="text-bold text-danger" ng-show="mF.input.$error.pattern">
+                                            Enter valid official email!
+                                        </span>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="row ml-1 mr-1">
+                                <div class="col-md-6">
+                                    <div class="spinner-border text-success" style="display:none" role="status" id="load">
+
+                                        <img src="~/assets/images/loading.gif" />
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <button type="submit" class="btn-wide btn-shadow btn btn-success pull-right">
+                                        Recover Password
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+
+                        <div id="newAdd" style="display:none">
+                            <div class="row form-group mr-1 ml-1">
+                                <div class="col-md-12">
+                                    <div class="input-group input-group-sm">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text bg-arielle-smile" id="basic-addon15"><i class="lnr-user"></i></span>
+                                        </div>
+                                        <input type="text" autocomplete="off" ng-model="newuserid" id="newuserid" class="form-control" aria-label="nU" aria-describedby="basic-addon15" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row form-group mr-1 ml-1">
+                                <div class="col-md-12">
+                                    <div class="input-group input-group-sm">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text bg-arielle-smile" id="basic-addon16"><i class="lnr-calendar-full"></i></span>
+                                        </div>
+                                        <input type="text" autocomplete="off" id="newdob" placeholder="Date Of Birth" ng-model="newdob" class="form-control" aria-label="nD" aria-describedby="basic-addon16" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row form-group mr-1 ml-1">
+                                <div class="col-md-12">
+                                    <div class="input-group input-group-sm">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text bg-arielle-smile" id="basic-addon17"><i class="lnr-bookmark"></i></span>
+                                        </div>
+                                        <input type="text" autocomplete="off" ng-model="newroll" id="newroll" ng-pattern-restrict="^$|^[A-Za-z0-9]+" maxlength="14" placeholder="10th Roll Number" class="form-control" aria-label="nR" aria-describedby="basic-addon17" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row ml-1 mr-1">
+                                <div class="col-md-6">
+                                    <div class="spinner-border text-success hide" role="status" id="load2">
+                                        <span class="sr-only">Loading...</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="button" class="btn-wide btn-shadow btn btn-success pull-right" value="Recover Password" ng-click="forgotNewAdd()" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer" style="display:none">
+                    <button type="button" class="btn btn-secondary" id="closeM" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="ModalSignup" style="margin-top:1%" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title" id="exampleModalLabel"> <i class="fa fa-hand-point-right"></i> SIGN UP - NEW ADMISSION</h6>
+                    <button type="button" id="close" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div style="position: relative; overflow: hidden; width: auto;">
+                        <form name="signup" id="signupM">
+                            <div class="row form-group mr-1 ml-1">
+                                <div class="col-md-6">
+                                    <span class="text-bold text-danger">* Fill details as per 10th Certificate.</span><br />
+
+                                </div>
+                                <div class="col-md-6">
+                                    <span class="text-bold text-danger">* Mobile No. Used For OTP.</span>
+                                </div>
+                            </div>
+                            <hr />
+                            <div class="row form-group mr-1 ml-1">
+                                <div class="col-md-6 col-lg-6 col-sm-12">
+
+                                    <div class="row card-shadow-success">
+                                        <div class="col-md-12 mb-2">
+                                            <i class="lnr-user icon-gradient bg-malibu-beach"></i><span class="text-bold text-primary"> Personal Details</span>
+                                        </div>
+                                        <div class="col-md-12 mb-1">
+                                            @*<label>Gender</label>*@
+                                            <div class="input-group input-group-sm">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text bg-arielle-smile" id="basic-addon1"><i class="lnr-users"></i></span>
+                                                </div>
+                                                <select class="form-control" id="gender" ng-model="gender" aria-label="Gender" aria-describedby="basic-addon1">
+                                                    <option value="Gender">Gender</option>
+                                                    <option value="Male">Male</option>
+                                                    <option value="Female">Female</option>
+                                                </select>
+                                            </div>
+
+                                        </div>
+                                        <div class="col-md-12 mb-1">
+                                            @*<label>Name</label>*@
+                                            <div class="input-group input-group-sm">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text bg-arielle-smile" id="basic-addon4"><i class="lnr-user"></i></span>
+                                                </div>
+                                                <input id="TempRef" type="text" class="hide" />
+                                                <input type="text" placeholder="Student's Name" class="form-control" ng-pattern-restrict="^[A-Za-z ]*$" id="name" ng-model="name" aria-label="name" aria-describedby="basic-addon4" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12 mb-1">
+                                            @*<label>Father's Name</label>*@
+                                            <div class="input-group input-group-sm">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text bg-arielle-smile" id="basic-addon5"><i class="lnr-hand"></i></span>
+                                                </div>
+                                                <input type="text" placeholder="Father's Name" class="form-control" ng-pattern-restrict="^[A-Za-z ]*$" id="fname" ng-model="fname" aria-label="fname" aria-describedby="basic-addon5" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12 mb-1">
+                                            @*<label>Date Of Birth</label>*@
+                                            <div class="input-group input-group-sm">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text bg-arielle-smile" id="basic-addon6"><i class="lnr-calendar-full"></i></span>
+                                                </div>
+                                                <input type="text" placeholder="Date Of Birth" id="dob" class="form-control" aria-label="dob" aria-describedby="basic-addon6" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12 mb-4">
+                                            @*<label>10<sup>th</sup> Roll No</label>*@
+                                            <div class="input-group input-group-sm">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text bg-arielle-smile" id="basic-addon7"><i class="lnr-enter-down"></i></span>
+                                                </div>
+                                                <input type="text" placeholder="10th Roll Number" ng-pattern-restrict="^$|^[A-Za-z0-9]+" id="roll" ng-model="roll" maxlength="14" class="form-control" aria-label="roll" aria-describedby="basic-addon7" />
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="col-md-6 col-lg-6 col-sm-12">
+
+                                    <div class="row card-shadow-primary">
+                                        <div class="col-md-12 mb-2">
+                                            <i class="lnr-license icon-gradient bg-malibu-beach"></i><span class="text-bold text-primary"> Other Details</span>
+                                        </div>
+                                        <div class="col-md-12 mb-1">
+                                            @*<label>Country</label>*@
+                                            <div class="input-group input-group-sm">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text bg-arielle-smile" id="basic-addon2"><i class="lnr-map"></i></span>
+                                                </div>
+                                                <select class="form-control" id="country" ng-model="country" aria-label="Country" ng-change="CountryChange();" aria-describedby="basic-addon2">
+                                                    <option value="Country">Country</option>
+                                                    <option ng-repeat="x in counrtyl" value="{{x}}">{{x}}</option>
+                                                </select>
+                                            </div>
+
+                                        </div>
+                                        <div class="col-md-12 mb-1">
+                                            @*<label>State</label>*@
+                                            <div class="input-group input-group-sm">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text bg-arielle-smile" id="basic-addon3"><i class="lnr-map-marker"></i></span>
+                                                </div>
+                                                <select class="form-control" id="state" ng-model="state" aria-label="State" ng-change="StateChange()" aria-describedby="basic-addon3">
+                                                    <option value="State">State</option>
+                                                    <option ng-repeat="x in statel track by $index" value="{{x}}">{{x}}</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12 mb-1">
+                                            @*<label>District</label>*@
+                                            <div class="input-group input-group-sm">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text bg-arielle-smile" id="basic-addon3"><i class="lnr-bookmark"></i></span>
+                                                </div>
+                                                <select class="form-control" id="district" ng-model="district" aria-label="District" aria-describedby="basic-addon3">
+                                                    <option value="District" selected>District</option>
+                                                    <option ng-repeat="x in districtl track by $index" value="{{x}}">{{x}}</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12 col-lg-12 col-sm-12 mb-1">
+                                            @*<label>Mobile No</label>*@
+                                            <div class="input-group input-group-sm">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text bg-arielle-smile" id="basic-addon8"><i class="lnr-phone-handset"></i></span>
+                                                </div>
+                                                <input type="text" placeholder="Mobile No" ng-pattern-restrict="^[0-9]*$" maxlength="10" id="contact" ng-model="contact" class="form-control" aria-label="contact" aria-describedby="basic-addon8" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            @*<label class="text-white">.</label>*@
+                                            <div class="row">
+                                                <div class="col-md-5">
+                                                    <div class="row">
+                                                        <div class="col-8" id="captcha" style="width:150px">
+                                                        </div>
+                                                        <div class="col-4">
+                                                            <img class="ml-3" src="~/Content/Image/Refresh-512.png" style="cursor:pointer" onclick="createCaptcha();" height="35px" width="35px" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <div class="input-group input-group-sm">
+                                                        <input type="text" class="form-control" placeholder="Enter Captcha" id="cpatchaTextBox" />
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </form>
+
+                        <div id="afterSignup" class="hide">
+                            <div class="row">
+                                <div class="col-md-6 col-xl-6 col-sm-12">
+                                    <div class="card">
+                                        <div class="card-header text-capitalize">
+                                            <i class="header-icon icon-gradient bg-malibu-beach lnr-user"></i> Student's Deatils
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <i class="lnr-map-marker text-info"></i><span class="text-bold"> State : </span> {{state}}
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <i class="lnr-map text-info"></i><span class="text-bold"> District : </span> {{district}}
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <i class="lnr-bookmark text-info"></i><span class="text-bold"> Name : </span><span class="text-capitalize"> {{name}}</span>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <i class="lnr-book text-info"></i><span class="text-bold"> Father's Name : </span><span class="text-capitalize"> {{fname}}</span>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <i class="lnr-user text-info"></i><span class="text-bold"> Gender : </span> {{gender}}
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <i class="lnr-phone-handset text-info"></i><span class="text-bold"> Contact No : </span> {{contact}}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-xl-6 col-sm-12">
+                                    <div class="card mb-1">
+                                        <div class="card-header">
+                                            <i class="header-icon icon-gradient bg-malibu-beach lnr-phone"></i> OTP
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="row">
+                                                <div class="col-md-12 text-center">
+                                                    <span class="text-bold text-center text-success">OTP(6 Digit One Time Password)</span><br />
+                                                    <span class="text-danger text-center">* You Can Resend Your OTP Maximum 2 Times</span>
+                                                </div>
+                                            </div>
+                                            <hr class="text-primary" />
+
+                                            <div class="input-group input-group-sm">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text bg-arielle-smile" id="basic-addon0"><i class="lnr-cart"></i></span>
+                                                </div>
+                                                <input type="text" placeholder="OTP Received" class="form-control" ng-pattern-restrict="^[0-9]*$" maxlength="6" id="otp" ng-model="otp" aria-label="otp" aria-describedby="basic-addon0" />
+                                            </div>
+                                            <a class="text-bold text-primary" style="text-decoration:underline;cursor:pointer" id="linkresendotp" ng-click="ResendOTP()">Resend OTP ?</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div class="spinner-border text-success hide pull-left" role="status" id="loadSignup">
+                    </div>
+                    <div id="signupF">
+                        <input type="button" class="btn-wide btn-shadow btn btn-success" value="Sign Up" ng-click="signupMe()" />
+                    </div>
+                    <div id="signupAfterF" class="hide">
+                        <input type="button" class="btn-wide btn-shadow btn btn-success" value="Verify OTP" ng-click="verifyOtp()" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/Scripts/MyAngularScript/mytest.js"></script>
+    <script src="~/Scripts/swalalert.js"></script>
+
+    <script src="~/assets/bootstrap-datepicker/bootstrap-datepicker.min.js"></script>
+    <script src="~/assets/bootstrap-daterangepicker/daterangepicker.js"></script>
+
+    <script>
+
+        var d_rangefrom_hostel = $('#dob').datepicker({
+            toggleActive: true,
+            autoclose: true,
+            endDate: '01/01/2007',
+            todayHighlight: true
+        });
+        var d_range = $('#newdob').datepicker({
+            toggleActive: true,
+            autoclose: true,
+            endDate: '01/01/2007',
+            todayHighlight: true
+        });
+    </script>
+    
+   <script>
+       $('#buttonId').click(function () { //On click of your button
+
+           var property1 = ""; //Get the values from the page you want to post
+           var property2 = "";
+
+
+           var JSONObject = { // Create JSON object to pass through AJAX
+               Property1: property1, //Make sure these names match the properties in VM
+               Property2: property2
+           };
+           $.ajax({ //Do an ajax post to the controller
+               type: 'POST',
+               url: './GetSliderImage',
+               data: {},
+               contentType: "application/json; charset=utf-8",
+               dataType: "json"
+           });
+       });
+   </script>
+</body>
+</html>

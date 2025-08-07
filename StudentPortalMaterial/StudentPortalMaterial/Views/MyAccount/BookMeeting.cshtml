@@ -1,0 +1,111 @@
+﻿
+@{
+    ViewBag.Title = "BookMeeting";
+}
+
+<div ng-controller="bookMeetCtrl">
+    <div ng-cloak>
+
+        <div class="main-card mb-3 card">
+            <div class="card-header">
+                <i class="header-icon lnr-users icon-gradient bg-malibu-beach"></i>&nbsp; Meeting Details
+                <div class="btn-actions-pane-right">
+                    <button type="button" ng-click="transfer()" class="btn-icon btn-wide btn-outline-2x btn btn-outline-info btn-sm d-flex">
+                        Book Meeting
+                        <span class="pl-2 align-middle opacity-7">
+                            <i class="fa fa-angle-right"></i>
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="align-middle text-truncate mb-0 table table-hover">
+                        <thead class="hide">
+                            <tr>
+                                <th class="text-center">Meeting On</th>
+                                <th class="text-center">Meeting Time</th>
+                                <th class="text-center">Purpose</th>
+                                <th class="text-center">Init. On</th>
+                                <th class="text-center">Contact Per.</th>
+                                <th class="text-center">Meeting With</th>
+                                <th class="text-center">Status</th>
+                                <th class="text-center">Deatils</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="x in book">
+                                <td class="text-left">
+                                    <span class="text-bold">Meeting On :</span>
+                                    {{x.MeetingOn}} <br />
+                                    <span class="text-bold">Meeting Time :</span>
+                                    {{x.MeetingTime}}
+                                    <br />
+                                    <span class="text-bold">Status :</span>
+                                    <span class="text-capitalize" ng-class="{'badge badge-danger':x.Status=='Deleted' ||x.Status=='Expired'||x.Status=='Pending'||x.Status=='Cancelled','badge badge-success':x.Status=='Performed' || x.Status=='Approved' }">{{x.Status}}</span><br /><br />
+                                    <span class="text-bold">Init. By :</span>
+                                    {{x.InitBy}}<br />
+                                    <span class="text-bold">Init. On :</span>
+                                    {{x.InitOn}}<br />
+                                    <span class="text-bold">Purpose :</span>
+                                    {{x.Purpose}}
+                                </td>
+
+                                <td class="text-left">
+                                    <span class="text-bold text-primary">Contact Person </span><br />
+                                    <div class="widget-content p-0">
+                                        <div class="widget-content-wrapper">
+
+                                            <div class="widget-content-left flex2">
+                                                <div class="widget-heading">{{x.CntPerName}}</div>
+                                                <div class="widget-subheading opacity-7"><i class="lnr-phone-handset"></i> {{x.CntPerCnt}}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <br />
+                                    <span class="text-bold text-primary">Meeting With </span><br />
+                                    <div class="widget-content p-0">
+                                        <div class="widget-content-wrapper">
+                                            <div class="widget-content-left flex2">
+                                                <div class="widget-heading">{{x.MeetWith}}</div>
+                                                <div class="widget-subheading opacity-7">{{x.MeetWithDesg}}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+
+                                <td class="text-left">
+                                    <span ng-class="{'text-success':x.RecStatus=='Approved','text-danger':x.RecStatus!='Approved'}"> App-1 : {{x.RecBy}} ({{x.RecOn}})</span>
+                                    <br />
+                                    <span ng-class="{'text-success':x.AppStatus=='Approved','text-danger':x.AppStatus!='Approved'}"> App-2 : {{x.AppBy}}({{x.AppOn}})</span>
+                                    <br />
+                                    <span ng-if="x.Reason!=''" class="text-bold text-danger">{{x.Reason}}</span>
+                                </td>
+                                <td>
+                                    <button ng-click="delBook(x.Status,x.AC,x.MeetId,x.RefId)" ng-if="x.Status=='Pending' || (x.Status=='Approved' && x.AC=='Y')" class="border-0 btn-transition btn btn-outline-danger">
+                                        <i class="fa fa-trash-o"></i>
+                                    </button>
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <div class="mbg-3 alert alert-info alert-dismissible fade show" role="alert" ng-if="book.length==0">
+                    <span class="pr-2">
+                        <i class="fa fa-question-circle"></i>
+                    </span>
+                    Sorry !! No Record Found
+                </div>
+            </div>
+           
+        </div>
+    </div>
+</div>
+<script src="~/Scripts/MyAngularScript/bookmeeting.js"></script>
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>
+<script src="~/Scripts/MyAngularScript/MyPopup.js"></script>

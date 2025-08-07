@@ -1,0 +1,521 @@
+﻿
+@{
+    ViewBag.Title = "HostelExchange";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div ng-controller="hostelExchange">
+
+    <div class="card mb-2" ng-cloak>
+        <div class="card-header">
+            <i class="header-icon icon-gradient bg-malibu-beach lnr-user"></i> Hostel Exchange
+        </div>
+        <div class="card-body">
+            @if (ViewBag.FLAG.ToString() == "Booked")
+            {
+                <div class="no-gutters row">
+                    <div class="col-sm-6 col-md-4 col-xl-4">
+                        <div class="card no-shadow rm-border bg-transparent widget-chart text-left">
+                            <div class="icon-wrapper rounded-circle">
+                                <div class="icon-wrapper-bg opacity-10 bg-warning"></div>
+                                <i class="lnr-home text-dark opacity-8"></i>
+                            </div>
+                            <div class="widget-chart-content">
+                                <div class="widget-subheading">Hostel Name</div>
+                                <div class="widget-numbers font-size-md">{{HostelDetails.hname}}</div>
+
+                            </div>
+                        </div>
+                        <div class="divider m-0 d-md-none d-sm-block"></div>
+                    </div>
+                    <div class="col-sm-6 col-md-4 col-xl-4">
+                        <div class="card no-shadow rm-border bg-transparent widget-chart text-left">
+                            <div class="icon-wrapper rounded-circle">
+                                <div class="icon-wrapper-bg opacity-9 bg-danger"></div>
+                                <i class="fa fa-building text-white"></i>
+                            </div>
+                            <div class="widget-chart-content">
+                                <div class="widget-subheading">Floor</div>
+                                <div class="widget-numbers  font-size-md"><span>{{HostelDetails.floor}}</span></div>
+                            </div>
+                        </div>
+                        <div class="divider m-0 d-md-none d-sm-block"></div>
+                    </div>
+                    <div class="col-sm-12 col-md-4 col-xl-4">
+                        <div class="card no-shadow rm-border bg-transparent widget-chart text-left">
+                            <div class="icon-wrapper rounded-circle">
+                                <div class="icon-wrapper-bg opacity-9 bg-success"></div>
+                                <i class="lnr-apartment text-white"></i>
+                            </div>
+                            <div class="widget-chart-content">
+                                <div class="widget-subheading">Room No : <span class="text-bold text-purple"> {{HostelDetails.roomno}}</span></div>
+                                <div class="widget-numbers text-success  font-size-md"><span>{{HostelDetails.roomtype}}</span></div>
+                                <div class="widget-description text-focus">
+                                    Bed No
+                                    <span class="text-warning pl-1">
+                                        <i class="fa fa-angle-up"></i>
+                                        <span class="pl-1">{{HostelDetails.seatno}}</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <hr />
+                <div ng-show="!CanApply">
+                    <div class="alert alert-alternate mt-3">
+                        Sorry!! You Are Not Eligible For Hostel Exchange Request. <br /><br />
+                        <b>Possible Reasons : </b>
+                        <ul>
+                            <li>Previous Request Is Still Pending.</li>
+                            <li>Already Availed The Facility.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div ng-show="CanApply">
+                    <div class="row form-group">
+                        <div class="col-md-3">
+                            <label for="exampleEmail" class="">University Roll No ( Exchange With )</label>
+                            <div class="input-group input-group-sm">
+                                <input id="UniversityRollNoExchangeWith" ng-disabled="ValidExchangeWith" ng-model="UniversityRollNoExchangeWith" numericonly validatedinput type="text" class="form-control" maxlength="10" placeholder="University Roll No...." autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="exampleEmail" class="">&nbsp;</label>
+                            <div class="input-group input-group-sm">
+                                <button class="mb-1 mr-3 border-0 btn-primary btn btn-shadow-danger" ng-disabled="ValidExchangeWith" type="button" id="verifyButton" ng-click="VerifyDetailsExchangeWith()">Verify Details</button>
+                                <button class="mb-1 mr-3 border-0 btn-danger btn btn-shadow-danger" ng-show="ValidExchangeWith" type="button" id="verifyButton" ng-click="HostelDetailsExchangeWith={};UniversityRollNoExchangeWith='';ValidExchangeWith=false;ExchangeApplication='';">Reset</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div ng-show="ValidExchangeWith">
+
+                        <div class="row form-group" style="margin-bottom:7px;">
+                            <div class="col-md-1"><b>Name :</b></div>
+                            <div class="col-md-3">
+                                {{HostelDetailsExchangeWith.Name}}
+                            </div>
+                            <div class="col-md-1"><b>Hostel :</b></div>
+                            <div class="col-md-3">
+                                {{HostelDetailsExchangeWith.hname}}
+                            </div>
+                            <div class="col-md-1"><b>Room Type :</b></div>
+                            <div class="col-md-3">
+                                {{HostelDetailsExchangeWith.roomtype}}
+                            </div>
+                        </div>
+
+                        <div class="row form-group" style="margin-bottom:7px;">
+                            <div class="col-md-1"><b>Floor :</b></div>
+                            <div class="col-md-3">
+                                {{HostelDetailsExchangeWith.floor}}
+                            </div>
+                            <div class="col-md-1"><b>Room No :</b></div>
+                            <div class="col-md-3">
+                                {{HostelDetailsExchangeWith.roomno}}
+                            </div>
+                            <div class="col-md-1"><b>Bed No :</b></div>
+                            <div class="col-md-3">
+                                {{HostelDetailsExchangeWith.seatno}}
+                            </div>
+                        </div>
+
+                        <div class="row form-group" style="margin-bottom:7px;">
+                            <div class="col-md-1"><b>Application :</b></div>
+                            <div class="col-md-11">
+                                <textarea class="form-control" ng-model="ExchangeApplication" id="ExchangeApplication" style="width:100%" validatedinput rows="3" placeholder="Write Application Here..."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="row form-group">
+                            <div class="col-md-12">
+                                <button class="mb-1  border-0 btn-success btn btn-shadow-success pull-right" type="button" id="submitButton" ng-click="SubmitRequest()">Submit Request</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            }
+            else if (ViewBag.FLAG.ToString() == "Reported")
+            {
+                <div>
+                    <div class="alert alert-alternate mt-3">
+                        Sorry!! You Are Already Reported In Hostel
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div>
+                    <div class="alert alert-alternate mt-3">
+                        You Have Not Booked Hostel Yet
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    @if (ViewBag.FLAG.ToString() == "Booked" || ViewBag.FLAG.ToString() == "Reported")
+    {
+        <div class="main-card mb-3 card" ng-cloak>
+            <div class="card-header">
+                <i class="header-icon lnr-screen icon-gradient bg-malibu-beach"> </i> Hostel Exchange History
+            </div>
+            <div class="list-group list-group-flush">
+                <div class="widget-content">
+                    <div class="list-group-item" ng-repeat="x in ExchangeHistory">
+                        <div class="row" style="width:100%">
+                            <div class="col-md-6">
+                                <div class="widget-content-left">
+                                    <div class="widget-heading">Exchange Request By : {{x.RName}} ( {{x.RRollNo}} )</div>
+                                    <div class="widget-subheading"><i class="fa fa-home icon-gradient bg-malibu-beach"></i> Hostel: {{x.RHostel}} ( {{x.RRoomType}} )</div>
+                                    <div class="widget-subheading"><i class="fa fa-hotel icon-gradient bg-malibu-beach"></i> Floor: {{x.RFloor}}</div>
+                                    <div class="widget-subheading"><i class="fa fa-building icon-gradient bg-malibu-beach"></i> Room No: {{x.RRoomNo}} / Bed No: {{x.RSeatNo}}</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="widget-content-left">
+                                    <div class="widget-heading">Exchange With : {{x.AName}} ( {{x.ARollNo}} )</div>
+                                    <div class="widget-subheading"><i class="fa fa-home icon-gradient bg-malibu-beach"></i> Hostel: {{x.AHostel}} ( {{x.ARoomType}} )</div>
+                                    <div class="widget-subheading"><i class="fa fa-hotel icon-gradient bg-malibu-beach"></i> Floor: {{x.AFloor}}</div>
+                                    <div class="widget-subheading"><i class="fa fa-building icon-gradient bg-malibu-beach"></i> Room No: {{x.ARoomNo}} / Bed No: {{x.ASeatNo}}</div>
+                                </div>
+                            </div>
+                            <div class="col-md-12" style="margin-top:7px;">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <b>Submitted On:</b> <span class="text-success">{{x.SubmittedOn}}</span>
+                                    </div>
+                                    <div class="col-md-6"><b>Accept Status:</b> <sapn ng-class="{'text-danger':x.StudentStatus=='Rejected','text-success':x.StudentStatus=='Approved' , 'text-primary':x.StudentStatus=='Pending' }">{{x.StudentStatus=='Approved'?'Accepted':x.StudentStatus}} <span ng-if="x.StudentApprovalOn!=''"> On {{x.StudentApprovalOn}}</span></sapn></div>
+                                </div>
+
+                            </div>
+                            <div class="col-md-12">
+                                <div class="row">
+                                    <div class="col-md-6"><b>Warden Status:</b> <sapn ng-class="{'text-danger':x.WardenStatus=='Rejected','text-success':x.WardenStatus=='Approved' , 'text-primary':x.WardenStatus=='Pending' }">{{x.WardenStatus}} <span ng-if="x.WardenApprovalOn!=''"> On {{x.WardenApprovalOn}}</span></sapn></div>
+                                    <div class="col-md-6"><b>Final Status:</b> <sapn ng-class="{'text-danger':x.FinalStatus=='Rejected','text-success':x.FinalStatus=='Approved', 'text-primary':x.FinalStatus=='Pending' }">{{x.FinalStatus}} </sapn></div>
+                                </div>
+
+                            </div>
+                            <div class="col-md-12" ng-show="x.WardenStatus!='Pending' && x.WardenRemark!=''">
+                                <b>Warden Remark:</b> <span ng-class="{'text-success':x.WardenStatus=='Approved','text-danger':x.WardenStatus =='Rejected'}">{{x.WardenRemark}}</span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+
+
+                                <div ng-if="x.CanDelete==true">
+                                    <div>
+                                        <button class="border-0 btn-transition btn btn-outline-danger pull-right" ng-click="DeleteRequest(x.id)">
+                                            Delete
+                                        </button>
+                                    </div>
+                                </div>
+                                <div ng-if="x.CanApprove==true">
+                                    <div>
+                                        <button class="border-0 btn-transition btn btn-outline-danger pull-right" ng-click="RejectRequest(x.id)">
+                                            Reject
+                                        </button>
+                                        <button class="border-0 btn-transition btn btn-outline-success pull-right" ng-click="ApproveRequest(x.id)">
+                                            Accept
+                                        </button>
+
+                                    </div>
+                                </div>
+                                <button class="border-0 btn-transition btn btn-outline-primary pull-right"  ng-click="ShowApplication(x)">
+                                    View Application
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="mbg-3 alert alert-info alert-dismissible fade show mt-2 ml-1 mr-1" role="alert" ng-if="ExchangeHistory.length==0" ng-cloak style=" margin-left: 25px !important; margin-right: 25px !important;">
+                <span class="text-bold"> Sorry !! No Hostel Exchange History Found</span>
+            </div>
+        </div>
+    }
+
+    <div class="modal" id="exampleModal" data-backdrop="static" data-keyboard="false" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" style="background: rgb(4 4 4 / 79%); ">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel"> <i class="fa fa-hand-point-right"></i> Hostel Exchange Application</h5>
+                    <button type="button" class="close" id="close"  ng-click="CloseModal()" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div style="position: relative; overflow: hidden; width: auto;" class="scrollbar-container">
+                       
+                        
+                        <div class="">
+                            <textarea class="form-control" ng-model="ModalData.Application" rows="10" readonly disabled="disabled" style=" border: none; background: white;resize:none"> </textarea>
+                        </div>
+
+
+                       
+                    </div>
+                </div>
+                <div class="modal-footer hide">
+                    <button type="button" class="btn btn-danger btn-sm" id="closeM" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    app.directive('numericonly', function () {
+        return {
+            require: 'ngModel',
+            link: function (scope, element, attr, ngModelCtrl) {
+                function fromUser(text) {
+                    var transformedInput = text.replace(/[^0-9]/g, '');
+                    if (transformedInput !== text) {
+                        ngModelCtrl.$setViewValue(transformedInput);
+                        ngModelCtrl.$render();
+                    }
+                    return transformedInput;
+                }
+                ngModelCtrl.$parsers.push(fromUser);
+            }
+        };
+    });
+    app.directive('validatedinput', function () {
+        return {
+            require: 'ngModel',
+            link: function (scope, element, attr, ngModelCtrl) {
+                function fromUser(text) {
+                    var transformedInput = text.replaceAll("'", "");
+                    if (transformedInput !== text) {
+                        ngModelCtrl.$setViewValue(transformedInput);
+                        ngModelCtrl.$render();
+                    }
+                    return transformedInput;
+                }
+                ngModelCtrl.$parsers.push(fromUser);
+            }
+        };
+    });
+
+    app.controller("hostelExchange", function ($scope, myService,$timeout) {
+
+        $scope.UniversityRollNoExchangeWith = "";
+        $scope.HostelDetails = {};
+        $scope.ExchangeHistory = [];
+
+        $scope.ValidExchangeWith = false;
+        $scope.HostelDetailsExchangeWith = {};
+        $scope.ExchangeApplication = '';
+
+        $scope.CanApply = false;
+
+        $scope.Load = function () {
+            $scope.HostelDetails = {};
+            $scope.ExchangeHistory = [];
+            $scope.CanApply = false;
+            var Path = "/Hostel/GetStudentHostelDetails";
+            var P = "";
+
+            var getData = myService.UserLogin(P, Path);
+            getData.then(function success(d) {
+                console.log(d.data);
+                if (d.data.Status == "Success") {
+                    $scope.HostelDetails = d.data.hostelDetails;
+                    $scope.ExchangeHistory = d.data.exchangeHistory;
+                    $scope.CanApply = d.data.CanExchange;
+                }
+                else {
+                    alert(d.data.Message);
+                    return;
+                }
+            }, function error(d) {
+                alert("Sorry!! An Error Occurred During Record Processing...");
+                console.log(d);
+
+            });
+        }();
+
+        $scope.VerifyDetailsExchangeWith = function () {
+            $scope.ValidExchangeWith = false;
+            $scope.HostelDetailsExchangeWith = {};
+            $scope.ExchangeApplication = '';
+            if (!$scope.UniversityRollNoExchangeWith) {
+                alert("Please Enter University Roll No");
+                $("#UniversityRollNoExchangeWith").focus();
+                return;
+            }
+
+            var Path = "/Hostel/VerifyDetailsExchangeWith";
+            var P = { RollNoExhangeWith: $scope.UniversityRollNoExchangeWith };
+            var getData = myService.UserLogin(P, Path);
+            getData.then(function success(d) {
+                console.log(d.data);
+                if (d.data.Status == "Success") {
+                    $scope.HostelDetailsExchangeWith = d.data.hostelDetails;
+                    $scope.ValidExchangeWith = true;
+
+                }
+                else {
+                    alert(d.data.Message);
+                    return;
+
+                }
+            }, function error(d) {
+                alert("Sorry!! An Error Occurred During Record Processing...");
+                console.log(d);
+            });
+        }
+
+        $scope.SubmitRequest = function () {
+            if ($scope.ValidExchangeWith == false) {
+                alert("Please Verify Details First");
+                return;
+            }
+            if (!$scope.ExchangeApplication) {
+                alert("Please Enter Application");
+                $("#ExchangeApplication").focus();
+                return;
+            }
+
+            if (confirm("Are You Sure To Submit Exchange Request?")) {
+                var Path = "/Hostel/ExchangeHostelSubmitRequest";
+                var P = { RollNoExhangeWith: $scope.UniversityRollNoExchangeWith, Application: $scope.ExchangeApplication };
+                var getData = myService.UserLogin(P, Path);
+                getData.then(function success(d) {
+                    console.log(d.data);
+                    if (d.data.Status == "Success") {
+                        alert("Exchange Request Submitted Successfully...");
+                        $scope.ExchangeHistory = d.data.exchangeHistory;
+                        $scope.CanApply = d.data.CanExchange;
+                        $scope.HostelDetailsExchangeWith = {};
+                        $scope.UniversityRollNoExchangeWith = '';
+                        $scope.ValidExchangeWith = false;
+                        $scope.ExchangeApplication = '';
+                    }
+                    else {
+                        alert(d.data.Message);
+                        return;
+                    }
+                }, function error(d) {
+                    alert("Sorry!! An Error Occurred During Record Processing...");
+                    console.log(d);
+                });
+            }
+
+
+        }
+
+        $scope.DeleteRequest = function (x) {
+            if (x) {
+                if (confirm("Are You Sure To Delete Request?")) {
+                    var Path = "/Hostel/DeleteExchangeRequest";
+                    var P = { ID: x };
+                    var getData = myService.UserLogin(P, Path);
+                    getData.then(function success(d) {
+                        console.log(d.data);
+                        if (d.data.Status == "Success") {
+                            alert("Request Deleted Successfully...");
+                            $scope.ExchangeHistory = d.data.exchangeHistory;
+                            $scope.CanApply = d.data.CanExchange;
+                        }
+                        else {
+                            alert(d.data.Message);
+                            return;
+                        }
+                    }, function error(d) {
+                        alert("Sorry!! An Error Occurred During Record Processing...");
+                        console.log(d);
+                    });
+                }
+            }
+        }
+
+        $scope.ApproveRequest = function (x) {
+            if (x) {
+                if (confirm("Are You Sure To Accept Request?")) {
+                    var Path = "/Hostel/ApproveExchangeRequest";
+                    var P = { ID: x };
+                    var getData = myService.UserLogin(P, Path);
+                    getData.then(function success(d) {
+                        console.log(d.data);
+                        if (d.data.Status == "Success") {
+                            alert("Request Accepted Successfully...");
+                            $scope.ExchangeHistory = d.data.exchangeHistory;
+                            $scope.CanApply = d.data.CanExchange;
+                        }
+                        else {
+                            alert(d.data.Message);
+                            return;
+                        }
+                    }, function error(d) {
+                        alert("Sorry!! An Error Occurred During Record Processing...");
+                        console.log(d);
+                    });
+                }
+            }
+        }
+
+        $scope.RejectRequest = function (x) {
+            if (x) {
+                if (confirm("Are You Sure To Reject Request?")) {
+                    var Path = "/Hostel/RejectExchangeRequest";
+                    var P = { ID: x };
+                    var getData = myService.UserLogin(P, Path);
+                    getData.then(function success(d) {
+                        console.log(d.data);
+                        if (d.data.Status == "Success") {
+                            alert("Request Rejected Successfully...");
+                            $scope.ExchangeHistory = d.data.exchangeHistory;
+                            $scope.CanApply = d.data.CanExchange;
+                        }
+                        else {
+                            alert(d.data.Message);
+                            return;
+                        }
+                    }, function error(d) {
+                        alert("Sorry!! An Error Occurred During Record Processing...");
+                        console.log(d);
+                    });
+                }
+            }
+        }
+
+        $scope.ModalData = {};
+        $scope.resetModalsetting = function () {
+            $('.app-main .app-sidebar').css('z-index', '11');
+            $('.fixed-header .app-header').css({ 'z-index': '' });
+            $('.app-theme-white .app-sidebar').css('background', '#ffffff');
+        }
+        $scope.setModalSetting = function () {
+            $('.fixed-header .app-header').css('z-index', '8')
+            $('.app-main .app-sidebar').css('z-index', '9');
+            $('.app-theme-white .app-sidebar').css('background', 'unset');
+        }
+        $scope.hideModalbackdrop = function () {
+            $timeout(function () {
+                $(".modal-backdrop").hide();
+            });
+        }
+        $scope.ShowApplication = function (x) {            
+            $scope.setModalSetting();
+            $('#exampleModal').show();
+
+            if (x.Application) {
+                $scope.ModalData = x;
+            }
+        }
+        $scope.CloseModal = function () {
+            $scope.resetModalsetting();
+            $('#exampleModal').hide();
+            $scope.ModalData = {};
+        }
+
+    });
+</script>

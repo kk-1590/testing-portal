@@ -1,0 +1,333 @@
+﻿
+@{
+    ViewBag.Title = "Placement";
+}
+<style>
+    .multi-steps > li.is-active:before, .multi-steps > li.is-active ~ li:before {
+        content: counter(stepNum);
+        font-family: inherit;
+        font-weight: 700;
+    }
+
+    .multi-steps > li.is-active:after, .multi-steps > li.is-active ~ li:after {
+        background-color: #ededed;
+    }
+
+    .multi-steps {
+        display: table;
+        table-layout: fixed;
+        width: 100%;
+    }
+
+        .multi-steps > li {
+            counter-increment: stepNum;
+            text-align: center;
+            display: table-cell;
+            position: relative;
+            color: tomato;
+        }
+
+            .multi-steps > li:before {
+                content: '\f00c';
+                content: '\2713';
+                content: '\10003';
+                content: '\10004';
+                content: '\2713';
+                display: block;
+                margin: 0 auto 4px;
+                background-color: #fff;
+                width: 36px;
+                height: 36px;
+                line-height: 32px;
+                text-align: center;
+                font-weight: bold;
+                border-width: 2px;
+                border-style: solid;
+                border-color: tomato;
+                border-radius: 50%;
+            }
+
+            .multi-steps > li:after {
+                content: '';
+                height: 2px;
+                width: 100%;
+                background-color: tomato;
+                position: absolute;
+                top: 16px;
+                left: 50%;
+                z-index: -1;
+            }
+
+            .multi-steps > li:last-child:after {
+                display: none;
+            }
+
+            .multi-steps > li.is-active:before {
+                background-color: #fff;
+                border-color: tomato;
+            }
+
+            .multi-steps > li.is-active ~ li {
+                color: #808080;
+            }
+
+                .multi-steps > li.is-active ~ li:before {
+                    background-color: #ededed;
+                    border-color: #ededed;
+                }
+
+  
+</style>
+<div ng-controller="placementCtrl" class="mb-3">
+    
+    <div ng-cloak>
+        <div class="card mb-1">
+            <div class="card-header-tab card-header ">
+                <div class="card-header-title">
+                    <i class="header-icon lnr-graduation-hat icon-gradient bg-malibu-beach"></i>Placement Drive
+                    &nbsp;&nbsp;
+                    <div class="spinner-border text-info" role="status" id="load"></div>
+                </div>
+                <ul class="nav">
+                    <li class="nav-item"><a data-toggle="tab" href="#tab-eg5-0" class="active nav-link">My Placement Drive</a></li>
+                    <li class="nav-item"><a data-toggle="tab" href="#tab-eg5-1" class="nav-link">OverAll Drive</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="tab-content">
+            <div class="tab-pane active" id="tab-eg5-0" role="tabpanel">
+                <div class="card mb-2 widget-content" ng-repeat="x in syl" ng-class="{'bg-warm-flame':x.GoRoundNo==999}">
+                    <div class="widget-content-wrapper">
+                        <div class="widget-content-left" ng-init="flag=false" >
+                            <div class="widget-heading">
+                                <span class="badge badge-pill badge-focus ml-0 mr-2">{{$index+1}}</span> {{x.CompanyName}}
+                                <div class="widget-subheading pull-right"><span class="text-focus"><i class="lnr-calendar-full icon-gradient bg-focus"></i> {{x.Date}}</span></div>
+                            </div>
+                            <ul class="forms-wizard nav nav-tabs step-anchor">
+                                <li class="nav-item" ng-repeat="y in x.Round" ng-class="{'done':x.GoRoundNo>y.RoundNo,'active':x.GoRoundNo==y.RoundNo}">
+                                    @*ng-class="{'done':x.WardenSt=='Permitted'}"*@
+                                    <a href="" class="nav-link">
+                                        <em>{{y.RoundNo}}</em><span ng-class="{'text-white':x.GoRoundNo==999}">{{y.RoundName}}</span>
+                                    </a>
+                                </li>
+                            </ul>
+                            <div class="spinner-border text-info pull-right hide" role="status" id="load2_{{$index}}"></div>&nbsp;&nbsp;
+                            <a class="btn btn-primary btn-shadow-focus pull-right ml-2 mr-2" ng-show="x.GoRoundNo>1" href="#" ng-click="OpenPopUp(x.Enc)" >Upload Questions</a>
+                            <button type="button" data-toggle="collapse" href="#se{{$index}}" class="btn-wide collapsed btn-shadow btn btn-gradient-focus pull-right" ng-click="getAlumni(x.CompanyId,x.Session,$index);flag=!flag;" ng-if="x.GoRoundNo==999">
+                              <i class="fa" ng-class="{'fa-plus':flag==false,'fa-minus':flag==true}"></i>  Your Alumni
+                            </button>
+                            <marquee ng-if="x.GoRoundNo==999" behavior="scroll" direction="left" class="text-bold" style="color:green">Congratulations, Yor are selected in `{{x.CompanyName}}` </marquee>
+                            <div class="card mt-3 collapse" id="se{{$index}}">
+                                <div class="card-header-tab card-header">
+                                    <div class="card-header-title">
+                                        <i class="header-icon lnr-users icon-gradient bg-malibu-beach"></i> Alumni List
+                                    </div>
+                                    <div class="btn-actions-pane-right">
+                                        @*<span style="cursor:pointer" onclick=""><i class="fa fa-minus text-danger"></i> </span>*@
+                                    </div>
+                                </div>
+                                <div class="no-gutters row">
+                                    <div class="col-md-12 col-lg-12">
+                                        <ul class="list-group list-group-flush">
+                                            <li class="bg-transparent list-group-item" ng-repeat="x in alu[$index]">
+                                                <div class="widget-content p-0">
+                                                    <div class="widget-content-outer">
+                                                        <div class="widget-content-wrapper">
+                                                            <div class="widget-content-left">
+                                                                <div class="widget-heading">{{x.Name}}</div>
+                                                                <div class="widget-subheading">{{x.Email}}</div>
+                                                            </div>
+                                                            <div class="widget-content-right">
+                                                                <div class="widget-heading">{{x.Course}}</div>
+                                                                <div class="widget-subheading">Passing Year : {{x.YOP}}</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="mbg-3 alert alert-info alert-dismissible fade show mt-2" role="alert" ng-if="alu[$index].length==0">
+                                    Sorry ! No alumni record found
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+                <div class="alert alert-info mt-3 hide" id="malert" role="alert">
+                    <span class="pr-2">
+                        <i class="fa fa-question-circle"></i>
+                    </span>
+                    Sorry !! No Placement Drive Found
+                </div>
+            </div>
+            <div class="tab-pane" id="tab-eg5-1" role="tabpanel">
+                <select ng-model="session" class="form-control input-sm mb-2" ng-change="sessionChange()">
+                    <option ng-repeat="y in overall2 |unique:'Session'|orderBy:'Session':true" value="{{y.Session}}">{{y.Session}}</option>
+                </select>
+                <div ng-repeat="x in overall|filter:session |startFrom:(currentPage-1)*entryLimit | limitTo:entryLimit">
+                    <div class="card-shadow-primary mb-2 card card-body" ng-if="overall.length>0">
+                        <div class="">
+                            <div class="widget-content-left">
+                                <div class="row">
+                                    <div class="col-md-6 col-xl-10">
+                                        <span class="pull-left badge badge-success">{{entryLimit*currentPage+$index+1-50}}</span> <span class="text-bold text-success text-center"> {{ x.CompanyName}}</span>
+                                    </div>
+                                    @*<div class="col-md-6 col-xl-8">
+                                        <div class="text-bold text-success text-center"> {{ x.CompanyName}}</div>
+                                    </div>*@
+                                    <div class="col-md-6 col-xl-2">
+                                        <div class="widget-subheading ng-binding pull-right"><i class="bg-malibu-beach icon-gradient lnr-calendar-full"></i> {{ x.Date}}</div>
+                                    </div>
+                                </div>
+                                <hr />
+                                <div class="row form-group">
+                                    <div class="col-md-6 col-xl-6">
+                                        <span> <b>Contact Person : </b>{{x.Name}}</span>
+                                    </div>
+                                    <div class="col-md-6 col-xl-6">
+                                        <span class="pull-left"> <b>Contact Email : </b>{{x.Email}}</span>
+                                    </div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col-md-6">
+                                        <div class="widget"><span class="pull-left ng-binding"><b> Applicable Course</b> : {{ x.Course}}</span></div>
+                                    </div>
+                                @*</div>
+                                <div class="row">*@
+                                    <div class="col-md-6">
+                                        <div class="widget"><span class="pull-left ng-binding"><b>Attendance Criteria</b> : {{ x.Criteria}}</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <pagination class="pagination-sm" page="currentPage" max-size="noOfPages" total-items="totalItems" items-per-page="entryLimit" boundary-links="true" rotate="false"></pagination>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        
+    </div>
+</div>
+
+
+<div class="container-fluid hide">
+    <br />
+    <ul class="list-unstyled multi-steps">
+        <li>Start</li>
+        <li>First Step</li>
+        <li class="is-active">Middle Stage</li>
+        <li>Finish</li>
+    </ul>
+</div>
+<script>
+    app.filter('unique', function () {
+        return function (items, filterOn) {
+            if (filterOn === false) {
+                return items;
+            }
+            if ((filterOn || angular.isUndefined(filterOn)) && angular.isArray(items)) {
+                var hashCheck = {}, newItems = [];
+
+                var extractValueToCompare = function (item) {
+                    if (angular.isObject(item) && angular.isString(filterOn)) {
+                        return item[filterOn];
+                    } else {
+                        return item;
+                    }
+                };
+
+                angular.forEach(items, function (item) {
+                    var valueToCheck, isDuplicate = false;
+
+                    for (var i = 0; i < newItems.length; i++) {
+                        if (angular.equals(extractValueToCompare(newItems[i]), extractValueToCompare(item))) {
+                            isDuplicate = true;
+                            break;
+                        }
+                    }
+                    if (!isDuplicate) {
+                        newItems.push(item);
+                    }
+                });
+                items = newItems;
+            }
+            return items;
+        };
+    });
+    app.filter('startFrom', function () {
+        return function (input, start) {
+            if (input) {
+                start = +start;
+                return input.slice(start);
+            }
+            return {};
+        };
+    });
+    app.controller("placementCtrl", function ($scope, myService) {
+        $scope.syl = [];
+        $scope.alu = {};
+        $scope.overall = [];
+        $scope.overall2 = [];
+        $scope.CallFlag = "0";
+        var d = new Date();
+        var n = d.getFullYear().toString().substr(2, 2);
+        var str = new Date().getFullYear();
+        var n2 = (parseInt(n) + 1);
+        $scope.session =str + "-" +n2;
+       
+        var Path = "/Home/GetPlacementRecord";
+        var noP = "";
+        var feeSp = myService.UserLogin(noP, Path);
+        feeSp.then(function (d) {
+            $scope.syl = d.data.mlist;
+            $scope.overall2 = d.data.plist;
+            
+            if ($scope.syl.length===0) {
+                $("#malert").show();
+            }
+            $scope.overall = $scope.overall2.filter(Result => Result.Session == $scope.session);
+            $scope.currentPage = 1;
+            $scope.totalItems = $scope.overall.length;
+            $scope.entryLimit = 50; // items per page
+            $scope.noOfPages = Math.ceil($scope.totalItems / $scope.entryLimit);
+            $("#load").hide();
+        });
+
+        $scope.getAlumni = function (cid, session, index) {
+            if ($scope.CallFlag == "0") {
+                $("#load2_" + index).show();
+                var Path = "/Home/GetAlumni";
+                var noP = { 'Text': cid, 'Value': session };
+                var feeSp = myService.UserLogin(noP, Path);
+                feeSp.then(function (d) {
+                    $scope.alu[index] = d.data;
+                    $("#div_" + index).show();
+                    $("#load2_" + index).hide();
+                    $scope.CallFlag = "1";
+                });
+            }
+        }
+
+        $scope.sessionChange = function () {
+            $scope.overall = $scope.overall2.filter(Result => Result.Session == $scope.session);
+            $scope.currentPage = 1;
+            $scope.totalItems = $scope.overall.length;
+            $scope.entryLimit = 50; // items per page
+            $scope.noOfPages = Math.ceil($scope.totalItems / $scope.entryLimit);
+        }
+        $scope.OpenPopUp = function (enc) {
+            PopUpOpen("https://glauniversity.in:8105/UploadQuestion.aspx?RefNo="+enc);
+        }
+    });
+</script>
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>

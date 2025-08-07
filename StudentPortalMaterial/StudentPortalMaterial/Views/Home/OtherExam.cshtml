@@ -1,0 +1,531 @@
+﻿
+@{
+    ViewBag.Title = "OtherExam";
+}
+<link href="~/Content/mycss.css" rel="stylesheet" />
+<link href="~/assets/bootstrap-datepicker/bootstrap-datepicker.min.css" rel="stylesheet" />
+<link href="~/assets/bootstrap-daterangepicker/daterangepicker.css" rel="stylesheet" />
+<style>
+ .modal-backdrop {   
+    display:none;   
+}
+</style>
+<div ng-controller="otherexamCntrl">
+    <div class="mb-2 card">
+        <div class="card-header-tab card-header-tab-animation card-header">
+            <div class="card-header-title">
+                <i class="header-icon lnr-chart-bars icon-gradient bg-love-kiss"> </i> Achievements
+            </div>
+        </div>
+        <div class="card-body" ng-cloak>
+            <form name="frm" ng-submit="submitMe()">
+                <div class="row">
+                    <div class="col-sm-12 col-md-6 col-xl-4 mb-1">
+                        <label>Examination/Event Type</label>
+                        <select class="form-control" ng-model="Data.ExamType" id="ExamType" ng-change="TypeCH()" required>
+                            <option value=""></option>
+                            <option ng-repeat="x in Exam" value="{{$index}}">{{x.Text}}</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-12 col-md-6 col-xl-4 mb-1">
+                        <label>Examination/Event Name</label>
+                        <select class="form-control" ng-model="Data.ExamName" required>
+                            <option value=""></option>
+                            <option ng-repeat="x in subExam.split('#')" value="{{x}}">{{x}}</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-12 col-md-6 col-xl-4 mb-1">
+                        <label>Examination/Event Date</label>
+                        <div class="input-group">
+                            <input type="text" ng-model="Data.ExamDate" id="ExamDate" autocomplete="off" data-autoclose="true" placeholder="mm/dd/yyyy" class="form-control" required>
+                            <div class="input-group-prepend">
+                                <div class="input-group-text">
+                                    <i class="fa fa-calendar-alt"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-8 col-xl-8 mb-1">
+                        <label>Description</label>
+                        <input type="text" class="form-control" ng-model="Data.description" required />
+                    </div>
+                    <div class="col-sm-12 col-md-6 col-xl-4 mb-1">
+                        <label>Result Status</label>
+                        <select class="form-control" ng-model="Data.ResultSt" required>
+                            <option value=""></option>
+                            <option value="Declared">Declared</option>
+                            <option value="Awaited">Awaited</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-6 col-xl-4 mb-1" ng-show="Data.ResultSt=='Declared'">
+                        <label>Percentage</label>
+                        <input type="text" number maxlength="2" class="form-control" placeholder="Obtain Percentage Round Figure" ng-model="Data.Percentage" />
+                    </div>
+                    <div class="col-sm-12 col-md-6 col-xl-4 mb-1" ng-show="Data.ResultSt=='Declared'">
+                        <label>Rank/Position</label>
+                        <input type="text" number class="form-control" ng-model="Data.Rank" placeholder="Obtain Rank/Position" ng-required="Data.ResultSt=='Declared'" />
+                    </div>
+                    <div class="col-sm-12 col-md-6 col-xl-4 mb-1" ng-show="Data.ResultSt=='Declared'">
+                        <label>Result Declared Date</label>
+                        <div class="input-group">
+                            <input type="text" ng-model="Data.ResultDeclaredDate" id="ResultDeclaredDate" autocomplete="off" data-autoclose="true" placeholder="mm/dd/yyyy" class="form-control" ng-required="Data.ResultSt=='Declared'">
+                            <div class="input-group-prepend">
+                                <div class="input-group-text">
+                                    <i class="fa fa-calendar-alt"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-12 col-xl-12 mb-2" ng-show="Data.ResultSt=='Declared'">
+                        <label>Related Document Copy(.pdf)</label>
+                        <input id="File1" type="file" class="form-control pull-left" accept="application/pdf" onchange="ValidateSize(this)"  ng-required="Data.ResultSt=='Declared'"/>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-12 col-xl-12 mb-2">
+                        <br />
+                        <button type="submit" class="ladda-button btn-wide btn-shadow btn btn-success pull-right" data-style="expand-right" >
+                            <span class="ladda-label">
+                                Submit Exam Information
+                            </span>
+                            <span class="ladda-spinner">
+                            </span><div class="ladda-progress" style="width: 0px;"></div>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <div class="mb-2 card" ng-if="Elist.length>0">
+        <div class="card-header-tab card-header-tab-animation card-header">
+            <div class="card-header-title">
+                <i class="header-icon lnr-arrow-down-circle icon-gradient bg-happy-green"> </i>Achievements Details
+            </div>
+        </div>
+        <div class="card-body" ng-cloak>
+            
+            <div class="row" ng-repeat="x in Elist">
+                <div class="col-md-12">
+                    <div class="card-shadow-primary mb-2 card card-body">
+                        <div class="widget-content p-0">
+                            <div class="">
+                                <div class="widget-content-left">
+                                    <div class="ribbon ribbon-bookmark  ribbon-info">{{$index+1}}. {{x.ExamType}}</div><br />
+                                    <div class="row mt-1">
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="row">
+                                                <div class="col-md-1">
+
+                                                </div>
+                                                <div class="col-md-11">
+                                                    <div class="widget-subheading"><i class="lnr-calendar-full icon-gradient bg-plum-plate"></i><b> Exam Date :</b> {{x.ExamDate}}</div>
+                                                    <div class="widget"><span class="pull-left"><span class="lnr-tablet icon-gradient bg-plum-plate"></span><b> Exam Name : </b>{{x.ExamName}}</span></div>
+                                                    
+                                                    @*<div class="widget-subheading"><span class="text-bold"><i class="lnr-calendar-full icon-gradient bg-plum-plate"></i> </span> Passing Year : {{elist[0].PassingYear10}}</div>*@
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6 col-md-6">
+                                            <b>Description : </b>
+                                            {{x.description}}
+                                            <div ng-if="x.Remark!=''" class="text-danger">
+                                                <br />
+                                                Remark : {{x.Remark}}
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="widget">
+                                                <div class="row">
+                                                    <div class="col-md-12">
+                                                        <b>Result Status : </b>
+                                                        <div class="badge badge-pill pull-right text-capitalize" ng-class="{'badge-warning':x.ResultSt=='Awaited','badge-success':x.ResultSt=='Declared'}">
+                                                            <a ng-show="x.ResultSt=='Declared'" style="text-decoration:underline;cursor:pointer" ng-click="openP(x.EID)"> {{x.ResultSt}}</a>
+                                                            <span ng-show="x.ResultSt=='Awaited'">{{x.ResultSt}}</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row mt-1">
+                                                    <div class="col-md-12">
+                                                        <b>Approval : </b>
+                                                        <div class="badge badge-pill pull-right text-capitalize" ng-class="{'badge-danger':x.AppSt=='Rejected','badge-success':x.AppSt=='Approved','badge-warning':x.AppSt=='Pending'}">{{x.AppSt}}</div>
+                                                    </div>
+                                                </div>
+                                                <div class="row mt-1">
+                                                    <div class="col-md-12">
+                                                        <button class="btn-shadow btn btn-primary w-100" ng-show="x.ResultSt=='Awaited'" data-toggle="modal" data-target="#exampleModal" ng-click="update(x.ResultSt,$index)">Update</button>
+                                                        <button class="btn-shadow btn btn-light w-100" ng-show="x.ResultSt=='Declared'" data-toggle="modal" data-target="#exampleModal" ng-click="update(x.ResultSt,$index)">Details</button>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-drawer-overlay d-none animated fadeIn"></div>
+    <div class="modal fade" id="exampleModal" style="margin-top:6%"  role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" >
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel" style="font-size:medium !important">{{Elist[r].ExamType}} <i class="fa fa-hand-point-right"></i> {{Elist[r].ExamName}} Details</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div style="position: relative; overflow: hidden; width: auto; height: 235px;" class="scrollbar-container">
+                        <form name="mF" ng-submit="ModalSubmit()">
+                            <div class="row form-group mr-1 ml-1">
+                                <div class="col-md-12">
+                                    <label>Result Declared Date</label>
+                                    <div class="input-group">
+                                        <input type="text" ng-model="modalCal" id="modalCal" ng-disabled="hs" autocomplete="off" data-autoclose="true" placeholder="mm/dd/yyyy" class="form-control" required>
+                                        <div class="input-group-prepend">
+                                            <div class="input-group-text">
+                                                <i class="fa fa-calendar-alt"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row  mr-1 ml-1">
+                                <div class="col-md-6">
+                                    <label>Obtain Percentage</label>
+                                    <input type="text" number maxlength="2" class="form-control" ng-model="modalP" ng-disabled="hs" />
+                                </div>
+                                <div class="col-md-6">
+                                    <label>Obtain Rank/Position</label>
+                                    <input type="text" number class="form-control" ng-disabled="hs" ng-model="modalR" required />
+                                </div>
+                            </div>
+                            <div class="row ml-1 mr-1 mt-1">
+                                <div class="col-sm-12 col-md-6 col-xl-6" ng-show="hs==false">
+                                    <label>Related Document Copy(.pdf)</label>
+                                    <input id="File2" type="file" class="form-control pull-left" accept="application/pdf" onchange="ValidateSize(this)"  required/>
+                                </div>
+                                <div class="col-md-6 pull-right">
+                                    <br />
+                                    <button type="submit" ng-show="!hs" class="ladda-button btn-wide btn-shadow btn btn-success pull-right" data-style="expand-right">
+                                        Update Details
+                                    </button>
+                                </div>
+                                @*{{M}}*@
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" id="closeM" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+        <script src="~/Scripts/jqueryLive.min.js"></script>
+        <script src="~/assets/bootstrap-datepicker/bootstrap-datepicker.min.js"></script>
+        <script src="~/assets/bootstrap-daterangepicker/daterangepicker.js"></script>
+        
+         <script type="text/javascript">
+             app.directive('number', function ()
+             {
+                 return {
+                     require: 'ngModel',
+                     restrict: 'A',
+                     link: function (scope, element, attrs, ctrl)
+                     {
+                         ctrl.$parsers.push(function (input)
+                         {
+                             if (input == undefined) return ''
+                             var inputNumber = input.toString().replace(/[^0-9]/g, '');
+                             if (inputNumber != input)
+                             {
+                                 ctrl.$setViewValue(inputNumber);
+                                 ctrl.$render();
+                             }
+                             return inputNumber;
+                         });
+                     }
+                 };
+             });
+             app.controller("otherexamCntrl", function ($scope, myService)
+             {
+                 $scope.valid = true;
+                 $scope.hs = false;
+                 $scope.Exam = [];
+                 $scope.subExam = "";
+
+                 $scope.LoadExam = function ()
+                 {
+                     var Path = "/Home/GetExamName";
+                     var noP = "";
+                     var getData = myService.UserLogin(noP, Path);
+                     getData.then(function success(d)
+                     {
+                         $scope.Exam = d.data;
+                         console.log($scope.Exam);
+                     }, function error(d)
+                     {
+                         console.log("Error in OtherExam -> LoadExam Function");
+                     });
+                 }
+                 $scope.LoadExam();
+                 $scope.TypeCH = function ()
+                 {
+                     $scope.subExam = $scope.Exam[$scope.Data.ExamType].Value;
+                 }
+                 $scope.FileUploadToServer = function (id, dbId)
+                 {
+                     var fileUpload = $("#" + id).get(0);
+                     var files = fileUpload.files;
+                     var test = new FormData();
+                     for (var i = 0; i < files.length; i++)
+                     {
+                         test.append(files[i].name, files[i]);
+                     }
+
+                     $.ajax({
+                         url: '/ImageUpload.ashx?type=Achievements-' + dbId,
+                         type: 'POST',
+                         data: test,
+                         contentType: false,
+                         processData: false,
+                         success: function (result)
+                         {
+                         },
+                         error: function (err)
+                         {
+                             alert(err.statusText);
+                         }
+                     });
+                 }
+                 $scope.submitMe = function ()
+                 {
+                    // alert($scope.Data.ExamType);
+                     if ($scope.Data.ExamType == '' || $scope.Data.ExamType == undefined || $scope.Data.ExamType==null)
+                     {
+                         swal("Alert", "Please Select Examination/Event Type");
+                         return false;
+                     }
+                    
+                     if ($scope.Data.ResultSt == 'Declared')
+                     {
+                         if (parseInt($scope.Data.Percentage) == 0 )
+                         {
+                             swal("Alert", "Please Enter Valid Percentage");
+                             return false;
+                         }
+                         if (parseInt($scope.Data.Rank) == 0 || $scope.Data.Rank == undefined || $scope.Data.Rank == '')
+                         {
+                             swal("Alert", "Please Enter Valid Rank");
+                             return false;
+                         }
+                         if ($('#File1').val() == '')
+                         {
+                             swal('Please Upload Related Document().pdf');
+                             return false;
+                         }
+                     }
+                    
+                     
+                     var index = $scope.Exam.map(e => e.Text).indexOf($('#ExamType option:selected').text());
+                     $scope.Data.ExamType = $scope.Exam[index].Text;
+                     $scope.Data.ExamDate = $("#ExamDate").val();
+                     $scope.Data.ResultDeclaredDate = $("#ResultDeclaredDate").val();
+
+                     swal({
+                         title: "Are You Sure To Submit ?",
+                         text: "",
+                         icon: "warning",
+                         buttons: true,
+                         dangerMode: true,
+                     })
+                    .then((willDelete) =>
+                    {
+                        if (willDelete)
+                        {
+                            var P2 = $scope.Data;
+                            var Path = "/Home/SubmitExam";
+                            var getData3 = myService.UserLogin(P2, Path);
+                            getData3.then(function success(d)
+                            {
+                                if (d.data.toString().indexOf("Successfully") != -1)
+                                {
+                                    if ($scope.Data.ResultSt == "Declared")
+                                    {
+
+                                        $scope.FileUploadToServer("File1", d.data.split('#')[1]);
+                                    }
+                                    swal("Success", d.data.split('#')[0], "success");
+                                    $scope.Data = {};
+                                    $("#ResultDeclaredDate").val("");
+                                    $("#ExamDate").val("");
+                                    LoadExamDetails();
+                                } else
+                                {
+                                    swal(d.data);
+                                }
+                            }, function error(d)
+                            {
+                                console.log("Error in OtherExam -> submitMe Function");
+                            });
+                        }
+                    });
+                 }
+                 $scope.Elist = [];
+                 function LoadExamDetails()
+                 {
+                     var Path = "/Home/GetOtherExamDetails";
+                     var noP = "";
+                     var getData = myService.UserLogin(noP, Path);
+                     getData.then(function success(d)
+                     {
+                         $scope.Elist = d.data;
+                     }, function error(d)
+                     {
+                         console.log("Error in OtherExam -> LoadExamDetails Function");
+                     });
+                 }
+                 LoadExamDetails();
+                 $scope.update = function (st, row)
+                 {
+                     $scope.r = row;
+                     if (st === "Declared")
+                     {
+                         $scope.hs = true;
+                         $scope.modalCal = $scope.Elist[row].ResultDeclaredDate;
+                         $scope.modalP = parseFloat($scope.Elist[row].Percentage);
+                         $scope.modalR = parseFloat($scope.Elist[row].Rank);
+                     } else
+                     {
+                         $scope.modalCal = "";
+                         $scope.modalP = "";
+                         $scope.modalR = "";
+                         $scope.hs = false;
+                     }
+                     //alert(st+"/"+row);
+                 }
+                 $scope.ModalSubmit = function ()
+                 {
+                     if (parseInt($scope.modalP) == 0 )
+                     {
+                         swal("Alert", "Please Enter Valid Percentage");
+                         return;
+                     }
+                     if (parseInt($scope.modalR) == 0 || $scope.modalR == '' || $scope.modalR == undefined)
+                     {
+                         swal("Alert", "Please Enter Valid Rank");
+                         return;
+                     }
+                     if ($('#File2').val() == '')
+                     {
+                         swal('Please Upload Related Document().pdf');
+                         return;
+                     }
+                     swal({
+                         title: "Are You Sure To Update ?",
+                         text: "",
+                         icon: "warning",
+                         buttons: true,
+                         dangerMode: true,
+                     })
+                      .then((willDelete) =>
+                      {
+                          if (willDelete)
+                          {
+                              var P2 = {
+                                  ResultDeclaredDate: $("#modalCal").val(),
+                                  Percentage: $scope.modalP,
+                                  Rank: $scope.modalR,
+                                  Id: $scope.Elist[$scope.r].Id
+                              };
+                              var Path = "/Home/UpdateOtherExamDetails";
+                              var getData3 = myService.UserLogin(P2, Path);
+                              getData3.then(function success(d)
+                              {
+                                  if (d.data.toString().indexOf("Successfully") != -1)
+                                  {
+                                      $scope.FileUploadToServer("File2", $scope.Elist[$scope.r].Id);
+                                      swal("Success", d.data, "success");
+                                      $("#closeM").click();
+                                      LoadExamDetails();
+                                  } else
+                                  {
+                                      swal("Alert", d.data);
+                                  }
+                              }, function error(d)
+                              {
+                                  console.log("Error in OtherExam -> ModalSubmit Function");
+                              });
+                          }
+                      });
+                 }
+                 $scope.openP = function (stId)
+                 {
+                     openMyPayPopUp(stId, 800, 400);
+                 }
+             });
+         </script>
+        <script src="~/Scripts/MyAngularScript/MyService.js"></script>
+        <script src="~/Scripts/MyAngularScript/MyPopup.js"></script>
+        <script>
+            var today = new Date();
+            var start2 = (today.getMonth() + 1) + "/" + today.getDate() + "/" + today.getFullYear();
+            var d_rangefrom_hostel = $('#ExamDate').datepicker({
+                toggleActive: true,
+                autoclose: true,
+                endDate: start2,
+                todayHighlight: true
+            });
+            var d_rangefrom_hostel2 = $('#ResultDeclaredDate').datepicker({
+                toggleActive: true,
+                autoclose: true,
+                endDate: start2,
+                todayHighlight: true
+            }); 
+            var d_rangefrom_hostel3 = $('#modalCal').datepicker({
+                toggleActive: true,
+                autoclose: true,
+                endDate: start2,
+                todayHighlight: true
+            });
+            function ValidateSize(file)
+            {
+
+                var fileName = document.getElementById(file.id).value.toLowerCase();
+                if (!fileName.endsWith('.pdf'))
+                {
+                    alert('Please upload pdf file only.');
+                    $(file).val('');
+                    return false;
+                }
+                var FileSize = file.files[0].size / 1024 / 1024; // in MB
+                if (FileSize > 10)
+                {
+                    alert('Your File Should Not Larger Than 10 MB');
+                    $(file).val(''); //for clearing with Jquery
+                    return false;
+                }
+            }
+        </script>

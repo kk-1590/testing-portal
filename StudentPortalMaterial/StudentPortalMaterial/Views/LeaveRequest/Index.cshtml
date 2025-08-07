@@ -1,0 +1,406 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+}
+<link href="~/assets/clockpicker/dist/jquery-clockpicker.min.css" rel="stylesheet" />
+<link href="~/assets/bootstrap-datepicker/bootstrap-datepicker.min.css" rel="stylesheet" />
+<link href="~/assets/bootstrap-daterangepicker/daterangepicker.css" rel="stylesheet" />
+<div ng-controller="leaveCtrl" ng-cloak>
+    
+    <div class="card">
+        <div class="card-header">
+            <i class="header-icon lnr-chevron-right-circle icon-gradient bg-love-kiss"></i>
+            Leave Request &nbsp;
+            <div class="spinner-border text-info" id="load">
+
+            </div>
+        </div>
+      
+    </div>
+    <div class="row">
+        <div class="col-md-8">
+            <div class="main-card mb-3 card">
+                <div class="card-body">
+                    <form name="personForm" ng-submit="ApplyLeave()">
+                        <div class="row">
+                            <div class="col-md-11">
+                                <div ng-class="{'alert alert-danger':BasicRec[0].Message.indexOf('Sorry')!=-1}">
+                                    <span ng-class="{'text-success':BasicRec[0].Color=='Green','text-danger':BasicRec[0].Color=='Red'}"> {{BasicRec[0].Message}}</span>
+                                </div>
+                            </div>
+                            <div class="col-md-1">
+                                <div class="btn-group dropdown">
+                                    <button type="button" aria-haspopup="true" aria-expanded="false" class="btn btn-secondary border-0 btn-transition" data-toggle="dropdown">
+                                        <i class="fa fa-question ">
+                                        </i>
+                                    </button>
+                                    <div tabindex="-1" role="menu" aria-hidden="true" class="dropdown-menu-lg dropdown-menu-right dropdown-menu">
+                                        <ul class="nav flex-column">
+                                            <li class="nav-item">
+                                                <a class="nav-link">
+                                                    <span class="text-success">* Fullday Leave category option is used to apply leave for one or more complete days</span>
+                                                </a>
+                                            </li>
+                                            <li class="nav-item">
+                                                <a class="nav-link">
+                                                    <span class="text-success">* Partial Leave category option is used to apply leave for no of lecture in one day</span>
+                                                </a>
+                                            </li>
+                                            <li class="nav-item">
+                                                <a class="nav-link">
+                                                    <span class="text-danger">* Exam duration/Non-attendance days leave cannot be applied</span>
+                                                </a>
+                                            </li>
+
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div ng-show="BasicRec[0].Color=='Green'" id="formDiv">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="position-relative form-group">
+                                        <label for="exampleEmail" class="">Leave Category</label>
+                                        <select id="leavecate" ng-model="leavecate" class="form-control" name="leavecate" ng-change="LeavType()">
+                                            <option value=""></option>
+                                            <option value="FullDay">Full Day</option>
+                                            <option value="Partial">Partial</option>
+                                        </select>
+                                        <span ng-show="personForm.leavecate.$touched && personForm.leavecate.$invalid">The name is required.</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="position-relative form-group">
+                                        <label for="exampleEmail" class="">Leave Type</label>
+                                        <select id="ngsibtype1" ng-model="ngsibtype1" class="form-control" ng-change="LeavTypeChange()" name="ngsibtype1">
+                                            <option value=""></option>
+                                            <option ng-repeat="x in Ltype" value="{{x.Value}}">{{x.Text}}</option>
+                                        </select>
+                                        @*<span ng-show="personForm.ngsibtype1.$touched && personForm.ngsibtype1.$invalid">The name is required.</span>*@
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row form-group" id="culuraleventDiv" ng-if="ngsibtype1!=undefined && ngsibtype1.indexOf('Cultural Event')!=-1">
+                                <div class="col-md-6">
+                                    <label>Cultural Eevent Type</label>
+                                    <select id="cuturalEventType" ng-model="cuturalEventType" class="form-control" ng-change="EventTypeChange()">
+                                        <option value=""></option>
+                                        <option ng-repeat="x in CList" value="{{x.Value}}">{{x.Text}}</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label>Related Person</label>
+                                    <input type="text" class="form-control" ng-disabled="true" ng-value="cuturalEventType.split('#')[2]" />
+                                </div>
+                            </div>
+                            <div class="row form-group">
+                                <div class="col-md-12">
+                                    <label>Date</label>
+                                    <div class="input-daterange input-group" id="date-range">
+                                        <input type="text" readonly="readonly" id="myfrom" placeholder="Start Date" class="form-control" name="start" />
+                                        <span id="to" class="input-group-addon bg-primary b-0 date-range-mid text-white" style="line-height:35px !important">&nbsp; To &nbsp;</span>
+                                        <input type="text" readonly="readonly" id="myto" placeholder="End Date" class="form-control" name="end" />
+                                    </div>
+                                    <span class="text-danger" ng-if="validMsg!='success'">{{validMsg}}</span>
+                                </div>
+
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="position-relative form-group">
+                                        <label for="Subject" class="">Description</label>
+                                        <textarea name="text1" id="txt_remark" ng-model="ngpurpose" ng-trim="false" cols="20" rows="2" maxlength="100" class="form-control"></textarea>
+                                        <span>{{100 - ngpurpose.length}} left</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="position-relative form-group pull-left">
+                                        <input class="btn btn-light" value="Browse" accept=".pdf" type="file" id="FileUpload1" ng-model="ggggg" onchange="ValidateSize(this)" required />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row" ng-if="msg!=''">
+                                <div class="col-md-12">
+                                    <span class="text-warning text-bold">Criteria For `{{lty}}` Leave ( {{leavecate}} ) :</span>
+                                    <ul>
+                                        <li ng-repeat="xx in msg.split('##')">{{xx}}</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <table class="table table-bordered table-responsive-xl" id="tableAD" ng-if="Adetails.length>0">
+                                        <thead>
+                                            <tr class="bg-arielle-smile">
+                                                <th align="center" class="text-white" style="width:15px"></th>
+                                                <th align="center" class="text-white" style="width:15px">#</th>
+                                                <th align="center" class="text-white" style="width:120px">Date</th>
+                                                <th align="center" class="text-white">Lecture Details</th>
+                                                <th ng-if="leavecate=='Partial'" align="center" class="text-white text-center" style="width:80px">Code</th>
+                                                <th ng-if="leavecate=='Partial'" align="center" class="text-white text-center" style="width:20px">Type</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr ng-repeat="z in Adetails" ng-class="{'bg-danger text-white':z.BGColor=='Red'}">
+                                                <td>
+                                                    <input type="checkbox" ng-model="z.check" ng-checked="z.check=='1'" ng-disabled="z.enable=='0'" id="chk_{{z.Id}}" />
+                                                </td>
+                                                <td class="text-center">{{$index+1}}</td>
+                                                <td class="text-center">{{z.LecDate}}</td>
+                                                <td>{{z.Details}}</td>
+                                                <td ng-if="leavecate=='Partial'" class="text-center">{{z.SuCode}}</td>
+                                                <td ng-if="leavecate=='Partial'" class="text-center">{{z.LecType}}</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12" ng-if="APer.length>0">
+                                    <center><span class="text-bold text-primary" style="line-height:35px">Attendance Details Before - {{capAP}}</span></center>
+                                    <table class="table table-bordered table-responsive-xl">
+                                        <thead>
+                                            <tr class="bg-arielle-smile">
+                                                <th align="center" class="text-white" style="width:15px">#</th>
+                                                <th align="center" class="text-white" style="width:80px">Code</th>
+                                                <th align="center" class="text-white">Name</th>
+                                                <th align="center" class="text-white" style="width:20px">Type</th>
+                                                <th align="center" class="text-white" style="width:20px">%Age</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr ng-repeat="y in APer">
+                                                <td class="text-center">{{$index+1}}</td>
+                                                <td class="text-center">{{y.SuCode}}</td>
+                                                <td>{{y.SuName}}</td>
+                                                <td class="text-center">{{y.SuType}}</td>
+                                                <td ng-class="{'bg-danger text-white':y.BGColor=='Red'}">{{y.Percentage}}</td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="4" align="center" class="text-bold">Overall %Age</td>
+                                                <td align="center" class="text-bold">{{APer[0].OverPer}}</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12 text-center">
+                                    <span class="text-center text-bold" ng-class="{'text-success':validMsg2.indexOf('Sorry')==-1,'text-danger':validMsg2.indexOf('Sorry')>=0}">{{validMsg2}}</span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="position-relative form-group  pull-right">
+                                        <button class="btn-transition btn-shadow-danger btn btn-success" ng-if="validMsg=='success' && submit==true" ng-click="ApplyLeave()" type="submit" id="txt_button"><i class="lnr-location btn-icon-wrapper"> Apply For Leave</i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <input type="text" id="myDays" style="display:none" />
+                    </form>
+                </div>
+            </div>
+
+        </div>
+        <div class="col-md-4">
+            <div class="main-card mb-3 card">
+                <div class="card-header">
+                    <i class="header-icon lnr-screen icon-gradient bg-warm-flame"></i> Academic Leave Status
+                </div>
+
+
+
+                <ul class="todo-list-wrapper list-group list-group-flush">
+                    <li class="list-group-item" ng-repeat="x in LeaveDetails">
+                        <div class="todo-indicator bg-warning"></div>
+                        <div class="widget-content p-0">
+                            <div class="widget-content-wrapper">
+                                <div class="widget-content-left">
+                                    <div class="widget-heading">
+                                        <a ng-click="openP(x.PdfUrl)" class="text-primary" style="cursor:pointer"><u> {{x.LeaveType}} - {{x.LeaveCat}}</u></a> 
+                                    </div>
+                                    <div class="widget-subheading">
+                                        <i>{{x.DateFrom}} - {{x.DateTo}}</i>
+                                    </div>
+                                    <div class="badge ml-2" ng-class="{'badge-warning':x.Status=='Pending','badge-success':x.Status=='Approved','badge-danger':x.Status=='Rejected'}">{{x.Status}}</div>
+                                    <br />
+                                    <div ng-if="x.Reason!=''"> <p ng-bind-html="x.Reason"></p></div>
+                                </div>
+
+                                <div class="widget-content-right widget-content-actions">
+                                    <div class="btn-group dropdown">
+                                        <button type="button" aria-haspopup="true" aria-expanded="false" class="btn btn-link border-0 btn-transition btn btn-outline-info" data-toggle="dropdown">
+                                            <i class="fa fa-ellipsis-h ">
+                                            </i>
+                                        </button>
+                                        <div tabindex="-1" role="menu" aria-hidden="true" class="dropdown-menu-lg dropdown-menu-right dropdown-menu">
+                                            <ul class="nav flex-column">
+
+                                                <li class="nav-item">
+                                                    <div class="row ml-1 mr-1 mb-2">
+                                                        <div class="col-md-12">
+                                                            <strong>Leave Days</strong>&nbsp;:
+                                                            <div class="ml-auto badge badge-pill badge-info">{{x.LeaveDays}}</div>
+                                                        </div>
+                                                    </div>
+                                                    @*<a class="nav-link">
+                                                            <strong>Leave Days</strong>&nbsp;:
+                                                            <div class="ml-auto badge badge-pill badge-info">{{x.LeaveDays}}</div>
+                                                        </a>*@
+                                                    <div class="row ml-1 mr-1 mb-2">
+                                                        <div class="col-md-12">
+                                                            <strong> Apply on : </strong> {{x.RequestDate}}
+                                                        </div>
+                                                    </div>
+                                                    <div class="row ml-1 mr-1">
+                                                        <div class="col-md-12">
+                                                            <strong> Remark :</strong> {{x.Remark}}
+                                                            <hr />
+                                                        </div>
+                                                    </div>
+                                                    <div class="row ml-1 mr-1 mb-2">
+                                                        <div class="col-md-12">
+                                                            <strong> Recommend By :</strong>  <br />
+                                                            {{x.RecBy}} ( {{x.RecOn}} )
+                                                            <div class="ml-auto badge pull-right" ng-class="{'badge-warning':x.RecStatus=='Pending','badge-success':x.RecStatus=='Approved','badge-danger':x.RecStatus=='Rejected'}">{{x.RecStatus}}</div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row ml-1 mr-1 mb-2">
+                                                        <div class="col-md-12">
+                                                            <strong> Pass By : </strong> <br />
+                                                            {{x.PassBy}} ( {{x.PassOn}} )
+                                                            <div class="ml-auto badge pull-right" ng-class="{'badge-warning':x.PassStatus=='Pending','badge-success':x.PassStatus=='Approved','badge-danger':x.PassStatus=='Rejected'}">{{x.PassStatus}}</div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row ml-1 mr-1 mb-2" ng-if="x.PassCode!=x.AppCode">
+                                                        <div class="col-md-12">
+                                                            <strong> Approved By :</strong>  <br />
+                                                            {{x.AppBy}} ( {{x.AppOn}} )
+                                                            <div class="ml-auto badge pull-right" ng-class="{'badge-warning':x.AppStatus=='Pending','badge-success':x.AppStatus=='Approved','badge-danger':x.AppStatus=='Rejected'}">{{x.AppStatus}}</div>
+                                                        </div>
+                                                    </div>
+                                                </li>
+
+
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <button class="border-0 btn-transition btn btn-outline-success" ng-click="printLeave(x.Refno)">
+                                            <i class="fa fa-print"></i>
+                                        </button>
+                                    </div>
+                                    <div ng-if="x.PassStatus=='Pending' && x.RecStatus=='Pending' && x.AppStatus=='Pending'">
+                                        <button class="border-0 btn-transition btn btn-outline-danger" ng-click="deleteLeave(x.Id)">
+                                            <i class="fa fa-trash-o"></i>
+                                        </button>
+                                    </div>
+
+
+
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+
+                <div class="mbg-3 alert alert-info alert-dismissible fade show mt-2 ml-1 mr-1" role="alert" ng-if="LeaveDetails.length==0" ng-cloak>
+                    <span class="text-bold"> Sorry !! No Leave Details Found</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="row" ng-if="summery.length>0">
+        <div class="col-md-12">
+            <div class="main-card mb-3 card">
+                <div class="card-header bg-arielle-smile text-white" style="height: 2rem;">Uploaded / Availed Leave Summary</div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="mb-0 table table-bordered">
+                            <thead>
+                                <tr class="bg-arielle-smile text-white text-center">
+                                    <th align="center" colspan="2">Leave Type & Details</th>
+                                    <th ng-repeat="x in summery | unique:'Session'" colspan="{{semcount(x.Session)}}" ng-init="outer=$index">{{x.Session}}</th>
+                                </tr>
+                                <tr class="bg-arielle-smile text-white text-center">
+                                    <th width="30px">#</th>
+                                    <th>Leave Type</th>
+                                    <th ng-repeat="x in semsessionlist() ">{{x.split('#')[1]}} @@ Sem</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="x in summery | unique:'LeaveType' | orderBy : 'LeaveType'" ng-init="typeindex=$index">
+                                    <td class="text-center">{{typeindex+1}}</td>
+                                    <td>{{x.LeaveType}}</td>
+                                    <td class="text-center" ng-repeat="x1 in semsessionlist()">
+                                        {{leavevalue(x1.split('#')[0],x1.split('#')[1],x.LeaveType)==0?"-":leavevalue(x1.split('#')[0],x1.split('#')[1],x.LeaveType)}}
+                                    </td>
+                                    <td class="text-center">{{getsum('','',x.LeaveType,1)}}</td>
+                                </tr>
+                                <tr class="bg-arielle-smile text-white text-center">
+                                    <th colspan="2">Total</th>
+                                    <th class="text-center" ng-repeat="x1 in semsessionlist()">{{getsum(x1.split('#')[0],x1.split('#')[1],'',2)}}</th>
+                                    <th>{{getsum('','','',3)}}</th>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</div>
+
+<script src="~/Scripts/jqueryLive.min.js"></script>
+<script src="~/assets/clockpicker/dist/jquery-clockpicker.min.js"></script>
+<script src="~/assets/bootstrap-datepicker/bootstrap-datepicker.min.js"></script>
+<script src="~/assets/bootstrap-daterangepicker/daterangepicker.js"></script>
+
+
+<script src="~/Scripts/MyAngularScript/leaverequest.js?v1"></script>
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>
+<script src="~/Scripts/MyAngularScript/MyPopup.js"></script>
+
+<script>
+    // Clock pickers
+    $('#single-input').clockpicker({
+        placement: 'bottom',
+        align: 'left',
+        autoclose: true,
+        'default': 'now'
+    });
+    $('.clockpicker').clockpicker({
+        placement: 'top',
+        align: 'left',
+        donetext: 'Done',
+    }).find('input').change(function () {
+        console.log(this.value);
+    });
+    function ValidateSize(file) {
+        var fileName = document.getElementById('FileUpload1').value.toLowerCase();
+        if (!fileName.endsWith('.pdf')) {
+            alert('Please upload pdf file only.');
+            $(file).val('');
+            return false;
+        }
+
+        var FileSize = file.files[0].size / 1024 / 1024; // in MB
+        if (FileSize > 4) {
+            alert('File size exceeds 4 MB');
+            $(file).val(''); //for clearing with Jquery
+        } else {
+
+        }
+    }
+
+</script>
+
+

@@ -1,0 +1,2349 @@
+﻿@{
+    ViewBag.Title = "Home Page";
+}
+<style>
+    .mainAcedemicCardsrow {
+        max-height: 280px;
+        margin-bottom: 17px !important;
+        overflow-y: scroll;
+        overflow-x: hidden;
+        padding: 10px;
+    }
+    .apexcharts-toolbar {
+        display: none;
+    }
+
+    .modal-backdrop {
+        display: none;
+    }
+
+    /*@@media only screen and (max-width: 500px) {
+        #gg {
+            display:none
+        }
+    }*/
+    .player {
+        height: 120px;
+        padding: 3px;
+        border: 1px solid #16aaff;
+        border-radius: 10px;
+        box-shadow: 0 0 25px rgba(0, 0, 0, 0.1), 0 3px 3px rgba(0, 0, 0, 0.1);
+        position: relative;
+        overflow: hidden;
+        box-shadow: 5px 2px 5px 2px;
+        cursor: pointer;
+    }
+
+    .captionstyle {
+        padding: 0px;
+        position: absolute;
+        left: 0;
+        background: #16aaff;
+        color: white;
+        width: 100%;
+        text-align: center;
+        overflow: hidden;
+        line-height: 27px;
+    }
+</style>
+<style>
+    .yellowColor {
+        color: goldenrod;
+        cursor: pointer;
+    }
+
+    .blackColor {
+        color: gray;
+        cursor: pointer;
+    }
+    /*pdf style */
+    #pdf-container {
+        text-align: center;
+    }
+
+    #zoom-controls {
+        margin: 0 auto;
+    }
+
+    .pdfButton {
+        color: #16dbff;
+        border-color: #16dbff;
+    }
+    /*pdf style */
+    .sliderWrapper .slide {
+        animation: scroll .5s ease-out;
+        width: 100%;
+        max-width: unset;
+        height: unset;
+        position: unset;
+        border: unset;
+        background-color: unset;
+        text-align: unset;
+        border-radius: unset;
+        box-shadow: unset;
+        overflow: unset;
+        transform: unset;
+        /*/*flex: 0 0 16% !important;
+      max-width: 16% !important;*/
+    }
+
+    .sliderWrapper {
+        overflow: hidden;
+    }
+
+    #sliderRow {
+        transition: all 1s ease-in-out;
+        animation: scroll .5s ease-out;
+        left: 0;
+        position: relative;
+    }
+
+    .prev {
+        left: 0;
+        margin-left: 5px;
+    }
+
+    .next {
+        right: 0;
+        margin-right: 5px;
+    }
+
+    .prev, .next {
+        /*border-radius: 50%;
+      padding: 20px;
+      width: 0px;
+      height: 0px;*/
+        border-radius: 50%;
+        position: absolute;
+        font-weight: 900;
+        top: 50%;
+        padding: 5px;
+        line-height: 0;
+        font-size: 24px;
+        text-align: center;
+        cursor: pointer;
+        background-image: radial-gradient(circle 248px at center, #21d1e7 0%, #46aef7 7%, #46aef7 100%);
+    }
+
+    @@media only screen and (max-width: 500px) {
+        .prev, .next {
+            margin-top: 45%;
+        }
+    }
+
+    @@keyframes scroll {
+        from {
+            transform: translateX(100%);
+        }
+
+        to {
+            transform: translate(0);
+        }
+    }
+</style>
+<style>
+    .topSec {
+        width: 100%;
+        height: 135px;
+        /*background: linear-gradient(133deg, #30c3ed, #18d8e4a6);*/
+        /*background: #3d4c53;*/
+        background-image: url('../../assets/images/noteimage/851712_fc61_614.jpg');
+    }
+
+        .topSec p {
+            position: absolute;
+            right: 0;
+            top: 17%;
+            /*background: #bfb807;*/
+            background: #46aef7;
+            color: #fff;
+            font-weight: 600;
+            padding: 7px;
+            border-radius: 40px 0 0 40px
+        }
+</style>
+<style>
+    @@media only screen and (max-width: 600px) {
+        #sliderRow > div:first-child {
+            /*padding-left:0;
+            margin-left:-10px;*/
+        }
+    }
+    .text-end{
+        text-align:end;
+    }
+    .graph-container {
+    width: 100%;
+    position: relative;
+    overflow: hidden; /* Prevent overflow issues */
+}
+
+.card-body {
+    padding: 1rem;
+}
+
+/* Optional: Smooth transitions for resizing */
+.graph-container canvas {
+    transition: height 0.3s ease;
+}
+
+/* Ensure cards take full height on smaller screens */
+@@media (max-width: 576px) {
+    .card {
+        margin-bottom: 1rem;
+    }
+}
+    .importantLinks .card-footer {
+        margin: 0 auto;
+    }
+    .importantLinks img {
+        width: 199px;
+        height: 108px;
+    }
+    #accordion {
+        border: 0;
+    }
+    #accordion .card{
+        border:0;
+    }
+    #accordion .card .card-header{
+        border:0;
+    }
+</style>
+<script src="~/Scripts/jqueryLive.min.js"></script>
+<script src="~/assets/scripts/jquery.min.js"></script>
+<link href="~/Content/MycssF/font-awesome-animation.min.css" rel="stylesheet" />
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+
+<center>
+    <div class="spinner-border text-info" role="status" id="load">
+        <span class="sr-only">Loading...</span>
+    </div>
+</center>
+<div ng-controller="homeIndexCntrl" ng-cloak>
+
+    <script>
+        //function to check the developer tools is open or not
+
+    </script>
+
+    <center style="margin-top:15px">
+        <h5><span class="text-center text-bold text-primary mt-3">Academic Subject Details</span></h5>
+    </center>
+    <div class="mainTabsDiv">
+        <div class="mb-1 pb-2 mainAcedemicCardsrow " @*style="overflow:hidden;flex-wrap:nowrap;"*@>
+            <div class="row">
+
+                <div class="col-sm-12 col-md-6 col-lg-6 col-xl-4 mb-4" ng-repeat="x in list" ng-init="pIndex=$index;">
+                    <div class="card-shadow-primary card card-body subjectCard">
+                        <div class="row">
+
+                            <div class="col-sm-10 col-md-10 col-lg-10 col-xl-10 mobileCompet">
+                                <div class="widget-content p-0">
+                                    <div class="">
+                                        <a href="" style="text-decoration:unset; color:unset;" id="query_{{$index}}">
+                                            <div class="widget-content-left">
+                                                <div class="row">
+                                                    <div class="col-md-12">
+                                                        <div class="row">
+                                                            <div class="col-md-12">
+                                                                <div class="widget"><span class="pull-left"><span class="lnr-book icon-gradient bg-plum-plate"></span> {{x.SuCode}} - {{x.SuType}}</span> <small class="badge badge-primary">Ongoning</small></div>
+                                                                <div class="widget-subheading"><i class="lnr-sun icon-gradient bg-plum-plate"></i> {{x.SuName}}</div>
+                                                                <div class="widget-subheading"><i class="lnr-bookmark icon-gradient bg-plum-plate"></i> Semester - {{x.BatchCode.split('#')[1]}} </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row" style="display:none">
+                                                    <div class="col-md-12">
+                                                        @*<span style="font-size:larger !important;font-weight:bold" ng-class="{'text-danger':x.AttPer<75,'text-success':x.AttPer>=80,'text-primary':x.AttPer>=75 && x.AttPer<80}">{{x.AttPer}}%</span>*@
+                                                        <span class="pull-left" ng-class="{'text-danger':x.AttPer<75,'text-success':x.AttPer>=80,'text-primary':x.AttPer>=75 && x.AttPer<80}" style="font-size:small;">Attendance</span>
+                                                        <span class="pull-right" ng-class="{'text-danger':x.AttPer<75,'text-success':x.AttPer>=80,'text-primary':x.AttPer>=75 && x.AttPer<80}">More Details</span>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="col-sm-2 col-md-2 col-lg-2 col-xl-2 mobileCompet">
+                                <a target="_blank" href="{{x.encDiscussLink}}">
+                                    <i class="fa-brands fa-rocketchat fa-2x text-info" style="margin-top:11px;cursor:pointer;" title="click here to open discussion forum"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+                @*<a ng-init="mapFlag=false;" ng-click="mapFlag=!mapFlag">See Older Subjects</a>*@
+               
+                    <div class="col-sm-12 col-md-6 col-lg-6 col-xl-4 mb-4" ng-repeat="x in mappedSubject">
+                        <div class="card-shadow-primary card card-body subjectCard">
+                            <div class="row">
+
+                                <div class="col-sm-10 col-md-10 col-lg-10 col-xl-10 mobileCompet">
+                                    <div class="widget-content p-0">
+                                        <div class="">
+                                            <a href="" style="text-decoration:unset; color:unset;" id="query2_{{$index}}">
+                                                <div class="widget-content-left">
+                                                    <div class="row">
+                                                        <div class="col-md-12">
+                                                            <div class="row">
+                                                                <div class="col-md-12">
+                                                                    <div class="widget"><span class="pull-left"><span class="lnr-book icon-gradient bg-plum-plate"></span> {{x.SuCode}} - {{x.SuType}}</span> <small class="text-white badge" ng-class="{'bg-danger':(x.Grade=='F' || x.Grade=='U'),'bg-success':(x.Grade!='F' || x.Grade!='U')}">{{(x.Grade=='F' || x.Grade=='U')?'Fail':'Completed'}}</small></div>
+                                                                    <div class="widget-subheading"><i class="lnr-sun icon-gradient bg-plum-plate"></i> {{x.SuName}}</div>
+                                                                    <div class="widget-subheading"><i class="lnr-bookmark icon-gradient bg-plum-plate"></i> Semester - {{x.Semester}} ({{x.Session}})</div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                            </a>
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div class="col-sm-2 col-md-2 col-lg-2 col-xl-2 mobileCompet">
+
+                                    <a target="_blank" href="{{x.encDiscussLink}}">
+                                        <i class="fa-brands fa-rocketchat fa-2x text-info" style="margin-top:11px;cursor:pointer;" title="click here to open discussion forum"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+               
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-2">
+        <div class="col-md-12">
+            <center style="margin-top:15px">
+                <h5><span class="text-center text-bold text-primary mt-3">Academic Result Details</span></h5>
+            </center>
+            <div ng-controller="resultCntr">
+                <div class="row mb-2" ng-if="users.isValid">
+                    @if (Session["Details"].ToString().Split('#')[2] != "PO")
+                    {
+
+                        <div class="col-lg-4 col-md-4 col-sm-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <i class="header-icon lnr-book icon-gradient bg-malibu-beach"></i>&nbsp;Result Percentage
+                                </div>
+                                <div class="card-body">
+                                    <div id="divPer" class="graph-container"></div>
+                                    <div id="divPer2" class="graph-container"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-8 col-md-8 col-sm-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <i class="header-icon lnr-chart-bars icon-gradient bg-malibu-beach"></i>&nbsp;Result Graph
+                                </div>
+                                <div class="card-body">
+                                    <div id="myChart" class="graph-container"></div>
+                                    <div id="myChart3" class="graph-container"></div>
+                                    <div class="text-center" style="text-align:end">
+                                        <a href="/MyAccount/MyResult" target="_blank">View Result Details  <i class="fa fa-arrow-alt-circle-right"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+
+
+
+
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <i class="header-icon lnr-chart-bars icon-gradient bg-malibu-beach"></i> My Result
+                                <div class="spinner-border text-info" id="myLoad"></div>
+                                <div class="btn-actions-pane-right text-capitalize">
+                                    <i class="header-icon lnr-printer icon-gradient bg-love-kiss" style="cursor:pointer" ng-click="printMe()"></i>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div ng-show="basic.Message=='No'">
+                                    <div class="tab-pane active show" id="tab-faq-1">
+                                        <div id="accordion" class="accordion-wrapper mb-3">
+                                            <div class="card" ng-repeat="sem in semester">
+                                                <div id="headingOne" class="card-header bg-animation" style="padding:0.55rem">
+                                                    <button type="button" data-toggle="collapse" data-target="#collapseOne{{$index}}" ng-click="showResult(sem.Value,$index)" aria-expanded="false" aria-controls="collapseOne" class="text-left m-0 p-0 btn btn-link btn-block">
+                                                        <h6 class="m-0 p-0"><i class="fa fa-arrow-right icon-gradient bg-tempting-azure"></i> &nbsp;&nbsp;  {{sem.Text}}</h6>
+                                                    </button>
+                                                </div>
+                                                <div data-parent="#accordion" id="collapseOne{{$index}}" aria-labelledby="headingOne" class="collapse">
+                                                    @*ng-class="{'show':$index==0}"*@
+                                                    <div class="card-body">
+                                                        <div ng-show="basic.ResultType=='Semester'">
+                                                            <div class="spinner-border text-primary" id="spin_{{$index}}" role="status">
+                                                                <span class="sr-only">Loading...</span>
+                                                            </div>
+                                                            <div class="widget-content-wrapper" ng-show="res.length>0">
+                                                                <table class="table table-bordered table-hover table-responsive-md" cellspacing="3">
+                                                                    <thead>
+                                                                        <tr class="bg-arielle-smile">
+                                                                            <th class="text-center text-white">#</th>
+                                                                            <th class="text-center text-white">Code</th>
+                                                                            <th class="text-center text-white">Subject Name</th>
+                                                                            <th class="text-center text-white">{{basic.ResultMode=='Agri'?'Status':'Grade'}}</th>
+                                                                            <th class="text-center text-white">GP</th>
+                                                                            <th class="text-center text-white">Credit</th>
+                                                                        </tr>
+                                                                    </thead>
+                                                                    <tbody>
+                                                                        <tr ng-repeat="x in res">
+                                                                            <td class="text-center" style="width:40px" scope="row">{{$index+1}} </td>
+                                                                            <td style="min-width:80px" class="text-center">{{x.SuCode}}</td>
+                                                                            <td style="min-width:130px" ng-class="{'bg-warning':x.SuName.indexOf('**')!=-1}">{{x.SuName}}</td>
+                                                                            <td ng-if="basic.ResultMode=='CPI'" style="min-width:50px" class="text-center"><span style="min-width:38px !important" ng-class="{'badge badge-danger':x.Grade=='F','badge badge-success':x.Grade!='F'}">{{x.Grade}}</span></td>
+                                                                            <td style="min-width:50px" align="center" ng-if="basic.ResultMode=='Agri'" ng-class="{'bg-danger text-white':x.Grade=='Fail' || x.Grade=='Fail*'}">{{x.Grade}}</td>
+                                                                            <td style="min-width:50px" class="text-center" ng-class="{'bg-danger text-white':x.Grade=='Fail'}">{{x.GpPrintInResult==1?x.GP:'-'}}</td>
+                                                                            <td style="min-width:50px" class="text-center">{{x.Credit}}</td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                </table>
+                                                            </div>
+
+                                                            <div class="widget-content-wrapper" ng-show="res.length>0 && basic.ResultMode=='CPI'">
+                                                                <table class="table table-bordered table-hover m-b-0" cellspacing="3">
+                                                                    <thead>
+                                                                        <tr class="bg-arielle-smile">
+                                                                            <th class="text-center text-white">{{res[0].STCtxt}}</th>
+                                                                            <th class="text-center text-white">{{res[0].SGPtxt}}</th>
+                                                                            <th class="text-center text-white">{{res[0].SPItxt}}</th>
+                                                                            <th class="text-center text-white">CC</th>
+                                                                            <th class="text-center text-white">CGP</th>
+                                                                            <th class="text-center text-white">CPI</th>
+                                                                        </tr>
+                                                                    </thead>
+                                                                    <tbody>
+                                                                        <tr>
+                                                                            <td class="text-center">{{res[0].STC}}</td>
+                                                                            <td class="text-center">{{res[0].SGP}}</td>
+                                                                            <td class="text-center">{{res[0].SPI}}</td>
+                                                                            <td class="text-center">{{res[0].CC}}</td>
+                                                                            <td class="text-center">{{res[0].CGP}}</td>
+                                                                            <td class="text-center">{{res[0].CPI}}</td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                </table>
+                                                            </div>
+                                                            <div class="widget-content-wrapper" ng-show="res.length>0 && basic.ResultMode=='Agri'">
+                                                                <table class="table table-bordered table-hover m-b-0" cellspacing="3">
+                                                                    <thead>
+                                                                        <tr class="bg-arielle-smile">
+                                                                            <th class="text-center text-white">SCC</th>
+                                                                            <th class="text-center text-white">SCP</th>
+                                                                            <th class="text-center text-white">GPA</th>
+                                                                            <th class="text-center text-white">CCC</th>
+                                                                            <th class="text-center text-white">CCP</th>
+                                                                            <th class="text-center text-white">CGPA</th>
+                                                                            <th class="text-center text-white">OGPA</th>
+                                                                        </tr>
+                                                                    </thead>
+                                                                    <tbody>
+                                                                        <tr>
+                                                                            <td class="text-center">{{res[0].STCtxt}}</td>
+                                                                            <td class="text-center">{{res[0].SGPtxt}}</td>
+                                                                            <td class="text-center">{{res[0].SPItxt}}</td>
+                                                                            <td class="text-center">{{res[0].CC}}</td>
+                                                                            <td class="text-center">{{res[0].CGP}}</td>
+                                                                            <td class="text-center">{{res[0].CPI}}</td>
+                                                                            <td class="text-center">{{res[0].OGPA}}</td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                </table>
+                                                            </div>
+                                                        </div>
+
+                                                        <div ng-show="res[0].ResultType=='Year'">
+                                                            <div class="widget-content-wrapper" ng-show="res.length>0">
+                                                                <table class="table table-bordered table-hover table-responsive-md" cellspacing="3">
+                                                                    <thead>
+                                                                        <tr class="bg-arielle-smile">
+                                                                            <th class="text-center text-white">#</th>
+                                                                            <th class="text-center text-white">Code</th>
+                                                                            <th class="text-center text-white">Name</th>
+                                                                            <th class="text-center text-white">Max</th>
+                                                                            <th class="text-center text-white">Min</th>
+                                                                            <th class="text-center text-white">Int</th>
+                                                                            <th class="text-center text-white">Ext</th>
+                                                                            <th class="text-center text-white">Obt</th>
+                                                                            <th class="text-center text-white">Rmk</th>
+                                                                        </tr>
+                                                                    </thead>
+                                                                    <tbody>
+                                                                        <tr ng-repeat="x in res">
+                                                                            <td class="text-center" style="width:40px" scope="row">{{$index+1}} </td>
+                                                                            <td style="min-width:80px" class="text-center">{{x.SuCode}}</td>
+                                                                            <td style="min-width:130px">{{x.SuName}}</td>
+                                                                            <td style="min-width:50px" class="text-center">{{x.Max}}</td>
+                                                                            <td style="min-width:50px" class="text-center">{{x.Min}}</td>
+                                                                            <td style="min-width:50px" class="text-center">{{x.Int}}</td>
+                                                                            <td style="min-width:50px" class="text-center">{{x.Ext}}</td>
+                                                                            <td style="min-width:50px" class="text-center">{{x.Obt}}</td>
+                                                                            <td style="min-width:50px" class="text-center"><span ng-class="{'badge badge-danger':x.Remark=='F','badge badge-success':x.Remark!='F'}">{{x.Remark}}</span></td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                </table>
+                                                            </div>
+                                                            <center ng-show="res.length>0">
+                                                                <table class="table table-bordered  m-b-0" cellspacing="3">
+                                                                    <thead>
+                                                                        <tr class="bg-arielle-smile">
+                                                                            <th class="text-center text-white" style="width:120px">Year</th>
+                                                                            <th class="text-center text-white">I<sup>st</sup></th>
+                                                                            <th class="text-center text-white">II<sup>nd</sup></th>
+                                                                            <th class="text-center text-white">III<sup>rd</sup></th>
+                                                                            <th class="text-center text-white">IV<sup>th</sup></th>
+                                                                            <th class="text-center text-white" style="width:90px">Total</th>
+                                                                        </tr>
+                                                                    </thead>
+                                                                    <tbody>
+                                                                        <tr>
+                                                                            <th class="text-center bg-happy-fisher">Max. Marks</th>
+                                                                            <td class="text-center">{{fiMax}}</td>
+                                                                            <td class="text-center">{{seMax}}</td>
+                                                                            <td class="text-center">{{thMax}}</td>
+                                                                            <td class="text-center">{{foMax}}</td>
+                                                                            <td class="text-center bg-happy-fisher text-bold">{{toMax}}</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <th class="text-center bg-happy-fisher">Obt. Marks</th>
+                                                                            <td class="text-center">{{fiObt}}</td>
+                                                                            <td class="text-center">{{seObt}}</td>
+                                                                            <td class="text-center">{{thObt}}</td>
+                                                                            <td class="text-center">{{foObt}}</td>
+                                                                            <td class="text-center bg-happy-fisher text-bold">{{toObt}}</td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                </table>
+                                                            </center>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="card-shadow-success border mb-3 card card-body border-success">
+                                            <h5 class="card-title"><i class="header-icon lnr-book icon-gradient bg-mixed-hopes"> </i>Important Notes</h5>
+                                            <div ng-show="basic.ResultMode=='CPI'">
+                                                <div class="row">
+                                                    <div class="col-md-4">
+                                                        {{basic.STC}}
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        {{basic.SGP}}
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        {{basic.SPI}}
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-md-4">
+                                                        {{basic.CC}}
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        {{basic.CGP}}
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        {{basic.CPI}}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div ng-show="basic.ResultMode=='Percent'">
+                                                <div class="row">
+                                                    <div class="col-md-4">
+                                                        Max : Maximum Marks
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        Min : Minimum Marks
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        Int : Internal Obtained Marks
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-md-4">
+                                                        Ext : External Obtained Marks
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        Obt : Total Obtained Marks
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        Rmk : Remark / Status
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div ng-show="basic.ResultMode=='Agri'">
+                                                <div class="row">
+                                                    <div class="col-md-4">
+                                                        SCC : Semester Course Credits
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        SCP : Semester Credit Points
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        GPA : Grade Point Average
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-md-4">
+                                                        CCC : Cumulative Course Credits
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        CCP : Cumulative Credit Points
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        CGPA : Cumulative Grade Point Average
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-md-4">
+                                                        OGPA : Overall Grade Point Average
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <hr class="bg-grow-early" />
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <span class="text-bold text-primary">Disclaimer:<br /></span>
+                                                    <span class="text-bold text-danger">
+                                                        <span ng-bind-html="basic.Desclaimer"></span>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div ng-show="basic.Message!='No'">
+                                    <div class="mbg-3 alert alert-info alert-dismissible fade show mt-1" role="alert">
+                                        {{basic.Message}}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-2" style="padding:0;display:none">
+            <div style="position: sticky; top: 89px;">
+                <div class="text-bold">
+                    <div class="alert alert-success" style="padding: .75rem 0.55rem;">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="pull-left" style="font-size:13px">Roll Number</div>
+                            </div>
+                            <div class="col-md-12 text-end" style="word-break:break-word">
+                                <div class="text-primary" style="font-size:13px">@Session["Student_RNO"]</div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="pull-left" style="font-size:13px">Enrollment Number</div>
+                            </div>
+                            <div class="col-md-12 text-end" style="word-break:break-word">
+                                <div class="text-primary" style="font-size:13px">@Session["Student_ID"]</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                @if (Session["Details"].ToString().Split('#')[2] != "PO")
+                {
+                    @*<div class="text-bold">
+                            <div class="alert alert-success">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="pull-left">Email</div>
+                                    </div>
+                                    <div class="col-md-12 text-end" style="word-break:break-word">
+                                        <div class="" ng-class="{'text-danger':hlist[0].Email=='Not Found','text-primary':hlist[0].Email!='Not Found'}">{{hlist[0].Email}}</div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="pull-left">Password</div>
+                                    </div>
+                                    <div class="col-md-12 text-end" style="word-break:break-word">
+                                        <div class="" ng-class="{'text-danger':hlist[0].EmailPass=='Not Found','text-primary':hlist[0].EmailPass!='Not Found'}"><i class="fa fa-lock"></i> {{hlist[0].EmailPass}}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>*@
+                }
+                else
+                {
+                    <div class="col-md-12 text-bold">
+                        <div class="alert alert-info">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="pull-left">Result Percentage </div>
+                                    <div class="pull-left text-primary">{{hlist[0].CPI=='NA'?'NA' :(hlist[0].CPI | number : 2)}} %</div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                }
+                <div class="" style="display:none">
+                    <a href="https://exam.glauniversity.in" target="_blank">
+                        <div class="card">
+                            <div class="card-body p-0">
+                                <img src="~/assets/images/logoOnline.png" style="width:100%;" />
+                            </div>
+                            <div class="card-footer text-center" style="margin:0 auto"><span>Online Examination</span></div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--
+    @if (Session["Details"].ToString().Split('#')[2] != "PO")
+    {
+        <div class="mb-3 card">
+            <div class="card-header-tab card-header-tab-animation card-header" id="gg">
+
+                <div class="card-header-title font-size-lg text-capitalize font-weight-normal">
+                    <i class="header-icon lnr-cloud-download icon-gradient bg-happy-itmeo"> </i>
+                    Attendance
+                </div>
+                <ul class="nav">
+                    <li class="nav-item"><a data-toggle="tab" href="#tab-eg1" class="active nav-link">Academic Attendance</a></li>
+                    @*<li class="nav-item"><a data-toggle="tab" href="#tab-eg2" class="nav-link" ng-click="LoadPrep()"> Emersion Attendance</a></li>*@
+                </ul>
+
+
+
+            </div>
+            <div class="p-0 card-body">
+
+                <div class="tab-content">
+                    <div class="tab-pane active show" id="tab-eg1" role="tabpanel">
+
+                        <div class="row">
+                            <div class="col-md-6" ng-show="list.length>0">
+                                <div id="perChart"></div>
+                            </div>
+                            <div class="col-md-6">
+                                @*<div style="vertical-align:middle" id="overAllG"></div>*@
+                                <div class="mt-1 mr-2 mr-2 scroll-area-md" ng-cloak ng-if="users.isValid">
+                                    <div class="scrollbar-container ps--active-y">
+                                        <div class="card">
+                                            <div class="card-header text-capitalize">
+                                                Today's Timetable
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="main-card mb-2 card" ng-repeat="x in timetable">
+                                                    <div class="no-gutters row" ng-class="{'blink':x.InLec=='Yes'}">
+                                                        <div class="col-md-6 col-sm-4 col-xl-4">
+                                                            <div class="widget-content">
+                                                                <div class="widget-content-wrapper">
+                                                                    <div class="widget-content-right ml-0 mr-3">
+                                                                        <div class="widget-numbers text-primary">{{x.LecNo}}</div>
+                                                                    </div>
+                                                                    <div class="widget-content-left">
+                                                                        <div class="widget-heading hide">{{x.SuName | TitleCase}}</div>
+                                                                        <div class="widget-subheading" data-toggle="tooltip" title="{{x.SuName | TitleCase}}" data-placement="bottom">
+                                                                            <span class="text-info">{{x.SuCode}}</span> | {{x.LecType=='Lec'?'Lecture':x.LecType }}
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-6 col-sm-4 col-xl-3">
+                                                            <div class="widget-content">
+                                                                <div class="widget-content-wrapper">
+                                                                    <div class="widget-content-left">
+                                                                        <div class="widget-heading text-primary" data-toggle="tooltip" title="{{x.EmpName | TitleCase}}" data-placement="bottom">{{x.LecTime}}</div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                        <div class="col-md-6 col-sm-4 col-xl-5 mt-1">
+                                                            <div class="widget-content">
+                                                                <div class="widget-content-wrapper">
+                                                                    <div class="widget-content-left" title="Mode : {{x.Mode}}">
+                                                                        <div class="widget-heading">{{x.Building}}</div>
+                                                                        <div class="widget-subheading">{{x.RoomNo}} </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+
+                                                <div class="mbg-3 alert alert-info alert-dismissible fade show mt-1" role="alert" ng-if="timetable.length==0">
+                                                    Sorry !! No Timetable Found
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane" id="tab-eg2" role="tabpanel">
+                        <center>
+                            <h5><span class="text-center text-bold text-primary mt-3">Emersion Details</span></h5>
+                        </center>
+                        <div class="m-2 spinner-border text-info" id="loadPrep" style="display:none"></div>
+                        <div class="mbg-3 ml-2 mr-2 alert alert-info alert-dismissible fade show mt-3" role="alert" ng-if="lprep.length==0">
+                            <span class="pr-2">
+                                <i class="fa fa-question-circle"></i>
+                            </span>
+                            Sorry !! No Emersion Attendance Record Found
+                        </div>
+                        <div class="mt-2">
+                            <div class="col-md-12" ng-repeat="x in lprep" ng-init="prIndex=$index">
+                                <div class="card-shadow-primary mb-2 card card-body card-border border-info">
+
+                                    <div class="widget-content p-0">
+                                        <div class="">
+                                            <div class="widget-content-left">
+                                                <div class="row">
+                                                    <div class="col-md-4">
+                                                        <div class="row">
+                                                            <div class="col-md-2">
+                                                                <div class="widget-content-left mr-3">
+                                                                    <img width="42" height="42" class="rounded-circle" ng-src="{{x.ImgUrl}}" onerror="this.src = '../assets/images/avatars/noPhotoAvailable.jpg';" alt="">
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-10">
+                                                                <div class="widget"><span class="pull-left"><span class="lnr-book icon-gradient bg-plum-plate"></span> {{x.SuCode}} </span><span class="small pull-right"> <span class="text-bold">Credit : {{x.Credit}}</span></span></div><br />
+                                                                <div class="widget-subheading"><i class="lnr-sun icon-gradient bg-plum-plate"></i> {{x.SubName}}</div>
+                                                                <div class="widget-subheading"><span class="text-bold"><i class="lnr-user icon-gradient bg-plum-plate"></i> </span> {{x.EmpName}}</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-2">
+                                                        <div class="row">
+                                                            <div class="col-md-12">
+                                                                <span style="font-size:larger !important;font-weight:bold" ng-class="{'text-danger':x.Per<75,'text-success':x.Per>=80,'text-primary':x.Per>=75 && x.Per<80}">{{x.Per}}%</span>
+                                                            </div>
+                                                            <div class="col-md-12 mb-2">
+                                                                <div class="progress-bar-xs progress-bar-animated-alt progress">
+                                                                    <div class="progress-bar" ng-class="{'bg-danger':x.Per<75,'bg-success':x.Per>=80,'bg-primary':x.Per>=75 && x.Per<80}" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" style="width: {{x.Per}}%;"></div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4 mb-1">
+                                                        <div class="widget"> Held : <span class="badge badge-pill badge-focus btn-shadow-danger">{{x.Held}}</span> Attend : <span class="badge badge-pill badge-success btn-shadow-danger">{{x.Attend}}</span> </div>
+                                                    </div>
+                                                    <div class="col-md-2 mt-2" ng-init="tog=true">
+                                                        <button type="button" data-toggle="collapse" ng-class="{'btn-danger':tog==false}" href="#collapseExample123{{$index}}" ng-click="tog=!tog;LoadPrepAttendance(x.Register,prIndex)" class="btn btn-info collapsed pull-right mb-1" aria-expanded="false"><i ng-class="{'lnr-plus-circle':tog==true, 'lnr-circle-minus':tog==false}"></i> {{tog==true?'Attendance':'Hide'}}</button>
+
+                                                    </div>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                    <div ng-show="tog==false">
+                                        <table class="table table-bordered table-hover mt-2" width="100%">
+                                            <tr class="bg-arielle-smile text-white">
+                                                <td style="width:20px">Sno</td>
+                                                <td>Date</td>
+                                                <td style="width:60px">Status</td>
+                                            </tr>
+                                            <tr ng-repeat="x in prepAtt[prIndex]">
+                                                <td align="center">{{$index+1}}</td>
+                                                <td>{{x.date}}</td>
+                                                <td align="center">
+                                                    @*<span class="badge" ng-class="{'badge-success':x.status!='0','badge-danger':x.status=='0'}">{{x.weight=='1'?'':x.status}}&nbsp;{{x.status=='0'?'A':'P'}}</span>*@
+                                                    <span class="badge" ng-class="{'badge-success':x.status=='1','badge-danger':x.status=='0','badge-warning':x.status=='L'}">{{x.weight=='1'?'':x.status}}&nbsp;{{x.status=='1'?'P':(x.status=='L'?'L':'A')}}</span>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+        <center>
+            <h5 ng-show="list.length>0"><span class="text-center text-bold text-primary mt-3">Academic Details</span></h5>
+        </center>
+
+        <div class="row" ng-cloak ng-if="users.isValid">
+            <div class="col-md-12" ng-repeat="x in list" ng-init="pIndex=$index">
+                <div class="card-shadow-primary mb-2 card card-body">
+                    <div class="widget-content p-0">
+                        <div class="">
+                            <div class="widget-content-left">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="row">
+                                            <div class="col-md-2">
+                                                <div class="widget-content-left mr-3">
+                                                    <img width="42" height="42" class="rounded-circle" ng-src="{{x.ImgUrl}}" onerror="this.src = '../assets/images/avatars/noPhotoAvailable.jpg';" alt="">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-10">
+                                                <div class="widget"><span class="pull-left"><span class="lnr-book icon-gradient bg-plum-plate"></span> {{x.SuCode}} ({{x.SuType}})</span><span class="small pull-right"> <span class="text-bold">Credit : {{x.Credit}}</span></span></div>
+                                                <div class="widget-subheading"><i class="lnr-sun icon-gradient bg-plum-plate"></i> {{x.SuName}}</div>
+                                                <div class="widget-subheading"><span class="text-bold"><i class="lnr-user icon-gradient bg-plum-plate"></i> </span> {{x.EmpName}}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <span style="font-size:larger !important;font-weight:bold" ng-class="{'text-danger':x.AttPer<75,'text-success':x.AttPer>=80,'text-primary':x.AttPer>=75 && x.AttPer<80}">{{x.AttPer}}%</span>
+                                            </div>
+                                            <div class="col-md-12 mb-2">
+                                                <div class="progress-bar-xs progress-bar-animated-alt progress">
+                                                    <div class="progress-bar" ng-class="{'bg-danger':x.AttPer<75,'bg-success':x.AttPer>=80,'bg-primary':x.AttPer>=75 && x.AttPer<80}" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" style="width: {{x.AttPer}}%;"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-1">
+                                        <div class="widget"> Held : <span class="badge badge-pill badge-focus btn-shadow-danger">{{x.Held}}</span> Attend : <span class="badge badge-pill badge-success btn-shadow-danger">{{x.Attend}}</span> Leave : <span class="badge badge-pill badge-secondary btn-shadow-danger">{{x.Leave}}</span></div>
+                                    </div>
+                                    <div class="col-md-2 mt-2" ng-init="tog=true">
+                                        <button type="button" data-toggle="collapse" ng-class="{'btn-danger':tog==false}" href="#collapseExample123{{$index}}" ng-click="tog=!tog" class="btn btn-info collapsed pull-right mb-1" aria-expanded="false"><i ng-class="{'lnr-plus-circle':tog==true, 'lnr-circle-minus':tog==false}"></i> {{tog==true?'See More':'See Less'}}</button>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div id="collapseExample123{{$index}}" class="collapse clasForWidthCalculateForSlide">
+                                <div class="pull-left mt-2">
+                                    <div class="nav">
+                                        <a data-toggle="tab" href="#tab-eg2-{{($index==0?400:$index) +x.tabId*x.tabId+1}}" ng-click="showAttendance(x.BatchId,pIndex)" ng-if="x.AttPer!='NA'" class="btn-shadow-info btn-wide  btn btn-outline-alternate btn-sm ml-1 mt-1"><i class="fa fa-calendar"></i> Attendance</a>
+                                        <a data-toggle="tab" href="#tab-eg2-{{($index==0?400:$index) +x.tabId*x.tabId+2}}" ng-click="showCourseContent('Module-1',x.BatchCode,pIndex)" class="btn-shadow-info btn-wide ml-1  btn btn-outline-alternate btn-sm mt-1"><i class="fa fa-book"></i> Syllabus</a>
+                                        <a data-toggle="tab" href="#tab-eg2-{{($index==0?400:$index) +x.tabId*x.tabId+3}}" ng-click="showMarks($index,pIndex)" class="btn-shadow-info btn-wide  btn btn-outline-alternate btn-sm ml-1 mt-1"><i class="ion ion-arrow-graph-up-right"></i> Term Marks</a>
+                                        <a data-toggle="tab" href="#tab-eg2-{{($index==0?400:$index) +x.tabId*x.tabId+4}}" ng-click="showAssignment(x.SuType,x.SuCode,pIndex)" class="btn-shadow-info btn-wide ml-1 btn btn-outline-alternate btn-sm mt-1"><i class="fa fa-globe"></i> Assignment</a>
+                                        <a data-toggle="tab" href="#tab-eg2-{{($index==0?400:$index) +x.tabId*x.tabId+5}}" ng-click="showNotes(x.BatchCode,pIndex)" class="btn-shadow-info btn-wide ml-1 btn btn-outline-alternate btn-sm mt-1"><i class="fa fa-book"></i> Course Content</a>
+                                        <a data-target="#discussionForumBatchWise" href="#" data-toggle="modal" class="btn-shadow-info btn-wide ml-1 btn btn-outline-alternate btn-sm mt-1" ng-click="discussionForumBatchWise(x.BatchCode,pIndex)"><i class="fa fa-comment-dots"></i> Discussion Forum</a>
+                                    </div>
+                                </div>
+                                <div class="">
+                                    <div class="divider mb-0 mt-0"></div>
+                                    <div class="tab-content">
+                                        <div class="tab-pane" id="tab-eg2-{{($index==0?400:$index) +x.tabId*x.tabId+1}}" role="tabpanel">
+                                            <div class="spinner-border text-info hide" role="status" id="load_{{pIndex}}">
+                                                <span class="sr-only">Loading...</span>
+                                            </div>
+                                            <div style="position: relative; overflow: hidden; width: 100%; height: 235px;" class="scrollbar-container">
+                                                <table class="table table-bordered table-hover mt-2">
+                                                    <thead>
+                                                        <tr class="bg-arielle-smile text-white">
+                                                            <th class="text-center" style="width:25px">#</th>
+                                                            <th>Date</th>
+                                                            <th>Status</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr ng-repeat="x in aDetails[pIndex]">
+                                                            <td class="text-center">{{$index+1}}</td>
+                                                            <td class="text-center">{{x.LecDate}} {{x.Attend}}</td>
+                                                            <td class="text-left"> <span ng-repeat="c in x.Lec track by $index"><span class="badge badge-pill btn-shadow-danger" ng-class="{'badge-success':c=='P','badge-danger':c=='A','badge-warning':c=='L'}">{{c}}</span>&nbsp;</span></td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <div class="mbg-3 alert alert-info alert-dismissible fade show mt-3" role="alert" ng-if="aDetails[pIndex].length==0">
+                                                <span class="pr-2">
+                                                    <i class="fa fa-question-circle"></i>
+                                                </span>
+                                                Sorry !! No Attendance Record Found
+                                            </div>
+                                        </div>
+                                        <div class="tab-pane" id="tab-eg2-{{($index==0?400:$index) +x.tabId*x.tabId+2}}" role="tabpanel">
+                                            <div class="spinner-border text-info hide" role="status" id="courseContent_{{pIndex}}">
+                                                <span class="sr-only">Loading...</span>
+                                            </div>
+                                            <div class="main-card">
+                                                <div class="card-header" style="width:100%">
+                                                    <i class="header-icon lnr-license icon-gradient bg-plum-plate"> </i>Course Content
+                                                    <div class="btn-actions-pane-right">
+                                                        <div role="group" class="btn-group-sm nav btn-group">
+                                                            <a data-toggle="tab" href="#tab-eg1-{{$index +x.tabId*x.tabId+1}}" ng-click="showCourseContent('Module-1',x.BatchCode,pIndex)" class="btn-shadow active  btn btn-primary"><i class="fa fa-envelope"></i> Module-1</a>
+                                                            <a data-toggle="tab" href="#tab-eg1-{{$index +x.tabId*x.tabId+2}}" ng-click="showCourseContent('Module-2',x.BatchCode,pIndex)" class="btn-shadow  btn btn-primary"><i class="fa fa-envelope"></i> Module-2</a>
+                                                            <a data-toggle="tab" href="#tab-eg1-{{$index +x.tabId*x.tabId+3}}" ng-click="showCourseContent('Module-3',x.BatchCode,pIndex)" class="btn-shadow  btn btn-primary"><i class="fa fa-envelope"></i> Module-3</a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="card-body">
+                                                    <div class="tab-content">
+                                                        <div class="tab-pane active" id="tab-eg1-{{$index +x.tabId*x.tabId+1}}" role="tabpanel">
+                                                            <span class="text-bold text-success">Module -1</span>
+                                                            <div class="row form-group">
+                                                                <div class="col-md-8">
+                                                                    <div class="row">
+                                                                        <div class="col-md-12" ng-repeat="xx in moduleList[pIndex]">
+                                                                            <span class="text-bold text-secondary">{{$index+1}}.</span> {{xx.Topic}}
+                                                                            <ul><li ng-repeat="y in xx.SubTopic.split('###') track by $index">{{y}}</li></ul>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-md-4">
+                                                                    <div class="row">
+                                                                        <div class="col-md-12" ng-show="moduleLink[pIndex].length>0">
+                                                                            <span><i class="pe-7s-box2 icon-gradient bg-amy-crisp"></i> Subject Notes</span>
+                                                                            <ul>
+                                                                                <li ng-repeat="xy in moduleLink[pIndex]">
+                                                                                    <span ng-show="xy.Type!='Url'" ng-click="openUrl(xy.Link)" class="btn-link">{{xy.Caption}}</span>
+                                                                                    <a ng-show="xy.Type=='Url'" target="_NEW" href="{{xy.Link}}" class="btn-link">{{xy.Caption}}</a>
+                                                                                    <span> &nbsp;&nbsp;<i ng-if="xy.IsNew=='Y'" class="fa fa-bell faa-ring animated text-success"></i></span>
+                                                                                </li>
+                                                                            </ul>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+
+                                                            </div>
+                                                            <div class="mbg-3 alert alert-info alert-dismissible fade show" role="alert" ng-if="moduleList[pIndex].length==0 && moduleLink[pIndex].length==0">
+                                                                <span class="pr-2">
+                                                                    <i class="fa fa-question-circle"></i>
+                                                                </span>
+                                                                Sorry !! No Modules Details Found
+                                                            </div>
+                                                        </div>
+                                                        <div class="tab-pane" id="tab-eg1-{{$index +x.tabId*x.tabId+2}}" role="tabpanel">
+                                                            <span class="text-bold text-success">Module -2</span>
+                                                            <div class="row form-group">
+                                                                <div class="col-md-6" ng-repeat="xx in moduleList[pIndex]">
+                                                                    <span class="text-bold text-secondary">{{$index+1}}.</span>{{xx.Topic}}
+                                                                    <ul><li ng-repeat="y in xx.SubTopic.split('###') track by $index">{{y}}</li></ul>
+                                                                </div>
+                                                                <div class="col-md-6" ng-show="moduleLink[pIndex].length>0">
+                                                                    <span><i class="pe-7s-box2 icon-gradient bg-amy-crisp"></i> Subject Notes</span>
+                                                                    <ul>
+                                                                        <li ng-repeat="xy in moduleLink[pIndex]">
+                                                                            <span ng-show="xy.Type!='Url'" ng-click="openUrl(xy.Link)" class="btn-link">{{xy.Caption}}</span>
+                                                                            <a ng-show="xy.Type=='Url'" target="_NEW" href="{{xy.Link}}" class="btn-wide btn btn-link">{{xy.Caption}}</a>
+                                                                        </li>
+                                                                    </ul>
+                                                                </div>
+                                                            </div>
+                                                            <div class="mbg-3 alert alert-info alert-dismissible fade show" role="alert" ng-if="moduleList[pIndex].length==0 && moduleLink[pIndex].length==0">
+                                                                <span class="pr-2">
+                                                                    <i class="fa fa-question-circle"></i>
+                                                                </span>
+                                                                Sorry !! No Modules Details Found
+                                                            </div>
+                                                        </div>
+                                                        <div class="tab-pane" id="tab-eg1-{{$index +x.tabId*x.tabId+3}}" role="tabpanel">
+                                                            <span class="text-bold text-success">Module -3</span>
+                                                            <div class="row form-group">
+                                                                <div class="col-md-6" ng-repeat="xx in moduleList[pIndex]">
+                                                                    <span class="text-bold text-secondary">{{$index+1}}.</span> {{xx.Topic}}
+                                                                    <ul><li ng-repeat="y in xx.SubTopic.split('###') track by $index">{{y}}</li></ul>
+                                                                </div>
+                                                                <div class="col-md-6">
+                                                                    <span><i class="pe-7s-box2 icon-gradient bg-amy-crisp"></i> Subject Notes</span>
+                                                                    <ul>
+                                                                        <li ng-repeat="xy in moduleLink[pIndex]" ng-show="moduleLink[pIndex].length>0">
+                                                                            <span ng-show="xy.Type!='Url'" ng-click="openUrl(xy.Link)" class="btn-link">{{xy.Caption}}</span>
+                                                                            <a ng-show="xy.Type=='Url'" target="_NEW" href="{{xy.Link}}" class="btn-wide btn btn-link">{{xy.Caption}}</a>
+                                                                        </li>
+                                                                    </ul>
+                                                                </div>
+                                                            </div>
+                                                            <div class="mbg-3 alert alert-info alert-dismissible fade show" role="alert" ng-if="moduleList[pIndex].length==0 && moduleLink.length==0">
+                                                                <span class="pr-2">
+                                                                    <i class="fa fa-question-circle"></i>
+                                                                </span>
+                                                                Sorry !! No Modules Details Found
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="tab-pane" id="tab-eg2-{{($index==0?400:$index) +x.tabId*x.tabId+3}}" role="tabpanel">
+                                            <div class="spinner-border text-success" role="status" id="ll_{{pIndex}}">
+                                                <span class="sr-only">Loading...</span>
+                                            </div>
+                                            <div ng-init="f1=true" ng-show="marks[pIndex].length>0" style="position: relative; overflow: hidden; width: 100%; height: 165px;" class="scrollbar-container mt-2">
+                                                <span class="pull-right text-primary btn-link" style="cursor:pointer" ng-click="f1=!f1"><i class="fa fa-table"></i> <span ng-show="f1==false">This Subject Marks</span><span ng-show="f1==true">All Subjects Marks</span></span>
+                                                <table class="table table-bordered table-hover w-100">
+                                                    <thead>
+                                                        <tr class="bg-arielle-smile text-white">
+                                                            <th class="text-center" style="width:15px">#</th>
+                                                            <th class="text-center" style="width:80px;font-size:small">Code</th>
+                                                            <th class="text-center" style="width:150px;font-size:small">Mid-I(<span class="text-primary">{{marks[pIndex][0].M1Max}}</span>)</th>
+                                                            <th class="text-center" style="width:150px;font-size:small">Mid-II(<span class="text-primary">{{marks[pIndex][0].M2Max}}</span>)</th>
+                                                            <th class="text-center" style="width:150px;font-size:small">End(<span class="text-primary">{{marks[pIndex][0].M3Max}}</span>)</th>
+                                                            <th class="text-center" style="width:50px;font-size:small">Total</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr ng-repeat="x2 in marks[pIndex] |orderBy:marks[pIndex].SuCode | filter:list[pIndex].SuCode" ng-hide="f1==false">
+                                                            <td class="text-center">{{$index+1}}</td>
+                                                            <td class="text-center" style="max-width:80px">{{x2.SuCode}}</td>
+                                                            <td class="text-center" style="max-width:80px"><span class="badge btn-shadow-danger" ng-class="{'badge-info':x2.M1!='--'}">{{x2.M1}}</span></td>
+                                                            <td class="text-center" style="max-width:80px"><span class="badge btn-shadow-danger" ng-class="{'badge-info':x2.M2!='--'}"> {{x2.M2}} </span></td>
+                                                            <td class="text-center" style="max-width:80px"><span class="badge btn-shadow-danger" ng-class="{'badge-info':x2.M3!='--'}">{{x2.M3}}</span> </td>
+                                                            <td class="text-center" style="max-width:80px"><span class="badge badge-focus btn-shadow-danger text-bold">{{parseInt(x2.M1=='--'?'0':x2.M1)+parseInt(x2.M2=='--'?'0':x2.M2)+parseInt(x2.M3=='--'?'0':x2.M3)}}</span></td>
+                                                        </tr>
+                                                        <tr ng-repeat="x2 in marks[pIndex] |orderBy:marks[pIndex].SuCode" ng-hide="f1==true">
+                                                            <td class="text-center">{{$index+1}}</td>
+                                                            <td class="text-center" style="max-width:80px">{{x2.SuCode}}</td>
+                                                            <td class="text-center" style="max-width:80px"><span class="badge btn-shadow-danger" ng-class="{'badge-info':x2.M1!='--'}">{{x2.M1}}</span></td>
+                                                            <td class="text-center" style="max-width:80px"><span class="badge btn-shadow-danger" ng-class="{'badge-info':x2.M2!='--'}"> {{x2.M2}} </span></td>
+                                                            <td class="text-center" style="max-width:80px"><span class="badge btn-shadow-danger" ng-class="{'badge-info':x2.M3!='--'}">{{x2.M3}}</span> </td>
+                                                            <td class="text-center" style="max-width:50px"><span class="badge badge-focus badge-pill btn-shadow-danger text-bold">{{parseInt(x2.M1=='--'?'0':x2.M1)+parseInt(x2.M2=='--'?'0':x2.M2)+parseInt(x2.M3=='--'?'0':x2.M3)}}</span></td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <div class="mbg-3 alert alert-info alert-dismissible fade show" role="alert" ng-show="marks[pIndex].length==0" style="margin-top:50px">
+                                                Sorry !! No Terms Marks Found
+                                            </div>
+                                        </div>
+                                        <div class="tab-pane" id="tab-eg2-{{($index==0?400:$index) +x.tabId*x.tabId+4}}" role="tabpanel">
+                                            <br />
+                                            <div ng-repeat="yy in Alist[pIndex]" style="margin-top: 30px;">
+                                                <div class="card-shadow-success border mt-3 card card-body border-secondary" style="width:100%">
+                                                    <div class="widget-content-left">
+                                                        <div class="row">
+                                                            <div class="col-md-4">
+                                                                <div class="row">
+                                                                    <div class="col-md-12">
+                                                                        <div class="widget text-bold"><span class="pull-left"><span class="lnr-bookmark icon-gradient bg-plum-plate"></span><a ng-if="yy.GivenLink!=''" ng-click="openUrl(yy.GivenLink)" class="text-primary" style="cursor:pointer"><u>Module : {{yy.Mode}}</u></a> <span ng-if="yy.GivenLink==''">Module : {{yy.Mode}}</span> </span><span class="small pull-right"> <span class="text-bold text-danger">Last Date : {{yy.Till}}</span></span></div>
+                                                                        <div class="widget-subheading"><span class="pull-left">Max Marks : <span class="badge badge-pill badge-secondary btn-shadow-danger">{{yy.Max}}</span> <span class="pull-right">Obtain : <span class="badge badge-pill btn-shadow-danger" ng-class="{'badge-success':yy.Obt!='--','badge-danger':yy.Obt=='--'}">{{yy.Obt=='--'?'?':yy.Obt}}</span></span> </span> </div>
+                                                                        <div class="widget-subheading text-bold text-info" ng-if="yy.Feedback!=''"><span class="text-bold"></span> Feedback : {{yy.Feedback}}</div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <div class="row">
+                                                                    <div class="col-md-12">
+                                                                        <span class="text-bold"> Title : </span> {{yy.Title}}
+                                                                        <div ng-if="yy.Status=='Pending'">
+                                                                            <div class="divider mb-0 mt-0"></div>
+                                                                            <input id="postedFile{{x.tabId}}{{$index}}" type="file" accept=".pdf" onchange="ValidateSize(this)" class="bg-grow-early" />
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-2">
+                                                                <div class="spinner-border text-success" role="status" id="loading_{{$index}}" style="display:none">
+                                                                    <span class="sr-only">Submitting...</span>
+                                                                </div>
+                                                                <span class="btn pull-right" ng-click="openUrl(yy.AttLink)" ng-if="yy.Status!='Pending'" ng-class="{'btn-success':yy.Status=='Evaluated','btn-danger disable':yy.Status=='Expired','btn-primary':yy.Status=='Submitted','btn-warning':yy.Status=='Pending'}"><i ng-if="yy.Status=='Submitted' || yy.Status=='Evaluated'" class="fa fa-file-alt"></i>&nbsp;{{yy.Status}}</span>
+                                                                <button type="button" ng-if="yy.Status=='Pending'" ng-click="postAssignment($index,x.SuType,x.tabId,x.SuCode,pIndex)" class="btn btn-warning text-white mt-1 collapsed pull-right btn-sm" aria-expanded="false"><i ng-if="yy.Status=='Pending'" class="fa fa-upload"></i>&nbsp;Upload</button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div ng-show="Alist[pIndex].length<=0">
+                                                <div class="alert alert-info alert-dismissible fade show mt-3" role="alert">
+                                                    Sorry !! No Assignment Record Found
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="tab-pane noteSliderWrapper" id="tab-eg2-{{($index==0?400:$index) +x.tabId*x.tabId+5}}" role="tabpanel" style="margin:0 auto;">
+                                            <div id="sliderWrapper_{{pIndex}}" class="sliderWrapper">
+                                                <div class="" style="display:inline-flex;" id="sliderRow">
+                                                    <div class="col-lg-2 slide" ng-repeat="note in notes[pIndex] track by $index" id="noteID_{{note.LDPId}}" style="width:290px" ng-mouseenter="showTooltip('#noteID_{{note.LDPId}}')">
+                                                        <div class="mb-1 widget-content" style="width:302px;margin:0 auto;">
+                                                            <div class="card">
+                                                                <div class="topSec">
+                                                                    <p>{{note.SubTopicName}}</p>
+                                                                </div>
+                                                                <div class="card-body">
+                                                                    <h6 class="card-title" title="{{note.SubTopicName}}">{{note.SubTopicName}}</h6>
+                                                                    <div class="card-text">
+                                                                        <div class="row">
+                                                                            <div class="col-lg-12 widget-subheading text-secondary ng-binding text-sm-left"><small>Module&nbsp;:&nbsp;<strong>{{note.Module}}</strong></small></div>
+                                                                        </div>
+                                                                        <div class="row">
+                                                                            <div class="col-lg-12 widget-subheading text-secondary text-sm-left ng-binding"><small>Topic&nbsp;:&nbsp;{{note.TopicName}}</small></div>
+                                                                        </div>
+                                                                        <div class="widget-subheading text-secondary ng-binding text-sm-left">
+                                                                            <small>
+                                                                                <strong>
+                                                                                    <span id="#noteID_rating_{{note.LDPId}}">{{note.Rating}}</span>
+                                                                                    <i class="fa fa-star ratingStar" ng-repeat="r in [].constructor(5) track by $index" ng-class="$index+1 <= {{note.Rating}}?'yellowColor':'blackColor'" ng-click="submitRating($index, '#noteID_'+note.LDPId, note.LDPId)"></i>
+                                                                                </strong>
+                                                                            </small>
+                                                                        </div>
+                                                                        <div class="text-left pull-left" style="float:left">
+                                                                            <div class="widget-numbers" style="padding-right: 14px; font-size: 25px;" title="Course Progress Report" id="viewPDF"><small><i class="fa fa-chart-line icon-gradient bg-danger" data-toggle="modal" data-target="#NotesReport" style="cursor:pointer;" ng-click="PullProgressReport(x.SuCode,note.TopicName,note.LDPId)"></i></small></div>
+                                                                        </div>
+                                                                        <div class="row text-right pull-right">
+                                                                            <div class="widget-numbers" style="padding-right: 4px; font-size: 25px;" title="Pdf" id="viewPDF"><small><i class="fa fa-file-pdf icon-gradient bg-danger" style="cursor:pointer;" ng-click="startNotesPDF('PDF',x.SuCode,note.TopicName,note.LDPId)" data-toggle="modal" data-target="#NotesPDFPopUpCont"></i></small></div>
+
+                                                                            <div class="widget-numbers" style="padding-right: 4px; font-size: 25px;" title="Powerpoint"><small><i class="fa fa-file-powerpoint icon-gradient bg-happy-green" data-toggle="modal" data-target="#NotesPPTPopUpCont" ng-click="startNotesPPT('PPT',x.SuCode,note.TopicName,note.LDPId)" style="cursor:pointer;"></i></small></div>
+
+                                                                            <div class="widget-numbers" style="padding-right: 4px; font-size: 25px;" title="Youtube Video"><a href="" data-target="#NotesVideosPopUp" ng-click="startNotesVideo('video',x.SuCode,note.TopicName,note.LDPId)" data-toggle="modal"><small><i class="fa fa-play-circle icon-gradient bg-danger" style="cursor:pointer;"></i></small></a></div>
+
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="progress-bar-xs progress-bar-animated-alt progress" ng-if="note.report!=0" style="position: absolute; left: 0; right: 0; bottom: 0;">
+                                                                        <div class="progress-bar" ng-class="{'bg-danger':note.report<60,'bg-success':note.report>=80,'bg-primary':note.report>=75 && ntoe.report<80}" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" style="width: {{note.report}}%;"></div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row slideButton" ng-show="notes[pIndex].length >0">
+                                                    <div class="prev bg-happy-green text-white" id="prev{{pIndex}}"><i class="fa fa-arrow-alt-circle-left"></i></div>
+                                                    <div class="next bg-happy-green text-white" id="next{{pIndex}}"><i class="fa fa-arrow-alt-circle-right"></i></div>
+                                                </div>
+                                            </div>
+                                            <button type="button" style="visibility:hidden" id="keyboard"></button>
+                                            <div ng-show="notes[pIndex].length<=0">
+                                                <div class="mbg-3 alert alert-info alert-dismissible fade show text-center" role="alert">
+                                                    Course Content will be available soon..
+                                                </div>
+                                            </div>
+                                            <div class="text-center" id="loader_{{pIndex}}">
+                                                <img src="~/assets/images/ajax-loader.gif" />
+                                            </div>
+                                        </div>
+
+                                        <div class="tab-pane" id="tab-eg2-{{($index==0?400:$index) +x.tabId*x.tabId+6}}" role="tabpanel">
+                                            <div class="row mt-5" style="width:100%">
+                                                <div class="col-md-3 mt-1" ng-repeat="x in notesVi[$index] track by $index">
+                                                    <div class="player" id="showthum{{$index}}">
+                                                        <a class="thumbnail" ng-click="LoadVideo($index,x.link,x.ext)" data-toggle="modal" data-target="#myModalVideo">
+                                                            <div class="img">
+                                                                <i class="fa fa-play-circle fa-3x text-info" style="position: absolute;    left: 40%;    top: 30%;"></i>
+                                                                <img class="img-responsive" alt="" src="~/Content/Image/gla.JPG" />
+                                                            </div>
+                                                            <div class="caption captionstyle">{{x.caption}}</div>
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div ng-show="notesVi[$index].length<=0">
+                                                <div class="mbg-3 alert alert-info alert-dismissible fade show" role="alert">
+                                                    Sorry !! No Video Notes Found
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    }-->
+
+
+
+
+
+    <div class="mb-2" ng-cloak id="progress">
+        <div class="row">
+            <div class="col-md-6 mt-1">
+                <div class="main-card card">
+                    <div class="card-header">
+                        <i class="header-icon pe-7s-graph1 icon-gradient btn-gradient-success"> </i>Progress
+                        <div class="btn-actions-pane-right">
+                            <div class="btn-group-sm nav btn-group" role="group">
+                                <a data-toggle="tab" href="#tab-eg2-0" class="btn-shadow active btn btn-alternate ">CPI Progress</a>
+                                <a data-toggle="tab" href="#tab-eg2-1" class="btn-shadow btn btn-alternate " ng-click="SPIprogress();">SPI Progress</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="tab-content">
+                            <div class="tab-pane show active" id="tab-eg2-0" role="tabpanel">
+                                <table class="table table-striped table-bordered table-hover">
+                                    <thead>
+                                        <tr class="bg-success text-white">
+                                            <th style="width:25px" align="center">#</th>
+                                            <th align="center">Semester</th>
+                                            <th align="center" style="width:50px">CPI</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr ng-repeat="x in cpiProgress">
+                                            <td align="center">{{$index+1}}</td>
+                                            <td align="center">{{x.Sem}} &nbsp; <i class="fa" ng-class="{'fa-arrow-down text-danger':x.Up=='down','fa-arrow-up text-success':x.Up=='up'}"></i></td>
+                                            <td align="center"><span class="badge badge-pill badge-primary">{{x.CPI}}</span> </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="tab-pane show" id="tab-eg2-1" role="tabpanel">
+                                <table class="table table-striped table-bordered table-hover">
+                                    <thead>
+                                        <tr class="bg-success text-white">
+                                            <th style="width:25px" align="center">#</th>
+                                            <th align="center">Semester</th>
+                                            <th align="center" style="width:50px">SPI</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr ng-repeat="x in spiProgress">
+                                            <td align="center">{{$index+1}}</td>
+                                            <td align="center">{{x.Sem}} &nbsp; <i class="fa" ng-class="{'fa-arrow-down text-danger':x.Up=='down','fa-arrow-up text-success':x.Up=='up'}"></i></td>
+                                            <td align="center"><span class="badge badge-pill badge-primary">{{x.CPI}}</span> </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="main-card card mt-1">
+                    <div class="card-header">
+                        <i class="header-icon pe-7s-graph3 icon-gradient btn-gradient-success"> </i>Rank
+                        <div class="btn-actions-pane-right">
+                            <div class="btn-group-sm nav btn-group" role="group">
+                                <a data-toggle="tab" href="#tab-eg3-0" ng-click="GetRank('Branch');" class="btn-shadow active btn btn-alternate ">Branch</a>
+                                <a data-toggle="tab" href="#tab-eg3-1" ng-click="GetRank('Course');" class="btn-shadow btn btn-alternate">Course</a>
+                                <a data-toggle="tab" href="#tab-eg3-2" ng-click="GetRank('University');" class="btn-shadow btn btn-alternate">University</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="tab-content">
+                            <div class="tab-pane show active" id="tab-eg3-0" role="tabpanel">
+                                <table class="table table-striped table-bordered table-hover">
+                                    <thead>
+                                        <tr class="bg-success text-white">
+                                            <th style="width:25px" align="center">#</th>
+                                            <th align="center">Semester</th>
+                                            <th align="center" style="width:80px">Total Stu.</th>
+                                            <th align="center" style="width:60px">Rank(Branch)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr ng-repeat="x in RankList">
+                                            <td align="center">{{$index+1}}</td>
+                                            <td align="center">{{x.Sem}} &nbsp; <i class="fa" ng-class="{'fa-arrow-down text-danger':x.Up=='down','fa-arrow-up text-success':x.Up=='up'}"></i></td>
+                                            <td align="center"><span class="badge badge-pill badge-warning">{{x.TotalStu}}</span> </td>
+                                            <td align="center"><span class="badge badge-pill badge-success">{{x.Rank}}</span> </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="tab-pane show" id="tab-eg3-1" role="tabpanel">
+                                <table class="table table-striped table-bordered table-hover">
+                                    <thead>
+                                        <tr class="bg-success text-white">
+                                            <th align="center" style="width:25px">#</th>
+                                            <th align="center">Semester</th>
+                                            <th align="center" style="width:80px">Total Stu.</th>
+                                            <th align="center" style="width:60px">Rank(Course)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr ng-repeat="x in RankList">
+                                            <td align="center">{{$index+1}}</td>
+                                            <td align="center">{{x.Sem}} &nbsp; <i class="fa" ng-class="{'fa-arrow-down text-danger':x.Up=='down','fa-arrow-up text-success':x.Up=='up'}"></i></td>
+                                            <td align="center"><span class="badge badge-pill badge-warning">{{x.TotalStu}}</span> </td>
+                                            <td align="center"><span class="badge badge-pill badge-success">{{x.Rank}}</span> </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="tab-pane show" id="tab-eg3-2" role="tabpanel">
+                                <table class="table table-striped table-bordered table-hover">
+                                    <thead>
+                                        <tr class="bg-success text-white">
+                                            <th align="center" style="width:25px">#</th>
+                                            <th align="center">Semester</th>
+                                            <th align="center" style="width:80px">Total Stu.</th>
+                                            <th align="center" style="width:60px">Rank(Univ.)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr ng-repeat="x in RankList">
+                                            <td align="center">{{$index+1}}</td>
+                                            <td align="center">{{x.Sem}} &nbsp; <i class="fa" ng-class="{'fa-arrow-down text-danger':x.Up=='down','fa-arrow-up text-success':x.Up=='up'}"></i></td>
+                                            <td align="center"><span class="badge badge-pill badge-warning">{{x.TotalStu}}</span> </td>
+                                            <td align="center"><span class="badge badge-pill badge-success">{{x.Rank}}</span> </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    @section NotesReport{
+        <div ng-controller="NotesReport">
+            <div class="tooltip" id="toolTip">
+                Tooltip is active now
+            </div>
+
+            <div id="NotesReport" class="modal fade" role="dialog" data-backdrop="static" data-keyboard="false" aria-labelledby="exampleModalLabel" aria-hidden="true" style=" background: #000000c4;">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h6 class="modal-title"><i class="fa fa-chart-line iconColor"></i>&nbsp;&nbsp;Notes Report</h6>
+                            <div class="">
+                                <button type="button" class="close" data-dismiss="modal" ng-click="closeProgressReport(CourseReport.OverallPercentage)">&times;</button>
+                            </div>
+                        </div>
+                        <div class="modal-body">
+                            <div class="row">
+                                <div class="chart col-lg-8" style="margin:0 auto">
+                                    <canvas id="myChart" style="width:100%;max-width:700px"></canvas>
+                                    <div class="notesCompletionPercentage text-center">
+                                        <label for="file" class="text-center">Overall Topic Progress</label>
+                                        <div class="progress">
+                                            <div class="progress-bar" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"
+                                                 ng-class="{'bg-danger':CourseReport.OverallPercentage<50,'bg-success':CourseReport.OverallPercentage==100,'bg-warning':CourseReport.OverallPercentage>50 && CourseReport.OverallPercentage <100}" style="width: {{CourseReport.OverallPercentage}}%; background-color: #0093cb">
+                                                <span class="">{{CourseReport.OverallPercentage}}&nbsp;% Complete</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row text-center">
+                                <ul style="display:inline-flex;margin:0 auto; padding:0 5px 0 5px;list-style-type:none;">
+                                    <li style=" padding: 0 7px 0 7px; font-size: small;"><i class="fa fa-square text-danger"></i>&nbsp;Incomplete</li>
+                                    <li style=" padding: 0 7px 0 7px; font-size: small;"><i class="fa fa-square text-info"></i>&nbsp;Attempted ALl</li>
+                                    <li style=" padding: 0 7px 0 7px; font-size: small;"><i class="fa fa-square text-success"></i>&nbsp;Overall Complete</li>
+                                </ul>
+
+                                @*<div class="col-lg-4"><i class="fa fa-square bg-danger"></i>&nbsp;Incomplete</div>
+                                    <div class="col-lg-4"><i class="fa fa-square bg-info"></i>&nbsp;Attempted All</div>
+                                    <div class="col-lg-4"><i class="fa fa-square bg-happy-green"></i>&nbsp;Overall Complete</div>*@
+                            </div>
+                            <div class="separator" style="height:40px;"></div>
+                            <div class="row">
+                                <div class="col-lg-4">
+                                    <div class="card" style="font-size:11px;">
+                                        <div class="card-header headerGreenGradient"><i class="fa fa-file-powerpoint"></i></div>
+                                        <div class="card-body">
+                                            <p>Attempted Presentation Read: {{CourseReport.pptPercentage}}%</p>
+                                            <p ng-if="CourseReport.pptProgress>0">Slide Watched:{{CourseReport.pptProgress}}</p>
+                                            <p ng-if="CourseReport.pptProgress==0">Slide Watched:0</p>
+                                            <p>Total PPT: {{CourseReport.TotalPpt}}</p>
+                                            <div class="progress-bar" ng-class="{'bg-danger':CourseReport.pptProgress<CourseReport.TotalPpt,'bg-success':CourseReport.pptProgress==CourseReport.TotalPpt }" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"
+                                                 style="width:{{ (CourseReport.pptProgress*100)/CourseReport.TotalPpt }}%; height: 4px;bottom: 0;position: absolute;left: 0;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4">
+                                    <div class="card" style="font-size:11px;">
+                                        <div class="card-header headerRedGradient"><i class="fa fa-file-pdf"></i></div>
+                                        <div class="card-body">
+                                            <p>Attempted PDF Read: {{CourseReport.pdfPercentage}} %</p>
+                                            <p ng-if="CourseReport.pdfAttempted>0">Pdf Attempted: {{CourseReport.pdfAttempted}}</p>
+                                            <p ng-if="CourseReport.pdfAttempted==0">Pdf Attempted: 0</p>
+                                            <p>Total PDF: {{CourseReport.TotalPDF}}</p>
+                                            <div class="progress-bar" ng-class="{'bg-danger':CourseReport.pdfAttempted<CourseReport.TotalPDF,'bg-success':CourseReport.pdfAttempted==CourseReport.TotalPDF && CourseReport.pdfPercentage==100}" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"
+                                                 style="width:{{ (CourseReport.pdfAttempted*100)/CourseReport.TotalPDF }}%; height: 4px;bottom: 0;position: absolute;left: 0;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4">
+                                    <div class="card" style="font-size:11px;">
+                                        <div class="card-header headerRed"><i class="fa fa-video"></i></div>
+                                        <div class="card-body">
+                                            <div class="card-text">
+                                                <p>Overall Percentage: {{CourseReport.VideoPercentage}} %</p>
+                                                <p>Video Attemped: {{CourseReport.watchedTime}} </p>
+                                                <p>Total Video: {{CourseReport.TotalVideo}}</p>
+                                                <div class="progress-bar" ng-class="{'bg-danger':CourseReport.watchedTime<CourseReport.TotalVideo,'bg-success':CourseReport.watchedTime==CourseReport.TotalVideo && CourseReport.VideoPercentage==100}" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"
+                                                     style="width:{{ (CourseReport.watchedTime*100)/CourseReport.TotalVideo }}%; height: 4px;bottom: 0;position: absolute;left: 0;"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js"></script>
+
+        <script>
+
+        </script>
+    }
+
+
+
+    @section NotesPDF{
+
+        <div class="pdf" ng-controller="NotesPdf">
+            <div id="pdf-container1" style="display:none">
+                <nav class="navbar navbar-dark bg-dark " style="background-color: #16dbff3b !important;">
+                    <div id="zoom-controls" style=" position:sticky;">
+                        <button class="btn btn-outline-primary me-2 pdfButton" ng-click="zoomIn()">
+                            <i class="fas fa-search-plus"></i>
+                        </button>
+                        <button class="btn btn-outline-primary me-2 pdfButton" ng-click="zoomOut()">
+                            <i class="fas fa-search-minus"></i>
+                        </button>
+                        <button class="carousel-button prev-button btn btn-outline-primary me-2 pdfButton" ng-click="onPrevPage()">
+                            <i class="fas fa-chevron-left"></i> Previous
+                        </button>
+                        <button class="carousel-button next-button btn btn-outline-primary me-2 pdfButton" ng-click="onNextPage()">
+                            <i class="fas fa-chevron-right"></i> Next
+                        </button>
+                        <button class="carousel-button next-button btn btn-outline-primary me-2 pdfButton" id="fullscreen" ng-click="toggleFullscreen('exit')">
+                            <i class="fas fa-expand"></i> Exit
+                        </button>
+                    </div>
+                </nav>
+            </div>
+
+        </div>
+        <script>
+
+
+        </script>
+    }
+
+
+
+    @section NotesVideosPopUp{
+
+        <style>
+            .videoDiv {
+                border: 1px solid gray;
+            }
+
+            .play-button-outer {
+                width: 50px;
+                height: 50px;
+                /*background-color: #00affec9;*/
+                background-color: #0b9a8d;
+                cursor: pointer;
+                border-radius: 50%;
+                position: relative;
+                position: absolute;
+                top: 44%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+            }
+
+            .play-button {
+                margin: 0 auto;
+                top: 30%;
+                position: relative;
+                width: 0;
+                left: 6%;
+                height: 0;
+                border-style: solid;
+                border-width: 9px 0px 11px 17px;
+                border-color: transparent transparent transparent #FFF;
+                opacity: .75;
+            }
+
+            .play-button-outer:hover .play-button {
+                opacity: 1;
+            }
+
+            #WrapperVid {
+                width: 300px;
+                border: 2px solid #0b9a8d;
+                height: auto;
+                cursor: pointer;
+                border-radius: 7px;
+            }
+
+                #WrapperVid:hover {
+                    background: #ffffff5e;
+                    opacity: 0.85;
+                }
+        </style>
+        <div ng-controller="NotesVideosPopUpCont">
+            <div id="NotesVideosPopUp" class="modal fade" role="dialog" data-backdrop="static" data-keyboard="false" aria-labelledby="exampleModalLabel" aria-hidden="true" style=" background: #000000c4;">
+                <div class="modal-dialog modal-lg" style="max-width:1170px;">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h6 class="modal-title"><i class="fa fa-video"></i>&nbsp;&nbsp;Videos</h6>
+                            <button type="button" class="close" data-dismiss="modal" ng-click="closeNotesVideoPopUp()">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="row videosWrapper" style="margin:0 auto;" ng-if="videos.length>0">
+                                <div ng-repeat="v in videos" class="col-lg-4" style="width: 300px; height: auto;text-align:center;">
+                                    <a href="" data-target="#NotesVideo" data-toggle="modal" ng-click="playVideo(v.url,v.attachmentID)">
+                                        <video id="WrapperVid">
+                                            @*<source src="~/Notes/video/test.mp4" type="video/mp4">*@
+                                            <source ng-src="{{v.url}}" type="video/mp4">
+                                        </video>
+                                        <div class="play-button-outer">
+                                            <div class="play-button"></div>
+                                        </div>
+                                    </a>
+                                    <div class="text-center">{{v.Topic_Name}}</div>@*<div class="col-lg-6 text-center">On : {{v.on}}</div>*@
+                                </div>
+                            </div>
+                            <div class="row" ng-if="videos.length<=0">
+                                <div class="mbg-3 alert alert-info alert-dismissible fade show" role="alert" style="margin: 0 auto; width: 98%; text-align: center; ">
+                                    Sorry !! No Video Found
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            @* <button type="button" class="btn btn-gradient-warning btn-sm" onclick="expandNotesModal()"><i class="fa fa-expand"></i></button>*@
+                            @*<button type="button" class="btn btn-danger btn-sm" data-dismiss="modal" onclick="closeNotesVideo()">Close</button>*@
+                        </div>
+                    </div>
+                    <style>
+                        .fullscreenModal {
+                            height: 75vh;
+                            max-width: 98%;
+                        }
+                    </style>
+                </div>
+            </div>
+        </div>
+    }
+
+    @section NotesPDFPopUp{
+
+        <style>
+            .videoDiv {
+                border: 1px solid gray;
+            }
+        </style>
+        <div ng-controller="NotesPDFPopUpCont">
+            <div id="NotesPDFPopUpCont" class="modal fade" role="dialog" data-backdrop="static" data-keyboard="false" aria-labelledby="exampleModalLabel" aria-hidden="true" style=" background: #000000c4;">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h6 class="modal-title"><i class="fa fa-video"></i>&nbsp;&nbsp;PDF</h6>
+                            <button type="button" class="close" data-dismiss="modal" ng-click="closeNotesVideoPopUp()">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="row videosWrapper responsive-table" style="margin:0 auto; max-height:80vh;overflow:auto;" ng-if="pdfs.length>0">
+                                <table class="table table-striped table-bordered table-hover">
+                                    <thead>
+                                        <tr class="bg-info text-white text-center">
+                                            <th style="width:25px;" align="center">#</th>
+                                            <th class="text-center">Title</th>
+                                            <th style="width:200px">Added On</th>
+                                            <th style="width:50px;" align="center">File</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr ng-repeat="v in pdfs" class="text-center">
+                                            <td style="width:25px;" align="center">{{$index+1}}</td>
+                                            <td class="text-center">{{v.Topic_Name}}</td>
+                                            <td style="width:200px">{{v.on}}</td>
+                                            <td style="width:50px;" align="center"><a href="" data-target="#pdf-container" data-toggle="modal" ng-click="playPDF(v.fileName,v.attachmentID,v.url)"><i class="fa fa-file-pdf" style="color: #f9587e; font-size: 15px;"></i></a></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="row" ng-if="pdfs.length<=0">
+                                <div class="mbg-3 alert alert-info alert-dismissible fade show" role="alert" style="margin: 0 auto; width: 98%; text-align: center;">
+                                    Sorry !! No PDF Found
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                        </div>
+                    </div>
+                </div>
+                <style>
+                    .fullscreenModal {
+                        height: 75vh;
+                        max-width: 98%;
+                    }
+
+                    #pdf-container1 {
+                        text-align: center;
+                    }
+                </style>
+            </div>
+        </div>
+
+    }
+
+
+
+    @section NotesPPTPopUp{
+
+        <style>
+            .videoDiv {
+                border: 1px solid gray;
+            }
+        </style>
+        <div ng-controller="NotesPPTPopUpCont">
+            <div id="NotesPPTPopUpCont" class="modal fade" role="dialog" data-backdrop="static" data-keyboard="false" aria-labelledby="exampleModalLabel" aria-hidden="true" style=" background: #000000c4;">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h6 class="modal-title"><i class="fa fa-video"></i>&nbsp;&nbsp;Powerpoint Presentation</h6>
+                            <button type="button" class="close" data-dismiss="modal" ng-click="closeNotesVideoPopUp()">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="row videosWrapper responsive-table" style="margin:0 auto; max-height:75vh;overflow:auto;" ng-if="pptx.length > 0">
+                                <table class="table table-striped table-bordered table-hover">
+                                    <thead>
+                                        <tr class="bg-info text-white text-center">
+                                            <th style="width:25px;" align="center">#</th>
+                                            <th class="text-center">Title</th>
+                                            <th style="width:200px">Added On</th>
+                                            <th style="width:50px;" align="center">File</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr ng-repeat="v in pptx" class="text-center">
+                                            <td style="width:25px;" align="center">{{$index+1}}</td>
+                                            <td class="text-center">{{v.Topic_Name}}</td>
+                                            <td style="width:200px">{{v.on}}</td>
+                                            <td style="width:50px;" align="center"><a href="" data-target="#NotesPPT" data-toggle="modal" ng-click="playPPT(v.fileName,v.attachmentID,v.url)"><i class="fa fa-file-powerpoint" style="color: green; font-size: 15px;"></i></a></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="row" ng-if="pptx.length<=0">
+                                <div class="mbg-3 alert alert-info alert-dismissible fade show" role="alert" style="margin: 0 auto; width: 98%; text-align: center;">
+                                    Sorry !! No Presentation Found
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            @*<button type="button" class="btn btn-danger btn-sm" data-dismiss="modal" onclick="closeNotesVideo()">Close</button>*@
+                        </div>
+                    </div>
+                    <style>
+                        .fullscreenModal {
+                            height: 75vh;
+                            max-width: 98%;
+                        }
+                    </style>
+                </div>
+            </div>
+        </div>
+    }
+
+
+    @section discussionForumBatchWise{
+        <style>
+            .container1 {
+                min-height: 400px;
+                width: 100%;
+                background: #fff !important;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                max-width: 900px;
+                user-select: none;
+                aspect-ratio: 16 / 9;
+            }
+
+            .chatsubmitRow {
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                right: 0;
+            }
+
+            .LeftSide {
+                position: relative;
+                left: 0;
+            }
+
+                .LeftSide .chatMessage {
+                    background-color: #fbfbfb !important;
+                    border: 1px solid #e0e0e0;
+                }
+
+            .RightSide .chatMessage {
+                border-radius: 15px;
+                background-color: rgb(215 242 251);
+            }
+
+            .chatMessage {
+                padding: 1rem;
+                border-radius: 14px;
+                color: #696f70;
+                font-size: smaller;
+            }
+
+            .RightSide {
+                position: relative;
+                right: 0;
+            }
+
+            .sendMessage {
+                cursor: pointer;
+            }
+
+            .chatMessage {
+                /*background-color: #3ac47d17 !important;*/
+                /*padding: 6px;*/
+                border-radius: 15px;
+            }
+
+            .chatSendOn {
+                font-size: 8px !important;
+                color: #000000a6;
+            }
+
+            .message-content {
+                font-size: 12px;
+            }
+
+            .message {
+                padding: 5px;
+            }
+
+                .message:last-child {
+                    margin-bottom: 15px;
+                }
+
+            .SenderImg {
+                border-radius: 50%;
+                width: -webkit-fill-available;
+                width: 38px;
+                height: 38px;
+            }
+
+            @@media (min-width: 1200px) {
+                .container1 {
+                    max-width: 1140px;
+                }
+            }
+
+            @@media (min-width: 992px) {
+                .container1 {
+                    max-width: 960px;
+                }
+            }
+
+            @@media (min-width: 768px) {
+                .container1 {
+                    max-width: 720px;
+                }
+            }
+
+            @@media (min-width: 576px) {
+                .container1 {
+                    max-width: 540px;
+                }
+            }
+
+
+            /* width */
+            #discussionForumBatchWise ::-webkit-scrollbar {
+                width: 5px;
+            }
+
+            /* Track */
+            #discussionForumBatchWise ::-webkit-scrollbar-track {
+                box-shadow: inset 0 0 5px grey;
+                border-radius: 10px;
+            }
+
+            /* Handle */
+            #discussionForumBatchWise ::-webkit-scrollbar-thumb {
+                border-radius: 10px;
+                background: #edfaf3
+            }
+
+                /* Handle on hover */
+                #discussionForumBatchWise ::-webkit-scrollbar-thumb:hover {
+                    background-color: darkgray
+                }
+
+            .input-container {
+                position: absolute;
+                bottom: 7px;
+                left: 0;
+                right: 0px;
+                border: 1px solid;
+                border-radius: 30px;
+                width: 98%;
+                margin: 0 auto;
+                background: #fff;
+                background-color: #fbfbfb !important;
+                border: 1px solid #e0e0e0;
+            }
+
+                .input-container input:focus, .input-container input:active {
+                    box-shadow: none;
+                }
+
+                .input-container input {
+                    border: none;
+                    border-radius: 30px;
+                }
+
+                .input-container button {
+                    float: right;
+                }
+
+            .input-group-text {
+                background-color: unset;
+                border: none;
+            }
+        </style>
+        <div class="modal fadeInUp" role="dialog" data-backdrop="static" data-keyboard="false" aria-labelledby="exampleModalLabel" aria-hidden="true" style=" background: #000000c4;" id="discussionForumBatchWise" ng-controller="discussionForumBatchWise">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h6 class="modal-title"><i class="fa fa-comment-dots"></i>&nbsp;&nbsp;Discussion Forum</h6>
+                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    </div>
+                    <div class="modal-body" style=" max-height: 60vh; overflow: auto; position: static; min-height: 20vh;" id="messageBox">
+                        <div class="message-container">
+                            <div class="row loader text-center" ng-show="chatLoader">
+                                <span class="loader col-lg-12">
+                                    <i class="fas fa-circle-notch fa-spin"></i>
+                                </span>
+                            </div>
+                            <div class="message row" ng-repeat="chat in discussionCom track by $index">
+                                <div class="col-lg-6">
+                                    <div class="message-text row" ng-show="chat.MsgFlag == 'left'" ng-class="{'LeftSide':chat.MsgFlag =='left','RightSide':chat.MsgFlag=='right'}">
+                                        <div class="col-lg-2" style=" padding-right: 10px;">
+                                            <img ng-src="{{chat.photo}}" onerror="this.src= '/assets/images/avatars/noPhotoAvailable.jpg';" class="SenderImg" />
+                                        </div>
+
+                                        <div class="col-lg-10" style="padding-left: 0;">
+                                            <p class="chatMessage"><span>{{chat.Message}}</span><br /><span class="chatSendOn">{{chat.SendOn}}&nbsp;,&nbsp;{{chat.Name}}</span></p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="message-text row" ng-show="chat.MsgFlag == 'right'" ng-class="{'LeftSide':chat.MsgFlag =='left','RightSide':chat.MsgFlag=='right'}">
+                                        <div class="col-lg-10">
+                                            <p class="chatMessage"><span>{{chat.Message}}</span><br /><span class="chatSendOn">{{chat.SendOn}}&nbsp;,&nbsp;{{chat.Name}}</span></p>
+                                        </div>
+                                        <div class="col-lg-2">
+                                            <img ng-src="{{chat.photo}}" onerror="this.src='/assets/images/avatars/noPhotoAvailable.jpg';" class="SenderImg" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div ng-show="!chatLoader && discussionCom.length <=0">
+                            <div class="mbg-3 alert alert-info alert-dismissible fade show text-center" role="alert">
+                                Sorry !! No discussiom Found
+                            </div>
+                        </div>
+                        @*<div class="chatSubmitRow-container chatsubmitRow">*@
+
+                    </div>
+                    <div class="modal-footer">
+                        <div class="chatSubmitRow-container input-container" style="">
+                            <div class="row ">
+                                <div class="col-lg-12">
+                                    <div class="input-group mb-0">
+                                        <input type="text" class="form-control chat-text-box" id="chat-text-box" placeholder="Type here..." aria-label="Username" aria-describedby="basic-addon1" ng-model="chat.chatMessage">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text sendMessage" id="basic-addon1" ng-click="submitMessage(chat.chatMessage)"><i class="fa fa-paper-plane"></i></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+</div>
+@section MyModal
+        {
+    <div ng-controller="playVideo">
+        <div id="myModalVideo" class="modal fade" role="dialog" data-backdrop="static" data-keyboard="false" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <!-- Modal content-->
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title"><i class="fa fa-video"></i> Video Notes</h4>
+                        <button type="button" class="close" data-dismiss="modal" ng-click="closeVideo()">&times;</button>
+                    </div>
+                    <div class="modal-body" ng-if="play==true">
+                        <video controls autoplay style="width:100%;height:400px" onerror="failed(event)">
+                            <source src="{{vl}}" type="video/mp4" />
+                        </video>
+
+                        @*<iframe width="100%" height="400px"
+                            src="{{vl}}" frameborder="1" allow="accelerometer; autoplay *; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>*@
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-danger btn-sm" data-dismiss="modal" ng-click="closeVideo()">Close</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+}
+
+
+
+@section NotesPPT{
+    <style>
+        html > body {
+            overflow: auto;
+        }
+
+        iframe {
+            width: 100%;
+            border: none;
+        }
+
+        #ChromelessStatusBar.RightDock {
+            display: none;
+        }
+
+        #pptFrame {
+            /*height: 70vh;*/
+        }
+
+        .iconColor {
+            color: #16dbff;
+        }
+
+        .headerGreenGradient {
+            background: #34a853;
+            /*background: linear-gradient(173deg, #008000, transparent);*/
+            color: #fff;
+            font-size: x-large;
+            text-align: right;
+        }
+
+        .headerRedGradient {
+            color: #fff;
+            background: #fbbc05;
+            /*background: linear-gradient(168deg, pink, transparent);*/
+            font-size: x-large;
+            text-align: right;
+        }
+
+        .headerRed {
+            color: #fff;
+            background: #4285f4;
+            /*background: linear-gradient(45deg, #0093cb, transparent);*/
+            text-align: right;
+        }
+
+        .headerGreenGradient, .headerGreenGradient.headerRed {
+            height: 2.5rem;
+            padding: 3px 8px 8px 8px;
+            text-align: left;
+        }
+
+        #NotesReport .card-header {
+            height: 2.5rem;
+        }
+
+        div[aria-label="Pop-out"] {
+            display: none;
+        }
+
+        div[aria-label="toolbar"] {
+            width: 52px;
+        }
+
+        #NotesPPT .modal-dialog {
+            top: -30px;
+            position: relative;
+        }
+
+            #NotesPPT .modal-dialog .modal-body {
+                z-index: -3;
+                top: -107px;
+            }
+
+            #NotesPPT .modal-dialog .modal-content {
+                z-index: 0;
+            }
+    </style>
+    <div ng-controller="playNotesPPT">
+        <div id="NotesPPT" class="modal fade" role="dialog" data-backdrop="static" data-keyboard="false" aria-labelledby="exampleModalLabel" aria-hidden="true" style=" background: #000000c4;">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h6 class="modal-title"><i class="fa fa-file-powerpoint"></i> PPT Notes</h6>
+                        <button type="button" class="close" data-dismiss="modal" ng-click="closePPTVIewer()">&times;</button>
+                    </div>
+                    <div class="modal-body" style="display:none">
+                        <iframe width="0" height="0" frameborder="0" id="pptFrame"></iframe>
+                        @*<iframe width="640" height="390" src="https://view.officeapps.live.com/op/view.aspx?src=//glalmsbucket.s3.amazonaws.com/courses/DMSS1U1PPT1.pptx" frameborder="0" id="pptFrame" allowfullscreen></iframe>*@
+                    </div>
+                    <div class="modal-footer" style="display:block;">
+                        <div class="alert alert-success">File Successfully Downloaded.....</div>
+                        @*<button type="button" class="btn btn-gradient-warning btn-sm" onclick="expandPPTNotesModal()"><i class="fa fa-expand"></i></button>*@
+                        @*<button type="button" class="btn btn-danger btn-sm" data-dismiss="modal" onclick="closeNotesVideo()">Close</button>*@
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        var fullScreenFlag = false;
+        var oldMaxWidth = 0;
+        function expandPPTNotesModal() {
+            var container = document.querySelector('.container');
+            var NoteVideoModal = parseInt(document.querySelector('body').clientWidth);
+            if (!fullScreenFlag) {
+                document.querySelector('#NotesPPT .modal-dialog').style.maxWidth = NoteVideoModal + 'px';
+                fullScreenFlag = true;
+            }
+            else {
+                document.querySelector('#NotesPPT .modal-dialog').style.removeProperty('max-width');
+                fullScreenFlag = false;
+            }
+            container.classList.toggle('fullscreenModal');
+        }
+
+
+
+    </script>
+}
+
+
+
+@section NotesVideos{
+    <div ng-controller="playNotesVideo">
+        <div id="NotesVideo" class="modal fade" role="dialog" data-backdrop="static" data-keyboard="false" aria-labelledby="exampleModalLabel" aria-hidden="true" style=" background: #000000c4;">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h6 class="modal-title"><i class="fa fa-video"></i>&nbsp;&nbsp;Video Notes</h6>
+                        <button type="button" class="close" data-dismiss="modal" ng-click="closeNotesVideo()">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="container show-controls">
+                            <div class="wrapper">
+                                <div class="video-timeline">
+                                    <div class="progress-area">
+                                        <span>00:00</span>
+                                        <div class="progress-bar"></div>
+                                    </div>
+                                </div>
+                                <ul class="video-controls">
+                                    <li class="options left">
+                                        <button class="volume"><i class="fa-solid fa-volume-high"></i></button>
+                                        <input type="range" min="0" max="1" step="any">
+                                        <div class="video-timer">
+                                            <p class="current-time">00:00</p>
+                                            <p class="separator"> / </p>
+                                            <p class="video-duration">00:00</p>
+                                        </div>
+                                    </li>
+                                    <li class="options center">
+                                        @* <button class="skip-backward"><i class="fas fa-backward"></i></button>*@
+                                        <button class="play-pause"><i class="fas fa-play"></i></button>
+                                        @*<button class="skip-forward"><i class="fas fa-forward"></i></button>*@
+                                    </li>
+                                    <li class="options right">
+                                        <div class="playback-content">
+                                            <button class="playback-speed"><span class="material-symbols-rounded">slow_motion_video</span></button>
+                                            <ul class="speed-options">
+                                                @*<li data-speed="2">2x</li>*@
+                                                <li data-speed="1.5">1.5x</li>
+                                                <li data-speed="1" class="active">Normal</li>
+                                                @*<li data-speed="0.75">0.75x</li>*@
+                                                @*<li data-speed="0.5">0.5x</li>*@
+                                            </ul>
+                                        </div>
+                                        <button class="pic-in-pic"><span class="material-icons">picture_in_picture_alt</span></button>
+                                        <button class="fullscreenX"><i class="fa-solid fa-expand"></i></button>
+                                    </li>
+                                </ul>
+                            </div>
+                            <video ng-src="{{VideoURL}}" id="notesVideoPlayer"></video>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <input type="hidden" id="storedPauseTime" />
+                        <button type="button" class="btn btn-gradient-warning btn-sm" onclick="expandNotesModal()"><i class="fa fa-expand"></i></button>
+                        @*<button type="button" class="btn btn-danger btn-sm" data-dismiss="modal" onclick="closeNotesVideo()">Close</button>*@
+                    </div>
+                </div>
+                <script src="~/Notes/js/videoScript.js?pf3ff"></script>
+                <style>
+                    .fullscreenModal {
+                        height: 75vh;
+                        max-width: 98%;
+                    }
+                </style>
+                <script>
+                    var fullScreenFlag = false;
+                    var oldMaxWidth = 0;
+                    function expandNotesModal() {
+                        var container = document.querySelector('.container');
+                        var NoteVideoModal = parseInt(document.querySelector('body').clientWidth);
+                        if (!fullScreenFlag) {
+                            document.querySelector('#NotesVideo .modal-dialog').style.maxWidth = NoteVideoModal + 'px';
+                            fullScreenFlag = true;
+                        }
+                        else {
+                            document.querySelector('#NotesVideo .modal-dialog').style.removeProperty('max-width');
+                            fullScreenFlag = false;
+                        }
+                        container.classList.toggle('fullscreenModal');
+                    }
+                </script>
+            </div>
+        </div>
+    </div>
+}
+
+
+
+
+<link href="~/Notes/css/VideoStyle.css?p" rel="stylesheet" />
+@*<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.bundle.min.js"></script>*@
+<!--NOtes and Pdf changes-->
+@*<script src="https://mozilla.github.io/pdf.js/build/pdf.js"></script>*@
+<script src="~/Notes/js/pdf.js"></script>
+<script src="~/Notes/js/pdf.worker.js"></script>
+<script src="~/Scripts/ApexChartLib/mainlib.js"></script>
+<script src="~/Scripts/MyAngularScript/HomeIndexjOnline.js?3f"></script>
+@*<script src="~/Notes/js/script.js?d4"></script>*@
+<script>
+    app.controller("playVideo", function ($scope, $sce, myService, videoService, $rootScope) {
+
+        $scope.trustSrc = function (src) {
+            return $sce.trustAsResourceUrl(src);
+        }
+        $scope.vl = "";
+        $scope.ext = "";
+        $scope.play = false;
+        $rootScope.$on("MyFunction", function () {
+            $scope.vl = $scope.trustSrc(videoService.link);
+            $scope.ext = $scope.trustSrc(videoService.extension);
+            $scope.play = true;
+        });
+        $scope.closeVideo = function () {
+            $scope.play = false;
+            $scope.vl = "";
+            $scope.ext = "";
+        }
+    });
+    function failed(e) {
+        // video playback failed - show a message saying why
+        switch (e.target.error.code) {
+            case e.target.error.MEDIA_ERR_ABORTED:
+                alert('You aborted the video playback.');
+                break;
+            case e.target.error.MEDIA_ERR_NETWORK:
+                alert('A network error caused the video download to fail part-way.');
+                break;
+            case e.target.error.MEDIA_ERR_DECODE:
+                alert('The video playback was aborted due to a corruption problem or because the video used features your browser did not support.');
+                break;
+            case e.target.error.MEDIA_ERR_SRC_NOT_SUPPORTED:
+                alert('The video could not be loaded, either because the server or network failed or because the format is not supported.');
+                break;
+            default:
+                alert('An unknown error occurred.');
+                break;
+        }
+    }
+
+
+</script>
+<script src="~/Scripts/MyAngularScript/MyService.js"></script>
+<script src="~/Scripts/MyAngularScript/MyPopup.js"></script>
+@*MyuResult Js Added*@
+<script src="~/Scripts/jqueryLive.min.js"></script>
+<script src="~/Scripts/MyAngularScript/MyResult.js"></script>
+<script src="~/Scripts/ApexChartLib/mainlib.js"></script>
+@*MyuResult Js Added*@
+
+
+<script>
+    function ValidateSize(file) {
+
+        var fileName = document.getElementById(file.id).value.toLowerCase();
+        if (!fileName.endsWith('.pdf')) {
+            alert('Please upload pdf file only.');
+            $(file).val('');
+            return false;
+        }
+        var FileSize = file.files[0].size / 1024 / 1024; // in MB
+        if (FileSize > 10) {
+            alert('Your File Should Not Larger Than 10 MB');
+            $(file).val('');
+            return false;
+        }
+    }
+    function resizeGraphs() {
+        // Get the graph containers
+        const divPer = document.getElementById('divPer');
+        const divPer2 = document.getElementById('divPer2');
+        const myChart = document.getElementById('myChart');
+        const myChart3 = document.getElementById('myChart3');
+
+        // Get the parent card-body dimensions for reference
+        const cardBodies = document.querySelectorAll('.card-body');
+        const leftCardBody = cardBodies[0]; // For divPer and divPer2
+        const rightCardBody = cardBodies[1]; // For myChart and myChart3
+
+        // Calculate heights based on screen size or card-body height
+        const windowWidth = window.innerWidth;
+        let baseHeight;
+
+        if (windowWidth >= 992) { // Large screens (lg)
+            baseHeight = Math.min(leftCardBody.clientHeight, rightCardBody.clientHeight) * 0.45; // 45% of card-body height
+        } else if (windowWidth >= 768) { // Medium screens (md)
+            baseHeight = 200; // Fixed height for medium screens
+        } else { // Small screens (sm)
+            baseHeight = 150; // Fixed height for small screens
+        }
+
+        // Set heights for each graph container
+        divPer.style.height = `${baseHeight}px`;
+        divPer2.style.height = `${baseHeight}px`;
+        myChart.style.height = `${baseHeight}px`;
+        myChart3.style.height = `${baseHeight}px`;
+
+        // If using a charting library like Chart.js, update the charts after resizing
+        
+    }
+    // Call resizeGraphs on load and resize
+    window.addEventListener('load', () => {        
+        resizeGraphs(); // Then resize
+    });
+    window.addEventListener('resize', resizeGraphs);
+</script>

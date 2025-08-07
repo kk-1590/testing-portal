@@ -1,0 +1,58 @@
+﻿
+@{
+    ViewBag.Title = "Scholarship";
+}
+
+@if (Session["Campus"] != null && Session["Campus"].ToString().ToUpper() == "ONLINE CAMPUS#103")
+{
+   <style>
+
+       .btn-primary {
+           color: #fff;
+           background-color: #0b9a8d !important;
+           border-color: #0b9a8d !important
+       }
+
+           .btn-primary:hover {
+               color: #fff;
+               background-color: #0b9a8d !important;
+               border-color: #0b9a8d !important
+           }
+
+           .btn-primary:focus,
+           .btn-primary.focus {
+               box-shadow: 0 0 0 0 rgba(92, 128, 222, 0.5)
+           }
+
+           .btn-primary.disabled,
+           .btn-primary:disabled {
+               color: #fff;
+               background-color: #0b9a8d !important;
+               border-color: #0b9a8d !important
+           }
+
+           .btn-primary:not(:disabled):not(.disabled):active,
+           .btn-primary:not(:disabled):not(.disabled).active,
+           .show > .btn-primary.dropdown-toggle {
+               color: #fff;
+               background-color: #0b9a8d !important;
+               border-color: #0b9a8d !important
+           }
+
+               .btn-primary:not(:disabled):not(.disabled):active:focus,
+               .btn-primary:not(:disabled):not(.disabled).active:focus,
+               .show > .btn-primary.dropdown-toggle:focus {
+                   box-shadow: 0 0 0 0 rgba(92, 128, 222, 0.5)
+               }
+
+           .btn-primary.btn-shadow {
+               box-shadow: 0 0.125rem 0.625rem rgba(63, 106, 216, 0.4), 0 0.0625rem 0.125rem rgba(63, 106, 216, 0.5)
+           }
+
+               .btn-primary.btn-shadow:hover {
+                   box-shadow: 0 0.125rem 0.625rem rgba(63, 106, 216, 0.5), 0 0.0625rem 0.125rem rgba(63, 106, 216, 0.6)
+               }
+   </style>
+}
+
+@Html.Partial("_Scholarship")

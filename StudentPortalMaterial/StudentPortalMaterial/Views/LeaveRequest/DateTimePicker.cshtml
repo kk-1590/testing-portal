@@ -1,0 +1,38 @@
+﻿
+@{
+    ViewBag.Title = "DateTimePicker";
+    //Layout = null;
+}
+
+<script type="text/javascript" src="~/calender/calender1.js"></script>
+<script type="text/javascript" src="~/calender/Calender2.js"></script>
+<script type="text/javascript" src="~/calender/calenderrange3.js"></script>
+<link rel="stylesheet" type="text/css" href="~/calender/calenderrange4.css" />
+<style>
+    .picker__header select {
+    display: inline-block !important;
+}
+</style>
+<h2>DateTimePicker</h2>
+
+<div class="input-group date" data-date-format="yyyy-mm-dd">
+    <input type="text" name="datetimes" class="form-control" />
+  
+</div>
+
+<script type="text/javascript">
+        $(function () {
+            $('input[name="datetimes"]').daterangepicker({
+                timePicker: true,
+                showDropdowns: true,
+                startDate: moment().startOf('hour'),
+                endDate: moment().startOf('hour').add(32, 'hour'),
+                locale: {
+                    format: 'YYYY-MM-DD hh:mm A'
+                }
+            });
+
+           
+
+        });
+</script>

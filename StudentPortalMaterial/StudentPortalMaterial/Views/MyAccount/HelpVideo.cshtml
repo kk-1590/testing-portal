@@ -1,0 +1,152 @@
+﻿
+@{
+    ViewBag.Title = "HelpVideo";
+}
+<div class="card" ng-controller="myCtrl" id="myCtrl" ng-cloak>
+    <div class="card-header">
+        <i class="header-icon lnr-camera-video icon-gradient bg-malibu-beach"></i> Help Videos
+        
+    </div>
+    <div class="card-body">
+        <div>
+            <div class="ibox">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="position-relative form-group">
+                            <div class="input-group input-group-sm">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" id="basic-addon14"><i class="lnr-pencil"></i></span>
+                                </div>
+                                <select ng-model="videocategory" class="form-control" style="width:20%;">
+                                    <option value="">Video Category</option>
+                                    <option ng-repeat="x in youtubedataMain | unique:'Title'" value="{{x.Title}}">{{x.Title}}</option>
+                                </select>
+                            </div>
+                        </div>
+                       
+                    </div>
+                    <div class="col-md-6">
+                        <div class="position-relative form-group">
+                            <div class="input-group input-group-sm">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" id="basic-addon1"><i class="lnr-pencil"></i></span>
+                                </div>
+                                <input type="text" class="form-control" placeholder="Search" ng-model="search" list="taglist" style="width:80%;" />
+                                <datalist id="taglist">
+                                    <option ng-repeat="item in youtubedataMain | unique:'caption'" value="{{item.caption}}">
+                                        {{item.caption}}
+                                    </option>
+                                </datalist>
+
+                            </div>
+                        </div>
+                        
+
+                    </div>
+                </div>
+            </div>
+            <div class="mt-5">
+
+                <div class="row" style="margin-top:-30px; margin-right:7px;">
+                    <div class="col-xl-3 col-lg-4 col-md-4 col-sm-12" ng-repeat="detail in youtubedata|filter:videocategory|filter:search">
+                        <div>
+                            <iframe style="width:100%" ng-src="{{trustSrc(detail.Source)}}" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            <h6 class="mt-2"><i class="lnr lnr-list"></i> {{detail.caption | limitTo:24}}.. <i ng-class="{'fa fa-close pull-right mr-2' : userrole=='Admin','hide1' : userrole!='Admin'}" style="cursor:pointer;"></i>  </h6>
+                            <h6 class="small" style="width:100%;overflow:hidden" title="{{detail.Description}}"> {{detail.Description  | limitTo:35}} .. </h6>
+                            <h6 class="small text-primary text-primary"><i class="fa fa-calendar text-bold"></i> Uploaded On: {{detail.UploadedOn}}</h6>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>  
+            
+       
+<script>
+    app.filter('unique', function ()
+    {
+        return function (items, filterOn)
+        {
+            if (filterOn === false)
+            {
+                return items;
+            }
+            if ((filterOn || angular.isUndefined(filterOn)) && angular.isArray(items))
+            {
+                var hashCheck = {}, newItems = [];
+
+                var extractValueToCompare = function (item)
+                {
+                    if (angular.isObject(item) && angular.isString(filterOn))
+                    {
+                        return item[filterOn];
+                    } else
+                    {
+                        return item;
+                    }
+                };
+
+                angular.forEach(items, function (item)
+                {
+                    var valueToCheck, isDuplicate = false;
+
+                    for (var i = 0; i < newItems.length; i++)
+                    {
+                        if (angular.equals(extractValueToCompare(newItems[i]), extractValueToCompare(item)))
+                        {
+                            isDuplicate = true;
+                            break;
+                        }
+                    }
+                    if (!isDuplicate)
+                    {
+                        newItems.push(item);
+                    }
+                });
+                items = newItems;
+            }
+            return items;
+        };
+    });
+    app.controller('myCtrl', function ($scope, myService,$sce)
+    {
+
+        $scope.youtubedata = [];
+        $scope.youtubedataMain = [];
+        $scope.videocategory = "";
+        $scope.search = "";
+        $scope.getdata = function ()
+        {
+            var Path = "/MyAccount/GetHelpVideos";
+            var User = {
+                Text:$scope.videocategory,
+                Value:$scope.search
+            };
+            var getData = myService.UserLogin(User, Path);
+            getData.then(function success(d)
+            {
+                $scope.youtubedata = d.data;
+                $scope.youtubedataMain = angular.copy($scope.youtubedata);
+            }, function error(d)
+            {
+                console.log("Error During Online Class Load");
+            });
+        };
+        $scope.getdata();
+        $scope.trustSrc = function (src)
+        {
+            return $sce.trustAsResourceUrl(src);
+        }
+    });
+</script>
+        <script src="~/Scripts/MyAngularScript/MyService.js"></script>
+
+    </div>
+</div>
+
+
+
+
+
+
